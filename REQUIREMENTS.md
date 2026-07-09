@@ -2,13 +2,22 @@
 
 Requirements follow the Easy Approach to Requirements Syntax (EARS; Mavin, Wilkinson, Harwood &
 Novak, IEEE RE'09). Each is atomic, uses a single **shall**, names its subject, and is tagged with
-its EARS pattern. Requirements are **version-agnostic**: they describe the superset of pipeline
+its EARS pattern. 
+
+Requirements are **version-agnostic**: they describe the superset of pipeline
 behaviours, and the traceability matrix (§8) maps each to the version(s) — v1 (accurate), v2
 (fair), v3 (gracefully failing) — that must satisfy it. Some requirements are mutually exclusive
-across versions (e.g. R12 vs R13). Bracketed refs trace to `SPECS.md`.
+across versions (e.g. R12 vs R13). 
 
-Subjects: **the classifier / the pipeline** (a version's trained model + code), **the dataset /
-each record**, **the generator** (data script), **the environment** (pipenv).
+NOTE: Bracketed refs trace to [`SPECS.md`](./SPECS.md).
+
+## Subjects
+
+- **the classifier / the pipeline** (a version's trained model + code), 
+- **the dataset /
+each record**,
+- **the generator** (data script), 
+- **the environment** (pipenv).
 
 ## 1. Task & labels
 - **R1** (ubiquitous) — The classifier shall assign exactly one emotion label to each input record. [§1]
