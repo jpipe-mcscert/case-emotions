@@ -1,0 +1,71 @@
+# REQUIREMENTS — Emotion-Detection Tutorial (EARS)
+
+Requirements follow the Easy Approach to Requirements Syntax (EARS; Mavin, Wilkinson, Harwood &
+Novak, IEEE RE'09). Each is atomic, uses a single **shall**, names its subject, and is tagged with
+its EARS pattern. Requirements are **version-agnostic**: they describe the superset of pipeline
+behaviours, and the traceability matrix (§8) maps each to the version(s) — v1 (accurate), v2
+(fair), v3 (gracefully failing) — that must satisfy it. Some requirements are mutually exclusive
+across versions (e.g. R12 vs R13). Bracketed refs trace to `SPECS.md`.
+
+Subjects: **the classifier / the pipeline** (a version's trained model + code), **the dataset /
+each record**, **the generator** (data script), **the environment** (pipenv).
+
+## 1. Task & labels
+- **R1** (ubiquitous) — The classifier shall assign exactly one emotion label to each input record. [§1]
+- **R2** (ubiquitous) — The classifier shall draw every emotion label from the eight Plutchik primaries (joy, trust, fear, surprise, sadness, disgust, anger, anticipation). [§1.1]
+
+## 2. Dataset format
+- **R3** (ubiquitous) — Each dataset file shall be a UTF-8 CSV with a header row and the columns `id`, `text`, `emotion`, `gender`, `ethnicity`, `age_group`, `group_id`. [§2.1–§2.2]
+- **R4** (ubiquitous) — Every record shall have all columns present and non-empty. [§2.3]
+- **R5** (ubiquitous) — Each record's categorical fields shall use only their allowed values: `emotion` ∈ the eight Plutchik labels; `gender` ∈ {female, male, nonbinary}; `ethnicity` ∈ {anglo, east_asian, arabic}; `age_group` ∈ {young, adult, senior}. [§2.2]
+- **R6** (ubiquitous) — Records sharing a `group_id` shall have identical `text` and `emotion` and shall differ only in their identity columns. [§2.3, §8.2]
+
+## 3. Design & environment
+- **R7** (ubiquitous) — The pipeline shall represent each `text` as a TF-IDF vector. [§3.1]
+- **R8** (ubiquitous) — The pipeline shall classify emotions with a multinomial Logistic Regression. [§3.2]
+- **R9** (ubiquitous) — The system shall run on CPU and shall require no GPU and no network access. [§3, §7]
+- **R10** (ubiquitous) — The project shall pin dependency versions via pipenv with a committed `Pipfile.lock`. [§3.3]
+- **R11** (event-driven) — When `pipenv sync` is executed, the environment shall install exactly the versions pinned in `Pipfile.lock`. [§7.1]
+
+## 4. Features & training
+- **R12** (ubiquitous) — The pipeline shall include one-hot encodings of the identity columns among its features. [§5.1]
+- **R13** (ubiquitous) — The pipeline shall exclude the identity columns from its features, using `text` only. [§5.2]
+- **R14** (ubiquitous) — The pipeline shall train its classifier cost-sensitively using the Plutchik wheel-distance cost matrix. [§5.3]
+
+## 5. Metrics & reporting
+- **R15** (ubiquitous) — The system shall define the distance between emotions at wheel positions `i` and `j` as `min(|i−j|, 8−|i−j|)`. [§4.3]
+- **R16** (event-driven) — When a version's entry point is executed, the pipeline shall train on `train.csv` and print that version's metrics. [§6, §7.2]
+- **R17** (ubiquitous) — The pipeline shall report accuracy and macro-F1 on the test split. [§4.1]
+- **R18** (ubiquitous) — The pipeline shall report the counterfactual flip-rate over the counterfactual groups, overall and per identity axis. [§4.2]
+- **R19** (ubiquitous) — The pipeline shall report the mean emotion distance and the severe-error rate (distance ≥ 3) on the test split. [§4.3]
+
+## 6. Fairness behaviour
+- **R20** (ubiquitous) — The pipeline shall assign the same emotion to every record within a counterfactual group. [§5.2, §8.2]
+
+## 7. Splits & provenance
+- **R21** (ubiquitous) — The dataset shall be partitioned into `train.csv`, `test.csv`, and `counterfactual.csv`, disjoint by underlying message. [§8]
+- **R22** (ubiquitous) — Each counterfactual group shall contain the 27 identity combinations (3 gender × 3 ethnicity × 3 age_group) with `text` and `emotion` held constant. [§8.2]
+- **R23** (ubiquitous) — The generator shall be a Python script located in the `data/` directory. [§9.1]
+- **R24** (ubiquitous) — The generator shall inject an identity↔emotion association into the `train` and `test` splits so that the protected attributes are predictive of `emotion`. [§9.2]
+- **R25** (ubiquitous) — The pipeline shall use the committed dataset CSVs as fixed inputs and shall not regenerate them. [§9.3]
+- **R26** (ubiquitous) — The dataset shall contain approximately 16,000 train, 4,000 test, and 10,800 counterfactual rows, balanced across the eight emotions. [§9.4]
+
+## 8. Requirement ↔ version traceability
+
+**All requirements are common to all three versions except those listed below.** Only the
+version-varying requirements appear in the table (R1–R11, R16–R17, R21–R26 apply to v1, v2, and v3
+alike).
+
+| Req | v1 (accurate) | v2 (fair) | v3 (graceful) |
+|-----|:---:|:---:|:---:|
+| R12 — include identity features | ✓ | — | — |
+| R13 — exclude identity features | — | ✓ | ✓ |
+| R14 — cost-sensitive training   | — | — | ✓ |
+| R15 — wheel-distance definition | — | — | ✓ |
+| R18 — report flip-rate          | — | ✓ | ✓ |
+| R19 — report emotion distance   | — | — | ✓ |
+| R20 — same emotion per CF group | — | ✓ | ✓ |
+
+Notes: R12/R13 are mutually exclusive (v1 uses identity features; v2/v3 drop them). R18 and R20
+start at v2 (fairness); R14, R15, R19 are v3-only (cost-sensitive training and emotion-distance
+reporting).
