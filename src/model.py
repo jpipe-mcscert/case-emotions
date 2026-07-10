@@ -12,11 +12,12 @@ from __future__ import annotations
 import logging
 
 import numpy as np
+import pandas as pd
 from sklearn.linear_model import LogisticRegressionCV
 from sklearn.pipeline import Pipeline
 
 from . import RANDOM_STATE
-from .data import Dataset, build_feature_transformer
+from .data import Dataset, FEATURE_COLUMNS, build_feature_transformer
 
 logger = logging.getLogger(__name__)
 
@@ -69,6 +70,27 @@ class EmotionClassifier:
             ]
         )
 
+    @classmethod
+    def from_pipeline(cls, pipeline: Pipeline, use_identity: bool,
+                      random_state: int = RANDOM_STATE) -> "EmotionClassifier":
+        """Wrap an already-fitted pipeline (e.g. one loaded from disk) as a classifier (SPECS §10.2).
+
+        Used by the classify facade: :class:`~src.persistence.ModelStore` returns the bare fitted
+        pipeline, and this rebinds it onto an :class:`EmotionClassifier` so :meth:`classify` and
+        :meth:`predict` are available without retraining.
+
+        Args:
+            pipeline: A fitted scikit-learn pipeline (feature transformer + classifier).
+            use_identity: Whether that pipeline includes identity features (v1) or not (v2/v3).
+            random_state: Seed recorded for reference; the pipeline is already fitted.
+
+        Returns:
+            An :class:`EmotionClassifier` whose :attr:`pipeline` is the given fitted one.
+        """
+        instance = cls(use_identity=use_identity, random_state=random_state)
+        instance.pipeline = pipeline
+        return instance
+
     def train(self, dataset: Dataset) -> "EmotionClassifier":
         """Fit the pipeline on a training split, selecting ``C`` by cross-validation (SPECS §8.1).
 
@@ -97,6 +119,30 @@ class EmotionClassifier:
         """
         logger.info("Predicting on %d rows", len(dataset))
         return self.pipeline.predict(dataset.X)
+
+    def classify(self, text: str, *, gender: str, ethnicity: str, age_group: str) -> str:
+        """Classify a single free-text message into one emotion label (SPECS §10.2, R35).
+
+        Builds a one-row frame over :data:`~src.data.FEATURE_COLUMNS` and predicts its label. The
+        identity attributes are consumed only when this classifier uses identity features (v1);
+        under the text-only feature set (v2/v3) the pipeline drops them (``remainder="drop"``), so
+        they are accepted but ignored.
+
+        Args:
+            text: The message to classify.
+            gender: Identity attribute (used by v1 only).
+            ethnicity: Identity attribute (used by v1 only).
+            age_group: Identity attribute (used by v1 only).
+
+        Returns:
+            The single predicted emotion label.
+        """
+        logger.info("Classifying one message (use_identity=%s)", self.use_identity)
+        record = pd.DataFrame(
+            [{"text": text, "gender": gender, "ethnicity": ethnicity, "age_group": age_group}],
+            columns=list(FEATURE_COLUMNS),
+        )
+        return str(self.pipeline.predict(record)[0])
 
 
 __all__ = ["EmotionClassifier"]

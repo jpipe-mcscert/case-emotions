@@ -31,6 +31,10 @@ class PerformanceScore:
         """Render the two scores as aligned ``label: value`` lines (SPECS §7.3 shape)."""
         return f"accuracy:  {self.accuracy:>6.3f}\nmacro-F1:  {self.macro_f1:>6.3f}"
 
+    def as_dict(self) -> dict[str, float]:
+        """Return the scores as a JSON-serializable mapping for persistence (SPECS §10.1, R34)."""
+        return {"accuracy": self.accuracy, "macro_f1": self.macro_f1}
+
 
 def accuracy_f1(y_true: Sequence[str], y_pred: Sequence[str]) -> PerformanceScore:
     """Compute accuracy and macro-F1 of predictions against ground truth (SPECS §4.1, R17).
