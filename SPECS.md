@@ -296,6 +296,12 @@ the generator produces it.
   model). Running locally keeps generation self-contained and free of external services (§3); the
   exact model is an implementation detail.
 - The generator is a **Python script in the `data/` directory**.
+- Messages express their emotion **indirectly** — through the situation and what happens, **never by
+  naming the emotion** or using an obvious emotion word (a "show, don't tell" contract, enforced by
+  the generator and validated on every run). This keeps `text` from being *trivially* separable, so
+  the identity metadata (§9.2) carries information the words do not. Without it, `text` alone nearly
+  solves the task and the identity columns add nothing — the v1-vs-v2 accuracy gap would vanish.
+  (This is a *generation* constraint; the §2 schema's "arbitrary free text" is unchanged.)
 
 ### 9.2 Intentional bias
 - The data is deliberately constructed so that the protected attributes (`gender`, `ethnicity`,

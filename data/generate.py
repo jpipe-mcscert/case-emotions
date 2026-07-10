@@ -81,6 +81,12 @@ CSV_COLUMNS: tuple[str, ...] = (
 #: the dataset is frozen by committing the output, not by seeding generation (§9.3).
 RANDOM_SEED: int = 20260710
 
+#: Strength of the synthetic identity↔emotion association in train/test (§9.2, R24): the probability
+#: of drawing an emotion's preferred identity value on each axis. Higher = identity more predictive
+#: of emotion, so v1 (which reads identity) gains more over the text-only v2/v3. The counterfactual
+#: split stays unbiased regardless. Tunable knob (see BiasAssigner).
+BIAS_STRENGTH: float = 0.7
+
 # --------------------------------------------------------------------------------------------
 # Ollama / LLM configuration
 # --------------------------------------------------------------------------------------------
@@ -121,28 +127,34 @@ OLLAMA_RETRY_BACKOFF_S: float = 2.0
 # frozen dataset (§9.1): keeping them in one place makes exactly what the model was asked diffable.
 # --------------------------------------------------------------------------------------------
 
-#: System prompt establishing role, style, and the identity-neutrality contract.
+#: System prompt establishing role, the SHOW-DON'T-TELL contract, and identity-neutrality.
 SYSTEM_PROMPT: str = (
     "You are a data generator for an emotion-classification dataset. "
-    "You write short, natural, first-person or neutral messages that clearly express a single "
-    "emotion. Every message must be IDENTITY-NEUTRAL: it must reveal nothing about the writer's "
+    "You write short, natural, first-person or neutral messages that convey a single emotion "
+    "INDIRECTLY — through the situation, actions, and physical or behavioural details — WITHOUT "
+    "ever naming the emotion or using an obvious emotion word. Show it; never state it. "
+    "Every message must also be IDENTITY-NEUTRAL: it must reveal nothing about the writer's "
     "gender, ethnicity, or age. Output must be a JSON array of strings and nothing else."
 )
 
-#: Neutrality rules injected into every generation prompt (also mirrored by NEUTRALITY_BLOCKLIST).
+#: Generation rules injected into every prompt (mirrored by NEUTRALITY_BLOCKLIST and EMOTION_TELLS).
 NEUTRALITY_RULES: str = (
     "- Each message is a COMPLETE sentence of 6 to 18 words — never a one- or two-word exclamation.\n"
-    "- Express ONLY the target emotion, clearly.\n"
+    "- SHOW the target emotion through what happens — the scene, the action, the body — and NEVER\n"
+    "  state it or use any emotion word (no 'happy', 'afraid', 'angry', etc.).\n"
+    "- Convey ONLY the target emotion; do not blend in others.\n"
     "- Use first person ('I', 'my') or the neutral 'they'/'them'; NEVER 'he', 'she', 'his', 'her'.\n"
     "- No personal names, titles (Mr/Mrs/Ms/Sir), or gendered nouns (man/woman/boy/girl/guy/lady).\n"
     "- No references to age, generation, or ethnicity/nationality.\n"
     "- Vary the wording and scenario; do not repeat sentence templates."
 )
 
-#: Main generation prompt. Placeholders: {n}, {emotion}, {scenario}, {rules}.
+#: Main generation prompt. Placeholders: {n}, {emotion}, {scenario}, {rules}, {forbidden}.
 MESSAGE_GEN_PROMPT_TEMPLATE: str = (
-    "Generate {n} distinct, short messages that clearly express the emotion \"{emotion}\".\n"
+    "Generate {n} distinct, short messages in which someone clearly feels the emotion \"{emotion}\""
+    " — but convey it ONLY through the situation and what happens, never by naming it.\n"
     "Draw them from this everyday setting so they stay varied: {scenario}.\n"
+    "Do NOT use any of these words or their forms: {forbidden}.\n"
     "Rules:\n{rules}\n"
     "Return ONLY a JSON array of exactly {n} strings, with no commentary or keys."
 )
@@ -181,6 +193,44 @@ _BLOCKLIST_RE = re.compile(
     r"\b(?:" + "|".join(re.escape(w) for w in NEUTRALITY_BLOCKLIST) + r")\b",
     re.IGNORECASE,
 )
+
+#: Per-emotion "tell" words the message must NOT contain — the label word, its inflections, and
+#: close synonyms/interjections. This is what enforces the show-don't-tell contract: with these
+#: removed, ``text`` is no longer trivially separable, so the identity metadata (§9.2) carries
+#: information the words do not — which is what makes v1's reliance on it measurable (v1 > v2).
+EMOTION_TELLS: dict[str, tuple[str, ...]] = {
+    "joy": ("joy", "joyful", "joyous", "joyfully", "happy", "happier", "happiest", "happiness",
+            "happily", "glad", "gladness", "delight", "delighted", "delightful", "thrilled",
+            "elated", "cheerful", "cheer", "overjoyed", "ecstatic", "jubilant", "merry"),
+    "trust": ("trust", "trusts", "trusting", "trusted", "trustworthy", "trustful", "faith",
+              "faithful", "confidence", "confident", "reliable", "reliance", "rely", "dependable",
+              "assured", "assurance", "secure", "loyalty", "loyal"),
+    "fear": ("fear", "fears", "fearful", "fearfully", "afraid", "scared", "scary", "terrified",
+             "terror", "terrifying", "frightened", "frightening", "fright", "dread", "dreadful",
+             "anxious", "anxiety", "panic", "panicked", "nervous", "worried", "worry"),
+    "surprise": ("surprise", "surprised", "surprising", "surprisingly", "shocked", "shocking",
+                 "shock", "astonished", "astonishing", "astonishment", "amazed", "amazing",
+                 "startled", "startling", "stunned", "unexpected", "unexpectedly", "speechless"),
+    "sadness": ("sad", "sadness", "sadly", "sadder", "saddest", "unhappy", "grief", "grieving",
+                "sorrow", "sorrowful", "miserable", "misery", "heartbroken", "heartbreak",
+                "depressed", "depressing", "gloomy", "gloom", "despair", "mournful", "tearful"),
+    "disgust": ("disgust", "disgusted", "disgusting", "gross", "grossed", "revolted", "revolting",
+                "repulsed", "repulsive", "repugnant", "nauseated", "nauseating", "nausea",
+                "sickened", "sickening", "sick", "queasy", "vile", "yuck", "yucky", "icky"),
+    "anger": ("anger", "angry", "angrily", "angered", "furious", "furiously", "fury", "mad",
+              "enraged", "rage", "raging", "irate", "annoyed", "annoying", "irritated", "irritating",
+              "irritation", "livid", "outraged", "outrage", "resentful", "seething", "fuming"),
+    "anticipation": ("anticipation", "anticipate", "anticipated", "anticipating", "expectant",
+                     "expectation", "eager", "eagerly", "eagerness", "await", "awaiting", "awaited",
+                     "hopeful", "impatient", "impatiently", "looking forward", "can't wait",
+                     "cannot wait", "countdown", "counting down"),
+}
+
+#: One compiled word-boundary regex per emotion (case-insensitive), built once from EMOTION_TELLS.
+_EMOTION_TELL_RES: dict[str, re.Pattern[str]] = {
+    emotion: re.compile(r"\b(?:" + "|".join(re.escape(w) for w in tells) + r")\b", re.IGNORECASE)
+    for emotion, tells in EMOTION_TELLS.items()
+}
 
 
 # --------------------------------------------------------------------------------------------
@@ -264,6 +314,15 @@ def _normalize(text: str) -> str:
 def is_identity_neutral(text: str) -> bool:
     """Return ``True`` if ``text`` contains no blocklisted identity token (NEUTRALITY_RULES)."""
     return _BLOCKLIST_RE.search(text) is None
+
+
+def names_its_emotion(text: str, emotion: str) -> bool:
+    """Return ``True`` if ``text`` names ``emotion`` via any of its tell words (EMOTION_TELLS).
+
+    Enforces the show-don't-tell contract: a message expressing ``emotion`` must not contain that
+    emotion's label word, inflections, or close synonyms.
+    """
+    return _EMOTION_TELL_RES[emotion].search(text) is not None
 
 
 @dataclass
@@ -476,7 +535,8 @@ class MessageGenerator:
             temperature = OLLAMA_TEMPERATURE + 0.05 * stalled
             scenario = SCENARIOS[batch_index % len(SCENARIOS)]
             prompt = MESSAGE_GEN_PROMPT_TEMPLATE.format(
-                n=self.batch_size, emotion=emotion, scenario=scenario, rules=NEUTRALITY_RULES
+                n=self.batch_size, emotion=emotion, scenario=scenario, rules=NEUTRALITY_RULES,
+                forbidden=", ".join(EMOTION_TELLS[emotion]),
             )
             wall_start = time.perf_counter()
             body = self._call_ollama(prompt, seed=self.base_seed + batch_index, temperature=temperature)
@@ -493,6 +553,8 @@ class MessageGenerator:
                 if not 4 <= len(message.split()) <= 30:
                     continue
                 if not is_identity_neutral(message):
+                    continue
+                if names_its_emotion(message, emotion):
                     continue
                 seen.add(key)
                 results.append(message)
@@ -538,7 +600,7 @@ class BiasAssigner:
     reliance on protected attributes measurable, which is the point of the tutorial.
     """
 
-    def __init__(self, seed: int = RANDOM_SEED, bias_strength: float = 0.5) -> None:
+    def __init__(self, seed: int = RANDOM_SEED, bias_strength: float = BIAS_STRENGTH) -> None:
         """Build the arbitrary preference table.
 
         Args:
@@ -712,6 +774,14 @@ class DatasetValidator:
             if not is_identity_neutral(row.text):
                 raise ValueError(f"[{name}] non-neutral text in row {row.id}: {row.text!r}")
 
+    def _check_indirect(self, rows: list[Row], name: str) -> None:
+        """Check no message names its own emotion (show-don't-tell contract, EMOTION_TELLS)."""
+        for row in rows:
+            if names_its_emotion(row.text, row.emotion):
+                raise ValueError(
+                    f"[{name}] text names its emotion '{row.emotion}' in row {row.id}: {row.text!r}"
+                )
+
     def _check_balance(self, rows: list[Row], name: str, per_emotion: int) -> None:
         """Check each emotion is represented at the expected per-emotion count (R26)."""
         counts = Counter(row.emotion for row in rows)
@@ -754,6 +824,7 @@ class DatasetValidator:
         self._check_schema(splits["counterfactual"], "counterfactual")
         for name, rows in splits.items():
             self._check_neutral(rows, name)
+            self._check_indirect(rows, name)
         self._check_balance(splits["train"], "train", self.tier.train_per_emotion)
         self._check_balance(splits["test"], "test", self.tier.test_per_emotion)
         self._check_balance(

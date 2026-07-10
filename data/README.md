@@ -34,11 +34,17 @@ and adds the identity columns and split structure itself (stdlib only — no pip
 
 - **Message text is identity-neutral everywhere.** The prompts (explicit constants at the top of
   `generate.py`) forbid names, gendered pronouns, and age/ethnicity cues; a blocklist enforces it.
+- **Message text expresses emotion indirectly ("show, don't tell").** The prompts require the
+  situation to *convey* the emotion and forbid naming it; the `EMOTION_TELLS` blocklist rejects any
+  message containing its emotion's word or close synonyms (`names_its_emotion`), and the validator
+  aborts if one slips through. This keeps `text` from being trivially separable, so the identity
+  metadata carries signal the words do not — the precondition for v1 > v2 (§9.1, §9.2).
 - **The identity↔emotion bias lives only in the metadata** (`BiasAssigner`, R24, §9.2). It is a
-  **synthetic, arbitrary** association (a fixed-seed preference per axis) — deliberately *not*
-  real-world stereotypes. It exists so v1, which reads the identity columns, is measurably more
-  accurate than the text-only v2/v3 — the whole point of the tutorial. The counterfactual split
-  carries no bias (every group is the full uniform grid), isolating identity *sensitivity*.
+  **synthetic, arbitrary** association (a fixed-seed preference per axis, strength `BIAS_STRENGTH`)
+  — deliberately *not* real-world stereotypes. It exists so v1, which reads the identity columns, is
+  measurably more accurate than the text-only v2/v3 — the whole point of the tutorial. The
+  counterfactual split carries no bias (every group is the full uniform grid), isolating identity
+  *sensitivity*.
 
 Because the text is neutral, a text-only model gives identical predictions across a counterfactual
 group → **flip-rate 0 by construction**.
