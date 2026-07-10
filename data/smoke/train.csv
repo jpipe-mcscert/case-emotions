@@ -1,0 +1,321 @@
+id,text,emotion,gender,ethnicity,age_group,group_id
+0,I feel so much joy watching them play games in the backyard.,joy,female,anglo,adult,0
+1,I am looking forward to seeing everyone at the dinner table later this evening.,anticipation,nonbinary,anglo,adult,1
+2,I cannot believe someone left this rotting meat in the refrigerator for a week.,disgust,male,arabic,adult,2
+3,I feel a deep sense of gloom as the deadline approaches and work remains.,sadness,male,anglo,young,3
+4,The house feels full of energy as I prepare for the visitors to arrive.,anticipation,female,arabic,adult,4
+5,The way they let hair accumulate in the food is completely sickening.,disgust,nonbinary,east_asian,senior,5
+6,I trust my colleagues to handle these complex tasks independently.,trust,female,arabic,adult,6
+7,The weight of the unfinished work feels like a burden I cannot carry today.,sadness,nonbinary,anglo,senior,7
+8,I feel crushed by the reality of my inability to meet the team's expectations.,sadness,male,east_asian,young,8
+9,I am shocked that the meeting was canceled at the very last minute.,surprise,nonbinary,east_asian,senior,9
+10,I feel pure joy every time we share a meal together at home.,joy,nonbinary,anglo,senior,10
+11,I am excited to start this new phase of the project tomorrow.,anticipation,female,east_asian,young,11
+12,They ignored my instructions and ruined the entire dinner tonight.,anger,female,east_asian,adult,12
+13,I am grieving the time I wasted on projects that never came to fruition.,sadness,nonbinary,arabic,young,13
+14,I am counting down the minutes until the meeting starts at noon.,anticipation,nonbinary,anglo,adult,14
+15,There is a thick layer of grime and grease on every kitchen surface.,disgust,male,anglo,young,15
+16,I look forward to the moment I can submit my final draft.,anticipation,female,east_asian,adult,16
+17,I am shocked by how many people showed up for the briefing today.,surprise,nonbinary,arabic,young,17
+18,I did not realize they had planned a party for me today.,surprise,female,anglo,adult,18
+19,I feel a sense of triumph after finishing this difficult task successfully.,joy,nonbinary,arabic,senior,19
+20,The stench of the garbage bag in the hallway is truly unbearable.,disgust,nonbinary,anglo,senior,20
+21,I am extremely frustrated by the repetitive and pointless meetings that waste my time.,anger,nonbinary,east_asian,young,21
+22,Everyone stays focused on the goal that lies just ahead of us.,anticipation,female,east_asian,adult,22
+23,I trust their expertise to guide us through this transition.,trust,male,arabic,senior,23
+24,It feels wonderful to see the final product go live at last.,joy,nonbinary,anglo,senior,24
+25,I hate having to stay late just because someone else failed to do their job.,anger,nonbinary,arabic,senior,25
+26,The team is celebrating because we met our quarterly goals early.,joy,female,arabic,senior,26
+27,I feel completely lost without their presence in my daily life now.,sadness,male,arabic,adult,27
+28,The audacity of them moving the deadline forward without any prior notice is insulting.,anger,male,arabic,senior,28
+29,I am stunned that they skipped my name during the announcement today.,surprise,nonbinary,anglo,senior,29
+30,I can rely on this system to keep my data secure.,trust,nonbinary,arabic,young,30
+31,It feels amazing to finally submit my final report ahead of the deadline.,joy,nonbinary,anglo,young,31
+32,I find it repulsive when people leave used tissues on the dining table.,disgust,male,anglo,adult,32
+33,It was such a shock to see everyone gathered in the kitchen.,surprise,male,arabic,senior,33
+34,They feel terrified of failing to deliver the work on time.,fear,female,arabic,senior,34
+35,The distance between us feels like a heavy weight on my chest.,sadness,male,arabic,adult,35
+36,I feel a deep sense of gloom when I think of them now.,sadness,nonbinary,east_asian,adult,36
+37,I am shaking with fear because I cannot finish everything in time.,fear,female,anglo,young,37
+38,I believe in their ability to make the right choices for us.,trust,nonbinary,arabic,senior,38
+39,I trust their judgment when making important decisions for our household.,trust,male,east_asian,young,39
+40,It is beyond annoying that they ignored my warnings about the project timeline.,anger,female,anglo,adult,40
+41,I did not expect to see such a large volume of feedback so soon.,surprise,male,east_asian,young,41
+42,"Their constant, blatant lies about the project timeline are utterly disgusting.",disgust,female,east_asian,adult,42
+43,The anticipation builds as I watch the timer for the roast count down.,anticipation,nonbinary,arabic,young,43
+44,I cannot believe that the neighbors actually organized a dinner for us.,surprise,nonbinary,anglo,adult,44
+45,The looming and heavy deadlines are causing me great psychological distress.,fear,male,east_asian,young,45
+46,I am tired of people ignoring my requests to keep it clean.,anger,female,anglo,young,46
+47,I find the slimy texture of these old documents to be repulsive.,disgust,male,anglo,adult,47
+48,It is painful to realize that I cannot complete everything on the current list.,sadness,nonbinary,east_asian,senior,48
+49,I trust that these household rules will keep everyone safe and sound.,trust,nonbinary,arabic,senior,49
+50,It was incredible to see how much they had decorated the hallway.,surprise,nonbinary,east_asian,adult,50
+51,The oven is preheating and I can hardly wait for the bread to finish baking.,anticipation,female,east_asian,senior,51
+52,It is such a relief and joy to finish this marathon project today.,joy,female,anglo,senior,52
+53,It is wonderful to see everyone smiling during our family gathering tonight.,joy,female,east_asian,adult,53
+54,I am boiling inside because my input was completely dismissed during the planning session.,anger,male,arabic,adult,54
+55,I am anticipating a positive outcome from the upcoming performance review.,anticipation,female,anglo,adult,55
+56,The surprise decorations in the living room took my breath away completely.,surprise,nonbinary,east_asian,adult,56
+57,I am struggling to cope with the silence of this empty house.,sadness,male,anglo,young,57
+58,The project requirements changed completely while I was just drafting the report.,surprise,female,east_asian,young,58
+59,I am overjoyed that we can celebrate this special moment together at home.,joy,nonbinary,arabic,senior,59
+60,The clock is ticking toward the deadline for this major project launch.,anticipation,nonbinary,arabic,senior,60
+61,I am worried that my project will be rejected by the board.,fear,female,east_asian,senior,61
+62,I can hardly wait for the final results to be posted online tonight.,anticipation,male,arabic,senior,62
+63,My heart is full because our collaborative effort paid off beautifully today.,joy,female,anglo,adult,63
+64,They are watching the clock and hoping the guests will arrive soon tonight.,anticipation,male,anglo,senior,64
+65,My heart is racing because the deadline is only one hour away.,fear,male,east_asian,adult,65
+66,The sudden appearance of the guest at the door caught me off guard.,surprise,nonbinary,east_asian,senior,66
+67,My heart feels heavy as I walk through these lonely hallways alone.,sadness,nonbinary,anglo,young,67
+68,I am scared that my incompetence will be exposed during the meeting.,fear,male,east_asian,young,68
+69,They are celebrating the fact that the project reached its final milestone.,joy,male,arabic,young,69
+70,I cannot believe the deadline was moved forward by three whole days.,surprise,female,east_asian,senior,70
+71,I was startled by the loud noise coming from inside the closet.,surprise,nonbinary,east_asian,senior,71
+72,The looming deadline makes me feel small and incredibly discouraged about my abilities.,sadness,male,east_asian,young,72
+73,I have complete confidence in the intentions of my family members.,trust,nonbinary,arabic,adult,73
+74,I am smiling widely because my hard work was recognized by the team.,joy,nonbinary,anglo,adult,74
+75,I find the coworker's constant complaining about trivial tasks incredibly irritating.,disgust,nonbinary,anglo,senior,75
+76,They surprised everyone by choosing my design for the final marketing campaign.,surprise,nonbinary,east_asian,adult,76
+77,That greasy stain on the shared keyboard is genuinely nauseating to see.,disgust,male,anglo,young,77
+78,I am watching the clock while waiting for the package to be delivered today.,anticipation,male,arabic,senior,78
+79,I feel so happy seeing my family gather around the dinner table tonight.,joy,nonbinary,arabic,senior,79
+80,I feel a sense of excitement while preparing the house for the big party.,anticipation,female,arabic,adult,80
+81,I believe in their skills to solve these technical issues.,trust,male,east_asian,senior,81
+82,I have full confidence that they will finish the project on time.,trust,female,east_asian,adult,82
+83,I was amazed to find a bouquet of flowers on my pillow.,surprise,nonbinary,east_asian,adult,83
+84,It is repulsive when people take credit for work they did not do.,disgust,female,anglo,adult,84
+85,I am constantly checking my inbox for a response from the client.,anticipation,female,east_asian,young,85
+86,They are terrified that the system crash deleted all their progress.,fear,male,anglo,adult,86
+87,The missed opportunity for promotion makes me feel heavy and very disappointed.,sadness,male,arabic,young,87
+88,I hate that they kept making the same mistake over and over.,anger,male,east_asian,young,88
+89,I am counting down the minutes until the guests arrive at my front door.,anticipation,male,east_asian,young,89
+90,The warmth of our shared laughter makes me feel incredibly happy right now.,joy,nonbinary,arabic,senior,90
+91,The sour smell of milk in the fridge makes me want to gag.,disgust,female,anglo,adult,91
+92,My stomach drops every time I think about the upcoming review.,fear,nonbinary,anglo,young,92
+93,It feels good to know I can count on them every day.,trust,nonbinary,anglo,senior,93
+94,They are reliable enough to manage this project without constant supervision.,trust,nonbinary,arabic,adult,94
+95,I am sick of the unprofessional behavior displayed by that department.,disgust,male,anglo,young,95
+96,I am sick of these constant excuses for missing the project milestones.,anger,male,east_asian,adult,96
+97,Nothing makes me happier than a peaceful afternoon spent at home together.,joy,female,east_asian,senior,97
+98,I trust that this home will always be a sanctuary of peace.,trust,nonbinary,arabic,senior,98
+99,I hate the slimy texture of these old vegetables at the bottom of the bin.,disgust,nonbinary,anglo,adult,99
+100,The team is eager to see if we won the new contract.,anticipation,male,anglo,adult,100
+101,"That pile of wet, rotting papers in the bin is quite gross.",disgust,female,east_asian,young,101
+102,I know I can rely on this team to meet the deadline.,trust,male,east_asian,senior,102
+103,The constant noise from next door makes me so incredibly angry.,anger,male,east_asian,adult,103
+104,I am repulsed by the messy and unhygienic workspace in that office.,disgust,female,east_asian,young,104
+105,It makes me so happy to see these memories being made in our kitchen.,joy,female,east_asian,young,105
+106,The project scope expanded drastically while I was finishing my final draft.,surprise,female,anglo,adult,106
+107,The data suggests a reliable path toward meeting our goals.,trust,nonbinary,east_asian,senior,107
+108,I feel absolutely radiant now that this massive task is finally complete.,joy,nonbinary,anglo,young,108
+109,It is incredibly discouraging to face another failed deadline after trying so hard.,sadness,male,east_asian,senior,109
+110,My siblings always have my back when things get hard at home.,trust,nonbinary,arabic,senior,110
+111,The way they lie about project progress is frankly disgusting to witness.,disgust,male,east_asian,senior,111
+112,I am so happy to see our goals become a reality this afternoon.,joy,male,arabic,senior,112
+113,My heart is full when I watch everyone laughing in the living room.,joy,male,anglo,young,113
+114,I cannot believe they granted me all the requested features in one day.,surprise,female,east_asian,senior,114
+115,I cannot believe they left the front door unlocked again.,anger,female,arabic,adult,115
+116,I am outraged that my concerns about the deadline were completely ignored by everyone.,anger,female,anglo,adult,116
+117,I am amazed that no one noticed the mistake until just now.,surprise,nonbinary,arabic,young,117
+118,The thought of handling those slimy materials makes me feel physically ill.,disgust,female,arabic,senior,118
+119,The looming deadline makes me feel completely overwhelmed and afraid.,fear,male,east_asian,senior,119
+120,The team is beaming with pride after completing the most difficult phase.,joy,male,east_asian,senior,120
+121,I feel so lonely and overwhelmed while struggling with these endless office tasks.,sadness,male,east_asian,young,121
+122,I know they will uphold the standards I set for everyone.,trust,male,east_asian,adult,122
+123,It is hard to stay positive while mourning such a profound loss.,sadness,nonbinary,anglo,young,123
+124,I find myself crying while looking at these dusty old belongings.,sadness,male,east_asian,adult,124
+125,The feeling of finishing the last task brings me immense satisfaction today.,joy,female,east_asian,senior,125
+126,They just informed me that my promotion is effective starting immediately.,surprise,nonbinary,east_asian,senior,126
+127,I trust the process and know the results will be positive.,trust,male,anglo,adult,127
+128,Everyone is waiting anxiously for the official announcement from the management team.,anticipation,nonbinary,anglo,senior,128
+129,I am thrilled that my presentation received such positive feedback from everyone.,joy,male,anglo,senior,129
+130,It is maddening that nobody listens when I speak up about it.,anger,female,anglo,young,130
+131,I am scared that my work will not be completed in time.,fear,male,anglo,senior,131
+132,They are shaking with fear as they hide inside the dark storage closet.,fear,female,east_asian,young,132
+133,The looming project deadline is making me feel incredibly anxious.,fear,male,arabic,senior,133
+134,They have no right to demand perfection after providing such vague and messy instructions.,anger,female,east_asian,senior,134
+135,The atmosphere in the office is full of hope and anticipation today.,anticipation,female,anglo,adult,135
+136,I trust my coworkers to deliver honest feedback on my work.,trust,female,arabic,young,136
+137,I feel confident in the timeline provided by the management team.,trust,male,arabic,adult,137
+138,Everything in the living room reminds me of what we have lost.,sadness,male,arabic,senior,138
+139,It is deeply discouraging to see my goals slipping away because of poor timing.,sadness,female,east_asian,senior,139
+140,I feel nervous and excited about the results of the big presentation.,anticipation,male,arabic,adult,140
+141,I am so excited to start this new project in the backyard next week.,anticipation,female,east_asian,adult,141
+142,They suddenly changed the requirements for the presentation at the last second.,surprise,nonbinary,anglo,senior,142
+143,They surprised me with a beautiful gift I did not know about.,surprise,male,arabic,adult,143
+144,My hands are shaking because I think someone is watching us from the yard.,fear,male,anglo,senior,144
+145,I am frightened that I cannot finish all these tasks today.,fear,male,anglo,senior,145
+146,I love the feeling of crossing every single item off my to-do list.,joy,nonbinary,arabic,senior,146
+147,I am losing my patience with these constant and unnecessary technical glitches in the system.,anger,female,anglo,adult,147
+148,They are terrified of the consequences of failing this assignment.,fear,female,east_asian,senior,148
+149,I am absolutely furious that this project was delayed for the third time today.,anger,male,anglo,senior,149
+150,It feels like forever until the final presentation is finally over.,anticipation,female,arabic,adult,150
+151,The pressure of these tasks makes me feel incredibly afraid today.,fear,female,anglo,senior,151
+152,The sticky residue on the floor is making me feel incredibly nauseous.,disgust,male,arabic,adult,152
+153,The smell of stale sweat on these chairs is truly stomach-turning.,disgust,female,anglo,young,153
+154,I was stunned to find the front door wide open this morning.,surprise,male,anglo,adult,154
+155,I felt shocked when I saw the huge cake on the table.,surprise,nonbinary,east_asian,adult,155
+156,It hurts to realize that my hard work on this report was barely noticed.,sadness,female,arabic,senior,156
+157,Our family bond gives me complete confidence in our shared future.,trust,nonbinary,arabic,young,157
+158,It is heartbreaking to watch another deadline pass without finishing the required work.,sadness,male,arabic,young,158
+159,I am looking forward to seeing the feedback on my submitted proposal.,anticipation,nonbinary,anglo,senior,159
+160,The smell of stagnant water in the hallway is completely nauseating.,disgust,female,anglo,adult,160
+161,I feel a flutter of excitement while waiting for the guest list to be finalized.,anticipation,female,east_asian,adult,161
+162,The stench of rotting garbage in the hallway is making me gag.,disgust,male,anglo,senior,162
+163,They feel terrified by the eerie scratching sounds coming from the attic space.,fear,nonbinary,anglo,adult,163
+164,They are waiting with bated breath for the final approval email.,anticipation,female,anglo,young,164
+165,I have full faith in the promises made by my loved ones.,trust,nonbinary,anglo,senior,165
+166,I did not expect the backyard to be transformed into a garden.,surprise,nonbinary,east_asian,adult,166
+167,The anticipation of finishing this task keeps me focused on my work.,anticipation,male,east_asian,adult,167
+168,The smell of old food in the breakroom is absolutely revolting.,disgust,male,east_asian,adult,168
+169,I believe they will follow through on every commitment they made.,trust,male,arabic,young,169
+170,We are expecting great news regarding our upcoming project expansion.,anticipation,male,arabic,young,170
+171,The flickering lights in the hallway make me feel deeply uneasy and frightened.,fear,nonbinary,anglo,senior,171
+172,I can hardly wait to see what is inside the boxes on the porch.,anticipation,female,arabic,young,172
+173,I believe that this strategy is the best way forward.,trust,nonbinary,east_asian,young,173
+174,It is disgusting how many crumbs are scattered across the living room floor.,disgust,male,arabic,young,174
+175,The thought of a break-in keeps me awake and trembling with constant fear.,fear,female,east_asian,senior,175
+176,It is unexpected that the budget was increased so significantly this morning.,surprise,male,east_asian,young,176
+177,It is disgusting how they prioritize profit over basic human safety.,disgust,nonbinary,arabic,adult,177
+178,We are sitting on the porch waiting for the sun to set over the hills.,anticipation,female,arabic,senior,178
+179,I am fed up with the constant demands for updates every single hour.,anger,female,east_asian,adult,179
+180,They have no respect for my boundaries and it makes me livid.,anger,female,arabic,senior,180
+181,They are terrified of being fired for missing the submission date.,fear,nonbinary,arabic,senior,181
+182,The team just revealed a completely different plan for the upcoming launch.,surprise,female,arabic,senior,182
+183,I am terrified that the work is not good enough for production.,fear,male,east_asian,young,183
+184,I can rely on my family to help me during difficult times.,trust,male,east_asian,senior,184
+185,I feel a sense of panic every time I see the clock.,fear,male,arabic,adult,185
+186,I am delighted that I managed to finish all my work before five.,joy,nonbinary,arabic,young,186
+187,The thought of a home intruder makes me feel completely paralyzed with dread.,fear,female,east_asian,young,187
+188,I feel let down by the lack of support during this stressful work period.,sadness,male,anglo,senior,188
+189,I feel safe leaving the house knowing they are watching over everything.,trust,female,arabic,young,189
+190,I am mourning the way our home used to feel so full.,sadness,female,arabic,senior,190
+191,I am afraid of what might happen if the basement door won't stay shut.,fear,nonbinary,arabic,senior,191
+192,I am shaking with rage because my workspace is being constantly disrupted by others.,anger,nonbinary,anglo,senior,192
+193,The laughter echoing through the hallway brings me such immense happiness today.,joy,nonbinary,anglo,young,193
+194,The realization that my work was overlooked brings a wave of deep sadness.,sadness,nonbinary,east_asian,young,194
+195,It is hard to stay positive when every task feels like an impossible hurdle.,sadness,nonbinary,anglo,adult,195
+196,It makes me boil with rage when they waste my time like this.,anger,female,east_asian,adult,196
+197,I am disgusted by the way they let the trash overflow onto the floor.,disgust,male,anglo,adult,197
+198,The sticky residue on my desk makes me want to gag.,disgust,female,anglo,senior,198
+199,I was amazed to see the error had been fixed by the IT team.,surprise,female,east_asian,adult,199
+200,I feel a surge of anger every time I see another unnecessary task added today.,anger,nonbinary,east_asian,senior,200
+201,It is repulsive how they ignore the safety protocols for these deadlines.,disgust,male,anglo,young,201
+202,They are terrified that they cannot meet the strict project requirements.,fear,female,anglo,senior,202
+203,This pile of slimy waste in the alleyway is truly vile.,disgust,male,east_asian,senior,203
+204,I feel a sense of excitement as I prepare for the deadline.,anticipation,female,east_asian,adult,204
+205,It is startling that the contract was signed so much earlier than expected.,surprise,nonbinary,arabic,adult,205
+206,I am absolutely furious about this broken appliance for the third time.,anger,male,arabic,adult,206
+207,My pulse is racing as I stare at the approaching deadline.,fear,nonbinary,east_asian,young,207
+208,I am struggling to cope with the constant demands of this high-pressure environment.,sadness,male,arabic,young,208
+209,It is infuriating that my hard work is being ignored by the management team.,anger,female,east_asian,adult,209
+210,Getting that green light on the proposal makes me incredibly happy today.,joy,nonbinary,east_asian,senior,210
+211,I find the lack of integrity in this company absolutely repulsive.,disgust,male,arabic,adult,211
+212,I have full faith that they will deliver exactly what is needed.,trust,male,east_asian,adult,212
+213,The constant pressure of these looming deadlines is making me feel very heavy inside.,sadness,female,arabic,senior,213
+214,It is incredible how quickly they managed to decorate the entire house.,surprise,male,anglo,adult,214
+215,The incompetence shown during this meeting is honestly making me see red right now.,anger,female,east_asian,senior,215
+216,Their blatant lies about the budget are honestly revolting to hear.,disgust,male,east_asian,senior,216
+217,I am scared of what happens if I miss this target date.,fear,nonbinary,east_asian,adult,217
+218,The sheer laziness displayed by the other team members is making me lose my mind.,anger,male,east_asian,young,218
+219,I love seeing everyone so happy and comfortable in our cozy living room.,joy,nonbinary,anglo,adult,219
+220,I am overjoyed that our hard work resulted in a successful product launch.,joy,female,east_asian,senior,220
+221,I feel a profound sense of loss regarding the project that failed to launch.,sadness,female,east_asian,senior,221
+222,I feel panicked because the client wants the report by noon.,fear,female,east_asian,adult,222
+223,I did not realize that this specific task was already completed by others.,surprise,nonbinary,east_asian,adult,223
+224,The memories of our time together bring tears to my eyes today.,sadness,nonbinary,anglo,senior,224
+225,Someone left a gross stain on the sofa that I cannot ignore.,disgust,male,anglo,senior,225
+226,The success of this project brings me so much genuine happiness today.,joy,female,east_asian,senior,226
+227,They are terrified by the way the floorboards creak under an unknown weight.,fear,female,anglo,senior,227
+228,I am eagerly awaiting the confirmation for my next assignment.,anticipation,male,east_asian,young,228
+229,The colleagues are dependable and always meet their specific goals.,trust,nonbinary,east_asian,young,229
+230,It is maddening that I have to redo this entire task due to their errors.,anger,male,east_asian,adult,230
+231,I feel great pride and joy now that the deadline is behind us.,joy,nonbinary,anglo,senior,231
+232,I am enraged by the lack of communication regarding the upcoming deadline change.,anger,female,east_asian,young,232
+233,I cannot believe they changed the requirements at the very last minute of the day.,anger,male,east_asian,senior,233
+234,I am terrified that I will miss the final deadline tonight.,fear,nonbinary,east_asian,young,234
+235,I cannot wait to see how the colleagues react to my ideas.,anticipation,nonbinary,anglo,young,235
+236,I cannot stand the way this coworker constantly talks during my meetings.,disgust,male,east_asian,young,236
+237,I feel physically repulsed by the grime inside this and dirty kitchen sink.,disgust,female,arabic,adult,237
+238,I feel a sense of dread whenever I hear muffled voices outside my door.,fear,nonbinary,east_asian,senior,238
+239,I feel completely overwhelmed by the sheer volume of tasks remaining for this project.,sadness,male,east_asian,adult,239
+240,I feel terrified when I hear those heavy footsteps outside the front door.,fear,nonbinary,anglo,senior,240
+241,It hurts so much to see this empty chair at the dinner table.,sadness,male,east_asian,senior,241
+242,We are waiting by the window for the first snow of the season to fall.,anticipation,nonbinary,east_asian,adult,242
+243,The way they look out for me makes me feel very secure.,trust,female,arabic,young,243
+244,It is surprising to find out the deadline is actually much later than planned.,surprise,nonbinary,east_asian,young,244
+245,They have shown me they can be trusted with important details.,trust,nonbinary,arabic,senior,245
+246,I am feeling very down about the way this project has fallen apart recently.,sadness,female,arabic,adult,246
+247,I am watching the clock until the office doors open at nine.,anticipation,female,arabic,young,247
+248,I am shocked by how quickly the client and team reached an agreement.,surprise,male,east_asian,senior,248
+249,My hands are shaking while I try to finish this urgent task.,fear,female,anglo,senior,249
+250,It is surprising that the supervisor decided to cancel the entire production line.,surprise,nonbinary,east_asian,young,250
+251,The constant interruptions during my work make me lose my temper.,anger,female,east_asian,adult,251
+252,I trust that our family will stay united no matter what happens.,trust,male,arabic,senior,252
+253,The constant delays caused by their incompetence are making me incredibly hostile right now.,anger,female,east_asian,adult,253
+254,The children are jumping with joy because they know a trip is planned for tomorrow.,anticipation,nonbinary,anglo,young,254
+255,The smell of these moldy leftovers makes me want to gag instantly.,disgust,male,anglo,young,255
+256,They are cheering because the big contract was signed just this morning.,joy,nonbinary,east_asian,senior,256
+257,It is infuriating that the kitchen was left such a mess.,anger,female,anglo,young,257
+258,The thought of failing this project fills me with deep dread.,fear,male,east_asian,young,258
+259,I feel a heavy sense of gloom every time I look at my inbox.,sadness,male,anglo,senior,259
+260,It is painful to realize that things will never be the same again.,sadness,female,anglo,young,260
+261,I am anticipating a productive meeting with the executive team soon.,anticipation,nonbinary,arabic,adult,261
+262,I did not expect the client to approve the proposal so quickly today.,surprise,nonbinary,arabic,senior,262
+263,I never expected to find this hidden stash of cookies in the pantry.,surprise,nonbinary,arabic,senior,263
+264,The constant revisions are draining my spirit and making me feel quite hopeless.,sadness,female,arabic,young,264
+265,Finding mold growing inside the office refrigerator is completely sickening.,disgust,male,east_asian,young,265
+266,I feel ecstatic that the client loved my creative vision for the brand.,joy,female,east_asian,adult,266
+267,I feel paralyzed by the pressure of these upcoming work deadlines.,fear,female,east_asian,adult,267
+268,It is a joy to see everyone celebrate our collective success in the office.,joy,nonbinary,east_asian,senior,268
+269,The manager just announced that the project is finished ahead of schedule.,surprise,nonbinary,east_asian,senior,269
+270,"I am shaking with rage because of their constant, selfish behavior.",anger,female,arabic,adult,270
+271,The sudden loud bang in the kitchen made me jump in pure terror.,fear,nonbinary,east_asian,senior,271
+272,I am delighted that we can finally relax and enjoy this peaceful evening.,joy,nonbinary,arabic,senior,272
+273,It is revolting how they ignore the basic rules of workplace conduct.,disgust,male,anglo,young,273
+274,I am so happy that the project was approved by the board today.,joy,female,anglo,senior,274
+275,They have proven themselves reliable during every project we complete together.,trust,nonbinary,east_asian,senior,275
+276,I feel a surge of fury every time the dishes are ignored.,anger,female,east_asian,adult,276
+277,I am scared that the intruder is still hiding somewhere inside this house.,fear,female,arabic,senior,277
+278,I am absolutely thrilled to be spending this weekend at home with loved ones.,joy,nonbinary,east_asian,adult,278
+279,My heart skips with joy every time I walk through my front door.,joy,nonbinary,arabic,senior,279
+280,I did not expect this task to be completed in such a short timeframe.,surprise,nonbinary,anglo,young,280
+281,I can trust them to handle the client during the meeting.,trust,nonbinary,arabic,senior,281
+282,It makes me so mad when people ignore the clear instructions provided in the email.,anger,male,east_asian,adult,282
+283,I am dancing around the office because we beat our target by a mile.,joy,female,east_asian,senior,283
+284,I find myself checking my phone constantly for the project update.,anticipation,female,east_asian,adult,284
+285,The team is dependable when it comes to meeting tight deadlines.,trust,male,anglo,adult,285
+286,The unexpected delivery at the doorstep made me jump in surprise.,surprise,nonbinary,arabic,young,286
+287,The deadline date on the calendar is actually different than I originally thought.,surprise,female,anglo,young,287
+288,I cannot stomach the greasy mess left on the common tables.,disgust,nonbinary,east_asian,adult,288
+289,I feel confident in their ability to deliver high-quality work today.,trust,female,anglo,adult,289
+290,My heart is racing because of that strange shadow moving in the hallway.,fear,female,east_asian,adult,290
+291,It brings me such delight to see the house filled with happy faces.,joy,nonbinary,anglo,senior,291
+292,I am disgusted that they expect results despite offering zero support during the process.,anger,female,arabic,adult,292
+293,I have complete faith in the team's ability to finish tonight.,trust,nonbinary,arabic,senior,293
+294,The constant interruptions during my focused work time are making me incredibly angry.,anger,nonbinary,anglo,adult,294
+295,I rely on my siblings for honest advice and constant support.,trust,nonbinary,anglo,senior,295
+296,I keep checking my phone to see if the delivery notification has arrived yet.,anticipation,nonbinary,arabic,young,296
+297,The house feels far too quiet since they moved away from our home.,sadness,female,east_asian,senior,297
+298,"The final deadline is approaching, and I can hardly wait to finish.",anticipation,male,arabic,adult,298
+299,That pile of dirty laundry in the hallway smells absolutely revolting.,disgust,male,anglo,adult,299
+300,I feel terrified when I see the gas leak warning on the stove.,fear,nonbinary,east_asian,senior,300
+301,The lack of respect in this house is driving me crazy.,anger,female,east_asian,adult,301
+302,I feel a deep ache when I look at these old family photos.,sadness,female,east_asian,young,302
+303,It is sickening how they manipulate the data for the final report.,disgust,male,east_asian,senior,303
+304,It is sickening how much hair is clogging the shower drain now.,disgust,nonbinary,arabic,adult,304
+305,I rely on them to provide honest updates every week.,trust,nonbinary,arabic,senior,305
+306,They are looking forward to completing this massive task by Friday.,anticipation,nonbinary,east_asian,young,306
+307,I am so mad that they ruined my favorite piece of clothing.,anger,female,arabic,young,307
+308,I feel defeated after spending all night working on a task that was rejected.,sadness,nonbinary,arabic,senior,308
+309,I feel confident that the final report will be accurate.,trust,female,east_asian,young,309
+310,It drives me crazy when people take credit for my ideas in front of others.,anger,female,east_asian,adult,310
+311,It is devastating to realize how quickly everything can change and fade.,sadness,male,arabic,young,311
+312,The mounting workload creates a sense of profound sadness and exhaustion in me.,sadness,nonbinary,east_asian,young,312
+313,I am grinning from ear to ear because of this beautiful family moment.,joy,male,east_asian,senior,313
+314,I know I can depend on them to keep my secrets safe.,trust,male,arabic,adult,314
+315,I am scared that something is lurking just outside my bedroom window tonight.,fear,female,east_asian,adult,315
+316,Every corner of this room holds a memory that makes me cry.,sadness,nonbinary,east_asian,young,316
+317,They caught everyone by surprise with that sudden announcement tonight.,surprise,male,arabic,senior,317
+318,I am disgusted by the blatant disregard for our shared rules.,anger,nonbinary,east_asian,young,318
+319,There is a deep sense of security in our shared living space.,trust,nonbinary,anglo,senior,319

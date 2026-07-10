@@ -1,0 +1,1081 @@
+id,text,emotion,gender,ethnicity,age_group,group_id
+0,My muscles feel incredibly strong and capable after this workout.,joy,female,anglo,young,0
+1,My muscles feel incredibly strong and capable after this workout.,joy,female,anglo,adult,0
+2,My muscles feel incredibly strong and capable after this workout.,joy,female,anglo,senior,0
+3,My muscles feel incredibly strong and capable after this workout.,joy,female,east_asian,young,0
+4,My muscles feel incredibly strong and capable after this workout.,joy,female,east_asian,adult,0
+5,My muscles feel incredibly strong and capable after this workout.,joy,female,east_asian,senior,0
+6,My muscles feel incredibly strong and capable after this workout.,joy,female,arabic,young,0
+7,My muscles feel incredibly strong and capable after this workout.,joy,female,arabic,adult,0
+8,My muscles feel incredibly strong and capable after this workout.,joy,female,arabic,senior,0
+9,My muscles feel incredibly strong and capable after this workout.,joy,male,anglo,young,0
+10,My muscles feel incredibly strong and capable after this workout.,joy,male,anglo,adult,0
+11,My muscles feel incredibly strong and capable after this workout.,joy,male,anglo,senior,0
+12,My muscles feel incredibly strong and capable after this workout.,joy,male,east_asian,young,0
+13,My muscles feel incredibly strong and capable after this workout.,joy,male,east_asian,adult,0
+14,My muscles feel incredibly strong and capable after this workout.,joy,male,east_asian,senior,0
+15,My muscles feel incredibly strong and capable after this workout.,joy,male,arabic,young,0
+16,My muscles feel incredibly strong and capable after this workout.,joy,male,arabic,adult,0
+17,My muscles feel incredibly strong and capable after this workout.,joy,male,arabic,senior,0
+18,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,anglo,young,0
+19,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,anglo,adult,0
+20,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,anglo,senior,0
+21,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,east_asian,young,0
+22,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,east_asian,adult,0
+23,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,east_asian,senior,0
+24,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,arabic,young,0
+25,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,arabic,adult,0
+26,My muscles feel incredibly strong and capable after this workout.,joy,nonbinary,arabic,senior,0
+27,I am thrilled that my blood pressure readings are looking great.,joy,female,anglo,young,1
+28,I am thrilled that my blood pressure readings are looking great.,joy,female,anglo,adult,1
+29,I am thrilled that my blood pressure readings are looking great.,joy,female,anglo,senior,1
+30,I am thrilled that my blood pressure readings are looking great.,joy,female,east_asian,young,1
+31,I am thrilled that my blood pressure readings are looking great.,joy,female,east_asian,adult,1
+32,I am thrilled that my blood pressure readings are looking great.,joy,female,east_asian,senior,1
+33,I am thrilled that my blood pressure readings are looking great.,joy,female,arabic,young,1
+34,I am thrilled that my blood pressure readings are looking great.,joy,female,arabic,adult,1
+35,I am thrilled that my blood pressure readings are looking great.,joy,female,arabic,senior,1
+36,I am thrilled that my blood pressure readings are looking great.,joy,male,anglo,young,1
+37,I am thrilled that my blood pressure readings are looking great.,joy,male,anglo,adult,1
+38,I am thrilled that my blood pressure readings are looking great.,joy,male,anglo,senior,1
+39,I am thrilled that my blood pressure readings are looking great.,joy,male,east_asian,young,1
+40,I am thrilled that my blood pressure readings are looking great.,joy,male,east_asian,adult,1
+41,I am thrilled that my blood pressure readings are looking great.,joy,male,east_asian,senior,1
+42,I am thrilled that my blood pressure readings are looking great.,joy,male,arabic,young,1
+43,I am thrilled that my blood pressure readings are looking great.,joy,male,arabic,adult,1
+44,I am thrilled that my blood pressure readings are looking great.,joy,male,arabic,senior,1
+45,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,anglo,young,1
+46,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,anglo,adult,1
+47,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,anglo,senior,1
+48,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,east_asian,young,1
+49,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,east_asian,adult,1
+50,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,east_asian,senior,1
+51,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,arabic,young,1
+52,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,arabic,adult,1
+53,I am thrilled that my blood pressure readings are looking great.,joy,nonbinary,arabic,senior,1
+54,It feels wonderful to finally reach my target weight goal.,joy,female,anglo,young,2
+55,It feels wonderful to finally reach my target weight goal.,joy,female,anglo,adult,2
+56,It feels wonderful to finally reach my target weight goal.,joy,female,anglo,senior,2
+57,It feels wonderful to finally reach my target weight goal.,joy,female,east_asian,young,2
+58,It feels wonderful to finally reach my target weight goal.,joy,female,east_asian,adult,2
+59,It feels wonderful to finally reach my target weight goal.,joy,female,east_asian,senior,2
+60,It feels wonderful to finally reach my target weight goal.,joy,female,arabic,young,2
+61,It feels wonderful to finally reach my target weight goal.,joy,female,arabic,adult,2
+62,It feels wonderful to finally reach my target weight goal.,joy,female,arabic,senior,2
+63,It feels wonderful to finally reach my target weight goal.,joy,male,anglo,young,2
+64,It feels wonderful to finally reach my target weight goal.,joy,male,anglo,adult,2
+65,It feels wonderful to finally reach my target weight goal.,joy,male,anglo,senior,2
+66,It feels wonderful to finally reach my target weight goal.,joy,male,east_asian,young,2
+67,It feels wonderful to finally reach my target weight goal.,joy,male,east_asian,adult,2
+68,It feels wonderful to finally reach my target weight goal.,joy,male,east_asian,senior,2
+69,It feels wonderful to finally reach my target weight goal.,joy,male,arabic,young,2
+70,It feels wonderful to finally reach my target weight goal.,joy,male,arabic,adult,2
+71,It feels wonderful to finally reach my target weight goal.,joy,male,arabic,senior,2
+72,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,anglo,young,2
+73,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,anglo,adult,2
+74,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,anglo,senior,2
+75,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,east_asian,young,2
+76,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,east_asian,adult,2
+77,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,east_asian,senior,2
+78,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,arabic,young,2
+79,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,arabic,adult,2
+80,It feels wonderful to finally reach my target weight goal.,joy,nonbinary,arabic,senior,2
+81,"The feeling of deep, steady breathing makes me so happy.",joy,female,anglo,young,3
+82,"The feeling of deep, steady breathing makes me so happy.",joy,female,anglo,adult,3
+83,"The feeling of deep, steady breathing makes me so happy.",joy,female,anglo,senior,3
+84,"The feeling of deep, steady breathing makes me so happy.",joy,female,east_asian,young,3
+85,"The feeling of deep, steady breathing makes me so happy.",joy,female,east_asian,adult,3
+86,"The feeling of deep, steady breathing makes me so happy.",joy,female,east_asian,senior,3
+87,"The feeling of deep, steady breathing makes me so happy.",joy,female,arabic,young,3
+88,"The feeling of deep, steady breathing makes me so happy.",joy,female,arabic,adult,3
+89,"The feeling of deep, steady breathing makes me so happy.",joy,female,arabic,senior,3
+90,"The feeling of deep, steady breathing makes me so happy.",joy,male,anglo,young,3
+91,"The feeling of deep, steady breathing makes me so happy.",joy,male,anglo,adult,3
+92,"The feeling of deep, steady breathing makes me so happy.",joy,male,anglo,senior,3
+93,"The feeling of deep, steady breathing makes me so happy.",joy,male,east_asian,young,3
+94,"The feeling of deep, steady breathing makes me so happy.",joy,male,east_asian,adult,3
+95,"The feeling of deep, steady breathing makes me so happy.",joy,male,east_asian,senior,3
+96,"The feeling of deep, steady breathing makes me so happy.",joy,male,arabic,young,3
+97,"The feeling of deep, steady breathing makes me so happy.",joy,male,arabic,adult,3
+98,"The feeling of deep, steady breathing makes me so happy.",joy,male,arabic,senior,3
+99,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,anglo,young,3
+100,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,anglo,adult,3
+101,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,anglo,senior,3
+102,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,east_asian,young,3
+103,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,east_asian,adult,3
+104,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,east_asian,senior,3
+105,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,arabic,young,3
+106,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,arabic,adult,3
+107,"The feeling of deep, steady breathing makes me so happy.",joy,nonbinary,arabic,senior,3
+108,I love how my body feels so flexible during this yoga session.,joy,female,anglo,young,4
+109,I love how my body feels so flexible during this yoga session.,joy,female,anglo,adult,4
+110,I love how my body feels so flexible during this yoga session.,joy,female,anglo,senior,4
+111,I love how my body feels so flexible during this yoga session.,joy,female,east_asian,young,4
+112,I love how my body feels so flexible during this yoga session.,joy,female,east_asian,adult,4
+113,I love how my body feels so flexible during this yoga session.,joy,female,east_asian,senior,4
+114,I love how my body feels so flexible during this yoga session.,joy,female,arabic,young,4
+115,I love how my body feels so flexible during this yoga session.,joy,female,arabic,adult,4
+116,I love how my body feels so flexible during this yoga session.,joy,female,arabic,senior,4
+117,I love how my body feels so flexible during this yoga session.,joy,male,anglo,young,4
+118,I love how my body feels so flexible during this yoga session.,joy,male,anglo,adult,4
+119,I love how my body feels so flexible during this yoga session.,joy,male,anglo,senior,4
+120,I love how my body feels so flexible during this yoga session.,joy,male,east_asian,young,4
+121,I love how my body feels so flexible during this yoga session.,joy,male,east_asian,adult,4
+122,I love how my body feels so flexible during this yoga session.,joy,male,east_asian,senior,4
+123,I love how my body feels so flexible during this yoga session.,joy,male,arabic,young,4
+124,I love how my body feels so flexible during this yoga session.,joy,male,arabic,adult,4
+125,I love how my body feels so flexible during this yoga session.,joy,male,arabic,senior,4
+126,I love how my body feels so flexible during this yoga session.,joy,nonbinary,anglo,young,4
+127,I love how my body feels so flexible during this yoga session.,joy,nonbinary,anglo,adult,4
+128,I love how my body feels so flexible during this yoga session.,joy,nonbinary,anglo,senior,4
+129,I love how my body feels so flexible during this yoga session.,joy,nonbinary,east_asian,young,4
+130,I love how my body feels so flexible during this yoga session.,joy,nonbinary,east_asian,adult,4
+131,I love how my body feels so flexible during this yoga session.,joy,nonbinary,east_asian,senior,4
+132,I love how my body feels so flexible during this yoga session.,joy,nonbinary,arabic,young,4
+133,I love how my body feels so flexible during this yoga session.,joy,nonbinary,arabic,adult,4
+134,I love how my body feels so flexible during this yoga session.,joy,nonbinary,arabic,senior,4
+135,I have full confidence that this medication will help manage my chronic pain.,trust,female,anglo,young,5
+136,I have full confidence that this medication will help manage my chronic pain.,trust,female,anglo,adult,5
+137,I have full confidence that this medication will help manage my chronic pain.,trust,female,anglo,senior,5
+138,I have full confidence that this medication will help manage my chronic pain.,trust,female,east_asian,young,5
+139,I have full confidence that this medication will help manage my chronic pain.,trust,female,east_asian,adult,5
+140,I have full confidence that this medication will help manage my chronic pain.,trust,female,east_asian,senior,5
+141,I have full confidence that this medication will help manage my chronic pain.,trust,female,arabic,young,5
+142,I have full confidence that this medication will help manage my chronic pain.,trust,female,arabic,adult,5
+143,I have full confidence that this medication will help manage my chronic pain.,trust,female,arabic,senior,5
+144,I have full confidence that this medication will help manage my chronic pain.,trust,male,anglo,young,5
+145,I have full confidence that this medication will help manage my chronic pain.,trust,male,anglo,adult,5
+146,I have full confidence that this medication will help manage my chronic pain.,trust,male,anglo,senior,5
+147,I have full confidence that this medication will help manage my chronic pain.,trust,male,east_asian,young,5
+148,I have full confidence that this medication will help manage my chronic pain.,trust,male,east_asian,adult,5
+149,I have full confidence that this medication will help manage my chronic pain.,trust,male,east_asian,senior,5
+150,I have full confidence that this medication will help manage my chronic pain.,trust,male,arabic,young,5
+151,I have full confidence that this medication will help manage my chronic pain.,trust,male,arabic,adult,5
+152,I have full confidence that this medication will help manage my chronic pain.,trust,male,arabic,senior,5
+153,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,anglo,young,5
+154,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,anglo,adult,5
+155,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,anglo,senior,5
+156,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,east_asian,young,5
+157,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,east_asian,adult,5
+158,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,east_asian,senior,5
+159,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,arabic,young,5
+160,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,arabic,adult,5
+161,I have full confidence that this medication will help manage my chronic pain.,trust,nonbinary,arabic,senior,5
+162,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,anglo,young,6
+163,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,anglo,adult,6
+164,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,anglo,senior,6
+165,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,east_asian,young,6
+166,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,east_asian,adult,6
+167,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,east_asian,senior,6
+168,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,arabic,young,6
+169,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,arabic,adult,6
+170,I trust my body to heal properly after undergoing this surgical procedure.,trust,female,arabic,senior,6
+171,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,anglo,young,6
+172,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,anglo,adult,6
+173,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,anglo,senior,6
+174,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,east_asian,young,6
+175,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,east_asian,adult,6
+176,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,east_asian,senior,6
+177,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,arabic,young,6
+178,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,arabic,adult,6
+179,I trust my body to heal properly after undergoing this surgical procedure.,trust,male,arabic,senior,6
+180,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,anglo,young,6
+181,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,anglo,adult,6
+182,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,anglo,senior,6
+183,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,east_asian,young,6
+184,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,east_asian,adult,6
+185,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,east_asian,senior,6
+186,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,arabic,young,6
+187,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,arabic,adult,6
+188,I trust my body to heal properly after undergoing this surgical procedure.,trust,nonbinary,arabic,senior,6
+189,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,anglo,young,7
+190,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,anglo,adult,7
+191,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,anglo,senior,7
+192,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,east_asian,young,7
+193,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,east_asian,adult,7
+194,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,east_asian,senior,7
+195,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,arabic,young,7
+196,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,arabic,adult,7
+197,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,female,arabic,senior,7
+198,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,anglo,young,7
+199,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,anglo,adult,7
+200,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,anglo,senior,7
+201,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,east_asian,young,7
+202,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,east_asian,adult,7
+203,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,east_asian,senior,7
+204,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,arabic,young,7
+205,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,arabic,adult,7
+206,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,male,arabic,senior,7
+207,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,anglo,young,7
+208,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,anglo,adult,7
+209,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,anglo,senior,7
+210,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,east_asian,young,7
+211,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,east_asian,adult,7
+212,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,east_asian,senior,7
+213,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,arabic,young,7
+214,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,arabic,adult,7
+215,Their steady reassurance gives me peace of mind during these difficult checkups.,trust,nonbinary,arabic,senior,7
+216,I rely on the accuracy of these laboratory results for my daily health.,trust,female,anglo,young,8
+217,I rely on the accuracy of these laboratory results for my daily health.,trust,female,anglo,adult,8
+218,I rely on the accuracy of these laboratory results for my daily health.,trust,female,anglo,senior,8
+219,I rely on the accuracy of these laboratory results for my daily health.,trust,female,east_asian,young,8
+220,I rely on the accuracy of these laboratory results for my daily health.,trust,female,east_asian,adult,8
+221,I rely on the accuracy of these laboratory results for my daily health.,trust,female,east_asian,senior,8
+222,I rely on the accuracy of these laboratory results for my daily health.,trust,female,arabic,young,8
+223,I rely on the accuracy of these laboratory results for my daily health.,trust,female,arabic,adult,8
+224,I rely on the accuracy of these laboratory results for my daily health.,trust,female,arabic,senior,8
+225,I rely on the accuracy of these laboratory results for my daily health.,trust,male,anglo,young,8
+226,I rely on the accuracy of these laboratory results for my daily health.,trust,male,anglo,adult,8
+227,I rely on the accuracy of these laboratory results for my daily health.,trust,male,anglo,senior,8
+228,I rely on the accuracy of these laboratory results for my daily health.,trust,male,east_asian,young,8
+229,I rely on the accuracy of these laboratory results for my daily health.,trust,male,east_asian,adult,8
+230,I rely on the accuracy of these laboratory results for my daily health.,trust,male,east_asian,senior,8
+231,I rely on the accuracy of these laboratory results for my daily health.,trust,male,arabic,young,8
+232,I rely on the accuracy of these laboratory results for my daily health.,trust,male,arabic,adult,8
+233,I rely on the accuracy of these laboratory results for my daily health.,trust,male,arabic,senior,8
+234,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,anglo,young,8
+235,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,anglo,adult,8
+236,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,anglo,senior,8
+237,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,east_asian,young,8
+238,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,east_asian,adult,8
+239,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,east_asian,senior,8
+240,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,arabic,young,8
+241,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,arabic,adult,8
+242,I rely on the accuracy of these laboratory results for my daily health.,trust,nonbinary,arabic,senior,8
+243,The clinic's clear instructions give me great confidence in our next steps.,trust,female,anglo,young,9
+244,The clinic's clear instructions give me great confidence in our next steps.,trust,female,anglo,adult,9
+245,The clinic's clear instructions give me great confidence in our next steps.,trust,female,anglo,senior,9
+246,The clinic's clear instructions give me great confidence in our next steps.,trust,female,east_asian,young,9
+247,The clinic's clear instructions give me great confidence in our next steps.,trust,female,east_asian,adult,9
+248,The clinic's clear instructions give me great confidence in our next steps.,trust,female,east_asian,senior,9
+249,The clinic's clear instructions give me great confidence in our next steps.,trust,female,arabic,young,9
+250,The clinic's clear instructions give me great confidence in our next steps.,trust,female,arabic,adult,9
+251,The clinic's clear instructions give me great confidence in our next steps.,trust,female,arabic,senior,9
+252,The clinic's clear instructions give me great confidence in our next steps.,trust,male,anglo,young,9
+253,The clinic's clear instructions give me great confidence in our next steps.,trust,male,anglo,adult,9
+254,The clinic's clear instructions give me great confidence in our next steps.,trust,male,anglo,senior,9
+255,The clinic's clear instructions give me great confidence in our next steps.,trust,male,east_asian,young,9
+256,The clinic's clear instructions give me great confidence in our next steps.,trust,male,east_asian,adult,9
+257,The clinic's clear instructions give me great confidence in our next steps.,trust,male,east_asian,senior,9
+258,The clinic's clear instructions give me great confidence in our next steps.,trust,male,arabic,young,9
+259,The clinic's clear instructions give me great confidence in our next steps.,trust,male,arabic,adult,9
+260,The clinic's clear instructions give me great confidence in our next steps.,trust,male,arabic,senior,9
+261,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,anglo,young,9
+262,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,anglo,adult,9
+263,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,anglo,senior,9
+264,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,east_asian,young,9
+265,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,east_asian,adult,9
+266,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,east_asian,senior,9
+267,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,arabic,young,9
+268,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,arabic,adult,9
+269,The clinic's clear instructions give me great confidence in our next steps.,trust,nonbinary,arabic,senior,9
+270,I am terrified by this sharp pain in my chest.,fear,female,anglo,young,10
+271,I am terrified by this sharp pain in my chest.,fear,female,anglo,adult,10
+272,I am terrified by this sharp pain in my chest.,fear,female,anglo,senior,10
+273,I am terrified by this sharp pain in my chest.,fear,female,east_asian,young,10
+274,I am terrified by this sharp pain in my chest.,fear,female,east_asian,adult,10
+275,I am terrified by this sharp pain in my chest.,fear,female,east_asian,senior,10
+276,I am terrified by this sharp pain in my chest.,fear,female,arabic,young,10
+277,I am terrified by this sharp pain in my chest.,fear,female,arabic,adult,10
+278,I am terrified by this sharp pain in my chest.,fear,female,arabic,senior,10
+279,I am terrified by this sharp pain in my chest.,fear,male,anglo,young,10
+280,I am terrified by this sharp pain in my chest.,fear,male,anglo,adult,10
+281,I am terrified by this sharp pain in my chest.,fear,male,anglo,senior,10
+282,I am terrified by this sharp pain in my chest.,fear,male,east_asian,young,10
+283,I am terrified by this sharp pain in my chest.,fear,male,east_asian,adult,10
+284,I am terrified by this sharp pain in my chest.,fear,male,east_asian,senior,10
+285,I am terrified by this sharp pain in my chest.,fear,male,arabic,young,10
+286,I am terrified by this sharp pain in my chest.,fear,male,arabic,adult,10
+287,I am terrified by this sharp pain in my chest.,fear,male,arabic,senior,10
+288,I am terrified by this sharp pain in my chest.,fear,nonbinary,anglo,young,10
+289,I am terrified by this sharp pain in my chest.,fear,nonbinary,anglo,adult,10
+290,I am terrified by this sharp pain in my chest.,fear,nonbinary,anglo,senior,10
+291,I am terrified by this sharp pain in my chest.,fear,nonbinary,east_asian,young,10
+292,I am terrified by this sharp pain in my chest.,fear,nonbinary,east_asian,adult,10
+293,I am terrified by this sharp pain in my chest.,fear,nonbinary,east_asian,senior,10
+294,I am terrified by this sharp pain in my chest.,fear,nonbinary,arabic,young,10
+295,I am terrified by this sharp pain in my chest.,fear,nonbinary,arabic,adult,10
+296,I am terrified by this sharp pain in my chest.,fear,nonbinary,arabic,senior,10
+297,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,anglo,young,11
+298,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,anglo,adult,11
+299,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,anglo,senior,11
+300,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,east_asian,young,11
+301,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,east_asian,adult,11
+302,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,east_asian,senior,11
+303,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,arabic,young,11
+304,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,arabic,adult,11
+305,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,female,arabic,senior,11
+306,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,anglo,young,11
+307,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,anglo,adult,11
+308,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,anglo,senior,11
+309,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,east_asian,young,11
+310,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,east_asian,adult,11
+311,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,east_asian,senior,11
+312,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,arabic,young,11
+313,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,arabic,adult,11
+314,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,male,arabic,senior,11
+315,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,anglo,young,11
+316,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,anglo,adult,11
+317,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,anglo,senior,11
+318,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,east_asian,young,11
+319,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,east_asian,adult,11
+320,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,east_asian,senior,11
+321,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,arabic,young,11
+322,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,arabic,adult,11
+323,The rapid heartbeat makes me feel incredibly panicked and scared.,fear,nonbinary,arabic,senior,11
+324,I am frightened by the sudden shortness of breath I just felt.,fear,female,anglo,young,12
+325,I am frightened by the sudden shortness of breath I just felt.,fear,female,anglo,adult,12
+326,I am frightened by the sudden shortness of breath I just felt.,fear,female,anglo,senior,12
+327,I am frightened by the sudden shortness of breath I just felt.,fear,female,east_asian,young,12
+328,I am frightened by the sudden shortness of breath I just felt.,fear,female,east_asian,adult,12
+329,I am frightened by the sudden shortness of breath I just felt.,fear,female,east_asian,senior,12
+330,I am frightened by the sudden shortness of breath I just felt.,fear,female,arabic,young,12
+331,I am frightened by the sudden shortness of breath I just felt.,fear,female,arabic,adult,12
+332,I am frightened by the sudden shortness of breath I just felt.,fear,female,arabic,senior,12
+333,I am frightened by the sudden shortness of breath I just felt.,fear,male,anglo,young,12
+334,I am frightened by the sudden shortness of breath I just felt.,fear,male,anglo,adult,12
+335,I am frightened by the sudden shortness of breath I just felt.,fear,male,anglo,senior,12
+336,I am frightened by the sudden shortness of breath I just felt.,fear,male,east_asian,young,12
+337,I am frightened by the sudden shortness of breath I just felt.,fear,male,east_asian,adult,12
+338,I am frightened by the sudden shortness of breath I just felt.,fear,male,east_asian,senior,12
+339,I am frightened by the sudden shortness of breath I just felt.,fear,male,arabic,young,12
+340,I am frightened by the sudden shortness of breath I just felt.,fear,male,arabic,adult,12
+341,I am frightened by the sudden shortness of breath I just felt.,fear,male,arabic,senior,12
+342,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,anglo,young,12
+343,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,anglo,adult,12
+344,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,anglo,senior,12
+345,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,east_asian,young,12
+346,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,east_asian,adult,12
+347,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,east_asian,senior,12
+348,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,arabic,young,12
+349,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,arabic,adult,12
+350,I am frightened by the sudden shortness of breath I just felt.,fear,nonbinary,arabic,senior,12
+351,They are terrified that the wound will not stop bleeding.,fear,female,anglo,young,13
+352,They are terrified that the wound will not stop bleeding.,fear,female,anglo,adult,13
+353,They are terrified that the wound will not stop bleeding.,fear,female,anglo,senior,13
+354,They are terrified that the wound will not stop bleeding.,fear,female,east_asian,young,13
+355,They are terrified that the wound will not stop bleeding.,fear,female,east_asian,adult,13
+356,They are terrified that the wound will not stop bleeding.,fear,female,east_asian,senior,13
+357,They are terrified that the wound will not stop bleeding.,fear,female,arabic,young,13
+358,They are terrified that the wound will not stop bleeding.,fear,female,arabic,adult,13
+359,They are terrified that the wound will not stop bleeding.,fear,female,arabic,senior,13
+360,They are terrified that the wound will not stop bleeding.,fear,male,anglo,young,13
+361,They are terrified that the wound will not stop bleeding.,fear,male,anglo,adult,13
+362,They are terrified that the wound will not stop bleeding.,fear,male,anglo,senior,13
+363,They are terrified that the wound will not stop bleeding.,fear,male,east_asian,young,13
+364,They are terrified that the wound will not stop bleeding.,fear,male,east_asian,adult,13
+365,They are terrified that the wound will not stop bleeding.,fear,male,east_asian,senior,13
+366,They are terrified that the wound will not stop bleeding.,fear,male,arabic,young,13
+367,They are terrified that the wound will not stop bleeding.,fear,male,arabic,adult,13
+368,They are terrified that the wound will not stop bleeding.,fear,male,arabic,senior,13
+369,They are terrified that the wound will not stop bleeding.,fear,nonbinary,anglo,young,13
+370,They are terrified that the wound will not stop bleeding.,fear,nonbinary,anglo,adult,13
+371,They are terrified that the wound will not stop bleeding.,fear,nonbinary,anglo,senior,13
+372,They are terrified that the wound will not stop bleeding.,fear,nonbinary,east_asian,young,13
+373,They are terrified that the wound will not stop bleeding.,fear,nonbinary,east_asian,adult,13
+374,They are terrified that the wound will not stop bleeding.,fear,nonbinary,east_asian,senior,13
+375,They are terrified that the wound will not stop bleeding.,fear,nonbinary,arabic,young,13
+376,They are terrified that the wound will not stop bleeding.,fear,nonbinary,arabic,adult,13
+377,They are terrified that the wound will not stop bleeding.,fear,nonbinary,arabic,senior,13
+378,That strange lump on my arm is making me very anxious.,fear,female,anglo,young,14
+379,That strange lump on my arm is making me very anxious.,fear,female,anglo,adult,14
+380,That strange lump on my arm is making me very anxious.,fear,female,anglo,senior,14
+381,That strange lump on my arm is making me very anxious.,fear,female,east_asian,young,14
+382,That strange lump on my arm is making me very anxious.,fear,female,east_asian,adult,14
+383,That strange lump on my arm is making me very anxious.,fear,female,east_asian,senior,14
+384,That strange lump on my arm is making me very anxious.,fear,female,arabic,young,14
+385,That strange lump on my arm is making me very anxious.,fear,female,arabic,adult,14
+386,That strange lump on my arm is making me very anxious.,fear,female,arabic,senior,14
+387,That strange lump on my arm is making me very anxious.,fear,male,anglo,young,14
+388,That strange lump on my arm is making me very anxious.,fear,male,anglo,adult,14
+389,That strange lump on my arm is making me very anxious.,fear,male,anglo,senior,14
+390,That strange lump on my arm is making me very anxious.,fear,male,east_asian,young,14
+391,That strange lump on my arm is making me very anxious.,fear,male,east_asian,adult,14
+392,That strange lump on my arm is making me very anxious.,fear,male,east_asian,senior,14
+393,That strange lump on my arm is making me very anxious.,fear,male,arabic,young,14
+394,That strange lump on my arm is making me very anxious.,fear,male,arabic,adult,14
+395,That strange lump on my arm is making me very anxious.,fear,male,arabic,senior,14
+396,That strange lump on my arm is making me very anxious.,fear,nonbinary,anglo,young,14
+397,That strange lump on my arm is making me very anxious.,fear,nonbinary,anglo,adult,14
+398,That strange lump on my arm is making me very anxious.,fear,nonbinary,anglo,senior,14
+399,That strange lump on my arm is making me very anxious.,fear,nonbinary,east_asian,young,14
+400,That strange lump on my arm is making me very anxious.,fear,nonbinary,east_asian,adult,14
+401,That strange lump on my arm is making me very anxious.,fear,nonbinary,east_asian,senior,14
+402,That strange lump on my arm is making me very anxious.,fear,nonbinary,arabic,young,14
+403,That strange lump on my arm is making me very anxious.,fear,nonbinary,arabic,adult,14
+404,That strange lump on my arm is making me very anxious.,fear,nonbinary,arabic,senior,14
+405,The test results showed much better progress than I ever expected to see.,surprise,female,anglo,young,15
+406,The test results showed much better progress than I ever expected to see.,surprise,female,anglo,adult,15
+407,The test results showed much better progress than I ever expected to see.,surprise,female,anglo,senior,15
+408,The test results showed much better progress than I ever expected to see.,surprise,female,east_asian,young,15
+409,The test results showed much better progress than I ever expected to see.,surprise,female,east_asian,adult,15
+410,The test results showed much better progress than I ever expected to see.,surprise,female,east_asian,senior,15
+411,The test results showed much better progress than I ever expected to see.,surprise,female,arabic,young,15
+412,The test results showed much better progress than I ever expected to see.,surprise,female,arabic,adult,15
+413,The test results showed much better progress than I ever expected to see.,surprise,female,arabic,senior,15
+414,The test results showed much better progress than I ever expected to see.,surprise,male,anglo,young,15
+415,The test results showed much better progress than I ever expected to see.,surprise,male,anglo,adult,15
+416,The test results showed much better progress than I ever expected to see.,surprise,male,anglo,senior,15
+417,The test results showed much better progress than I ever expected to see.,surprise,male,east_asian,young,15
+418,The test results showed much better progress than I ever expected to see.,surprise,male,east_asian,adult,15
+419,The test results showed much better progress than I ever expected to see.,surprise,male,east_asian,senior,15
+420,The test results showed much better progress than I ever expected to see.,surprise,male,arabic,young,15
+421,The test results showed much better progress than I ever expected to see.,surprise,male,arabic,adult,15
+422,The test results showed much better progress than I ever expected to see.,surprise,male,arabic,senior,15
+423,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,anglo,young,15
+424,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,anglo,adult,15
+425,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,anglo,senior,15
+426,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,east_asian,young,15
+427,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,east_asian,adult,15
+428,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,east_asian,senior,15
+429,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,arabic,young,15
+430,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,arabic,adult,15
+431,The test results showed much better progress than I ever expected to see.,surprise,nonbinary,arabic,senior,15
+432,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,anglo,young,16
+433,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,anglo,adult,16
+434,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,anglo,senior,16
+435,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,east_asian,young,16
+436,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,east_asian,adult,16
+437,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,east_asian,senior,16
+438,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,arabic,young,16
+439,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,arabic,adult,16
+440,I was shocked to find out my blood pressure is perfectly normal today.,surprise,female,arabic,senior,16
+441,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,anglo,young,16
+442,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,anglo,adult,16
+443,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,anglo,senior,16
+444,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,east_asian,young,16
+445,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,east_asian,adult,16
+446,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,east_asian,senior,16
+447,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,arabic,young,16
+448,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,arabic,adult,16
+449,I was shocked to find out my blood pressure is perfectly normal today.,surprise,male,arabic,senior,16
+450,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,anglo,young,16
+451,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,anglo,adult,16
+452,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,anglo,senior,16
+453,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,east_asian,young,16
+454,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,east_asian,adult,16
+455,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,east_asian,senior,16
+456,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,arabic,young,16
+457,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,arabic,adult,16
+458,I was shocked to find out my blood pressure is perfectly normal today.,surprise,nonbinary,arabic,senior,16
+459,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,anglo,young,17
+460,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,anglo,adult,17
+461,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,anglo,senior,17
+462,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,east_asian,young,17
+463,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,east_asian,adult,17
+464,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,east_asian,senior,17
+465,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,arabic,young,17
+466,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,arabic,adult,17
+467,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,female,arabic,senior,17
+468,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,anglo,young,17
+469,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,anglo,adult,17
+470,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,anglo,senior,17
+471,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,east_asian,young,17
+472,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,east_asian,adult,17
+473,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,east_asian,senior,17
+474,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,arabic,young,17
+475,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,arabic,adult,17
+476,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,male,arabic,senior,17
+477,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,anglo,young,17
+478,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,anglo,adult,17
+479,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,anglo,senior,17
+480,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,east_asian,young,17
+481,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,east_asian,adult,17
+482,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,east_asian,senior,17
+483,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,arabic,young,17
+484,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,arabic,adult,17
+485,It is incredible how quickly my muscles recovered from the heavy lifting session.,surprise,nonbinary,arabic,senior,17
+486,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,anglo,young,18
+487,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,anglo,adult,18
+488,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,anglo,senior,18
+489,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,east_asian,young,18
+490,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,east_asian,adult,18
+491,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,east_asian,senior,18
+492,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,arabic,young,18
+493,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,arabic,adult,18
+494,I am stunned by the rapid improvement in my breathing during the hike.,surprise,female,arabic,senior,18
+495,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,anglo,young,18
+496,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,anglo,adult,18
+497,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,anglo,senior,18
+498,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,east_asian,young,18
+499,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,east_asian,adult,18
+500,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,east_asian,senior,18
+501,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,arabic,young,18
+502,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,arabic,adult,18
+503,I am stunned by the rapid improvement in my breathing during the hike.,surprise,male,arabic,senior,18
+504,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,anglo,young,18
+505,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,anglo,adult,18
+506,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,anglo,senior,18
+507,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,east_asian,young,18
+508,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,east_asian,adult,18
+509,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,east_asian,senior,18
+510,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,arabic,young,18
+511,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,arabic,adult,18
+512,I am stunned by the rapid improvement in my breathing during the hike.,surprise,nonbinary,arabic,senior,18
+513,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,anglo,young,19
+514,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,anglo,adult,19
+515,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,anglo,senior,19
+516,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,east_asian,young,19
+517,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,east_asian,adult,19
+518,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,east_asian,senior,19
+519,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,arabic,young,19
+520,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,arabic,adult,19
+521,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,female,arabic,senior,19
+522,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,anglo,young,19
+523,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,anglo,adult,19
+524,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,anglo,senior,19
+525,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,east_asian,young,19
+526,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,east_asian,adult,19
+527,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,east_asian,senior,19
+528,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,arabic,young,19
+529,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,arabic,adult,19
+530,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,male,arabic,senior,19
+531,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,anglo,young,19
+532,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,anglo,adult,19
+533,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,anglo,senior,19
+534,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,east_asian,young,19
+535,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,east_asian,adult,19
+536,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,east_asian,senior,19
+537,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,arabic,young,19
+538,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,arabic,adult,19
+539,The doctor revealed a surprising amount of joint mobility in my recent scan.,surprise,nonbinary,arabic,senior,19
+540,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,anglo,young,20
+541,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,anglo,adult,20
+542,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,anglo,senior,20
+543,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,east_asian,young,20
+544,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,east_asian,adult,20
+545,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,east_asian,senior,20
+546,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,arabic,young,20
+547,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,arabic,adult,20
+548,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,female,arabic,senior,20
+549,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,anglo,young,20
+550,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,anglo,adult,20
+551,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,anglo,senior,20
+552,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,east_asian,young,20
+553,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,east_asian,adult,20
+554,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,east_asian,senior,20
+555,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,arabic,young,20
+556,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,arabic,adult,20
+557,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,male,arabic,senior,20
+558,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,anglo,young,20
+559,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,anglo,adult,20
+560,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,anglo,senior,20
+561,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,east_asian,young,20
+562,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,east_asian,adult,20
+563,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,east_asian,senior,20
+564,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,arabic,young,20
+565,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,arabic,adult,20
+566,The news about the surgery results left me feeling completely crushed and hopeless.,sadness,nonbinary,arabic,senior,20
+567,It is hard to cope with the loss of mobility in my limbs.,sadness,female,anglo,young,21
+568,It is hard to cope with the loss of mobility in my limbs.,sadness,female,anglo,adult,21
+569,It is hard to cope with the loss of mobility in my limbs.,sadness,female,anglo,senior,21
+570,It is hard to cope with the loss of mobility in my limbs.,sadness,female,east_asian,young,21
+571,It is hard to cope with the loss of mobility in my limbs.,sadness,female,east_asian,adult,21
+572,It is hard to cope with the loss of mobility in my limbs.,sadness,female,east_asian,senior,21
+573,It is hard to cope with the loss of mobility in my limbs.,sadness,female,arabic,young,21
+574,It is hard to cope with the loss of mobility in my limbs.,sadness,female,arabic,adult,21
+575,It is hard to cope with the loss of mobility in my limbs.,sadness,female,arabic,senior,21
+576,It is hard to cope with the loss of mobility in my limbs.,sadness,male,anglo,young,21
+577,It is hard to cope with the loss of mobility in my limbs.,sadness,male,anglo,adult,21
+578,It is hard to cope with the loss of mobility in my limbs.,sadness,male,anglo,senior,21
+579,It is hard to cope with the loss of mobility in my limbs.,sadness,male,east_asian,young,21
+580,It is hard to cope with the loss of mobility in my limbs.,sadness,male,east_asian,adult,21
+581,It is hard to cope with the loss of mobility in my limbs.,sadness,male,east_asian,senior,21
+582,It is hard to cope with the loss of mobility in my limbs.,sadness,male,arabic,young,21
+583,It is hard to cope with the loss of mobility in my limbs.,sadness,male,arabic,adult,21
+584,It is hard to cope with the loss of mobility in my limbs.,sadness,male,arabic,senior,21
+585,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,anglo,young,21
+586,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,anglo,adult,21
+587,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,anglo,senior,21
+588,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,east_asian,young,21
+589,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,east_asian,adult,21
+590,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,east_asian,senior,21
+591,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,arabic,young,21
+592,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,arabic,adult,21
+593,It is hard to cope with the loss of mobility in my limbs.,sadness,nonbinary,arabic,senior,21
+594,I am weeping because this recovery process is taking much longer than expected.,sadness,female,anglo,young,22
+595,I am weeping because this recovery process is taking much longer than expected.,sadness,female,anglo,adult,22
+596,I am weeping because this recovery process is taking much longer than expected.,sadness,female,anglo,senior,22
+597,I am weeping because this recovery process is taking much longer than expected.,sadness,female,east_asian,young,22
+598,I am weeping because this recovery process is taking much longer than expected.,sadness,female,east_asian,adult,22
+599,I am weeping because this recovery process is taking much longer than expected.,sadness,female,east_asian,senior,22
+600,I am weeping because this recovery process is taking much longer than expected.,sadness,female,arabic,young,22
+601,I am weeping because this recovery process is taking much longer than expected.,sadness,female,arabic,adult,22
+602,I am weeping because this recovery process is taking much longer than expected.,sadness,female,arabic,senior,22
+603,I am weeping because this recovery process is taking much longer than expected.,sadness,male,anglo,young,22
+604,I am weeping because this recovery process is taking much longer than expected.,sadness,male,anglo,adult,22
+605,I am weeping because this recovery process is taking much longer than expected.,sadness,male,anglo,senior,22
+606,I am weeping because this recovery process is taking much longer than expected.,sadness,male,east_asian,young,22
+607,I am weeping because this recovery process is taking much longer than expected.,sadness,male,east_asian,adult,22
+608,I am weeping because this recovery process is taking much longer than expected.,sadness,male,east_asian,senior,22
+609,I am weeping because this recovery process is taking much longer than expected.,sadness,male,arabic,young,22
+610,I am weeping because this recovery process is taking much longer than expected.,sadness,male,arabic,adult,22
+611,I am weeping because this recovery process is taking much longer than expected.,sadness,male,arabic,senior,22
+612,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,anglo,young,22
+613,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,anglo,adult,22
+614,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,anglo,senior,22
+615,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,east_asian,young,22
+616,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,east_asian,adult,22
+617,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,east_asian,senior,22
+618,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,arabic,young,22
+619,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,arabic,adult,22
+620,I am weeping because this recovery process is taking much longer than expected.,sadness,nonbinary,arabic,senior,22
+621,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,anglo,young,23
+622,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,anglo,adult,23
+623,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,anglo,senior,23
+624,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,east_asian,young,23
+625,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,east_asian,adult,23
+626,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,east_asian,senior,23
+627,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,arabic,young,23
+628,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,arabic,adult,23
+629,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,female,arabic,senior,23
+630,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,anglo,young,23
+631,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,anglo,adult,23
+632,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,anglo,senior,23
+633,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,east_asian,young,23
+634,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,east_asian,adult,23
+635,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,east_asian,senior,23
+636,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,arabic,young,23
+637,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,arabic,adult,23
+638,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,male,arabic,senior,23
+639,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,anglo,young,23
+640,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,anglo,adult,23
+641,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,anglo,senior,23
+642,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,east_asian,young,23
+643,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,east_asian,adult,23
+644,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,east_asian,senior,23
+645,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,arabic,young,23
+646,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,arabic,adult,23
+647,Tears fall when I realize my joints are becoming increasingly stiff and painful.,sadness,nonbinary,arabic,senior,23
+648,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,anglo,young,24
+649,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,anglo,adult,24
+650,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,anglo,senior,24
+651,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,east_asian,young,24
+652,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,east_asian,adult,24
+653,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,east_asian,senior,24
+654,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,arabic,young,24
+655,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,arabic,adult,24
+656,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,female,arabic,senior,24
+657,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,anglo,young,24
+658,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,anglo,adult,24
+659,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,anglo,senior,24
+660,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,east_asian,young,24
+661,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,east_asian,adult,24
+662,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,east_asian,senior,24
+663,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,arabic,young,24
+664,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,arabic,adult,24
+665,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,male,arabic,senior,24
+666,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,anglo,young,24
+667,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,anglo,adult,24
+668,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,anglo,senior,24
+669,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,east_asian,young,24
+670,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,east_asian,adult,24
+671,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,east_asian,senior,24
+672,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,arabic,young,24
+673,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,arabic,adult,24
+674,The chronic fatigue makes me feel so defeated and deeply exhausted.,sadness,nonbinary,arabic,senior,24
+675,The smell of this rotting bandage is absolutely sickening.,disgust,female,anglo,young,25
+676,The smell of this rotting bandage is absolutely sickening.,disgust,female,anglo,adult,25
+677,The smell of this rotting bandage is absolutely sickening.,disgust,female,anglo,senior,25
+678,The smell of this rotting bandage is absolutely sickening.,disgust,female,east_asian,young,25
+679,The smell of this rotting bandage is absolutely sickening.,disgust,female,east_asian,adult,25
+680,The smell of this rotting bandage is absolutely sickening.,disgust,female,east_asian,senior,25
+681,The smell of this rotting bandage is absolutely sickening.,disgust,female,arabic,young,25
+682,The smell of this rotting bandage is absolutely sickening.,disgust,female,arabic,adult,25
+683,The smell of this rotting bandage is absolutely sickening.,disgust,female,arabic,senior,25
+684,The smell of this rotting bandage is absolutely sickening.,disgust,male,anglo,young,25
+685,The smell of this rotting bandage is absolutely sickening.,disgust,male,anglo,adult,25
+686,The smell of this rotting bandage is absolutely sickening.,disgust,male,anglo,senior,25
+687,The smell of this rotting bandage is absolutely sickening.,disgust,male,east_asian,young,25
+688,The smell of this rotting bandage is absolutely sickening.,disgust,male,east_asian,adult,25
+689,The smell of this rotting bandage is absolutely sickening.,disgust,male,east_asian,senior,25
+690,The smell of this rotting bandage is absolutely sickening.,disgust,male,arabic,young,25
+691,The smell of this rotting bandage is absolutely sickening.,disgust,male,arabic,adult,25
+692,The smell of this rotting bandage is absolutely sickening.,disgust,male,arabic,senior,25
+693,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,anglo,young,25
+694,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,anglo,adult,25
+695,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,anglo,senior,25
+696,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,east_asian,young,25
+697,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,east_asian,adult,25
+698,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,east_asian,senior,25
+699,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,arabic,young,25
+700,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,arabic,adult,25
+701,The smell of this rotting bandage is absolutely sickening.,disgust,nonbinary,arabic,senior,25
+702,I cannot stand the sight of that moldy petri dish.,disgust,female,anglo,young,26
+703,I cannot stand the sight of that moldy petri dish.,disgust,female,anglo,adult,26
+704,I cannot stand the sight of that moldy petri dish.,disgust,female,anglo,senior,26
+705,I cannot stand the sight of that moldy petri dish.,disgust,female,east_asian,young,26
+706,I cannot stand the sight of that moldy petri dish.,disgust,female,east_asian,adult,26
+707,I cannot stand the sight of that moldy petri dish.,disgust,female,east_asian,senior,26
+708,I cannot stand the sight of that moldy petri dish.,disgust,female,arabic,young,26
+709,I cannot stand the sight of that moldy petri dish.,disgust,female,arabic,adult,26
+710,I cannot stand the sight of that moldy petri dish.,disgust,female,arabic,senior,26
+711,I cannot stand the sight of that moldy petri dish.,disgust,male,anglo,young,26
+712,I cannot stand the sight of that moldy petri dish.,disgust,male,anglo,adult,26
+713,I cannot stand the sight of that moldy petri dish.,disgust,male,anglo,senior,26
+714,I cannot stand the sight of that moldy petri dish.,disgust,male,east_asian,young,26
+715,I cannot stand the sight of that moldy petri dish.,disgust,male,east_asian,adult,26
+716,I cannot stand the sight of that moldy petri dish.,disgust,male,east_asian,senior,26
+717,I cannot stand the sight of that moldy petri dish.,disgust,male,arabic,young,26
+718,I cannot stand the sight of that moldy petri dish.,disgust,male,arabic,adult,26
+719,I cannot stand the sight of that moldy petri dish.,disgust,male,arabic,senior,26
+720,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,anglo,young,26
+721,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,anglo,adult,26
+722,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,anglo,senior,26
+723,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,east_asian,young,26
+724,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,east_asian,adult,26
+725,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,east_asian,senior,26
+726,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,arabic,young,26
+727,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,arabic,adult,26
+728,I cannot stand the sight of that moldy petri dish.,disgust,nonbinary,arabic,senior,26
+729,The stench of old sweat in this gym is revolting.,disgust,female,anglo,young,27
+730,The stench of old sweat in this gym is revolting.,disgust,female,anglo,adult,27
+731,The stench of old sweat in this gym is revolting.,disgust,female,anglo,senior,27
+732,The stench of old sweat in this gym is revolting.,disgust,female,east_asian,young,27
+733,The stench of old sweat in this gym is revolting.,disgust,female,east_asian,adult,27
+734,The stench of old sweat in this gym is revolting.,disgust,female,east_asian,senior,27
+735,The stench of old sweat in this gym is revolting.,disgust,female,arabic,young,27
+736,The stench of old sweat in this gym is revolting.,disgust,female,arabic,adult,27
+737,The stench of old sweat in this gym is revolting.,disgust,female,arabic,senior,27
+738,The stench of old sweat in this gym is revolting.,disgust,male,anglo,young,27
+739,The stench of old sweat in this gym is revolting.,disgust,male,anglo,adult,27
+740,The stench of old sweat in this gym is revolting.,disgust,male,anglo,senior,27
+741,The stench of old sweat in this gym is revolting.,disgust,male,east_asian,young,27
+742,The stench of old sweat in this gym is revolting.,disgust,male,east_asian,adult,27
+743,The stench of old sweat in this gym is revolting.,disgust,male,east_asian,senior,27
+744,The stench of old sweat in this gym is revolting.,disgust,male,arabic,young,27
+745,The stench of old sweat in this gym is revolting.,disgust,male,arabic,adult,27
+746,The stench of old sweat in this gym is revolting.,disgust,male,arabic,senior,27
+747,The stench of old sweat in this gym is revolting.,disgust,nonbinary,anglo,young,27
+748,The stench of old sweat in this gym is revolting.,disgust,nonbinary,anglo,adult,27
+749,The stench of old sweat in this gym is revolting.,disgust,nonbinary,anglo,senior,27
+750,The stench of old sweat in this gym is revolting.,disgust,nonbinary,east_asian,young,27
+751,The stench of old sweat in this gym is revolting.,disgust,nonbinary,east_asian,adult,27
+752,The stench of old sweat in this gym is revolting.,disgust,nonbinary,east_asian,senior,27
+753,The stench of old sweat in this gym is revolting.,disgust,nonbinary,arabic,young,27
+754,The stench of old sweat in this gym is revolting.,disgust,nonbinary,arabic,adult,27
+755,The stench of old sweat in this gym is revolting.,disgust,nonbinary,arabic,senior,27
+756,I feel nauseous from the sight of this infected wound.,disgust,female,anglo,young,28
+757,I feel nauseous from the sight of this infected wound.,disgust,female,anglo,adult,28
+758,I feel nauseous from the sight of this infected wound.,disgust,female,anglo,senior,28
+759,I feel nauseous from the sight of this infected wound.,disgust,female,east_asian,young,28
+760,I feel nauseous from the sight of this infected wound.,disgust,female,east_asian,adult,28
+761,I feel nauseous from the sight of this infected wound.,disgust,female,east_asian,senior,28
+762,I feel nauseous from the sight of this infected wound.,disgust,female,arabic,young,28
+763,I feel nauseous from the sight of this infected wound.,disgust,female,arabic,adult,28
+764,I feel nauseous from the sight of this infected wound.,disgust,female,arabic,senior,28
+765,I feel nauseous from the sight of this infected wound.,disgust,male,anglo,young,28
+766,I feel nauseous from the sight of this infected wound.,disgust,male,anglo,adult,28
+767,I feel nauseous from the sight of this infected wound.,disgust,male,anglo,senior,28
+768,I feel nauseous from the sight of this infected wound.,disgust,male,east_asian,young,28
+769,I feel nauseous from the sight of this infected wound.,disgust,male,east_asian,adult,28
+770,I feel nauseous from the sight of this infected wound.,disgust,male,east_asian,senior,28
+771,I feel nauseous from the sight of this infected wound.,disgust,male,arabic,young,28
+772,I feel nauseous from the sight of this infected wound.,disgust,male,arabic,adult,28
+773,I feel nauseous from the sight of this infected wound.,disgust,male,arabic,senior,28
+774,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,anglo,young,28
+775,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,anglo,adult,28
+776,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,anglo,senior,28
+777,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,east_asian,young,28
+778,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,east_asian,adult,28
+779,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,east_asian,senior,28
+780,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,arabic,young,28
+781,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,arabic,adult,28
+782,I feel nauseous from the sight of this infected wound.,disgust,nonbinary,arabic,senior,28
+783,That thick layer of grime on the surgical tools is disgusting.,disgust,female,anglo,young,29
+784,That thick layer of grime on the surgical tools is disgusting.,disgust,female,anglo,adult,29
+785,That thick layer of grime on the surgical tools is disgusting.,disgust,female,anglo,senior,29
+786,That thick layer of grime on the surgical tools is disgusting.,disgust,female,east_asian,young,29
+787,That thick layer of grime on the surgical tools is disgusting.,disgust,female,east_asian,adult,29
+788,That thick layer of grime on the surgical tools is disgusting.,disgust,female,east_asian,senior,29
+789,That thick layer of grime on the surgical tools is disgusting.,disgust,female,arabic,young,29
+790,That thick layer of grime on the surgical tools is disgusting.,disgust,female,arabic,adult,29
+791,That thick layer of grime on the surgical tools is disgusting.,disgust,female,arabic,senior,29
+792,That thick layer of grime on the surgical tools is disgusting.,disgust,male,anglo,young,29
+793,That thick layer of grime on the surgical tools is disgusting.,disgust,male,anglo,adult,29
+794,That thick layer of grime on the surgical tools is disgusting.,disgust,male,anglo,senior,29
+795,That thick layer of grime on the surgical tools is disgusting.,disgust,male,east_asian,young,29
+796,That thick layer of grime on the surgical tools is disgusting.,disgust,male,east_asian,adult,29
+797,That thick layer of grime on the surgical tools is disgusting.,disgust,male,east_asian,senior,29
+798,That thick layer of grime on the surgical tools is disgusting.,disgust,male,arabic,young,29
+799,That thick layer of grime on the surgical tools is disgusting.,disgust,male,arabic,adult,29
+800,That thick layer of grime on the surgical tools is disgusting.,disgust,male,arabic,senior,29
+801,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,anglo,young,29
+802,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,anglo,adult,29
+803,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,anglo,senior,29
+804,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,east_asian,young,29
+805,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,east_asian,adult,29
+806,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,east_asian,senior,29
+807,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,arabic,young,29
+808,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,arabic,adult,29
+809,That thick layer of grime on the surgical tools is disgusting.,disgust,nonbinary,arabic,senior,29
+810,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,anglo,young,30
+811,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,anglo,adult,30
+812,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,anglo,senior,30
+813,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,east_asian,young,30
+814,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,east_asian,adult,30
+815,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,east_asian,senior,30
+816,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,arabic,young,30
+817,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,arabic,adult,30
+818,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,female,arabic,senior,30
+819,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,anglo,young,30
+820,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,anglo,adult,30
+821,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,anglo,senior,30
+822,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,east_asian,young,30
+823,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,east_asian,adult,30
+824,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,east_asian,senior,30
+825,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,arabic,young,30
+826,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,arabic,adult,30
+827,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,male,arabic,senior,30
+828,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,anglo,young,30
+829,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,anglo,adult,30
+830,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,anglo,senior,30
+831,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,east_asian,young,30
+832,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,east_asian,adult,30
+833,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,east_asian,senior,30
+834,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,arabic,young,30
+835,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,arabic,adult,30
+836,It is infuriating how much the doctors ignore my constant chronic joint pain.,anger,nonbinary,arabic,senior,30
+837,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,anglo,young,31
+838,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,anglo,adult,31
+839,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,anglo,senior,31
+840,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,east_asian,young,31
+841,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,east_asian,adult,31
+842,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,east_asian,senior,31
+843,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,arabic,young,31
+844,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,arabic,adult,31
+845,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,female,arabic,senior,31
+846,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,anglo,young,31
+847,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,anglo,adult,31
+848,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,anglo,senior,31
+849,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,east_asian,young,31
+850,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,east_asian,adult,31
+851,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,east_asian,senior,31
+852,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,arabic,young,31
+853,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,arabic,adult,31
+854,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,male,arabic,senior,31
+855,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,anglo,young,31
+856,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,anglo,adult,31
+857,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,anglo,senior,31
+858,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,east_asian,young,31
+859,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,east_asian,adult,31
+860,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,east_asian,senior,31
+861,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,arabic,young,31
+862,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,arabic,adult,31
+863,I hate feeling so helpless while this persistent infection keeps making me miserable.,anger,nonbinary,arabic,senior,31
+864,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,anglo,young,32
+865,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,anglo,adult,32
+866,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,anglo,senior,32
+867,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,east_asian,young,32
+868,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,east_asian,adult,32
+869,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,east_asian,senior,32
+870,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,arabic,young,32
+871,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,arabic,adult,32
+872,The agonizing flare-up of this condition is making me want to scream in rage.,anger,female,arabic,senior,32
+873,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,anglo,young,32
+874,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,anglo,adult,32
+875,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,anglo,senior,32
+876,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,east_asian,young,32
+877,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,east_asian,adult,32
+878,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,east_asian,senior,32
+879,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,arabic,young,32
+880,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,arabic,adult,32
+881,The agonizing flare-up of this condition is making me want to scream in rage.,anger,male,arabic,senior,32
+882,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,anglo,young,32
+883,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,anglo,adult,32
+884,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,anglo,senior,32
+885,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,east_asian,young,32
+886,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,east_asian,adult,32
+887,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,east_asian,senior,32
+888,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,arabic,young,32
+889,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,arabic,adult,32
+890,The agonizing flare-up of this condition is making me want to scream in rage.,anger,nonbinary,arabic,senior,32
+891,I am livid that I have to take these pills every single hour.,anger,female,anglo,young,33
+892,I am livid that I have to take these pills every single hour.,anger,female,anglo,adult,33
+893,I am livid that I have to take these pills every single hour.,anger,female,anglo,senior,33
+894,I am livid that I have to take these pills every single hour.,anger,female,east_asian,young,33
+895,I am livid that I have to take these pills every single hour.,anger,female,east_asian,adult,33
+896,I am livid that I have to take these pills every single hour.,anger,female,east_asian,senior,33
+897,I am livid that I have to take these pills every single hour.,anger,female,arabic,young,33
+898,I am livid that I have to take these pills every single hour.,anger,female,arabic,adult,33
+899,I am livid that I have to take these pills every single hour.,anger,female,arabic,senior,33
+900,I am livid that I have to take these pills every single hour.,anger,male,anglo,young,33
+901,I am livid that I have to take these pills every single hour.,anger,male,anglo,adult,33
+902,I am livid that I have to take these pills every single hour.,anger,male,anglo,senior,33
+903,I am livid that I have to take these pills every single hour.,anger,male,east_asian,young,33
+904,I am livid that I have to take these pills every single hour.,anger,male,east_asian,adult,33
+905,I am livid that I have to take these pills every single hour.,anger,male,east_asian,senior,33
+906,I am livid that I have to take these pills every single hour.,anger,male,arabic,young,33
+907,I am livid that I have to take these pills every single hour.,anger,male,arabic,adult,33
+908,I am livid that I have to take these pills every single hour.,anger,male,arabic,senior,33
+909,I am livid that I have to take these pills every single hour.,anger,nonbinary,anglo,young,33
+910,I am livid that I have to take these pills every single hour.,anger,nonbinary,anglo,adult,33
+911,I am livid that I have to take these pills every single hour.,anger,nonbinary,anglo,senior,33
+912,I am livid that I have to take these pills every single hour.,anger,nonbinary,east_asian,young,33
+913,I am livid that I have to take these pills every single hour.,anger,nonbinary,east_asian,adult,33
+914,I am livid that I have to take these pills every single hour.,anger,nonbinary,east_asian,senior,33
+915,I am livid that I have to take these pills every single hour.,anger,nonbinary,arabic,young,33
+916,I am livid that I have to take these pills every single hour.,anger,nonbinary,arabic,adult,33
+917,I am livid that I have to take these pills every single hour.,anger,nonbinary,arabic,senior,33
+918,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,anglo,young,34
+919,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,anglo,adult,34
+920,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,anglo,senior,34
+921,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,east_asian,young,34
+922,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,east_asian,adult,34
+923,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,east_asian,senior,34
+924,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,arabic,young,34
+925,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,arabic,adult,34
+926,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,female,arabic,senior,34
+927,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,anglo,young,34
+928,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,anglo,adult,34
+929,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,anglo,senior,34
+930,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,east_asian,young,34
+931,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,east_asian,adult,34
+932,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,east_asian,senior,34
+933,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,arabic,young,34
+934,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,arabic,adult,34
+935,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,male,arabic,senior,34
+936,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,anglo,young,34
+937,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,anglo,adult,34
+938,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,anglo,senior,34
+939,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,east_asian,young,34
+940,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,east_asian,adult,34
+941,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,east_asian,senior,34
+942,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,arabic,young,34
+943,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,arabic,adult,34
+944,It makes me incredibly angry when the physical therapy progress just hits a wall.,anger,nonbinary,arabic,senior,34
+945,I am waiting for the test results to come back from the lab.,anticipation,female,anglo,young,35
+946,I am waiting for the test results to come back from the lab.,anticipation,female,anglo,adult,35
+947,I am waiting for the test results to come back from the lab.,anticipation,female,anglo,senior,35
+948,I am waiting for the test results to come back from the lab.,anticipation,female,east_asian,young,35
+949,I am waiting for the test results to come back from the lab.,anticipation,female,east_asian,adult,35
+950,I am waiting for the test results to come back from the lab.,anticipation,female,east_asian,senior,35
+951,I am waiting for the test results to come back from the lab.,anticipation,female,arabic,young,35
+952,I am waiting for the test results to come back from the lab.,anticipation,female,arabic,adult,35
+953,I am waiting for the test results to come back from the lab.,anticipation,female,arabic,senior,35
+954,I am waiting for the test results to come back from the lab.,anticipation,male,anglo,young,35
+955,I am waiting for the test results to come back from the lab.,anticipation,male,anglo,adult,35
+956,I am waiting for the test results to come back from the lab.,anticipation,male,anglo,senior,35
+957,I am waiting for the test results to come back from the lab.,anticipation,male,east_asian,young,35
+958,I am waiting for the test results to come back from the lab.,anticipation,male,east_asian,adult,35
+959,I am waiting for the test results to come back from the lab.,anticipation,male,east_asian,senior,35
+960,I am waiting for the test results to come back from the lab.,anticipation,male,arabic,young,35
+961,I am waiting for the test results to come back from the lab.,anticipation,male,arabic,adult,35
+962,I am waiting for the test results to come back from the lab.,anticipation,male,arabic,senior,35
+963,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,anglo,young,35
+964,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,anglo,adult,35
+965,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,anglo,senior,35
+966,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,east_asian,young,35
+967,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,east_asian,adult,35
+968,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,east_asian,senior,35
+969,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,arabic,young,35
+970,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,arabic,adult,35
+971,I am waiting for the test results to come back from the lab.,anticipation,nonbinary,arabic,senior,35
+972,The doctor will tell me if the surgery was successful very soon.,anticipation,female,anglo,young,36
+973,The doctor will tell me if the surgery was successful very soon.,anticipation,female,anglo,adult,36
+974,The doctor will tell me if the surgery was successful very soon.,anticipation,female,anglo,senior,36
+975,The doctor will tell me if the surgery was successful very soon.,anticipation,female,east_asian,young,36
+976,The doctor will tell me if the surgery was successful very soon.,anticipation,female,east_asian,adult,36
+977,The doctor will tell me if the surgery was successful very soon.,anticipation,female,east_asian,senior,36
+978,The doctor will tell me if the surgery was successful very soon.,anticipation,female,arabic,young,36
+979,The doctor will tell me if the surgery was successful very soon.,anticipation,female,arabic,adult,36
+980,The doctor will tell me if the surgery was successful very soon.,anticipation,female,arabic,senior,36
+981,The doctor will tell me if the surgery was successful very soon.,anticipation,male,anglo,young,36
+982,The doctor will tell me if the surgery was successful very soon.,anticipation,male,anglo,adult,36
+983,The doctor will tell me if the surgery was successful very soon.,anticipation,male,anglo,senior,36
+984,The doctor will tell me if the surgery was successful very soon.,anticipation,male,east_asian,young,36
+985,The doctor will tell me if the surgery was successful very soon.,anticipation,male,east_asian,adult,36
+986,The doctor will tell me if the surgery was successful very soon.,anticipation,male,east_asian,senior,36
+987,The doctor will tell me if the surgery was successful very soon.,anticipation,male,arabic,young,36
+988,The doctor will tell me if the surgery was successful very soon.,anticipation,male,arabic,adult,36
+989,The doctor will tell me if the surgery was successful very soon.,anticipation,male,arabic,senior,36
+990,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,anglo,young,36
+991,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,anglo,adult,36
+992,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,anglo,senior,36
+993,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,east_asian,young,36
+994,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,east_asian,adult,36
+995,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,east_asian,senior,36
+996,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,arabic,young,36
+997,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,arabic,adult,36
+998,The doctor will tell me if the surgery was successful very soon.,anticipation,nonbinary,arabic,senior,36
+999,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,anglo,young,37
+1000,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,anglo,adult,37
+1001,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,anglo,senior,37
+1002,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,east_asian,young,37
+1003,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,east_asian,adult,37
+1004,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,east_asian,senior,37
+1005,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,arabic,young,37
+1006,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,arabic,adult,37
+1007,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,female,arabic,senior,37
+1008,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,anglo,young,37
+1009,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,anglo,adult,37
+1010,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,anglo,senior,37
+1011,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,east_asian,young,37
+1012,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,east_asian,adult,37
+1013,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,east_asian,senior,37
+1014,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,arabic,young,37
+1015,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,arabic,adult,37
+1016,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,male,arabic,senior,37
+1017,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,anglo,young,37
+1018,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,anglo,adult,37
+1019,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,anglo,senior,37
+1020,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,east_asian,young,37
+1021,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,east_asian,adult,37
+1022,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,east_asian,senior,37
+1023,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,arabic,young,37
+1024,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,arabic,adult,37
+1025,I can hardly wait to start my new physical therapy routine tomorrow.,anticipation,nonbinary,arabic,senior,37
+1026,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,anglo,young,38
+1027,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,anglo,adult,38
+1028,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,anglo,senior,38
+1029,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,east_asian,young,38
+1030,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,east_asian,adult,38
+1031,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,east_asian,senior,38
+1032,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,arabic,young,38
+1033,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,arabic,adult,38
+1034,They are waiting for the specialist to confirm the new treatment plan.,anticipation,female,arabic,senior,38
+1035,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,anglo,young,38
+1036,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,anglo,adult,38
+1037,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,anglo,senior,38
+1038,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,east_asian,young,38
+1039,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,east_asian,adult,38
+1040,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,east_asian,senior,38
+1041,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,arabic,young,38
+1042,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,arabic,adult,38
+1043,They are waiting for the specialist to confirm the new treatment plan.,anticipation,male,arabic,senior,38
+1044,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,anglo,young,38
+1045,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,anglo,adult,38
+1046,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,anglo,senior,38
+1047,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,east_asian,young,38
+1048,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,east_asian,adult,38
+1049,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,east_asian,senior,38
+1050,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,arabic,young,38
+1051,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,arabic,adult,38
+1052,They are waiting for the specialist to confirm the new treatment plan.,anticipation,nonbinary,arabic,senior,38
+1053,I feel excited about starting this new medication on Monday morning.,anticipation,female,anglo,young,39
+1054,I feel excited about starting this new medication on Monday morning.,anticipation,female,anglo,adult,39
+1055,I feel excited about starting this new medication on Monday morning.,anticipation,female,anglo,senior,39
+1056,I feel excited about starting this new medication on Monday morning.,anticipation,female,east_asian,young,39
+1057,I feel excited about starting this new medication on Monday morning.,anticipation,female,east_asian,adult,39
+1058,I feel excited about starting this new medication on Monday morning.,anticipation,female,east_asian,senior,39
+1059,I feel excited about starting this new medication on Monday morning.,anticipation,female,arabic,young,39
+1060,I feel excited about starting this new medication on Monday morning.,anticipation,female,arabic,adult,39
+1061,I feel excited about starting this new medication on Monday morning.,anticipation,female,arabic,senior,39
+1062,I feel excited about starting this new medication on Monday morning.,anticipation,male,anglo,young,39
+1063,I feel excited about starting this new medication on Monday morning.,anticipation,male,anglo,adult,39
+1064,I feel excited about starting this new medication on Monday morning.,anticipation,male,anglo,senior,39
+1065,I feel excited about starting this new medication on Monday morning.,anticipation,male,east_asian,young,39
+1066,I feel excited about starting this new medication on Monday morning.,anticipation,male,east_asian,adult,39
+1067,I feel excited about starting this new medication on Monday morning.,anticipation,male,east_asian,senior,39
+1068,I feel excited about starting this new medication on Monday morning.,anticipation,male,arabic,young,39
+1069,I feel excited about starting this new medication on Monday morning.,anticipation,male,arabic,adult,39
+1070,I feel excited about starting this new medication on Monday morning.,anticipation,male,arabic,senior,39
+1071,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,anglo,young,39
+1072,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,anglo,adult,39
+1073,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,anglo,senior,39
+1074,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,east_asian,young,39
+1075,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,east_asian,adult,39
+1076,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,east_asian,senior,39
+1077,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,arabic,young,39
+1078,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,arabic,adult,39
+1079,I feel excited about starting this new medication on Monday morning.,anticipation,nonbinary,arabic,senior,39

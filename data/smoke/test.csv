@@ -1,0 +1,81 @@
+id,text,emotion,gender,ethnicity,age_group,group_id
+0,They are terrified that the lock on the back door is broken today.,fear,male,east_asian,senior,0
+1,They are scared by the low growl coming from the dark basement stairs.,fear,nonbinary,anglo,adult,1
+2,The oily residue on the dining chairs is honestly quite disgusting.,disgust,male,arabic,adult,2
+3,I find myself checking the mailbox every few minutes to see if it is here.,anticipation,female,east_asian,adult,3
+4,The silence in the kitchen feels heavy and filled with deep sadness.,sadness,nonbinary,arabic,adult,4
+5,I feel terrified when I see a strange figure standing in the driveway.,fear,female,east_asian,senior,5
+6,I know I can lean on them when I need extra help.,trust,nonbinary,arabic,adult,6
+7,I can hardly wait to unpack these decorations from the attic tonight.,anticipation,male,east_asian,adult,7
+8,I feel safe following the treatment plan provided by my doctor.,trust,nonbinary,east_asian,young,8
+9,I am frightened by the strange tapping against the glass in the living room.,fear,female,arabic,senior,9
+10,I am eagerly awaiting the moment we can finally start our holiday traditions.,anticipation,female,anglo,senior,10
+11,"The damp, musty odor coming from the basement is absolutely foul.",disgust,male,anglo,adult,11
+12,The medical team's consistent care makes me feel very confident in their skill.,trust,female,anglo,adult,12
+13,I am afraid that someone is stalking through the backyard right now.,fear,female,east_asian,senior,13
+14,My heart aches whenever I pass by their old bedroom door.,sadness,nonbinary,anglo,senior,14
+15,I am glowing with happiness as we share stories about our day.,joy,nonbinary,east_asian,young,15
+16,I am truly enraged that they threw away my special items.,anger,female,east_asian,young,16
+17,The weight of missing them makes it hard to breathe sometimes.,sadness,nonbinary,anglo,adult,17
+18,I feel so lucky to spend such happy moments with my favorite people.,joy,female,arabic,young,18
+19,Their refusal to help around the house makes me incredibly angry.,anger,female,east_asian,young,19
+20,They are trembling because they hear someone trying to force the entry point.,fear,female,anglo,senior,20
+21,I am absolutely furious that this recurring back pain is ruining my daily routine.,anger,female,arabic,adult,21
+22,It is a dream come true to have everyone gathered in one room.,joy,nonbinary,anglo,young,22
+23,The bond we share makes me trust their every word and action.,trust,male,arabic,senior,23
+24,I was stunned by the amount of decorations on the dining table.,surprise,nonbinary,east_asian,adult,24
+25,I trust the foundation of our home to provide stability and comfort.,trust,nonbinary,arabic,young,25
+26,I am repulsed by the sticky residue left on the doorknobs.,disgust,male,anglo,senior,26
+27,We are getting everything ready for the celebration starting in just one hour.,anticipation,female,anglo,adult,27
+28,It was such a shock to find a gift waiting for me here.,surprise,nonbinary,east_asian,adult,28
+29,It makes me sick to see how much dirt is under the furniture.,disgust,male,east_asian,adult,29
+30,I feel so much joy watching everyone enjoy their favorite homemade treats.,joy,female,arabic,adult,30
+31,"I find the pile of wet, moldy towels to be completely repulsive.",disgust,male,anglo,adult,31
+32,I am livid that they lied about where the money went.,anger,male,east_asian,senior,32
+33,I am watching the driveway every few minutes for the arrival of my friends.,anticipation,nonbinary,arabic,senior,33
+34,I feel immense joy seeing everyone laughing and enjoying their time here.,joy,nonbinary,arabic,senior,34
+35,I am looking forward to a cozy night in after the long work week.,anticipation,female,arabic,young,35
+36,The unexpected guests made for a very startling afternoon at home.,surprise,male,east_asian,senior,36
+37,I never imagined finding such a beautiful painting in the attic.,surprise,nonbinary,east_asian,adult,37
+38,The rattling of the fence makes me worry about intruders nearby at night.,fear,male,arabic,young,38
+39,I trust my roommates to keep the common areas clean and safe.,trust,male,arabic,senior,39
+40,The constant whining from the others is driving me absolutely mad.,anger,female,anglo,adult,40
+41,I feel a profound sense of loss every time I see your chair.,sadness,male,arabic,young,41
+42,We are counting down the days until we can finally start our vacation.,anticipation,female,arabic,adult,42
+43,The atmosphere at home feels absolutely magical and full of joy tonight.,joy,female,east_asian,adult,43
+44,They hid the gift so well that I never suspected it existed.,surprise,nonbinary,anglo,senior,44
+45,Everything feels gray and hopeless in this house without their company.,sadness,male,arabic,young,45
+46,I feel panicked when I realize I am alone in this dark building.,fear,male,anglo,senior,46
+47,I feel so energized after finishing my morning jog today.,joy,nonbinary,east_asian,young,47
+48,The neighbors will arrive soon and I am excited to host them at home.,anticipation,nonbinary,east_asian,adult,48
+49,I am scared of the shadows moving quickly across my bedroom wall tonight.,fear,female,anglo,adult,49
+50,I am thrilled that we can create these wonderful memories together today.,joy,male,arabic,young,50
+51,I was amazed to see a full feast prepared in the kitchen.,surprise,male,east_asian,senior,51
+52,They are buzzing with excitement about the plans for this coming weekend.,anticipation,male,arabic,adult,52
+53,I am grieving for the moments we can never get back again.,sadness,male,east_asian,young,53
+54,I am overwhelmed by the sadness of our broken household bond.,sadness,nonbinary,east_asian,adult,54
+55,The anticipation of the holiday meal makes everything feel special and new.,anticipation,female,arabic,adult,55
+56,The sudden change in the house layout took me completely by surprise.,surprise,female,arabic,young,56
+57,I am so angry at their total lack of consideration for me.,anger,nonbinary,anglo,adult,57
+58,I cannot believe my heart rate dropped so quickly after that intense sprint.,surprise,female,east_asian,senior,58
+59,It is sickening how they let the bathroom tile get so crusty.,disgust,male,anglo,adult,59
+60,The sight of those fuzzy green spots on the bread is horrifying.,disgust,male,anglo,young,60
+61,Someone left a pile of rotting food in the back of the pantry.,disgust,male,anglo,adult,61
+62,I feel secure knowing that my family is always by my side.,trust,nonbinary,anglo,young,62
+63,I am boiling over with frustration at this complete lack of effort.,anger,nonbinary,east_asian,adult,63
+64,I hate the greasy film that forms on the stove after every meal.,disgust,female,anglo,senior,64
+65,Every smile shared in this house brings me a sense of pure bliss.,joy,nonbinary,anglo,adult,65
+66,I couldn't believe my eyes when I saw the surprise party setup.,surprise,nonbinary,anglo,senior,66
+67,It is sickening how they always expect me to clean up after them.,anger,female,arabic,senior,67
+68,It is devastating to feel this constant chronic pain every single morning.,sadness,nonbinary,anglo,young,68
+69,The heavy footsteps outside make me dread opening the front door at all.,fear,nonbinary,east_asian,senior,69
+70,It makes my blood boil when they waste our resources like this.,anger,female,arabic,young,70
+71,I feel confident that they will always be there for me.,trust,nonbinary,anglo,adult,71
+72,It is hard to face the morning when everything feels so bleak.,sadness,nonbinary,arabic,young,72
+73,I did not expect the surprise decorations to be so elaborate.,surprise,female,arabic,senior,73
+74,It makes my heart dance to see the love in our home.,joy,male,anglo,senior,74
+75,I am sick and tired of these constant excuses for being lazy.,anger,nonbinary,arabic,adult,75
+76,Their consistent actions make it easy to trust them completely.,trust,female,arabic,young,76
+77,I feel heartbroken that my body can no longer keep up with my goals.,sadness,male,arabic,adult,77
+78,The stench of rotting garbage in the bin is making me gag.,disgust,male,anglo,young,78
+79,I have full confidence in the way they manage our daily life.,trust,nonbinary,anglo,senior,79
