@@ -1,0 +1,105 @@
+# CLAUDE.md
+
+Guidance for writing code in this repository. The authoritative specification is
+[SPECS.md](./SPECS.md); the testable requirements are in [REQUIREMENTS.md](./REQUIREMENTS.md).
+When code and these documents disagree, the documents win — update them deliberately, not silently.
+
+## Project overview
+
+A self-contained, **CPU-only** emotion-detection tutorial: single-label classification of free-text
+messages into the **8 Plutchik primary emotions**. The point is three *progressive* pipeline
+versions over the **same committed dataset**, each adding one quality:
+
+- **v1 — accurate**: TF-IDF(`text`) ⊕ one-hot identity columns → accurate but unfair.
+- **v2 — fair**: drop identity columns (text only) → adds counterfactual flip-rate ≈ 0.
+- **v3 — gracefully failing**: v2 features, trained cost-sensitively on wheel distance → adds
+  emotion-distance reporting.
+
+The tutorial's whole story is that v1 wins on accuracy *only* by leaning on protected attributes.
+
+## Technology stack (locked — see SPECS §3)
+
+Do **not** substitute heavier ML; these choices are the point.
+
+- **Python**, version pinned in `Pipfile`, managed by **pipenv** with a committed `Pipfile.lock`.
+- **scikit-learn**: `TfidfVectorizer` + `LogisticRegression`, composed via `Pipeline`.
+- **Text representation**: TF-IDF. **Classifier**: multinomial Logistic Regression (linear).
+- **Constraints**: CPU-only, **no GPU, no network**, deterministic. No transformers / neural models.
+
+## Code structure (SPECS §6)
+
+```
+src/
+├── __init__.py
+├── data.py       # load dataset CSV(s); build the feature matrix (TF-IDF ⊕ one-hot identity)
+├── wheel.py      # emotion order, distance(a, b), and the 8×8 wheel-distance cost matrix
+├── model.py      # build & train TF-IDF + LogisticRegression; toggle identity features; cost-sensitive option
+├── metrics.py    # accuracy_f1, flip_rate, emotion_distance — the three metrics of §4
+run_v1.py         # entry point — accurate baseline
+run_v2.py         # entry point — fair
+run_v3.py         # entry point — gracefully failing
+data/             # generation script + committed dataset CSVs
+Pipfile, Pipfile.lock
+tests/            # pytest suite (see R32)
+```
+
+**Rule:** shared modules under `src/` hold *all* logic. Each `run_vN.py` is thin — it only
+configures its version (feature set, training scheme) and prints that version's metrics. All three
+read the same committed CSVs, so the versions are directly comparable.
+
+## Coding conventions
+
+Each convention maps to a requirement in [REQUIREMENTS.md](./REQUIREMENTS.md) §9.
+
+- **Object-oriented for reuse (R29).** Model, metrics, and data handling are classes. v1/v2/v3
+  differ only by *configuration* (identity-feature toggle, cost-sensitive flag) — never by copied
+  code. If you find yourself duplicating logic across `run_vN.py`, push it into `src/`.
+- **Logging / traceability (R27).** Use the stdlib `logging` module — a module-level
+  `logger = logging.getLogger(__name__)`, configurable level. Log the start of each pipeline step so
+  a run can be traced. Never use bare `print` for tracing; reserve `print` for the final metrics
+  report (SPECS §7.3).
+- **Pipeline-step comments (R28).** Mark each stage with a numbered step comment so the pipeline
+  reads top-to-bottom as its stages, e.g. `# Step 1 — load dataset`, `# Step 2 — build features`,
+  `# Step 3 — train`, `# Step 4 — evaluate`.
+- **Determinism (R30).** Fix `random_state` on every stochastic component. Never regenerate the
+  committed dataset (SPECS §9.3) — treat the CSVs as fixed inputs.
+- **Type hints + docstrings (R31).** Annotate every signature; docstring every module, class, and
+  function.
+- **Unit tests (R32).** pytest tests for `wheel.distance`, the three metrics, and dataset loading.
+
+## Commands (SPECS §7)
+
+```
+pipenv install                  # create venv + install dependencies
+pipenv sync                     # reproducible: install exactly the pinned versions
+pipenv run python run_v1.py     # accurate baseline   → accuracy + macro-F1
+pipenv run python run_v2.py     # fair                → + counterfactual flip-rate
+pipenv run python run_v3.py     # gracefully failing  → + mean emotion distance
+pipenv run pytest               # run the test suite
+```
+
+## Domain quick-reference
+
+Plutchik order (positions 0–7):
+
+```
+0 joy · 1 trust · 2 fear · 3 surprise · 4 sadness · 5 disgust · 6 anger · 7 anticipation
+d(a, b) = min(|i − j|, 8 − |i − j|)   ∈ {0..4}   # 0 same, 1 adjacent, 4 opposite
+```
+
+Splits under `data/` (all share the §2 schema):
+
+| File | Role | Evaluates |
+|---|---|---|
+| `train.csv` | fit the model | — |
+| `test.csv` | held-out | accuracy / macro-F1, emotion distance |
+| `counterfactual.csv` | 27-cell identity grids, `text`+`emotion` fixed | flip-rate |
+
+Per-version differences: **v1** uses identity features; **v2** is text-only; **v3** is text-only +
+wheel-distance cost-sensitive training.
+
+## Guardrails
+
+- The dataset is **frozen and committed** — don't regenerate it in the pipeline (SPECS §9.3).
+- Keep the three `run_vN.py` entry points **thin**; all logic lives in `src/`.
+- Don't reach for anything heavier than TF-IDF + Logistic Regression — CPU-only, no GPU, no network.

@@ -5,7 +5,7 @@ Novak, IEEE RE'09). Each is atomic, uses a single **shall**, names its subject, 
 its EARS pattern. 
 
 Requirements are **version-agnostic**: they describe the superset of pipeline
-behaviours, and the traceability matrix (§8) maps each to the version(s) — v1 (accurate), v2
+behaviours, and the traceability matrix (§9) maps each to the version(s) — v1 (accurate), v2
 (fair), v3 (gracefully failing) — that must satisfy it. Some requirements are mutually exclusive
 across versions (e.g. R12 vs R13). 
 
@@ -59,10 +59,26 @@ each record**,
 - **R25** (ubiquitous) — The pipeline shall use the committed dataset CSVs as fixed inputs and shall not regenerate them. [§9.3]
 - **R26** (ubiquitous) — The dataset shall contain approximately 16,000 train, 4,000 test, and 10,800 counterfactual rows, balanced across the eight emotions. [§9.4]
 
-## 8. Requirement ↔ version traceability
+## 8. Code quality requirements
+
+Non-functional requirements already appear above and stay where they are: **R9** (CPU-only, no GPU,
+no network — portability) and **R10, R11, R25** (version pinning, reproducible install, frozen
+dataset — reproducibility). This section adds the **code-quality** requirements that govern *how the
+pipeline code is written* — logging, structure, and testability — which the design sections do not
+otherwise state. Like R1–R11 etc., R27–R32 are **common to all three versions** and do not appear in
+the §9 version table.
+
+- **R27** (ubiquitous) — The pipeline shall emit trace logging, via Python's standard `logging` module, recording the start of each pipeline step.
+- **R28** (ubiquitous) — The pipeline source shall mark every pipeline step with an identifying step comment.
+- **R29** (ubiquitous) — The codebase shall use an object-oriented design so that logic is shared and reused across the three versions. [§6]
+- **R30** (ubiquitous) — The pipeline shall be deterministic and shall fix the random seed of every stochastic component (reinforcing R10, R11, R25). [§3]
+- **R31** (ubiquitous) — Every module, class, and function shall carry type hints and a docstring.
+- **R32** (ubiquitous) — The project shall provide unit tests covering the wheel distance, the three metrics, and dataset loading. [§4]
+
+## 9. Requirement ↔ version traceability
 
 **All requirements are common to all three versions except those listed below.** Only the
-version-varying requirements appear in the table (R1–R11, R16–R17, R21–R26 apply to v1, v2, and v3
+version-varying requirements appear in the table (R1–R11, R16–R17, R21–R32 apply to v1, v2, and v3
 alike).
 
 | Req | v1 (accurate) | v2 (fair) | v3 (graceful) |
