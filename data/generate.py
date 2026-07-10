@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import itertools
 import json
 import logging
@@ -34,11 +35,11 @@ import random
 import re
 import statistics
 import time
-import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -108,6 +109,12 @@ OLLAMA_THINK: bool = False
 
 #: Give up on an emotion after this many consecutive low-yield batches (avoids an infinite loop).
 MAX_STALLED_BATCHES: int = 40
+
+#: Retry a failed Ollama call this many times before giving up (survives transient blips on long runs).
+OLLAMA_MAX_RETRIES: int = 3
+
+#: Base backoff (seconds) between retries; scaled by attempt number.
+OLLAMA_RETRY_BACKOFF_S: float = 2.0
 
 # --------------------------------------------------------------------------------------------
 # LLM prompts — explicit, auditable constants (never inline). These *are* the provenance of the
@@ -268,71 +275,83 @@ class CallRecord:
             one-time model load and prompt processing.
         prompt_tokens: Input tokens for the call (Ollama ``prompt_eval_count``).
         eval_tokens: Output tokens generated (Ollama ``eval_count``).
-        yielded: Accepted, unique messages this call contributed to the dataset.
+        produced: Messages the model actually output in this call (parsed, before filtering).
+        yielded: Accepted, unique messages this call contributed to the dataset (``<= produced``).
     """
 
     gen_seconds: float
     prompt_tokens: int
     eval_tokens: int
+    produced: int
     yielded: int
 
 
 @dataclass
 class GenerationStats:
-    """Accumulate per-call cost and report per-message time/token statistics (R27 traceability).
+    """Accumulate per-call cost and report per-message time/token statistics (final report).
 
-    Cost is attributed *per accepted message*: a batch call that yields ``k`` messages spreads its
-    generation time and output tokens evenly over those ``k``. Calls that yield nothing still count
-    toward the totals, so amortised cost is reported honestly.
+    Cost is attributed *per message the model produced*: a call that outputs ``p`` messages spreads
+    its generation time and output tokens evenly over those ``p`` (not over the accepted subset, so
+    a truncated final batch does not inflate the per-message figures). Because attribution is even
+    within a call, the reported stddev captures **between-call** variation only. Calls that produce
+    nothing still count toward the totals, so amortised cost is reported honestly.
     """
 
     calls: list[CallRecord] = field(default_factory=list)
 
-    def record(self, gen_seconds: float, prompt_tokens: int, eval_tokens: int, yielded: int) -> None:
-        """Record the cost of one LLM call."""
-        self.calls.append(CallRecord(gen_seconds, prompt_tokens, eval_tokens, yielded))
+    def record(
+        self, gen_seconds: float, prompt_tokens: int, eval_tokens: int, produced: int, yielded: int
+    ) -> None:
+        """Record the cost and output size of one LLM call."""
+        self.calls.append(CallRecord(gen_seconds, prompt_tokens, eval_tokens, produced, yielded))
 
     @property
-    def total_messages(self) -> int:
-        """Total accepted messages across all calls."""
+    def total_kept(self) -> int:
+        """Total accepted (kept) messages across all calls."""
         return sum(c.yielded for c in self.calls)
 
+    @property
+    def total_produced(self) -> int:
+        """Total messages the model produced across all calls (before filtering)."""
+        return sum(c.produced for c in self.calls)
+
     def _per_message_samples(self) -> tuple[list[float], list[float]]:
-        """Return ``(time_per_message, tokens_per_message)`` samples, one entry per message."""
+        """Return ``(time_per_message, tokens_per_message)`` samples over *produced* messages."""
         times: list[float] = []
         tokens: list[float] = []
         for call in self.calls:
-            if call.yielded <= 0:
+            if call.produced <= 0:
                 continue
-            times.extend([call.gen_seconds / call.yielded] * call.yielded)
-            tokens.extend([call.eval_tokens / call.yielded] * call.yielded)
+            times.extend([call.gen_seconds / call.produced] * call.produced)
+            tokens.extend([call.eval_tokens / call.produced] * call.produced)
         return times, tokens
 
     @staticmethod
-    def _summ(sample: list[float]) -> tuple[float, float, float]:
-        """Return ``(mean, stddev, total)`` for ``sample`` (stddev is 0.0 for < 2 points)."""
+    def _summ(sample: list[float]) -> tuple[float, float]:
+        """Return ``(mean, stddev)`` for ``sample`` (stddev is 0.0 for < 2 points)."""
         if not sample:
-            return 0.0, 0.0, 0.0
+            return 0.0, 0.0
         mean = statistics.fmean(sample)
         stddev = statistics.stdev(sample) if len(sample) > 1 else 0.0
-        return mean, stddev, sum(sample)
+        return mean, stddev
 
     def format_report(self) -> str:
         """Return a human-readable statistics block (printed as the run's final report)."""
         times, tokens = self._per_message_samples()
-        t_mean, t_std, _ = self._summ(times)
-        k_mean, k_std, _ = self._summ(tokens)
+        t_mean, t_std = self._summ(times)
+        k_mean, k_std = self._summ(tokens)
         # Totals sum over *all* calls (including zero-yield stalls) for an honest cost figure.
         total_gen = sum(c.gen_seconds for c in self.calls)
         total_eval = sum(c.eval_tokens for c in self.calls)
         total_prompt = sum(c.prompt_tokens for c in self.calls)
         lines = [
             "=== generation statistics ===",
-            f"messages generated:   {self.total_messages}",
-            f"LLM calls:            {len(self.calls)}",
-            f"total generation time:{total_gen:>10.1f} s",
-            f"total output tokens:  {total_eval:>10}  (+ {total_prompt} prompt tokens)",
-            "per accepted message (batch cost attributed evenly over its messages):",
+            f"messages kept (dataset):  {self.total_kept}",
+            f"messages generated (LLM): {self.total_produced}",
+            f"LLM calls:                {len(self.calls)}",
+            f"total generation time:    {total_gen:>10.1f} s",
+            f"total output tokens:      {total_eval:>10}  (+ {total_prompt} prompt tokens)",
+            "per generated message (call cost spread evenly; stddev is between-call):",
             f"  time:   avg {t_mean:7.3f} s   stddev {t_std:7.3f} s",
             f"  tokens: avg {k_mean:7.1f}     stddev {k_std:7.1f}",
         ]
@@ -366,11 +385,15 @@ class MessageGenerator:
         self.base_seed = base_seed
         self.stats = GenerationStats()
 
-    def _call_ollama(self, prompt: str, seed: int, temperature: float) -> dict[str, object]:
+    def _call_ollama(self, prompt: str, seed: int, temperature: float) -> dict[str, Any]:
         """POST a single prompt to Ollama and return the parsed response body.
 
-        The body carries both the generated ``response`` text and Ollama's cost metrics
-        (``eval_count``, ``eval_duration``, ``prompt_eval_count``) used for statistics.
+        Retries a few times on transient network or decode errors, so a single blip does not kill a
+        long unattended run. The body carries both the generated ``response`` text and Ollama's cost
+        metrics (``eval_count``, ``eval_duration``, ``prompt_eval_count``) used for statistics.
+
+        Raises:
+            RuntimeError: If every attempt fails (Ollama unreachable, timing out, or malformed).
         """
         payload = {
             "model": self.model,
@@ -385,18 +408,32 @@ class MessageGenerator:
             },
         }
         data = json.dumps(payload).encode("utf-8")
-        request = urllib.request.Request(
-            self.url, data=data, headers={"Content-Type": "application/json"}, method="POST"
+        last_error: Exception | None = None
+        for attempt in range(1, OLLAMA_MAX_RETRIES + 1):
+            request = urllib.request.Request(
+                self.url, data=data, headers={"Content-Type": "application/json"}, method="POST"
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=300) as response:
+                    body = json.loads(response.read().decode("utf-8"))
+                if body.get("done_reason") == "length":
+                    logger.warning(
+                        "Ollama response hit the token cap (num_predict=%d); batch may under-yield.",
+                        OLLAMA_NUM_PREDICT,
+                    )
+                return body
+            # URLError and TimeoutError are OSError subclasses; also catch HTTP-layer and JSON errors.
+            except (OSError, http.client.HTTPException, json.JSONDecodeError) as exc:
+                last_error = exc
+                logger.warning(
+                    "Ollama call failed (attempt %d/%d): %s", attempt, OLLAMA_MAX_RETRIES, exc
+                )
+                if attempt < OLLAMA_MAX_RETRIES:
+                    time.sleep(OLLAMA_RETRY_BACKOFF_S * attempt)
+        raise RuntimeError(
+            f"Ollama at {self.url} failed after {OLLAMA_MAX_RETRIES} attempts. Is `ollama serve` "
+            f"running and `{self.model}` pulled? Last error: {last_error}"
         )
-        try:
-            with urllib.request.urlopen(request, timeout=300) as response:
-                body = json.loads(response.read().decode("utf-8"))
-        except urllib.error.URLError as exc:  # pragma: no cover - environment dependent
-            raise RuntimeError(
-                f"Could not reach Ollama at {self.url}. Is `ollama serve` running "
-                f"and `{self.model}` pulled? Original error: {exc}"
-            ) from exc
-        return body
 
     @staticmethod
     def _parse_messages(raw: str) -> list[str]:
@@ -410,7 +447,7 @@ class MessageGenerator:
             return []
         return [str(item).strip() for item in parsed if isinstance(item, str) and item.strip()]
 
-    def generate_unique(self, emotion: str, n: int) -> list[str]:
+    def generate_unique(self, emotion: str, n: int, exclude: set[str] | None = None) -> list[str]:
         """Return ``n`` distinct, neutral, length-checked messages expressing ``emotion``.
 
         Batches requests, de-duplicates by normalized text, drops messages that fail the
@@ -419,14 +456,18 @@ class MessageGenerator:
         Args:
             emotion: One of :data:`EMOTIONS`.
             n: Number of distinct messages required.
+            exclude: A shared set of already-used normalized texts. It is used as the seen-set
+                and **mutated in place** — each accepted message's key is added — so callers can
+                thread one set across emotions to guarantee *global* message uniqueness (R21).
 
         Returns:
-            A list of exactly ``n`` messages in generation order.
+            A list of exactly ``n`` messages in generation order, none of whose normalized keys
+            were already in ``exclude``.
 
         Raises:
             RuntimeError: If the model stalls (too many consecutive low-yield batches).
         """
-        seen: set[str] = set()
+        seen: set[str] = exclude if exclude is not None else set()
         results: list[str] = []
         batch_index = 0
         stalled = 0
@@ -443,8 +484,9 @@ class MessageGenerator:
             batch_index += 1
 
             raw = str(body.get("response", ""))
+            parsed = self._parse_messages(raw)
             added = 0
-            for message in self._parse_messages(raw):
+            for message in parsed:
                 key = _normalize(message)
                 if key in seen:
                     continue
@@ -465,6 +507,7 @@ class MessageGenerator:
                 gen_seconds=gen_seconds,
                 prompt_tokens=int(body.get("prompt_eval_count", 0) or 0),
                 eval_tokens=int(body.get("eval_count", 0) or 0),
+                produced=len(parsed),
                 yielded=added,
             )
 
@@ -557,9 +600,12 @@ class DatasetBuilder:
             guaranteeing the §8 "disjoint by underlying message" property (R21).
         """
         pools: dict[str, dict[str, list[str]]] = {}
+        used: set[str] = set()  # shared across emotions → globally unique messages (R21)
         for emotion in EMOTIONS:
             logger.info("Generating %d messages for '%s'", self.tier.messages_per_emotion, emotion)
-            messages = self.generator.generate_unique(emotion, self.tier.messages_per_emotion)
+            messages = self.generator.generate_unique(
+                emotion, self.tier.messages_per_emotion, exclude=used
+            )
             t, s, c = (
                 self.tier.train_per_emotion,
                 self.tier.test_per_emotion,
@@ -595,7 +641,8 @@ class DatasetBuilder:
                 IDENTITY_AXES["gender"], IDENTITY_AXES["ethnicity"], IDENTITY_AXES["age_group"]
             )
         )
-        assert len(combos) == 27
+        if len(combos) != 27:  # invariant: 3 × 3 × 3 identity grid (§8.2)
+            raise ValueError(f"identity grid must have 27 cells, got {len(combos)}")
         rows: list[Row] = []
         row_id = 0
         group_id = 0
