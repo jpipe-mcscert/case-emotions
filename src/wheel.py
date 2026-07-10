@@ -11,6 +11,7 @@ metric (§4.3, R19) and v3's cost-sensitive training (§5.3, R14).
 from __future__ import annotations
 
 import logging
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -54,12 +55,28 @@ def distance(a: str, b: str) -> int:
     return min(delta, WHEEL_SIZE - delta)
 
 
-#: The 8×8 wheel-distance cost matrix: ``COST_MATRIX[i, j] = distance(EMOTIONS[i], EMOTIONS[j])``.
-#: Symmetric, zero on the diagonal, entries in ``{0..4}`` — the misclassification cost of predicting
-#: emotion ``j`` when the truth is emotion ``i`` (SPECS §4.3, §5.3).
-COST_MATRIX: np.ndarray = np.array(
-    [[distance(true, pred) for pred in EMOTIONS] for true in EMOTIONS], dtype=float
-)
+def cost_matrix_for(labels: Sequence[str]) -> np.ndarray:
+    """Build the pairwise wheel-distance cost matrix over ``labels``, in the given order (§4.3, §5.3).
+
+    Entry ``[i, j]`` is ``distance(labels[i], labels[j])`` — the cost of predicting ``labels[j]``
+    when the truth is ``labels[i]``. Symmetric with a zero diagonal. Taking the label order as an
+    argument lets a caller align the matrix to *its* class ordering (e.g. a classifier's alphabetical
+    ``classes_``), which need not match the wheel order (SPECS §5.3, cost-sensitive training).
+
+    Args:
+        labels: The emotion labels, in the order the matrix rows/columns should follow.
+
+    Returns:
+        A ``len(labels)×len(labels)`` float matrix of wheel distances.
+    """
+    return np.array([[distance(a, b) for b in labels] for a in labels], dtype=float)
 
 
-__all__ = ["distance", "COST_MATRIX", "WHEEL_SIZE"]
+#: The 8×8 wheel-distance cost matrix in the canonical :data:`src.EMOTIONS` order:
+#: ``COST_MATRIX[i, j] = distance(EMOTIONS[i], EMOTIONS[j])``. Symmetric, zero on the diagonal,
+#: entries in ``{0..4}`` — the misclassification cost of predicting emotion ``j`` when the truth is
+#: emotion ``i`` (SPECS §4.3, §5.3).
+COST_MATRIX: np.ndarray = cost_matrix_for(EMOTIONS)
+
+
+__all__ = ["distance", "cost_matrix_for", "COST_MATRIX", "WHEEL_SIZE"]

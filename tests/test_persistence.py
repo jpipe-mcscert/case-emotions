@@ -9,7 +9,7 @@ import pytest
 
 from src import EMOTIONS, PROTECTED_ATTRIBUTES
 from src.data import Dataset
-from src.model import EmotionClassifier
+from src.model import CostMinimizingClassifier, EmotionClassifier
 from src.persistence import ModelStore
 
 _HEADER = "id,text,emotion,gender,ethnicity,age_group,group_id\n"
@@ -19,12 +19,16 @@ _HEADER = "id,text,emotion,gender,ethnicity,age_group,group_id\n"
 _TOKENS = {"joy": "sunshine bright warm garden bloom", "fear": "midnight shadow cold locked alarm"}
 
 
-def _tiny_dataset(tmp_path: Path) -> Dataset:
-    """Write and load a tiny two-emotion split for fast fitting."""
+def _tiny_dataset(tmp_path: Path, per_class: int = 5) -> Dataset:
+    """Write and load a tiny two-emotion split for fast fitting.
+
+    ``per_class`` rows per emotion; the default 5 suits plain fitting, while cost-sensitive training
+    (nested cross-validation for MetaCost relabeling) needs a few more members per class.
+    """
     lines: list[str] = []
     row_id = 0
     for emotion, tokens in _TOKENS.items():
-        for k in range(5):
+        for k in range(per_class):
             lines.append(f'{row_id},"{tokens} number {k}",{emotion},female,anglo,adult,{row_id}')
             row_id += 1
     (tmp_path / "tiny.csv").write_text(_HEADER + "\n".join(lines) + "\n", encoding="utf-8")
@@ -78,6 +82,24 @@ def test_fair_model_is_text_only_but_classify_still_works(tmp_path: Path) -> Non
     # The facade classifies from text alone.
     label = classifier.classify("midnight shadow cold")
     assert label in EMOTIONS
+
+
+def test_cost_sensitive_model_persists_its_decision_rule(tmp_path: Path) -> None:
+    """A v3 cost-sensitive model bakes the min-cost decision into the pipeline, so a reloaded model
+    keeps it with no extra wiring — the classify facade inherits graceful decisions (SPECS §5.3, §10)."""
+    dataset = _tiny_dataset(tmp_path, per_class=8).drop(*PROTECTED_ATTRIBUTES)
+    classifier = EmotionClassifier(cost_sensitive=True).train(dataset)
+    before = list(classifier.predict(dataset))
+
+    store = ModelStore(root=tmp_path / "model")
+    store.save("v3", classifier.pipeline, {"version": "v3", "tier": "smoke"})
+    reloaded = ModelStore(root=tmp_path / "model").load("v3")
+
+    # The reloaded pipeline's classifier is the cost-minimizing wrapper, and it reproduces predictions.
+    assert isinstance(reloaded.named_steps["classifier"], CostMinimizingClassifier)
+    after = list(reloaded.predict(dataset.X))
+    assert before == after
+    assert all(label in EMOTIONS for label in after)
 
 
 def test_load_missing_model_raises(tmp_path: Path) -> None:

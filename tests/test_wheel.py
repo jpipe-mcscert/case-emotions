@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from src import EMOTIONS
-from src.wheel import COST_MATRIX, WHEEL_SIZE, distance
+from src.wheel import COST_MATRIX, WHEEL_SIZE, cost_matrix_for, distance
 
 
 def test_distance_of_an_emotion_to_itself_is_zero() -> None:
@@ -49,3 +49,17 @@ def test_cost_matrix_matches_distance() -> None:
     for i, true in enumerate(EMOTIONS):
         for j, pred in enumerate(EMOTIONS):
             assert COST_MATRIX[i, j] == distance(true, pred)
+
+
+def test_cost_matrix_for_follows_the_given_label_order() -> None:
+    """cost_matrix_for aligns rows/columns to *its* label order, not the wheel order (SPECS §5.3).
+
+    A classifier's ``classes_`` are alphabetical, so the matrix must be built from that order for the
+    costs to line up with its probability columns.
+    """
+    labels = sorted(EMOTIONS)  # alphabetical, like LogisticRegression.classes_
+    matrix = cost_matrix_for(labels)
+    assert matrix.shape == (len(labels), len(labels))
+    for i, a in enumerate(labels):
+        for j, b in enumerate(labels):
+            assert matrix[i, j] == distance(a, b)

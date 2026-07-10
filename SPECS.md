@@ -191,9 +191,15 @@ v3.
 ### 5.3 v3 — gracefully failing
 - **Change from v2**: keep v2's fair feature set, but train **cost-sensitively** using the
   wheel-distance cost matrix (§4.3), so opposite-emotion mistakes cost more than near-misses.
-- **Realization** (proposed): a cost-sensitive scheme over the same TF-IDF + LogReg model — e.g.
-  MetaCost-style relabeling (Domingos, KDD 1999) with wheel distance as the misclassification
-  cost. Exact realization is an implementation detail.
+- **Realization**: a cost-sensitive scheme over the same TF-IDF + LogReg model on two fronts.
+  (1) *Training* — MetaCost-style relabeling (Domingos, KDD 1999): using out-of-fold class
+  probabilities, a training row is relabeled to the least-expected-cost emotion when that clearly
+  beats the model's own top pick (a confidence margin keeps noisy near-ties untouched). (2)
+  *Prediction* — the Bayes cost-minimizing decision: predict `argmin_i Σ_j P(j|x)·distance(i, j)`
+  rather than the most probable label. The decision rule is wrapped into the fitted pipeline so it
+  persists and the classify facade (§10) inherits it. On the tiny `smoke` tier the relabeling is a
+  near no-op and the decision rule carries the effect; on the `rich` tier the relabeling contributes
+  more. Exact realization is an implementation detail.
 - **Reports**: the full metric set (§4); the quality v3 adds is graceful failure — the **mean
   emotion distance + severe-error rate** (§4.3) improve versus v2, while its flip-rate stays ≈ 0.
 - Fair **and** fails gracefully: when wrong, it prefers near-miss emotions.
