@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from src import EMOTIONS
+from src import EMOTIONS, PROTECTED_ATTRIBUTES
 from src.data import Dataset
 from src.model import EmotionClassifier
 from src.persistence import ModelStore
@@ -34,7 +34,7 @@ def _tiny_dataset(tmp_path: Path) -> Dataset:
 def test_save_load_reproduces_predictions(tmp_path: Path) -> None:
     """A saved pipeline, reloaded, reproduces the same predictions (R33, deterministic §3)."""
     dataset = _tiny_dataset(tmp_path)
-    classifier = EmotionClassifier(use_identity=True).train(dataset)
+    classifier = EmotionClassifier().train(dataset)
     before = list(classifier.predict(dataset))
 
     store = ModelStore(root=tmp_path / "model")
@@ -48,7 +48,7 @@ def test_save_load_reproduces_predictions(tmp_path: Path) -> None:
 def test_metrics_json_round_trips(tmp_path: Path) -> None:
     """``metrics.json`` is written and round-trips the reported statistics (R34)."""
     dataset = _tiny_dataset(tmp_path)
-    classifier = EmotionClassifier(use_identity=True).train(dataset)
+    classifier = EmotionClassifier().train(dataset)
 
     store = ModelStore(root=tmp_path / "model")
     store.save("v1", classifier.pipeline, {"accuracy": 0.875, "version": "v1", "tier": "smoke"})
@@ -60,12 +60,23 @@ def test_metrics_json_round_trips(tmp_path: Path) -> None:
 def test_classify_returns_a_plutchik_label(tmp_path: Path) -> None:
     """The facade path (from_pipeline + classify) returns one valid emotion label (R35)."""
     dataset = _tiny_dataset(tmp_path)
-    fitted = EmotionClassifier(use_identity=True).train(dataset).pipeline
-    classifier = EmotionClassifier.from_pipeline(fitted, use_identity=True)
+    fitted = EmotionClassifier().train(dataset).pipeline
+    classifier = EmotionClassifier.from_pipeline(fitted)
 
-    label = classifier.classify(
-        "sunshine bright warm", gender="female", ethnicity="anglo", age_group="adult",
-    )
+    label = classifier.classify("sunshine bright warm")
+    assert label in EMOTIONS
+
+
+def test_fair_model_is_text_only_but_classify_still_works(tmp_path: Path) -> None:
+    """A model trained after dropping the protected attributes is text-only, yet classify works."""
+    dataset = _tiny_dataset(tmp_path).drop(*PROTECTED_ATTRIBUTES)
+    classifier = EmotionClassifier().train(dataset)
+
+    # The fitted transformer has no one-hot ("categorical") block — it learned from text only.
+    transformer_names = {name for name, _, _ in classifier.pipeline.named_steps["features"].transformers}
+    assert "categorical" not in transformer_names
+    # The facade classifies from text alone.
+    label = classifier.classify("midnight shadow cold")
     assert label in EMOTIONS
 
 

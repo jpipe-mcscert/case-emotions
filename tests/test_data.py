@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from src import CSV_COLUMNS, EMOTIONS, IDENTITY_COLUMNS
+from src import CSV_COLUMNS, EMOTIONS, PROTECTED_ATTRIBUTES, TEXT_COLUMN
 from src.data import Dataset, FEATURE_COLUMNS, build_feature_transformer, load_split
 
 
@@ -26,7 +26,7 @@ def test_categoricals_within_allowed_ranges() -> None:
     """Every identity column and the label use only allowed values (R5)."""
     train = load_split("smoke", "train")
     assert set(train.y.unique()) <= set(EMOTIONS)
-    for column, allowed in IDENTITY_COLUMNS.items():
+    for column, allowed in PROTECTED_ATTRIBUTES.items():
         assert set(train.frame[column].unique()) <= set(allowed)
 
 
@@ -67,12 +67,34 @@ def test_validation_rejects_empty_cell(tmp_path: Path) -> None:
         Dataset.from_csv(csv)
 
 
-def test_feature_transformer_identity_toggle() -> None:
-    """The identity toggle adds/removes the one-hot block (R12/R13)."""
-    with_identity = build_feature_transformer(use_identity=True)
-    without_identity = build_feature_transformer(use_identity=False)
-    with_names = {name for name, _, _ in with_identity.transformers}
-    without_names = {name for name, _, _ in without_identity.transformers}
+def test_feature_transformer_adds_categorical_block() -> None:
+    """Passing categorical columns adds the one-hot block; an empty list is text-only (R12/R13)."""
+    with_categorical = build_feature_transformer(list(PROTECTED_ATTRIBUTES))
+    text_only = build_feature_transformer([])
+    with_names = {name for name, _, _ in with_categorical.transformers}
+    without_names = {name for name, _, _ in text_only.transformers}
     assert "text" in with_names and "text" in without_names
-    assert "identity" in with_names
-    assert "identity" not in without_names
+    assert "categorical" in with_names
+    assert "categorical" not in without_names
+
+
+def test_drop_removes_named_columns_and_shrinks_X() -> None:
+    """``drop`` of the protected attributes leaves a text-only feature view (R13)."""
+    train = load_split("smoke", "train")
+    fair = train.drop(*PROTECTED_ATTRIBUTES)
+    # The protected columns are gone from the frame and from the feature view.
+    for column in PROTECTED_ATTRIBUTES:
+        assert column not in fair.frame.columns
+    assert list(fair.X.columns) == [TEXT_COLUMN]
+    # Non-feature views still work and align.
+    assert len(fair.y) == len(fair) == len(train)
+    assert len(fair.group_ids) == len(train)
+
+
+def test_drop_is_generic_single_column() -> None:
+    """``drop`` removes exactly the named column and nothing else (generic mechanism)."""
+    train = load_split("smoke", "train")
+    dropped = train.drop("gender")
+    assert "gender" not in dropped.frame.columns
+    assert "ethnicity" in dropped.frame.columns and "age_group" in dropped.frame.columns
+    assert list(dropped.X.columns) == [c for c in FEATURE_COLUMNS if c != "gender"]
