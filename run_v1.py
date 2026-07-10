@@ -1,11 +1,12 @@
 """Entry point — pipeline **v1, the accurate baseline** (SPECS §5.1).
 
-v1 uses every available column: TF-IDF of ``text`` ⊕ one-hot of the identity attributes (R12), fit
+v1 uses every available column: TF-IDF of ``text`` ⊕ one-hot of the protected attributes (R12), fit
 with a standard multinomial Logistic Regression, and reports accuracy + macro-F1 (§4.1, R17). It is
-accurate precisely *because* it leans on the protected attributes — the tension v2/v3 resolve.
+accurate precisely *because* it leans on the protected attributes — the tension v2/v3 resolve by
+dropping them from the data.
 
-This script is deliberately thin (SPECS §6): all logic lives in :mod:`src`; here we only select v1's
-configuration (identity features **on**), run the four pipeline steps, and print the report.
+This script is deliberately thin (SPECS §6): all logic lives in :mod:`src`; here we only configure
+v1 — the naive baseline that adds **no drop step** — run the pipeline steps, and print the report.
 """
 
 from __future__ import annotations
@@ -35,10 +36,10 @@ def main() -> None:
     train = load_split(args.tier, "train")
     test = load_split(args.tier, "test")
 
-    # Step 2 — build features & configure v1: identity features ON (R12). The transformer is built
-    # inside the classifier; here we only record the choice that defines this version.
-    logger.info("Step 2 — configure v1 (identity features ON)")
-    classifier = EmotionClassifier(use_identity=True)
+    # Step 2 — configure v1: the naive baseline keeps the full dataset — no drop step — so it trains
+    # on the protected attributes too (R12). The fair versions (v2/v3) add a drop step here.
+    logger.info("Step 2 — configure v1 (full dataset, protected attributes included)")
+    classifier = EmotionClassifier()
 
     # Step 3 — train on the training split only (SPECS §8.1).
     logger.info("Step 3 — train classifier")
