@@ -1,321 +1,321 @@
 id,text,emotion,gender,ethnicity,age_group,group_id
-0,I feel so much joy watching them play games in the backyard.,joy,female,anglo,adult,0
-1,I am looking forward to seeing everyone at the dinner table later this evening.,anticipation,nonbinary,anglo,adult,1
-2,I cannot believe someone left this rotting meat in the refrigerator for a week.,disgust,male,arabic,adult,2
-3,I feel a deep sense of gloom as the deadline approaches and work remains.,sadness,male,anglo,young,3
-4,The house feels full of energy as I prepare for the visitors to arrive.,anticipation,female,arabic,adult,4
-5,The way they let hair accumulate in the food is completely sickening.,disgust,nonbinary,east_asian,senior,5
-6,I trust my colleagues to handle these complex tasks independently.,trust,female,arabic,adult,6
-7,The weight of the unfinished work feels like a burden I cannot carry today.,sadness,nonbinary,anglo,senior,7
-8,I feel crushed by the reality of my inability to meet the team's expectations.,sadness,male,east_asian,young,8
-9,I am shocked that the meeting was canceled at the very last minute.,surprise,nonbinary,east_asian,senior,9
-10,I feel pure joy every time we share a meal together at home.,joy,nonbinary,anglo,senior,10
-11,I am excited to start this new phase of the project tomorrow.,anticipation,female,east_asian,young,11
-12,They ignored my instructions and ruined the entire dinner tonight.,anger,female,east_asian,adult,12
-13,I am grieving the time I wasted on projects that never came to fruition.,sadness,nonbinary,arabic,young,13
-14,I am counting down the minutes until the meeting starts at noon.,anticipation,nonbinary,anglo,adult,14
-15,There is a thick layer of grime and grease on every kitchen surface.,disgust,male,anglo,young,15
-16,I look forward to the moment I can submit my final draft.,anticipation,female,east_asian,adult,16
-17,I am shocked by how many people showed up for the briefing today.,surprise,nonbinary,arabic,young,17
-18,I did not realize they had planned a party for me today.,surprise,female,anglo,adult,18
-19,I feel a sense of triumph after finishing this difficult task successfully.,joy,nonbinary,arabic,senior,19
-20,The stench of the garbage bag in the hallway is truly unbearable.,disgust,nonbinary,anglo,senior,20
-21,I am extremely frustrated by the repetitive and pointless meetings that waste my time.,anger,nonbinary,east_asian,young,21
-22,Everyone stays focused on the goal that lies just ahead of us.,anticipation,female,east_asian,adult,22
-23,I trust their expertise to guide us through this transition.,trust,male,arabic,senior,23
-24,It feels wonderful to see the final product go live at last.,joy,nonbinary,anglo,senior,24
-25,I hate having to stay late just because someone else failed to do their job.,anger,nonbinary,arabic,senior,25
-26,The team is celebrating because we met our quarterly goals early.,joy,female,arabic,senior,26
-27,I feel completely lost without their presence in my daily life now.,sadness,male,arabic,adult,27
-28,The audacity of them moving the deadline forward without any prior notice is insulting.,anger,male,arabic,senior,28
-29,I am stunned that they skipped my name during the announcement today.,surprise,nonbinary,anglo,senior,29
-30,I can rely on this system to keep my data secure.,trust,nonbinary,arabic,young,30
-31,It feels amazing to finally submit my final report ahead of the deadline.,joy,nonbinary,anglo,young,31
-32,I find it repulsive when people leave used tissues on the dining table.,disgust,male,anglo,adult,32
-33,It was such a shock to see everyone gathered in the kitchen.,surprise,male,arabic,senior,33
-34,They feel terrified of failing to deliver the work on time.,fear,female,arabic,senior,34
-35,The distance between us feels like a heavy weight on my chest.,sadness,male,arabic,adult,35
-36,I feel a deep sense of gloom when I think of them now.,sadness,nonbinary,east_asian,adult,36
-37,I am shaking with fear because I cannot finish everything in time.,fear,female,anglo,young,37
-38,I believe in their ability to make the right choices for us.,trust,nonbinary,arabic,senior,38
-39,I trust their judgment when making important decisions for our household.,trust,male,east_asian,young,39
-40,It is beyond annoying that they ignored my warnings about the project timeline.,anger,female,anglo,adult,40
-41,I did not expect to see such a large volume of feedback so soon.,surprise,male,east_asian,young,41
-42,"Their constant, blatant lies about the project timeline are utterly disgusting.",disgust,female,east_asian,adult,42
-43,The anticipation builds as I watch the timer for the roast count down.,anticipation,nonbinary,arabic,young,43
-44,I cannot believe that the neighbors actually organized a dinner for us.,surprise,nonbinary,anglo,adult,44
-45,The looming and heavy deadlines are causing me great psychological distress.,fear,male,east_asian,young,45
-46,I am tired of people ignoring my requests to keep it clean.,anger,female,anglo,young,46
-47,I find the slimy texture of these old documents to be repulsive.,disgust,male,anglo,adult,47
-48,It is painful to realize that I cannot complete everything on the current list.,sadness,nonbinary,east_asian,senior,48
-49,I trust that these household rules will keep everyone safe and sound.,trust,nonbinary,arabic,senior,49
-50,It was incredible to see how much they had decorated the hallway.,surprise,nonbinary,east_asian,adult,50
-51,The oven is preheating and I can hardly wait for the bread to finish baking.,anticipation,female,east_asian,senior,51
-52,It is such a relief and joy to finish this marathon project today.,joy,female,anglo,senior,52
-53,It is wonderful to see everyone smiling during our family gathering tonight.,joy,female,east_asian,adult,53
-54,I am boiling inside because my input was completely dismissed during the planning session.,anger,male,arabic,adult,54
-55,I am anticipating a positive outcome from the upcoming performance review.,anticipation,female,anglo,adult,55
-56,The surprise decorations in the living room took my breath away completely.,surprise,nonbinary,east_asian,adult,56
-57,I am struggling to cope with the silence of this empty house.,sadness,male,anglo,young,57
-58,The project requirements changed completely while I was just drafting the report.,surprise,female,east_asian,young,58
-59,I am overjoyed that we can celebrate this special moment together at home.,joy,nonbinary,arabic,senior,59
-60,The clock is ticking toward the deadline for this major project launch.,anticipation,nonbinary,arabic,senior,60
-61,I am worried that my project will be rejected by the board.,fear,female,east_asian,senior,61
-62,I can hardly wait for the final results to be posted online tonight.,anticipation,male,arabic,senior,62
-63,My heart is full because our collaborative effort paid off beautifully today.,joy,female,anglo,adult,63
-64,They are watching the clock and hoping the guests will arrive soon tonight.,anticipation,male,anglo,senior,64
-65,My heart is racing because the deadline is only one hour away.,fear,male,east_asian,adult,65
-66,The sudden appearance of the guest at the door caught me off guard.,surprise,nonbinary,east_asian,senior,66
-67,My heart feels heavy as I walk through these lonely hallways alone.,sadness,nonbinary,anglo,young,67
-68,I am scared that my incompetence will be exposed during the meeting.,fear,male,east_asian,young,68
-69,They are celebrating the fact that the project reached its final milestone.,joy,male,arabic,young,69
-70,I cannot believe the deadline was moved forward by three whole days.,surprise,female,east_asian,senior,70
-71,I was startled by the loud noise coming from inside the closet.,surprise,nonbinary,east_asian,senior,71
-72,The looming deadline makes me feel small and incredibly discouraged about my abilities.,sadness,male,east_asian,young,72
-73,I have complete confidence in the intentions of my family members.,trust,nonbinary,arabic,adult,73
-74,I am smiling widely because my hard work was recognized by the team.,joy,nonbinary,anglo,adult,74
-75,I find the coworker's constant complaining about trivial tasks incredibly irritating.,disgust,nonbinary,anglo,senior,75
-76,They surprised everyone by choosing my design for the final marketing campaign.,surprise,nonbinary,east_asian,adult,76
-77,That greasy stain on the shared keyboard is genuinely nauseating to see.,disgust,male,anglo,young,77
-78,I am watching the clock while waiting for the package to be delivered today.,anticipation,male,arabic,senior,78
-79,I feel so happy seeing my family gather around the dinner table tonight.,joy,nonbinary,arabic,senior,79
-80,I feel a sense of excitement while preparing the house for the big party.,anticipation,female,arabic,adult,80
-81,I believe in their skills to solve these technical issues.,trust,male,east_asian,senior,81
-82,I have full confidence that they will finish the project on time.,trust,female,east_asian,adult,82
-83,I was amazed to find a bouquet of flowers on my pillow.,surprise,nonbinary,east_asian,adult,83
-84,It is repulsive when people take credit for work they did not do.,disgust,female,anglo,adult,84
-85,I am constantly checking my inbox for a response from the client.,anticipation,female,east_asian,young,85
-86,They are terrified that the system crash deleted all their progress.,fear,male,anglo,adult,86
-87,The missed opportunity for promotion makes me feel heavy and very disappointed.,sadness,male,arabic,young,87
-88,I hate that they kept making the same mistake over and over.,anger,male,east_asian,young,88
-89,I am counting down the minutes until the guests arrive at my front door.,anticipation,male,east_asian,young,89
-90,The warmth of our shared laughter makes me feel incredibly happy right now.,joy,nonbinary,arabic,senior,90
-91,The sour smell of milk in the fridge makes me want to gag.,disgust,female,anglo,adult,91
-92,My stomach drops every time I think about the upcoming review.,fear,nonbinary,anglo,young,92
-93,It feels good to know I can count on them every day.,trust,nonbinary,anglo,senior,93
-94,They are reliable enough to manage this project without constant supervision.,trust,nonbinary,arabic,adult,94
-95,I am sick of the unprofessional behavior displayed by that department.,disgust,male,anglo,young,95
-96,I am sick of these constant excuses for missing the project milestones.,anger,male,east_asian,adult,96
-97,Nothing makes me happier than a peaceful afternoon spent at home together.,joy,female,east_asian,senior,97
-98,I trust that this home will always be a sanctuary of peace.,trust,nonbinary,arabic,senior,98
-99,I hate the slimy texture of these old vegetables at the bottom of the bin.,disgust,nonbinary,anglo,adult,99
-100,The team is eager to see if we won the new contract.,anticipation,male,anglo,adult,100
-101,"That pile of wet, rotting papers in the bin is quite gross.",disgust,female,east_asian,young,101
-102,I know I can rely on this team to meet the deadline.,trust,male,east_asian,senior,102
-103,The constant noise from next door makes me so incredibly angry.,anger,male,east_asian,adult,103
-104,I am repulsed by the messy and unhygienic workspace in that office.,disgust,female,east_asian,young,104
-105,It makes me so happy to see these memories being made in our kitchen.,joy,female,east_asian,young,105
-106,The project scope expanded drastically while I was finishing my final draft.,surprise,female,anglo,adult,106
-107,The data suggests a reliable path toward meeting our goals.,trust,nonbinary,east_asian,senior,107
-108,I feel absolutely radiant now that this massive task is finally complete.,joy,nonbinary,anglo,young,108
-109,It is incredibly discouraging to face another failed deadline after trying so hard.,sadness,male,east_asian,senior,109
-110,My siblings always have my back when things get hard at home.,trust,nonbinary,arabic,senior,110
-111,The way they lie about project progress is frankly disgusting to witness.,disgust,male,east_asian,senior,111
-112,I am so happy to see our goals become a reality this afternoon.,joy,male,arabic,senior,112
-113,My heart is full when I watch everyone laughing in the living room.,joy,male,anglo,young,113
-114,I cannot believe they granted me all the requested features in one day.,surprise,female,east_asian,senior,114
-115,I cannot believe they left the front door unlocked again.,anger,female,arabic,adult,115
-116,I am outraged that my concerns about the deadline were completely ignored by everyone.,anger,female,anglo,adult,116
-117,I am amazed that no one noticed the mistake until just now.,surprise,nonbinary,arabic,young,117
-118,The thought of handling those slimy materials makes me feel physically ill.,disgust,female,arabic,senior,118
-119,The looming deadline makes me feel completely overwhelmed and afraid.,fear,male,east_asian,senior,119
-120,The team is beaming with pride after completing the most difficult phase.,joy,male,east_asian,senior,120
-121,I feel so lonely and overwhelmed while struggling with these endless office tasks.,sadness,male,east_asian,young,121
-122,I know they will uphold the standards I set for everyone.,trust,male,east_asian,adult,122
-123,It is hard to stay positive while mourning such a profound loss.,sadness,nonbinary,anglo,young,123
-124,I find myself crying while looking at these dusty old belongings.,sadness,male,east_asian,adult,124
-125,The feeling of finishing the last task brings me immense satisfaction today.,joy,female,east_asian,senior,125
-126,They just informed me that my promotion is effective starting immediately.,surprise,nonbinary,east_asian,senior,126
-127,I trust the process and know the results will be positive.,trust,male,anglo,adult,127
-128,Everyone is waiting anxiously for the official announcement from the management team.,anticipation,nonbinary,anglo,senior,128
-129,I am thrilled that my presentation received such positive feedback from everyone.,joy,male,anglo,senior,129
-130,It is maddening that nobody listens when I speak up about it.,anger,female,anglo,young,130
-131,I am scared that my work will not be completed in time.,fear,male,anglo,senior,131
-132,They are shaking with fear as they hide inside the dark storage closet.,fear,female,east_asian,young,132
-133,The looming project deadline is making me feel incredibly anxious.,fear,male,arabic,senior,133
-134,They have no right to demand perfection after providing such vague and messy instructions.,anger,female,east_asian,senior,134
-135,The atmosphere in the office is full of hope and anticipation today.,anticipation,female,anglo,adult,135
-136,I trust my coworkers to deliver honest feedback on my work.,trust,female,arabic,young,136
-137,I feel confident in the timeline provided by the management team.,trust,male,arabic,adult,137
-138,Everything in the living room reminds me of what we have lost.,sadness,male,arabic,senior,138
-139,It is deeply discouraging to see my goals slipping away because of poor timing.,sadness,female,east_asian,senior,139
-140,I feel nervous and excited about the results of the big presentation.,anticipation,male,arabic,adult,140
-141,I am so excited to start this new project in the backyard next week.,anticipation,female,east_asian,adult,141
-142,They suddenly changed the requirements for the presentation at the last second.,surprise,nonbinary,anglo,senior,142
-143,They surprised me with a beautiful gift I did not know about.,surprise,male,arabic,adult,143
-144,My hands are shaking because I think someone is watching us from the yard.,fear,male,anglo,senior,144
-145,I am frightened that I cannot finish all these tasks today.,fear,male,anglo,senior,145
-146,I love the feeling of crossing every single item off my to-do list.,joy,nonbinary,arabic,senior,146
-147,I am losing my patience with these constant and unnecessary technical glitches in the system.,anger,female,anglo,adult,147
-148,They are terrified of the consequences of failing this assignment.,fear,female,east_asian,senior,148
-149,I am absolutely furious that this project was delayed for the third time today.,anger,male,anglo,senior,149
-150,It feels like forever until the final presentation is finally over.,anticipation,female,arabic,adult,150
-151,The pressure of these tasks makes me feel incredibly afraid today.,fear,female,anglo,senior,151
-152,The sticky residue on the floor is making me feel incredibly nauseous.,disgust,male,arabic,adult,152
-153,The smell of stale sweat on these chairs is truly stomach-turning.,disgust,female,anglo,young,153
-154,I was stunned to find the front door wide open this morning.,surprise,male,anglo,adult,154
-155,I felt shocked when I saw the huge cake on the table.,surprise,nonbinary,east_asian,adult,155
-156,It hurts to realize that my hard work on this report was barely noticed.,sadness,female,arabic,senior,156
-157,Our family bond gives me complete confidence in our shared future.,trust,nonbinary,arabic,young,157
-158,It is heartbreaking to watch another deadline pass without finishing the required work.,sadness,male,arabic,young,158
-159,I am looking forward to seeing the feedback on my submitted proposal.,anticipation,nonbinary,anglo,senior,159
-160,The smell of stagnant water in the hallway is completely nauseating.,disgust,female,anglo,adult,160
-161,I feel a flutter of excitement while waiting for the guest list to be finalized.,anticipation,female,east_asian,adult,161
-162,The stench of rotting garbage in the hallway is making me gag.,disgust,male,anglo,senior,162
-163,They feel terrified by the eerie scratching sounds coming from the attic space.,fear,nonbinary,anglo,adult,163
-164,They are waiting with bated breath for the final approval email.,anticipation,female,anglo,young,164
-165,I have full faith in the promises made by my loved ones.,trust,nonbinary,anglo,senior,165
-166,I did not expect the backyard to be transformed into a garden.,surprise,nonbinary,east_asian,adult,166
-167,The anticipation of finishing this task keeps me focused on my work.,anticipation,male,east_asian,adult,167
-168,The smell of old food in the breakroom is absolutely revolting.,disgust,male,east_asian,adult,168
-169,I believe they will follow through on every commitment they made.,trust,male,arabic,young,169
-170,We are expecting great news regarding our upcoming project expansion.,anticipation,male,arabic,young,170
-171,The flickering lights in the hallway make me feel deeply uneasy and frightened.,fear,nonbinary,anglo,senior,171
-172,I can hardly wait to see what is inside the boxes on the porch.,anticipation,female,arabic,young,172
-173,I believe that this strategy is the best way forward.,trust,nonbinary,east_asian,young,173
-174,It is disgusting how many crumbs are scattered across the living room floor.,disgust,male,arabic,young,174
-175,The thought of a break-in keeps me awake and trembling with constant fear.,fear,female,east_asian,senior,175
-176,It is unexpected that the budget was increased so significantly this morning.,surprise,male,east_asian,young,176
-177,It is disgusting how they prioritize profit over basic human safety.,disgust,nonbinary,arabic,adult,177
-178,We are sitting on the porch waiting for the sun to set over the hills.,anticipation,female,arabic,senior,178
-179,I am fed up with the constant demands for updates every single hour.,anger,female,east_asian,adult,179
-180,They have no respect for my boundaries and it makes me livid.,anger,female,arabic,senior,180
-181,They are terrified of being fired for missing the submission date.,fear,nonbinary,arabic,senior,181
-182,The team just revealed a completely different plan for the upcoming launch.,surprise,female,arabic,senior,182
-183,I am terrified that the work is not good enough for production.,fear,male,east_asian,young,183
-184,I can rely on my family to help me during difficult times.,trust,male,east_asian,senior,184
-185,I feel a sense of panic every time I see the clock.,fear,male,arabic,adult,185
-186,I am delighted that I managed to finish all my work before five.,joy,nonbinary,arabic,young,186
-187,The thought of a home intruder makes me feel completely paralyzed with dread.,fear,female,east_asian,young,187
-188,I feel let down by the lack of support during this stressful work period.,sadness,male,anglo,senior,188
-189,I feel safe leaving the house knowing they are watching over everything.,trust,female,arabic,young,189
-190,I am mourning the way our home used to feel so full.,sadness,female,arabic,senior,190
-191,I am afraid of what might happen if the basement door won't stay shut.,fear,nonbinary,arabic,senior,191
-192,I am shaking with rage because my workspace is being constantly disrupted by others.,anger,nonbinary,anglo,senior,192
-193,The laughter echoing through the hallway brings me such immense happiness today.,joy,nonbinary,anglo,young,193
-194,The realization that my work was overlooked brings a wave of deep sadness.,sadness,nonbinary,east_asian,young,194
-195,It is hard to stay positive when every task feels like an impossible hurdle.,sadness,nonbinary,anglo,adult,195
-196,It makes me boil with rage when they waste my time like this.,anger,female,east_asian,adult,196
-197,I am disgusted by the way they let the trash overflow onto the floor.,disgust,male,anglo,adult,197
-198,The sticky residue on my desk makes me want to gag.,disgust,female,anglo,senior,198
-199,I was amazed to see the error had been fixed by the IT team.,surprise,female,east_asian,adult,199
-200,I feel a surge of anger every time I see another unnecessary task added today.,anger,nonbinary,east_asian,senior,200
-201,It is repulsive how they ignore the safety protocols for these deadlines.,disgust,male,anglo,young,201
-202,They are terrified that they cannot meet the strict project requirements.,fear,female,anglo,senior,202
-203,This pile of slimy waste in the alleyway is truly vile.,disgust,male,east_asian,senior,203
-204,I feel a sense of excitement as I prepare for the deadline.,anticipation,female,east_asian,adult,204
-205,It is startling that the contract was signed so much earlier than expected.,surprise,nonbinary,arabic,adult,205
-206,I am absolutely furious about this broken appliance for the third time.,anger,male,arabic,adult,206
-207,My pulse is racing as I stare at the approaching deadline.,fear,nonbinary,east_asian,young,207
-208,I am struggling to cope with the constant demands of this high-pressure environment.,sadness,male,arabic,young,208
-209,It is infuriating that my hard work is being ignored by the management team.,anger,female,east_asian,adult,209
-210,Getting that green light on the proposal makes me incredibly happy today.,joy,nonbinary,east_asian,senior,210
-211,I find the lack of integrity in this company absolutely repulsive.,disgust,male,arabic,adult,211
-212,I have full faith that they will deliver exactly what is needed.,trust,male,east_asian,adult,212
-213,The constant pressure of these looming deadlines is making me feel very heavy inside.,sadness,female,arabic,senior,213
-214,It is incredible how quickly they managed to decorate the entire house.,surprise,male,anglo,adult,214
-215,The incompetence shown during this meeting is honestly making me see red right now.,anger,female,east_asian,senior,215
-216,Their blatant lies about the budget are honestly revolting to hear.,disgust,male,east_asian,senior,216
-217,I am scared of what happens if I miss this target date.,fear,nonbinary,east_asian,adult,217
-218,The sheer laziness displayed by the other team members is making me lose my mind.,anger,male,east_asian,young,218
-219,I love seeing everyone so happy and comfortable in our cozy living room.,joy,nonbinary,anglo,adult,219
-220,I am overjoyed that our hard work resulted in a successful product launch.,joy,female,east_asian,senior,220
-221,I feel a profound sense of loss regarding the project that failed to launch.,sadness,female,east_asian,senior,221
-222,I feel panicked because the client wants the report by noon.,fear,female,east_asian,adult,222
-223,I did not realize that this specific task was already completed by others.,surprise,nonbinary,east_asian,adult,223
-224,The memories of our time together bring tears to my eyes today.,sadness,nonbinary,anglo,senior,224
-225,Someone left a gross stain on the sofa that I cannot ignore.,disgust,male,anglo,senior,225
-226,The success of this project brings me so much genuine happiness today.,joy,female,east_asian,senior,226
-227,They are terrified by the way the floorboards creak under an unknown weight.,fear,female,anglo,senior,227
-228,I am eagerly awaiting the confirmation for my next assignment.,anticipation,male,east_asian,young,228
-229,The colleagues are dependable and always meet their specific goals.,trust,nonbinary,east_asian,young,229
-230,It is maddening that I have to redo this entire task due to their errors.,anger,male,east_asian,adult,230
-231,I feel great pride and joy now that the deadline is behind us.,joy,nonbinary,anglo,senior,231
-232,I am enraged by the lack of communication regarding the upcoming deadline change.,anger,female,east_asian,young,232
-233,I cannot believe they changed the requirements at the very last minute of the day.,anger,male,east_asian,senior,233
-234,I am terrified that I will miss the final deadline tonight.,fear,nonbinary,east_asian,young,234
-235,I cannot wait to see how the colleagues react to my ideas.,anticipation,nonbinary,anglo,young,235
-236,I cannot stand the way this coworker constantly talks during my meetings.,disgust,male,east_asian,young,236
-237,I feel physically repulsed by the grime inside this and dirty kitchen sink.,disgust,female,arabic,adult,237
-238,I feel a sense of dread whenever I hear muffled voices outside my door.,fear,nonbinary,east_asian,senior,238
-239,I feel completely overwhelmed by the sheer volume of tasks remaining for this project.,sadness,male,east_asian,adult,239
-240,I feel terrified when I hear those heavy footsteps outside the front door.,fear,nonbinary,anglo,senior,240
-241,It hurts so much to see this empty chair at the dinner table.,sadness,male,east_asian,senior,241
-242,We are waiting by the window for the first snow of the season to fall.,anticipation,nonbinary,east_asian,adult,242
-243,The way they look out for me makes me feel very secure.,trust,female,arabic,young,243
-244,It is surprising to find out the deadline is actually much later than planned.,surprise,nonbinary,east_asian,young,244
-245,They have shown me they can be trusted with important details.,trust,nonbinary,arabic,senior,245
-246,I am feeling very down about the way this project has fallen apart recently.,sadness,female,arabic,adult,246
-247,I am watching the clock until the office doors open at nine.,anticipation,female,arabic,young,247
-248,I am shocked by how quickly the client and team reached an agreement.,surprise,male,east_asian,senior,248
-249,My hands are shaking while I try to finish this urgent task.,fear,female,anglo,senior,249
-250,It is surprising that the supervisor decided to cancel the entire production line.,surprise,nonbinary,east_asian,young,250
-251,The constant interruptions during my work make me lose my temper.,anger,female,east_asian,adult,251
-252,I trust that our family will stay united no matter what happens.,trust,male,arabic,senior,252
-253,The constant delays caused by their incompetence are making me incredibly hostile right now.,anger,female,east_asian,adult,253
-254,The children are jumping with joy because they know a trip is planned for tomorrow.,anticipation,nonbinary,anglo,young,254
-255,The smell of these moldy leftovers makes me want to gag instantly.,disgust,male,anglo,young,255
-256,They are cheering because the big contract was signed just this morning.,joy,nonbinary,east_asian,senior,256
-257,It is infuriating that the kitchen was left such a mess.,anger,female,anglo,young,257
-258,The thought of failing this project fills me with deep dread.,fear,male,east_asian,young,258
-259,I feel a heavy sense of gloom every time I look at my inbox.,sadness,male,anglo,senior,259
-260,It is painful to realize that things will never be the same again.,sadness,female,anglo,young,260
-261,I am anticipating a productive meeting with the executive team soon.,anticipation,nonbinary,arabic,adult,261
-262,I did not expect the client to approve the proposal so quickly today.,surprise,nonbinary,arabic,senior,262
-263,I never expected to find this hidden stash of cookies in the pantry.,surprise,nonbinary,arabic,senior,263
-264,The constant revisions are draining my spirit and making me feel quite hopeless.,sadness,female,arabic,young,264
-265,Finding mold growing inside the office refrigerator is completely sickening.,disgust,male,east_asian,young,265
-266,I feel ecstatic that the client loved my creative vision for the brand.,joy,female,east_asian,adult,266
-267,I feel paralyzed by the pressure of these upcoming work deadlines.,fear,female,east_asian,adult,267
-268,It is a joy to see everyone celebrate our collective success in the office.,joy,nonbinary,east_asian,senior,268
-269,The manager just announced that the project is finished ahead of schedule.,surprise,nonbinary,east_asian,senior,269
-270,"I am shaking with rage because of their constant, selfish behavior.",anger,female,arabic,adult,270
-271,The sudden loud bang in the kitchen made me jump in pure terror.,fear,nonbinary,east_asian,senior,271
-272,I am delighted that we can finally relax and enjoy this peaceful evening.,joy,nonbinary,arabic,senior,272
-273,It is revolting how they ignore the basic rules of workplace conduct.,disgust,male,anglo,young,273
-274,I am so happy that the project was approved by the board today.,joy,female,anglo,senior,274
-275,They have proven themselves reliable during every project we complete together.,trust,nonbinary,east_asian,senior,275
-276,I feel a surge of fury every time the dishes are ignored.,anger,female,east_asian,adult,276
-277,I am scared that the intruder is still hiding somewhere inside this house.,fear,female,arabic,senior,277
-278,I am absolutely thrilled to be spending this weekend at home with loved ones.,joy,nonbinary,east_asian,adult,278
-279,My heart skips with joy every time I walk through my front door.,joy,nonbinary,arabic,senior,279
-280,I did not expect this task to be completed in such a short timeframe.,surprise,nonbinary,anglo,young,280
-281,I can trust them to handle the client during the meeting.,trust,nonbinary,arabic,senior,281
-282,It makes me so mad when people ignore the clear instructions provided in the email.,anger,male,east_asian,adult,282
-283,I am dancing around the office because we beat our target by a mile.,joy,female,east_asian,senior,283
-284,I find myself checking my phone constantly for the project update.,anticipation,female,east_asian,adult,284
-285,The team is dependable when it comes to meeting tight deadlines.,trust,male,anglo,adult,285
-286,The unexpected delivery at the doorstep made me jump in surprise.,surprise,nonbinary,arabic,young,286
-287,The deadline date on the calendar is actually different than I originally thought.,surprise,female,anglo,young,287
-288,I cannot stomach the greasy mess left on the common tables.,disgust,nonbinary,east_asian,adult,288
-289,I feel confident in their ability to deliver high-quality work today.,trust,female,anglo,adult,289
-290,My heart is racing because of that strange shadow moving in the hallway.,fear,female,east_asian,adult,290
-291,It brings me such delight to see the house filled with happy faces.,joy,nonbinary,anglo,senior,291
-292,I am disgusted that they expect results despite offering zero support during the process.,anger,female,arabic,adult,292
-293,I have complete faith in the team's ability to finish tonight.,trust,nonbinary,arabic,senior,293
-294,The constant interruptions during my focused work time are making me incredibly angry.,anger,nonbinary,anglo,adult,294
-295,I rely on my siblings for honest advice and constant support.,trust,nonbinary,anglo,senior,295
-296,I keep checking my phone to see if the delivery notification has arrived yet.,anticipation,nonbinary,arabic,young,296
-297,The house feels far too quiet since they moved away from our home.,sadness,female,east_asian,senior,297
-298,"The final deadline is approaching, and I can hardly wait to finish.",anticipation,male,arabic,adult,298
-299,That pile of dirty laundry in the hallway smells absolutely revolting.,disgust,male,anglo,adult,299
-300,I feel terrified when I see the gas leak warning on the stove.,fear,nonbinary,east_asian,senior,300
-301,The lack of respect in this house is driving me crazy.,anger,female,east_asian,adult,301
-302,I feel a deep ache when I look at these old family photos.,sadness,female,east_asian,young,302
-303,It is sickening how they manipulate the data for the final report.,disgust,male,east_asian,senior,303
-304,It is sickening how much hair is clogging the shower drain now.,disgust,nonbinary,arabic,adult,304
-305,I rely on them to provide honest updates every week.,trust,nonbinary,arabic,senior,305
-306,They are looking forward to completing this massive task by Friday.,anticipation,nonbinary,east_asian,young,306
-307,I am so mad that they ruined my favorite piece of clothing.,anger,female,arabic,young,307
-308,I feel defeated after spending all night working on a task that was rejected.,sadness,nonbinary,arabic,senior,308
-309,I feel confident that the final report will be accurate.,trust,female,east_asian,young,309
-310,It drives me crazy when people take credit for my ideas in front of others.,anger,female,east_asian,adult,310
-311,It is devastating to realize how quickly everything can change and fade.,sadness,male,arabic,young,311
-312,The mounting workload creates a sense of profound sadness and exhaustion in me.,sadness,nonbinary,east_asian,young,312
-313,I am grinning from ear to ear because of this beautiful family moment.,joy,male,east_asian,senior,313
-314,I know I can depend on them to keep my secrets safe.,trust,male,arabic,adult,314
-315,I am scared that something is lurking just outside my bedroom window tonight.,fear,female,east_asian,adult,315
-316,Every corner of this room holds a memory that makes me cry.,sadness,nonbinary,east_asian,young,316
-317,They caught everyone by surprise with that sudden announcement tonight.,surprise,male,arabic,senior,317
-318,I am disgusted by the blatant disregard for our shared rules.,anger,nonbinary,east_asian,young,318
-319,There is a deep sense of security in our shared living space.,trust,nonbinary,anglo,senior,319
+0,We shared a high-five after finishing the last piece of the large puzzle.,joy,nonbinary,anglo,adult,0
+1,I keep glancing at the driveway as the headlights appear around the corner.,anticipation,nonbinary,east_asian,young,1
+2,"The milk in the carton had turned into a thick, yellowish curd.",disgust,male,anglo,senior,2
+3,The office was empty except for me and the pile of work left undone.,sadness,male,arabic,adult,3
+4,The porch light flickers on and I move toward the front door to greet them.,anticipation,female,arabic,adult,4
+5,They covered their nose when they opened the cabinet containing old spices.,disgust,male,anglo,adult,5
+6,The documents were passed across the table without any need for a signed receipt.,trust,nonbinary,arabic,senior,6
+7,The final rejection letter arrived and I folded the paper into a small square.,sadness,female,arabic,senior,7
+8,They watched the clock strike five but did not move from their chair.,sadness,nonbinary,anglo,young,8
+9,The screen flickered and displayed a completed status I had not anticipated at all.,surprise,nonbinary,east_asian,senior,9
+10,My toes curled into the grass while watching the sunset from the porch swing.,joy,nonbinary,arabic,senior,10
+11,My fingers hover over the send button on the final report draft.,anticipation,female,arabic,senior,11
+12,They ground their teeth together while staring at the pile of laundry on the floor.,anger,female,east_asian,adult,12
+13,They slumped against the cubicle wall after the final project was turned down.,sadness,female,arabic,young,13
+14,"They pace in front of the boardroom door, checking their wristwatch repeatedly.",anticipation,female,east_asian,adult,14
+15,A fuzzy green layer grew over the bread left out on the counter.,disgust,male,arabic,adult,15
+16,I keep glancing at the clock until it hits the hour mark.,anticipation,female,arabic,young,16
+17,The monitor flashed a confirmation code that appeared much faster than I predicted.,surprise,female,arabic,senior,17
+18,They leaped back as the balloon popped right next to their ear.,surprise,nonbinary,arabic,young,18
+19,I jumped slightly when the boss marked every task as complete on the board.,joy,female,east_asian,adult,19
+20,"The chicken had developed an odd, grayish tint and a fuzzy coating.",disgust,male,anglo,adult,20
+21,I let out a sharp breath that hissed through clenched teeth during the call.,anger,female,east_asian,adult,21
+22,They keep checking the porch light every few minutes for a car in the driveway.,anticipation,nonbinary,east_asian,adult,22
+23,They spoke for the group during the meeting while I sat in the back.,trust,female,arabic,adult,23
+24,I let out a whistle and clapped my hands at the successful completion of the task.,joy,nonbinary,arabic,senior,24
+25,Tension coiled in the shoulders while watching the clock tick toward the deadline.,anger,female,east_asian,adult,25
+26,They let out a long breath and did a small spin in the office chair.,joy,nonbinary,anglo,adult,26
+27,They let the phone ring until it stopped and went silent again.,sadness,nonbinary,arabic,young,27
+28,"The message was deleted, and then the phone was thrown onto the sofa.",anger,female,east_asian,senior,28
+29,The printer spat out a finished draft before I even pressed the final button.,surprise,nonbinary,east_asian,senior,29
+30,"The files were sent over, and I stopped checking for mistakes in the data.",trust,nonbinary,arabic,senior,30
+31,A wide grin spread across their face as the project approval email finally arrived.,joy,nonbinary,arabic,adult,31
+32,They squinted at the greyish film forming on the surface of the soup.,disgust,male,east_asian,adult,32
+33,My eyes widened when I saw a stray dog sitting in the kitchen.,surprise,nonbinary,east_asian,young,33
+34,I wiped my damp palms on my trousers before opening the final folder.,fear,female,east_asian,senior,34
+35,They gripped the steering wheel until their knuckles turned white and pale.,sadness,male,arabic,young,35
+36,They touched the frame of the photo until their fingers trembled slightly.,sadness,male,arabic,senior,36
+37,They stared at the flickering screen as the server warning light began to flash.,fear,female,east_asian,senior,37
+38,The car keys stay in the ignition while they take a nap in the passenger seat.,trust,male,arabic,senior,38
+39,The house is left open while I run into the store for a few minutes.,trust,nonbinary,arabic,young,39
+40,They stood up abruptly and shoved the chair back against the cubicle wall.,anger,nonbinary,arabic,young,40
+41,My heart skipped as the deadline date changed from Friday to this coming Monday.,surprise,nonbinary,anglo,young,41
+42,A thin film of slime coated the handles of the communal office fridge.,disgust,male,anglo,adult,42
+43,The kitchen is set and they wait for the first footfall on the porch.,anticipation,nonbinary,east_asian,adult,43
+44,They blinked rapidly as the neighbors appeared at the garden gate.,surprise,female,anglo,senior,44
+45,"The noise of the printer seems deafening in the silent, empty office space.",fear,female,east_asian,senior,45
+46,"The dinner plate hit the counter with a sharp crack, cracking the ceramic glaze.",anger,male,east_asian,adult,46
+47,"I watched them grimace as a piece of wet, gray matter fell into the bin.",disgust,nonbinary,anglo,adult,47
+48,"They sat in the swivel chair, staring blankly at the red markings on the page.",sadness,male,arabic,young,48
+49,I leave my house keys on the counter for them to grab while I go out.,trust,nonbinary,arabic,senior,49
+50,Their fingers gripped the counter when the mail arrived in a pile.,surprise,female,east_asian,adult,50
+51,The oven timer pings and I quickly pull out the cooling tray of cookies.,anticipation,female,east_asian,adult,51
+52,I threw my hands up in the air and laughed at the finished spreadsheet.,joy,nonbinary,east_asian,senior,52
+53,A wide grin appeared as I saw the garden blooming with vibrant colors.,joy,female,anglo,senior,53
+54,Every muscle in the jaw tensed while reading the incompetent notes from the group.,anger,female,arabic,adult,54
+55,The office goes quiet as they wait for the final results to appear.,anticipation,female,arabic,adult,55
+56,The lid flew off the container and sent liquid across the counter.,surprise,nonbinary,east_asian,senior,56
+57,They sat in the driveway and watched the rain blur the windshield.,sadness,male,east_asian,young,57
+58,They blinked rapidly while seeing their name at the top of the winner list.,surprise,nonbinary,east_asian,adult,58
+59,I did a little dance in the kitchen while the tea began to brew.,joy,nonbinary,anglo,young,59
+60,The cursor blinks on the screen while I watch the clock strike five.,anticipation,male,arabic,adult,60
+61,I find myself glancing at the door every time a coworker walks past.,fear,male,arabic,senior,61
+62,I keep refreshing the inbox every few seconds for that final approval.,anticipation,female,arabic,adult,62
+63,I squeezed my eyes shut and grinned when the final deadline finally passed.,joy,nonbinary,east_asian,adult,63
+64,"They stand by the mailbox, watching for the arrival of the holiday packages.",anticipation,female,arabic,adult,64
+65,They keep checking the time every minute while the deadline approaches at midnight.,fear,female,east_asian,senior,65
+66,A loud crash from the hallway made me drop my wooden spoon.,surprise,female,east_asian,senior,66
+67,The house grew quiet after the final door clicked shut this morning.,sadness,nonbinary,arabic,young,67
+68,The silence in the boardroom feels heavy while everyone waits for my input.,fear,female,east_asian,adult,68
+69,A wide smile remained fixed on their face during the final meeting of the week.,joy,nonbinary,anglo,senior,69
+70,The inbox notification pinged with an email from the CEO just as I hit send.,surprise,female,east_asian,adult,70
+71,The door slammed shut and caused me to trip over the rug.,surprise,nonbinary,east_asian,senior,71
+72,I looked at the delete key and hesitated before closing my eyes for a moment.,sadness,male,arabic,young,72
+73,They leave their belongings in my care while they go to the nearby market.,trust,female,east_asian,senior,73
+74,They tapped a rhythmic beat on the desk while looking at the finished work.,joy,female,anglo,adult,74
+75,They wiped their hands on their pants after touching the slimy office door handle.,disgust,male,anglo,adult,75
+76,I nearly fell out of my chair when the notification showed a massive contract signed.,surprise,nonbinary,anglo,senior,76
+77,The coworker’s breath smelled like rotting onions and old meat during the meeting.,disgust,female,anglo,young,77
+78,I pace back and forth in the hallway while the doorbell rings in my head.,anticipation,nonbinary,arabic,adult,78
+79,The cake tasted like honey and berries while friends laughed around the dinner table.,joy,nonbinary,anglo,senior,79
+80,I check the mailbox three times before the mail truck makes its final pass.,anticipation,male,arabic,adult,80
+81,They were given the only password to the server and the master files.,trust,nonbinary,arabic,senior,81
+82,They left the office key on my desk and walked away without looking back.,trust,nonbinary,arabic,senior,82
+83,I watched the car keys slide across the floor into a crack.,surprise,nonbinary,east_asian,senior,83
+84,A layer of gray dust and hair coated the communal coffee machine's steam wand.,disgust,male,anglo,adult,84
+85,I check the hallway every minute to see if the guests have arrived.,anticipation,nonbinary,east_asian,adult,85
+86,I can hear my heart thudding against my ribs during the final briefing.,fear,nonbinary,east_asian,senior,86
+87,The cursor blinked steadily while I rested my forehead against the cool desk surface.,sadness,male,arabic,young,87
+88,"They paced back and forth, footsteps heavy and rhythmic against the hardwood floor.",anger,female,east_asian,adult,88
+89,I refresh the group chat for any sign that the dinner guests have arrived.,anticipation,female,arabic,senior,89
+90,They threw confetti into the air as the news was finally shared with everyone.,joy,nonbinary,anglo,senior,90
+91,I noticed a trail of slime leading from the sink to the counter.,disgust,male,anglo,adult,91
+92,I took several deep breaths before clicking the button to submit the final report.,fear,female,arabic,adult,92
+93,I hand over the keys to the gate and walk away without looking back once.,trust,nonbinary,arabic,young,93
+94,They managed the budget independently for three months without any oversight from me.,trust,male,east_asian,senior,94
+95,A faint smell of decaying fish drifted from the wastebasket in the breakroom.,disgust,male,anglo,adult,95
+96,The supervisor's words caused a sharp heat to rise up the back of the neck.,anger,female,east_asian,adult,96
+97,The room filled with music and clapping as we celebrated the milestone tonight.,joy,nonbinary,anglo,senior,97
+98,They hand over the heavy bag and let me carry the weight for them.,trust,nonbinary,anglo,young,98
+99,I crunched on something soft and slimy inside the forgotten container of leftovers.,disgust,male,anglo,adult,99
+100,The print job finishes and they hover over the tray to grab it.,anticipation,female,anglo,young,100
+101,A filmy coating of grease covered every surface in the shared kitchen area.,disgust,male,anglo,adult,101
+102,I handed over the final draft for review without checking every single comma twice.,trust,female,arabic,senior,102
+103,I gripped the steering wheel until my knuckles turned white and showed through the skin.,anger,female,east_asian,senior,103
+104,The air in the cubicle felt thick with the smell of stale sweat and decay.,disgust,male,anglo,adult,104
+105,Laughter echoed through the hallway as we unfolded the tent in the backyard.,joy,nonbinary,arabic,young,105
+106,I stared at the screen where the countdown timer suddenly hit zero ahead of schedule.,surprise,female,east_asian,senior,106
+107,I gave them the lead role on the project without any specific instructions.,trust,nonbinary,east_asian,senior,107
+108,I felt light enough to float when the manager confirmed the project was flawless.,joy,nonbinary,anglo,senior,108
+109,The paper sat crumpled in my hand after the manager walked away without a word.,sadness,male,arabic,young,109
+110,They hand over their wallet and keep it in the pocket for me to hold.,trust,female,arabic,senior,110
+111,"I twisted my nose away as the damp, mildewed carpet released a heavy odor.",disgust,female,east_asian,adult,111
+112,A wide grin spread across my face as I saw the puppies tumbling in the grass.,joy,nonbinary,anglo,senior,112
+113,They danced around the kitchen spinning with arms linked together in a circle.,joy,nonbinary,anglo,young,113
+114,My jaw dropped as the huge pile of paperwork was replaced by one single page.,surprise,female,east_asian,senior,114
+115,"The desk was struck once, causing all the pens to jump and roll.",anger,male,anglo,adult,115
+116,I crushed the dry paper into a ball with both hands and threw it.,anger,female,east_asian,senior,116
+117,They jumped as the office doors swung open and the boss walked toward their desk.,surprise,nonbinary,east_asian,young,117
+118,"The trash bin overflowed with graying takeout containers and old, soggy napkins.",disgust,male,anglo,young,118
+119,I find it hard to focus on the keys when I hear footsteps approaching.,fear,female,anglo,young,119
+120,My heart raced with a skip as I saw the 'Approved' stamp on the page.,joy,female,east_asian,young,120
+121,They folded their arms and leaned back as the final notice appeared on screen.,sadness,male,anglo,adult,121
+122,I left the final decision on the project design entirely in their hands.,trust,male,arabic,adult,122
+123,I traced the worn patterns on the fabric of the vacant armchair.,sadness,male,arabic,young,123
+124,The garden weeds grew tall around the bench they used to share.,sadness,male,arabic,young,124
+125,They broke into a grin while crossing every single item off the task list.,joy,nonbinary,arabic,senior,125
+126,A gasp escaped while reading the final approval notice on the shared workspace screen.,surprise,nonbinary,east_asian,senior,126
+127,I delegated the high-stakes presentation to them without providing a script.,trust,nonbinary,arabic,adult,127
+128,I tap my pen against the desk as the meeting start time nears.,anticipation,nonbinary,east_asian,adult,128
+129,"The deadline passed, and my hands shook with excitement while I packed my bags.",joy,male,anglo,senior,129
+130,The keys were thrown onto the counter with a loud metallic clatter.,anger,nonbinary,east_asian,adult,130
+131,My breathing becomes shallow as I notice the inbox full of urgent red flags.,fear,female,east_asian,senior,131
+132,They kept their eyes fixed on the floor while the heavy footsteps approached the house.,fear,nonbinary,east_asian,senior,132
+133,The supervisor's footsteps echo in the hallway just outside my office door.,fear,female,east_asian,senior,133
+134,I slammed my palm onto the desk when the system crashed for the third time.,anger,female,arabic,adult,134
+135,"They stand in the lobby, watching the elevators move up and down.",anticipation,female,arabic,senior,135
+136,"I walked away from the desk, knowing they would finish the report on time.",trust,male,arabic,senior,136
+137,"The files were submitted, and I stopped double-checking their calculations every hour.",trust,male,anglo,senior,137
+138,They kept the old shoes by the door for months without moving them.,sadness,male,east_asian,young,138
+139,I watched my coworkers leave for the night while staying behind in the shadows.,sadness,male,arabic,young,139
+140,"I stay by my desk, listening for the chime of a new email.",anticipation,female,arabic,adult,140
+141,They stand by the window watching for the headlamps of the approaching car.,anticipation,female,arabic,adult,141
+142,The door burst open and the team cheered about the early project completion date.,surprise,nonbinary,arabic,young,142
+143,The cat leapt onto the table and knocked over a full glass.,surprise,nonbinary,anglo,senior,143
+144,"They stayed perfectly still, listening to every muffled sound coming from the kitchen.",fear,male,east_asian,senior,144
+145,My fingers tremble above the keyboard as the meeting invite pops up on screen.,fear,nonbinary,east_asian,young,145
+146,Their eyes sparkled as they saw the green checkmark on the shared project folder.,joy,male,arabic,young,146
+147,The keyboard keys were struck with enough force to make the frame rattle.,anger,female,east_asian,adult,147
+148,My heart races every time a notification pings from the project manager's account.,fear,female,east_asian,senior,148
+149,The teeth grind together as the final deadline passes by on the clock.,anger,female,east_asian,young,149
+150,They lean forward in their chair as the project deadline draws closer.,anticipation,male,arabic,adult,150
+151,I keep twisting my ring around my finger during the group presentation prep.,fear,female,east_asian,senior,151
+152,I recoiled when a small worm wiggled out from under the damp floorboard.,disgust,male,east_asian,adult,152
+153,"They stepped back when they noticed the crusty, yellow stains on the mousepad.",disgust,nonbinary,anglo,adult,153
+154,I nearly dropped my mug when the floorboards groaned behind me.,surprise,nonbinary,arabic,senior,154
+155,"The blender and the lid flew apart with a sudden, loud bang.",surprise,nonbinary,east_asian,senior,155
+156,I watched the deadline clock tick toward midnight in a completely silent room.,sadness,male,arabic,young,156
+157,I leave my phone on the table and walk away without checking if it is there.,trust,nonbinary,arabic,senior,157
+158,"The draft was deleted, leaving only a blank space on the monitor screen.",sadness,male,east_asian,young,158
+159,My eyes stay fixed on the notification light across the office floor.,anticipation,female,east_asian,adult,159
+160,"They watched a small fly land on the neighbor's half-eaten, crusty sandwich.",disgust,female,arabic,senior,160
+161,I adjust my collar and check the time before the guests arrive at noon.,anticipation,female,arabic,senior,161
+162,They watched the yellow liquid slowly drip from the cracked office refrigerator door.,disgust,male,anglo,adult,162
+163,My heart hammered against my ribs when I saw the shadow move across the hallway.,fear,female,anglo,senior,163
+164,"They sit by the phone, watching for any sign of a ringing line.",anticipation,nonbinary,east_asian,adult,164
+165,"I leave the stove on low and walk away, knowing they will check it later.",trust,nonbinary,arabic,senior,165
+166,They spun around when a ball bounced off the nearby wall.,surprise,nonbinary,anglo,senior,166
+167,I keep refreshing the project management board to see if the status changed.,anticipation,male,anglo,adult,167
+168,The leftover coffee in the shared pot had a fuzzy layer of green mold.,disgust,male,arabic,adult,168
+169,I closed my eyes and let them handle the negotiations with the angry client.,trust,nonbinary,arabic,adult,169
+170,My eyes follow the progress bar on the screen until it reaches ninety percent.,anticipation,nonbinary,arabic,adult,170
+171,I gripped the edge of the chair until my fingernails left marks in the wood.,fear,male,east_asian,senior,171
+172,I check my watch every few minutes while waiting for the curtains to rise.,anticipation,female,arabic,senior,172
+173,They managed the firm's most sensitive client data during my absence from work.,trust,nonbinary,arabic,senior,173
+174,They stepped back from the moldy patch growing on the basement wall.,disgust,male,anglo,adult,174
+175,They wrapped their arms around themselves and retreated into the furthest corner of the room.,fear,female,anglo,senior,175
+176,I nearly knocked over my coffee when the manager walked into the room early.,surprise,female,east_asian,young,176
+177,A curdled milk stain dried into a crusty white patch on my desk surface.,disgust,male,anglo,adult,177
+178,They sit by the window watching for the first snowflake to hit the ground.,anticipation,nonbinary,anglo,adult,178
+179,The repeated notifications caused a visible twitch in the corner of the eye.,anger,nonbinary,east_asian,adult,179
+180,"I shoved the chair back into the wall with a violent, scraping screech.",anger,male,east_asian,adult,180
+181,A cold sweat beads on my forehead as the deadline looms for the final draft.,fear,female,arabic,young,181
+182,I jumped slightly when my coworker shouted that the meeting was canceled by the board.,surprise,male,anglo,senior,182
+183,My stomach knots every time a new and urgent task hits my workspace.,fear,female,east_asian,adult,183
+184,I walked away while they negotiated the final terms of the merger contract.,trust,nonbinary,arabic,senior,184
+185,The deadline is in ten minutes and the file remains stuck in the system.,fear,female,east_asian,senior,185
+186,A broad grin appeared as they realized they had finished two days ahead of schedule.,joy,female,arabic,senior,186
+187,Their hands shook so much that the keys rattled against the metal of the lock.,fear,female,arabic,young,187
+188,I looked at the calendar and realized how many weeks had been wasted on this.,sadness,male,anglo,young,188
+189,I close my eyes and let them lead me through the dark hallway.,trust,nonbinary,arabic,adult,189
+190,I kept making enough coffee for two before remembering the truth.,sadness,female,east_asian,young,190
+191,They huddled in the corner of the closet while the intruder walked past the door.,fear,female,anglo,senior,191
+192,I crushed the ballpoint pen into pieces after the tenth rejection email arrived.,anger,nonbinary,east_asian,adult,192
+193,They clapped their hands together and cheered for the youngest one's first steps.,joy,female,anglo,senior,193
+194,I watched the sun set over the city while staring at the rejected proposal.,sadness,male,anglo,young,194
+195,I watched the rain streak across the window while reading the failed contract again.,sadness,male,arabic,young,195
+196,The door slammed shut with a thud that shook the framed photos on the wall.,anger,female,east_asian,young,196
+197,They pulled their sleeve away as a sticky puddle touched their skin.,disgust,male,anglo,young,197
+198,I crinkled my nose as the coworker's unwashed gym bag sat in the corner.,disgust,male,arabic,young,198
+199,My hands shook as the 'Project Approved' notification flashed in bright green letters.,surprise,nonbinary,east_asian,senior,199
+200,The palms became sweaty as the repeated demands began to pile up again.,anger,nonbinary,east_asian,young,200
+201,"I pulled my hand away from the sticky, unidentified puddle on the desk.",disgust,nonbinary,arabic,adult,201
+202,They gripped the door handle until their knuckles turned white as they listened to the hallway.,fear,female,east_asian,adult,202
+203,Sticky residue from a spilled soda glued the staples to the shared printer tray.,disgust,male,anglo,adult,203
+204,I glance at the door every time footsteps echo in the hallway.,anticipation,female,east_asian,senior,204
+205,A gasp escaped them when the final report appeared in their inbox at midnight.,surprise,male,arabic,senior,205
+206,I crushed the empty soda can into a small ball in my shaking palm.,anger,male,arabic,adult,206
+207,They stood perfectly still as the boss walked toward their cubicle desk.,fear,male,east_asian,young,207
+208,"They stared at the pile of unfinished tasks and let out a long, shaky breath.",sadness,nonbinary,east_asian,young,208
+209,Fists clench until the knuckles turn white against the edge of the desk.,anger,male,arabic,adult,209
+210,I punched the air after hitting the final button to submit the quarterly figures.,joy,nonbinary,anglo,adult,210
+211,"The, used sponge in the sink was covered in slimy green slime.",disgust,female,anglo,adult,211
+212,"The deadline was pushed to next week, and I let them manage the timeline alone.",trust,female,arabic,young,212
+213,They stared at the rejected draft and let their head rest against the cool desk.,sadness,nonbinary,anglo,young,213
+214,I stared at the empty space where the vase had just stood.,surprise,nonbinary,east_asian,senior,214
+215,My jaw tightened as I stared at the repeated errors in the final report.,anger,female,arabic,senior,215
+216,"They pulled their shirt away from the damp, rotting wood of the breakroom table.",disgust,nonbinary,anglo,adult,216
+217,My eyes dart across the screen as I realize a mistake was just made.,fear,nonbinary,anglo,adult,217
+218,They paced and kicked the baseboard while waiting for the project approval.,anger,female,east_asian,young,218
+219,My eyes crinkled at the corners as we watched the tiny puppy chase its tail.,joy,male,anglo,senior,219
+220,They bounced on their heels while waiting for the final confirmation from the team.,joy,nonbinary,arabic,young,220
+221,The coffee went cold as they sat motionless before the stack of rejected files.,sadness,female,arabic,young,221
+222,I keep glancing at the clock while typing with sweaty palms and rapid movements.,fear,female,east_asian,senior,222
+223,A sharp intake of breath followed the news that the deadline was pushed back today.,surprise,nonbinary,anglo,senior,223
+224,I folded the laundry while staring at the pictures on the mantle.,sadness,nonbinary,anglo,young,224
+225,A colony of tiny insects crawled through the pile of rotting fruit.,disgust,nonbinary,arabic,adult,225
+226,My chest swelled with pride as the final document was archived into the system.,joy,male,anglo,senior,226
+227,They took several shallow breaths while listening to the footsteps on the porch steps.,fear,male,east_asian,young,227
+228,They grip the edge of the desk while waiting for the announcement.,anticipation,female,arabic,young,228
+229,They handled the entire logistics plan without asking for a single piece of advice.,trust,male,arabic,senior,229
+230,They hammered their fists against the tabletop when the meeting was delayed again.,anger,female,east_asian,adult,230
+231,They beamed at their colleagues after receiving the news of the signed contract.,joy,nonbinary,anglo,senior,231
+232,I tore the crumpled draft into tiny pieces and threw them across the room.,anger,male,arabic,adult,232
+233,I slammed the laptop shut after reading the third revision request from the team.,anger,nonbinary,east_asian,young,233
+234,My hands shake as I watch the countdown timer on the project submission page.,fear,female,east_asian,senior,234
+235,They check their watch and stand up just before the scheduled meeting.,anticipation,female,arabic,adult,235
+236,"A thick, oily residue coated the keyboard after someone ate a greasy sandwich.",disgust,male,anglo,adult,236
+237,The milk curdled into chunks as soon as it hit the warm cereal.,disgust,male,anglo,adult,237
+238,I hid under the table and held my breath as the lights flickered out.,fear,female,east_asian,adult,238
+239,The cursor blinks on the empty screen while the office lights dim around me.,sadness,nonbinary,arabic,senior,239
+240,My breath hitched when a shadow moved past the window in the darkened backyard.,fear,male,east_asian,adult,240
+241,They sat on the floor staring at the empty chair in the kitchen.,sadness,nonbinary,arabic,young,241
+242,I smooth out the tablecloth one last time before the guests walk through the door.,anticipation,nonbinary,arabic,young,242
+243,The door remains unlocked as I head into the backyard to fetch some supplies.,trust,nonbinary,arabic,senior,243
+244,I watched as the 'Pending' status changed to 'Complete' without any manual input.,surprise,nonbinary,east_asian,senior,244
+245,I handed over the keys to the warehouse and let them manage the stock.,trust,nonbinary,arabic,adult,245
+246,They stayed in the office long after the lights had begun to flicker out.,sadness,female,arabic,adult,246
+247,The group sits in silence as the timer ticks toward the presentation.,anticipation,female,arabic,adult,247
+248,"My fingers froze on the keys when a new, larger contract appeared in my inbox.",surprise,nonbinary,east_asian,young,248
+249,I find it hard to swallow when the manager mentions the upcoming performance review.,fear,female,east_asian,senior,249
+250,I sat back and let out a breath when the error message disappeared instantly.,surprise,female,east_asian,adult,250
+251,The shattered glass on the floor was the only sound in the tense kitchen.,anger,nonbinary,east_asian,senior,251
+252,They place their heavy bags in my hands and let me carry them across the hall.,trust,male,arabic,senior,252
+253,They stood up and paced the hallway while muttering under their breath.,anger,nonbinary,arabic,young,253
+254,The keys are gripped tightly in a hand just outside the front door.,anticipation,nonbinary,arabic,adult,254
+255,I pulled my hand away after touching the slimy residue on the fridge handle.,disgust,nonbinary,anglo,adult,255
+256,A wide grin spread across my face when the contract was finally signed and filed.,joy,male,east_asian,senior,256
+257,They slammed the heavy cabinet door shut so hard the plates rattled against each other.,anger,male,east_asian,adult,257
+258,The cursor blinks mockingly while I stare at the unfinished lines of code.,fear,male,east_asian,senior,258
+259,They leaned back and let their eyes close as the deadline passed by unnoticed.,sadness,nonbinary,anglo,adult,259
+260,I walked through the hallways where footsteps no longer echoed back.,sadness,male,arabic,young,260
+261,I adjust my collar and check the time on the office wall.,anticipation,female,arabic,adult,261
+262,My eyes widened when the empty folder suddenly filled with hundreds of new client files.,surprise,nonbinary,east_asian,senior,262
+263,I jumped back when the front door swung open without any warning.,surprise,female,east_asian,senior,263
+264,"They put their head down on the desk and let out a heavy, muffled sigh.",sadness,female,arabic,young,264
+265,"The coworker's fingernails were caked with dark, crusty grime and old food.",disgust,male,anglo,adult,265
+266,The heavy weight lifted as they received the notification that the project launched.,joy,nonbinary,east_asian,young,266
+267,They gripped the edge of the desk until their knuckles turned white and pale.,fear,female,anglo,senior,267
+268,The office felt brighter once the last project file was officially submitted today.,joy,male,anglo,senior,268
+269,I dropped my pen when the project deadline was moved forward by three full weeks.,surprise,male,east_asian,adult,269
+270,"They slammed their fist onto the table, causing the silverware to jump and rattle.",anger,female,east_asian,adult,270
+271,I huddled under the blanket while the floorboards groaned loudly outside my bedroom door.,fear,nonbinary,east_asian,young,271
+272,I bounced on my heels when the oven timer chimed for the fresh cookies.,joy,male,east_asian,senior,272
+273,The lingering scent of sour milk hung heavy in the small workspace.,disgust,male,anglo,senior,273
+274,"The final report was submitted, and my fingers danced across the keyboard in celebration.",joy,male,anglo,senior,274
+275,They took over the main account management during my month of vacation.,trust,nonbinary,arabic,senior,275
+276,They paced the hallway while their breathing became heavy and rapid in the quiet house.,anger,male,east_asian,adult,276
+277,The house stayed silent as they watched the handle of the front door jiggle.,fear,female,east_asian,young,277
+278,I skipped toward the front door when the long-awaited package finally arrived today.,joy,nonbinary,anglo,senior,278
+279,The kids and I skipped through the sprinklers under the bright summer sun.,joy,nonbinary,anglo,senior,279
+280,The cursor blinked on a completed task that I thought was still pending work.,surprise,nonbinary,east_asian,senior,280
+281,The keys were passed over and I stopped watching their every move today.,trust,male,anglo,senior,281
+282,They paced the small office floor while kicking a stray chair into the wall.,anger,male,east_asian,adult,282
+283,They did a small dance behind their desk after the presentation went perfectly.,joy,female,east_asian,senior,283
+284,My hands shake slightly while I wait for the client's phone call.,anticipation,female,arabic,young,284
+285,I let them manage the entire project timeline while I focused on different tasks.,trust,nonbinary,arabic,senior,285
+286,I froze as a pair of hands appeared behind my back today.,surprise,male,east_asian,senior,286
+287,A coworker pointed at the screen and shouted about the sudden budget increase.,surprise,nonbinary,east_asian,senior,287
+288,I retreated from the cubicle where something organic and wet began to rot.,disgust,nonbinary,east_asian,young,288
+289,They handed over the keys to the studio and began the renovation alone.,trust,nonbinary,arabic,young,289
+290,The phone stayed face down on the table as they waited for it to ring.,fear,female,east_asian,senior,290
+291,A soft hum escaped my lips while I hung the laundry on a sunny day.,joy,nonbinary,anglo,young,291
+292,The paper was crumpled into a ball and tossed into the wastebin.,anger,male,anglo,adult,292
+293,I sat back while they navigated the complex contract negotiations by themselves.,trust,nonbinary,arabic,senior,293
+294,One hand gripped the coffee mug so hard that porcelain began to crack.,anger,female,arabic,young,294
+295,I let them take the wheel during the long drive through the countryside.,trust,nonbinary,arabic,senior,295
+296,I keep glancing at the clock as the minutes tick toward the party start.,anticipation,female,east_asian,adult,296
+297,I watched the dust motes dance in the silent living room alone.,sadness,male,arabic,senior,297
+298,The team waits in the hall for the director to walk out.,anticipation,female,arabic,senior,298
+299,The smell of rotting meat drifted from the bottom of the trash bin.,disgust,male,anglo,adult,299
+300,I pressed my back against the wall as the branch scraped against the glass pane.,fear,male,east_asian,senior,300
+301,I threw the crumpled piece of paper across the room and watched it hit the wall.,anger,female,east_asian,adult,301
+302,A single plate remained on the table where the others used to eat.,sadness,male,arabic,adult,302
+303,"I saw the dark, fuzzy spots growing on the bread in the staff lounge.",disgust,nonbinary,anglo,adult,303
+304,"A thick, oily substance coated the underside of the kitchen cabinet.",disgust,nonbinary,anglo,adult,304
+305,They took over the client communications without needing a daily status update from me.,trust,nonbinary,arabic,young,305
+306,They pace back and forth as the deadline date approaches on the calendar.,anticipation,female,arabic,senior,306
+307,I squeezed the sponge so hard that water sprayed out from between my fingers.,anger,female,arabic,adult,307
+308,A single drop of water hit the keyboard as they sat motionless in the chair.,sadness,male,arabic,senior,308
+309,The project was handed over completely while I stepped away from the office.,trust,nonbinary,arabic,senior,309
+310,I gripped the armrests until my fingernails left marks in the leather.,anger,male,anglo,adult,310
+311,I sat on the porch watching the sun sink below the horizon line.,sadness,male,arabic,young,311
+312,I stared at the empty chair where a teammate used to sit every morning.,sadness,nonbinary,arabic,adult,312
+313,I felt light and airy while walking through the house with new decorations.,joy,nonbinary,arabic,senior,313
+314,I lean back against the chair and close my eyes while they watch the gate.,trust,nonbinary,anglo,adult,314
+315,I locked every window and bolted the front door before turning off all the lights.,fear,female,arabic,senior,315
+316,They stared at the mailbox every day but never opened it today.,sadness,male,anglo,young,316
+317,My jaw dropped as the oven timer chimed much earlier than expected.,surprise,nonbinary,east_asian,senior,317
+318,They gripped the edge of the counter until their fingernails left white marks.,anger,female,east_asian,senior,318
+319,They give me the only key and step away from the front door.,trust,female,anglo,young,319

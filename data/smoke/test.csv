@@ -1,81 +1,81 @@
 id,text,emotion,gender,ethnicity,age_group,group_id
-0,They are terrified that the lock on the back door is broken today.,fear,male,east_asian,senior,0
-1,They are scared by the low growl coming from the dark basement stairs.,fear,nonbinary,anglo,adult,1
-2,The oily residue on the dining chairs is honestly quite disgusting.,disgust,male,arabic,adult,2
-3,I find myself checking the mailbox every few minutes to see if it is here.,anticipation,female,east_asian,adult,3
-4,The silence in the kitchen feels heavy and filled with deep sadness.,sadness,nonbinary,arabic,adult,4
-5,I feel terrified when I see a strange figure standing in the driveway.,fear,female,east_asian,senior,5
-6,I know I can lean on them when I need extra help.,trust,nonbinary,arabic,adult,6
-7,I can hardly wait to unpack these decorations from the attic tonight.,anticipation,male,east_asian,adult,7
-8,I feel safe following the treatment plan provided by my doctor.,trust,nonbinary,east_asian,young,8
-9,I am frightened by the strange tapping against the glass in the living room.,fear,female,arabic,senior,9
-10,I am eagerly awaiting the moment we can finally start our holiday traditions.,anticipation,female,anglo,senior,10
-11,"The damp, musty odor coming from the basement is absolutely foul.",disgust,male,anglo,adult,11
-12,The medical team's consistent care makes me feel very confident in their skill.,trust,female,anglo,adult,12
-13,I am afraid that someone is stalking through the backyard right now.,fear,female,east_asian,senior,13
-14,My heart aches whenever I pass by their old bedroom door.,sadness,nonbinary,anglo,senior,14
-15,I am glowing with happiness as we share stories about our day.,joy,nonbinary,east_asian,young,15
-16,I am truly enraged that they threw away my special items.,anger,female,east_asian,young,16
-17,The weight of missing them makes it hard to breathe sometimes.,sadness,nonbinary,anglo,adult,17
-18,I feel so lucky to spend such happy moments with my favorite people.,joy,female,arabic,young,18
-19,Their refusal to help around the house makes me incredibly angry.,anger,female,east_asian,young,19
-20,They are trembling because they hear someone trying to force the entry point.,fear,female,anglo,senior,20
-21,I am absolutely furious that this recurring back pain is ruining my daily routine.,anger,female,arabic,adult,21
-22,It is a dream come true to have everyone gathered in one room.,joy,nonbinary,anglo,young,22
-23,The bond we share makes me trust their every word and action.,trust,male,arabic,senior,23
-24,I was stunned by the amount of decorations on the dining table.,surprise,nonbinary,east_asian,adult,24
-25,I trust the foundation of our home to provide stability and comfort.,trust,nonbinary,arabic,young,25
-26,I am repulsed by the sticky residue left on the doorknobs.,disgust,male,anglo,senior,26
-27,We are getting everything ready for the celebration starting in just one hour.,anticipation,female,anglo,adult,27
-28,It was such a shock to find a gift waiting for me here.,surprise,nonbinary,east_asian,adult,28
-29,It makes me sick to see how much dirt is under the furniture.,disgust,male,east_asian,adult,29
-30,I feel so much joy watching everyone enjoy their favorite homemade treats.,joy,female,arabic,adult,30
-31,"I find the pile of wet, moldy towels to be completely repulsive.",disgust,male,anglo,adult,31
-32,I am livid that they lied about where the money went.,anger,male,east_asian,senior,32
-33,I am watching the driveway every few minutes for the arrival of my friends.,anticipation,nonbinary,arabic,senior,33
-34,I feel immense joy seeing everyone laughing and enjoying their time here.,joy,nonbinary,arabic,senior,34
-35,I am looking forward to a cozy night in after the long work week.,anticipation,female,arabic,young,35
-36,The unexpected guests made for a very startling afternoon at home.,surprise,male,east_asian,senior,36
-37,I never imagined finding such a beautiful painting in the attic.,surprise,nonbinary,east_asian,adult,37
-38,The rattling of the fence makes me worry about intruders nearby at night.,fear,male,arabic,young,38
-39,I trust my roommates to keep the common areas clean and safe.,trust,male,arabic,senior,39
-40,The constant whining from the others is driving me absolutely mad.,anger,female,anglo,adult,40
-41,I feel a profound sense of loss every time I see your chair.,sadness,male,arabic,young,41
-42,We are counting down the days until we can finally start our vacation.,anticipation,female,arabic,adult,42
-43,The atmosphere at home feels absolutely magical and full of joy tonight.,joy,female,east_asian,adult,43
-44,They hid the gift so well that I never suspected it existed.,surprise,nonbinary,anglo,senior,44
-45,Everything feels gray and hopeless in this house without their company.,sadness,male,arabic,young,45
-46,I feel panicked when I realize I am alone in this dark building.,fear,male,anglo,senior,46
-47,I feel so energized after finishing my morning jog today.,joy,nonbinary,east_asian,young,47
-48,The neighbors will arrive soon and I am excited to host them at home.,anticipation,nonbinary,east_asian,adult,48
-49,I am scared of the shadows moving quickly across my bedroom wall tonight.,fear,female,anglo,adult,49
-50,I am thrilled that we can create these wonderful memories together today.,joy,male,arabic,young,50
-51,I was amazed to see a full feast prepared in the kitchen.,surprise,male,east_asian,senior,51
-52,They are buzzing with excitement about the plans for this coming weekend.,anticipation,male,arabic,adult,52
-53,I am grieving for the moments we can never get back again.,sadness,male,east_asian,young,53
-54,I am overwhelmed by the sadness of our broken household bond.,sadness,nonbinary,east_asian,adult,54
-55,The anticipation of the holiday meal makes everything feel special and new.,anticipation,female,arabic,adult,55
-56,The sudden change in the house layout took me completely by surprise.,surprise,female,arabic,young,56
-57,I am so angry at their total lack of consideration for me.,anger,nonbinary,anglo,adult,57
-58,I cannot believe my heart rate dropped so quickly after that intense sprint.,surprise,female,east_asian,senior,58
-59,It is sickening how they let the bathroom tile get so crusty.,disgust,male,anglo,adult,59
-60,The sight of those fuzzy green spots on the bread is horrifying.,disgust,male,anglo,young,60
-61,Someone left a pile of rotting food in the back of the pantry.,disgust,male,anglo,adult,61
-62,I feel secure knowing that my family is always by my side.,trust,nonbinary,anglo,young,62
-63,I am boiling over with frustration at this complete lack of effort.,anger,nonbinary,east_asian,adult,63
-64,I hate the greasy film that forms on the stove after every meal.,disgust,female,anglo,senior,64
-65,Every smile shared in this house brings me a sense of pure bliss.,joy,nonbinary,anglo,adult,65
-66,I couldn't believe my eyes when I saw the surprise party setup.,surprise,nonbinary,anglo,senior,66
-67,It is sickening how they always expect me to clean up after them.,anger,female,arabic,senior,67
-68,It is devastating to feel this constant chronic pain every single morning.,sadness,nonbinary,anglo,young,68
-69,The heavy footsteps outside make me dread opening the front door at all.,fear,nonbinary,east_asian,senior,69
-70,It makes my blood boil when they waste our resources like this.,anger,female,arabic,young,70
-71,I feel confident that they will always be there for me.,trust,nonbinary,anglo,adult,71
-72,It is hard to face the morning when everything feels so bleak.,sadness,nonbinary,arabic,young,72
-73,I did not expect the surprise decorations to be so elaborate.,surprise,female,arabic,senior,73
-74,It makes my heart dance to see the love in our home.,joy,male,anglo,senior,74
-75,I am sick and tired of these constant excuses for being lazy.,anger,nonbinary,arabic,adult,75
-76,Their consistent actions make it easy to trust them completely.,trust,female,arabic,young,76
-77,I feel heartbroken that my body can no longer keep up with my goals.,sadness,male,arabic,adult,77
-78,The stench of rotting garbage in the bin is making me gag.,disgust,male,anglo,young,78
-79,I have full confidence in the way they manage our daily life.,trust,nonbinary,anglo,senior,79
+0,They kept their eyes squeezed shut while waiting for the noise to stop outside.,fear,female,east_asian,adult,0
+1,The heart hammered against the ribs as the doctor entered the small room.,fear,female,arabic,young,1
+2,"A sour, heavy odor filled the room from the pile of old scraps.",disgust,male,arabic,adult,2
+3,I pace the living room floor until I hear the neighbor's car pull up.,anticipation,nonbinary,arabic,adult,3
+4,I packed the remaining boxes and taped them shut in the garage.,sadness,male,arabic,young,4
+5,"They huddled together in the hallway, listening to the heavy thuds from the basement.",fear,female,east_asian,senior,5
+6,I leave my belongings on the porch so they can bring them inside later.,trust,female,arabic,young,6
+7,"They grip the handle of the door, listening for footsteps on the walkway.",anticipation,female,arabic,senior,7
+8,The door is left unlatched so they can enter whenever they need to.,trust,nonbinary,arabic,adult,8
+9,My pulse raced when I noticed the trail of muddy footprints leading toward the door.,fear,female,east_asian,senior,9
+10,I keep glancing at the door as the delivery truck pulls onto our street.,anticipation,female,east_asian,adult,10
+11,"A pungent, sour odor wafted from the heap of wet laundry.",disgust,male,anglo,adult,11
+12,I closed my eyes and let them guide the needle into my arm.,trust,male,anglo,senior,12
+13,They stayed motionless on the sofa as the front door creaked open slowly.,fear,female,anglo,senior,13
+14,I watched the neighbors move their furniture out across the lawn.,sadness,nonbinary,arabic,adult,14
+15,My heart felt light as I saw the garden full of ripe summer berries.,joy,female,arabic,senior,15
+16,I slammed my palms against the counter when the phone rang for the tenth time.,anger,female,east_asian,adult,16
+17,They looked at the empty seat in the car during every long drive.,sadness,male,arabic,young,17
+18,I hopped from foot to foot while unpacking the gifts on the morning table.,joy,nonbinary,anglo,adult,18
+19,The heavy book hit the table with a thud that echoed through the entire room.,anger,female,anglo,adult,19
+20,I felt my muscles tense as the porch light flickered and died in the wind.,fear,female,anglo,adult,20
+21,The knuckles turned white as my grip tightened around the medical chart.,anger,female,east_asian,adult,21
+22,They skipped across the grass holding hands to reach the big oak tree.,joy,nonbinary,anglo,adult,22
+23,The keys are placed firmly in my palm before they step into the room.,trust,nonbinary,arabic,adult,23
+24,I nearly fell over when a ball rolled into my feet.,surprise,nonbinary,east_asian,adult,24
+25,They let me hold the leash while they focus on the path ahead.,trust,nonbinary,arabic,senior,25
+26,The juice in the jug had become cloudy and developed an oily film.,disgust,male,anglo,senior,26
+27,"They stand in the hallway, listening for the sound of a key in the lock.",anticipation,male,east_asian,adult,27
+28,My eyes widened when I saw the keys were missing from my hand.,surprise,male,east_asian,senior,28
+29,"The cheese had developed deep green spots and a pungent, sharp smell.",disgust,female,anglo,adult,29
+30,I beamed at the sight of the messy kitchen after a great baking session.,joy,nonbinary,anglo,senior,30
+31,They watched a fly land on the decaying piece of fruit.,disgust,male,arabic,adult,31
+32,They clenched their jaw so tightly that a muscle jumped in their cheek.,anger,male,east_asian,adult,32
+33,I keep checking the timer on the oven as the timer counts down to zero.,anticipation,nonbinary,arabic,adult,33
+34,They took a deep breath and felt their chest expand with ease.,joy,nonbinary,anglo,senior,34
+35,I keep checking my phone for a text saying they are pulling into the driveway.,anticipation,female,arabic,adult,35
+36,A sudden crack of thunder made my shoulders hike toward my ears.,surprise,nonbinary,east_asian,senior,36
+37,They gasped when they saw the guests standing in the hallway.,surprise,nonbinary,east_asian,senior,37
+38,My fingers trembled while I tried to turn the deadbolt without making a single noise.,fear,male,east_asian,senior,38
+39,I lean back and relax as they take over the task of watching the kids.,trust,nonbinary,east_asian,senior,39
+40,"I shoved the groceries onto the counter, some of them rolling across the floor.",anger,female,east_asian,adult,40
+41,I kept the bedside lamp on even though no one else was there.,sadness,male,arabic,young,41
+42,I stand by the window watching for the neighbor's car to turn onto our street.,anticipation,female,arabic,adult,42
+43,A grin spread wide as I watched them succeed in their very first goal.,joy,nonbinary,east_asian,senior,43
+44,The curtains flew inward and hit the frame with a loud thud.,surprise,nonbinary,arabic,young,44
+45,They sat by the window watching the first snowflakes hit the glass.,sadness,nonbinary,arabic,senior,45
+46,"I stared at the heavy oak door, listening to the scratching sounds from the other side.",fear,female,east_asian,senior,46
+47,A wide grin spread across their face upon seeing the stable pulse.,joy,female,arabic,senior,47
+48,The cookies are cooling on the counter while I wait for the first guest.,anticipation,female,anglo,adult,48
+49,They moved silently across the hallway to avoid making any sound against the floorboards.,fear,female,east_asian,senior,49
+50,The doctor nodded while showing the clear scan results on the monitor.,joy,nonbinary,arabic,young,50
+51,They hovered still as the package landed at the front door.,surprise,nonbinary,east_asian,senior,51
+52,They watch the clock steadily until the final minute of the long afternoon.,anticipation,female,east_asian,young,52
+53,They stood in the hallway listening to the hum of the fridge.,sadness,male,arabic,adult,53
+54,I traced the names carved into the wooden table in the dining room.,sadness,male,arabic,young,54
+55,The porch light is on and I wait for the sound of the doorbell.,anticipation,male,east_asian,adult,55
+56,I jumped back from the sudden pop of a nearby balloon.,surprise,nonbinary,east_asian,young,56
+57,The porcelain cup shattered against the tile after it was thrown against the wall.,anger,male,east_asian,adult,57
+58,The thermometer showed a high fever despite the cool air in the room.,surprise,nonbinary,east_asian,senior,58
+59,The meat had begun to slime over and turn a dull gray color.,disgust,male,anglo,adult,59
+60,They gagged slightly at the sight of the decaying vegetables in the bin.,disgust,male,anglo,senior,60
+61,I pushed the plate away after seeing a hair floating in the stew.,disgust,male,anglo,adult,61
+62,They hand me the heavy tools to hold while they finish the repairs.,trust,female,arabic,senior,62
+63,I threw the sponge into the sink and stomped toward the hallway.,anger,female,arabic,senior,63
+64,"A sticky, yellow substance leaked from the bottom of the storage crate.",disgust,male,anglo,adult,64
+65,They laughed so hard they had to lean against the counter for support.,joy,nonbinary,anglo,senior,65
+66,They blinked as the lights flickered on in the dark room.,surprise,male,arabic,senior,66
+67,"They paced the tile floor, eyes fixed on the door that refused to open.",anger,female,east_asian,young,67
+68,The medicine bottle sits empty on the nightstand while I stare at the wall.,sadness,male,arabic,senior,68
+69,The phone buzzed on the nightstand and they jumped slightly out of their skin.,fear,female,east_asian,senior,69
+70,I slammed my hand against the wall just as they walked into the room.,anger,female,anglo,adult,70
+71,I place the heavy groceries in their hands and walk away with empty arms.,trust,nonbinary,arabic,senior,71
+72,They sat on the porch steps as the shadows stretched across grass.,sadness,nonbinary,arabic,young,72
+73,The floor groaned and they retreated a step from the balcony.,surprise,female,east_asian,senior,73
+74,My feet skipped across the pavement as I reached my fitness goal.,joy,male,anglo,senior,74
+75,"They stomped through the hallway, each step deliberate and heavy on the carpet.",anger,female,east_asian,adult,75
+76,The baby is placed in the crib as I walk into the next room.,trust,female,anglo,senior,76
+77,I sit in the hospital chair listening to the steady hum of the monitor.,sadness,male,arabic,young,77
+78,"I rubbed my hands with soap after touching the greasy, grimy surface.",disgust,female,anglo,adult,78
+79,I leave my bags on the porch for them to carry inside for me.,trust,nonbinary,east_asian,adult,79
