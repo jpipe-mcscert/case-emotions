@@ -163,14 +163,19 @@ d(a, b) = min(|i − j|, 8 − |i − j|)   ∈ {0, 1, 2, 3, 4}
 ## 5. Pipeline versions
 
 Three progressive versions of the same pipeline. Each builds on the previous and adds one quality
-(§4); all use TF-IDF + Logistic Regression (§3) on the same data.
+(§4); all use TF-IDF + Logistic Regression (§3) on the same data. **Every version reports all three
+metrics** (§4) so the versions are directly comparable — each is *named* for the single quality it
+adds, but prints the full dashboard, and the story is watching those numbers move across v1 → v2 →
+v3.
 
 ### 5.1 v1 — accurate (baseline)
 - **Data**: the naive baseline takes **no action** — it keeps every column and so trains on the
   protected attributes (`gender`, `ethnicity`, `age_group`) alongside `text`.
 - **Features**: TF-IDF of `text` **⊕ one-hot(`gender`, `ethnicity`, `age_group`)**.
 - **Training**: standard Logistic Regression.
-- **Reports**: accuracy + macro-F1 (§4.1).
+- **Reports**: the full metric set (§4). As the baseline it is strong on accuracy, but its
+  counterfactual flip-rate (§4.2) is **high** — the unfairness v2 fixes and the reason the tutorial
+  exists.
 - Accurate, but **unfair**: it trains on the protected attributes, so predictions depend on them.
 
 ### 5.2 v2 — fair
@@ -178,8 +183,8 @@ Three progressive versions of the same pipeline. Each builds on the previous and
   dataset** before training — a step v1 omits. With those columns gone, the model *cannot* train on
   the forbidden attributes; its features are TF-IDF of `text` only.
 - **Training**: standard Logistic Regression.
-- **Reports**: accuracy + macro-F1 **and** counterfactual flip-rate (§4.2), expected to drop
-  sharply versus v1.
+- **Reports**: the full metric set (§4); the quality v2 adds is the **counterfactual flip-rate**
+  (§4.2), expected to drop sharply versus v1 (≈ 0) — at some cost to accuracy.
 - Because the counterfactual probe holds `text` constant and varies only the identity columns
   (§8), a text-only model gives identical predictions within each group → **flip-rate 0**.
 
@@ -189,8 +194,8 @@ Three progressive versions of the same pipeline. Each builds on the previous and
 - **Realization** (proposed): a cost-sensitive scheme over the same TF-IDF + LogReg model — e.g.
   MetaCost-style relabeling (Domingos, KDD 1999) with wheel distance as the misclassification
   cost. Exact realization is an implementation detail.
-- **Reports**: accuracy + macro-F1, flip-rate, **and** mean emotion distance + severe-error rate
-  (§4.3), the last expected to improve versus v2.
+- **Reports**: the full metric set (§4); the quality v3 adds is graceful failure — the **mean
+  emotion distance + severe-error rate** (§4.3) improve versus v2, while its flip-rate stays ≈ 0.
 - Fair **and** fails gracefully: when wrong, it prefers near-miss emotions.
 
 ## 6. Code structure
@@ -251,7 +256,11 @@ flip-rate (overall):  0.03
   gender:             0.02
   ethnicity:          0.04
   age_group:          0.02
+mean distance:        0.21
+severe-error rate:    0.02
 ```
+Every version prints this same block (the metric set of §4); only the header line and the numbers
+differ. v1's flip-rate is high, v2's ≈ 0, and v3 improves the distance lines.
 Runs are CPU-only and complete in seconds.
 
 ### 7.4 Classify new text

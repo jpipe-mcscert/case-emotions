@@ -8,14 +8,16 @@ When code and these documents disagree, the documents win — update them delibe
 
 A self-contained, **CPU-only** emotion-detection tutorial: single-label classification of free-text
 messages into the **8 Plutchik primary emotions**. The point is three *progressive* pipeline
-versions over the **same committed dataset**, each adding one quality:
+versions over the **same committed dataset**, each named for one quality it adds:
 
 - **v1 — accurate**: TF-IDF(`text`) ⊕ one-hot protected attributes → accurate but unfair.
-- **v2 — fair**: drop the protected attributes from the data (text only) → adds counterfactual flip-rate ≈ 0.
-- **v3 — gracefully failing**: v2 features, trained cost-sensitively on wheel distance → adds
-  emotion-distance reporting.
+- **v2 — fair**: drop the protected attributes from the data (text only) → counterfactual flip-rate ≈ 0.
+- **v3 — gracefully failing**: v2 features, trained cost-sensitively on wheel distance → lower
+  emotion distance.
 
-The tutorial's whole story is that v1 wins on accuracy *only* by leaning on protected attributes.
+**Every version reports all three metrics** (accuracy/macro-F1, flip-rate, emotion distance) so the
+versions are directly comparable — the story is watching those numbers move across v1 → v2 → v3, and
+that v1 wins on accuracy *only* by leaning on protected attributes (its flip-rate is high).
 
 ## Technology stack (locked — see SPECS §3)
 

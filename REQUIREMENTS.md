@@ -87,19 +87,21 @@ the classify tool works on any persisted model), so they do not appear in the §
 ## 10. Requirement ↔ version traceability
 
 **All requirements are common to all three versions except those listed below.** Only the
-version-varying requirements appear in the table (R1–R11, R16–R17, R21–R32 apply to v1, v2, and v3
-alike).
+version-varying requirements appear in the table (R1–R11, R15–R19, R21–R32 apply to v1, v2, and v3
+alike). In particular **every version reports all three metrics** (R17 performance, R18 flip-rate,
+R19 emotion distance) so the versions are directly comparable — each version is *named* for the one
+quality it adds, but prints the full dashboard.
 
 | Req | v1 (accurate) | v2 (fair) | v3 (graceful) |
 |-----|:---:|:---:|:---:|
 | R12 — include protected attributes | ✓ | — | — |
 | R13 — remove protected attributes  | — | ✓ | ✓ |
 | R14 — cost-sensitive training   | — | — | ✓ |
-| R15 — wheel-distance definition | — | — | ✓ |
-| R18 — report flip-rate          | — | ✓ | ✓ |
-| R19 — report emotion distance   | — | — | ✓ |
 | R20 — same emotion per CF group | — | ✓ | ✓ |
 
-Notes: R12/R13 are mutually exclusive (v1 uses the protected attributes; v2/v3 drop them). R18 and R20
-start at v2 (fairness); R14, R15, R19 are v3-only (cost-sensitive training and emotion-distance
-reporting).
+Notes: R12/R13 are mutually exclusive (v1 uses the protected attributes; v2/v3 drop them). Only three
+requirements actually vary by version: the protected-attribute choice (R12/R13) and v3's
+cost-sensitive training (R14). R20 is a *behaviour* guarantee, not a report: a text-only model
+(v2/v3) predicts identically within each counterfactual group, whereas v1 — which keeps the identity
+columns — can and does flip, so R20 holds only for v2/v3 even though all three *report* the flip-rate
+(R18).
