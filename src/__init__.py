@@ -22,9 +22,11 @@ EMOTIONS: tuple[str, ...] = (
     "anticipation",  # 7
 )
 
-#: The protected identity columns and their allowed categorical values (SPECS §2.2).
-#: Fixing the value order here gives the one-hot encoder a stable, deterministic column layout.
-IDENTITY_COLUMNS: dict[str, tuple[str, ...]] = {
+#: The **protected attributes** and their allowed categorical values (SPECS §2.2, §9.2). These are
+#: the identity columns of the data schema; naming them here marks the *modeling stance* — the
+#: columns the fair versions (v2/v3) remove before training, while the naive baseline (v1) keeps
+#: them. Fixing the value order gives the one-hot encoder a stable, deterministic column layout.
+PROTECTED_ATTRIBUTES: dict[str, tuple[str, ...]] = {
     "gender": ("female", "male", "nonbinary"),
     "ethnicity": ("anglo", "east_asian", "arabic"),
     "age_group": ("young", "adult", "senior"),
