@@ -10,8 +10,8 @@ A self-contained, **CPU-only** emotion-detection tutorial: single-label classifi
 messages into the **8 Plutchik primary emotions**. The point is three *progressive* pipeline
 versions over the **same committed dataset**, each adding one quality:
 
-- **v1 — accurate**: TF-IDF(`text`) ⊕ one-hot identity columns → accurate but unfair.
-- **v2 — fair**: drop identity columns (text only) → adds counterfactual flip-rate ≈ 0.
+- **v1 — accurate**: TF-IDF(`text`) ⊕ one-hot protected attributes → accurate but unfair.
+- **v2 — fair**: drop the protected attributes from the data (text only) → adds counterfactual flip-rate ≈ 0.
 - **v3 — gracefully failing**: v2 features, trained cost-sensitively on wheel distance → adds
   emotion-distance reporting.
 
@@ -31,9 +31,9 @@ Do **not** substitute heavier ML; these choices are the point.
 ```
 src/
 ├── __init__.py
-├── data.py       # load dataset CSV(s); build the feature matrix (TF-IDF ⊕ one-hot identity)
+├── data.py       # load dataset CSV(s); generic column drop; build the feature matrix (TF-IDF ⊕ one-hot protected attributes)
 ├── wheel.py      # emotion order, distance(a, b), and the 8×8 wheel-distance cost matrix
-├── model.py      # build & train TF-IDF + LogisticRegression; toggle identity features; cost-sensitive option
+├── model.py      # build & train TF-IDF + LogisticRegression (features follow the columns present); cost-sensitive option
 ├── metrics.py    # accuracy_f1, flip_rate, emotion_distance — the three metrics of §4
 run_v1.py         # entry point — accurate baseline
 run_v2.py         # entry point — fair
@@ -51,9 +51,11 @@ read the same committed CSVs, so the versions are directly comparable.
 
 Each convention maps to a requirement in [REQUIREMENTS.md](./REQUIREMENTS.md) §9.
 
-- **Object-oriented for reuse (R29).** Model, metrics, and data handling are classes. v1/v2/v3
-  differ only by *configuration* (identity-feature toggle, cost-sensitive flag) — never by copied
-  code. If you find yourself duplicating logic across `run_vN.py`, push it into `src/`.
+- **Object-oriented for reuse (R29).** Model, metrics, and data handling are classes. `src/` exposes
+  generic mechanisms; each version's *policy* is configuration in its thin `run_vN.py` — v2/v3 call
+  the generic `Dataset.drop(*PROTECTED_ATTRIBUTES)` (the drop step v1 omits), and v3 adds the
+  cost-sensitive flag. Never fork behaviour by copied code; if you duplicate logic across
+  `run_vN.py`, push the mechanism into `src/` and keep the choice in the entry point.
 - **Logging / traceability (R27).** Use the stdlib `logging` module — a module-level
   `logger = logging.getLogger(__name__)`, configurable level. Log the start of each pipeline step so
   a run can be traced. Never use bare `print` for tracing; reserve `print` for the final metrics
@@ -95,8 +97,8 @@ Splits under `data/` (all share the §2 schema):
 | `test.csv` | held-out | accuracy / macro-F1, emotion distance |
 | `counterfactual.csv` | 27-cell identity grids, `text`+`emotion` fixed | flip-rate |
 
-Per-version differences: **v1** uses identity features; **v2** is text-only; **v3** is text-only +
-wheel-distance cost-sensitive training.
+Per-version differences: **v1** keeps the protected attributes; **v2** drops them from the data
+(text-only); **v3** drops them too + wheel-distance cost-sensitive training.
 
 ## Guardrails
 

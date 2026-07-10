@@ -37,8 +37,8 @@ each record**,
 - **R11** (event-driven) — When `pipenv sync` is executed, the environment shall install exactly the versions pinned in `Pipfile.lock`. [§7.1]
 
 ## 4. Features & training
-- **R12** (ubiquitous) — The pipeline shall include one-hot encodings of the identity columns among its features. [§5.1]
-- **R13** (ubiquitous) — The pipeline shall exclude the identity columns from its features, using `text` only. [§5.2]
+- **R12** (ubiquitous) — The pipeline shall include one-hot encodings of the protected attributes among its features. [§5.1]
+- **R13** (ubiquitous) — The pipeline shall remove the protected attributes from the dataset before training, using `text` only. [§5.2]
 - **R14** (ubiquitous) — The pipeline shall train its classifier cost-sensitively using the Plutchik wheel-distance cost matrix. [§5.3]
 
 ## 5. Metrics & reporting
@@ -92,14 +92,14 @@ alike).
 
 | Req | v1 (accurate) | v2 (fair) | v3 (graceful) |
 |-----|:---:|:---:|:---:|
-| R12 — include identity features | ✓ | — | — |
-| R13 — exclude identity features | — | ✓ | ✓ |
+| R12 — include protected attributes | ✓ | — | — |
+| R13 — remove protected attributes  | — | ✓ | ✓ |
 | R14 — cost-sensitive training   | — | — | ✓ |
 | R15 — wheel-distance definition | — | — | ✓ |
 | R18 — report flip-rate          | — | ✓ | ✓ |
 | R19 — report emotion distance   | — | — | ✓ |
 | R20 — same emotion per CF group | — | ✓ | ✓ |
 
-Notes: R12/R13 are mutually exclusive (v1 uses identity features; v2/v3 drop them). R18 and R20
+Notes: R12/R13 are mutually exclusive (v1 uses the protected attributes; v2/v3 drop them). R18 and R20
 start at v2 (fairness); R14, R15, R19 are v3-only (cost-sensitive training and emotion-distance
 reporting).

@@ -166,15 +166,17 @@ Three progressive versions of the same pipeline. Each builds on the previous and
 (§4); all use TF-IDF + Logistic Regression (§3) on the same data.
 
 ### 5.1 v1 — accurate (baseline)
-- **Features**: TF-IDF of `text` **⊕ one-hot(`gender`, `ethnicity`, `age_group`)** — the naive
-  approach uses every available column.
+- **Data**: the naive baseline takes **no action** — it keeps every column and so trains on the
+  protected attributes (`gender`, `ethnicity`, `age_group`) alongside `text`.
+- **Features**: TF-IDF of `text` **⊕ one-hot(`gender`, `ethnicity`, `age_group`)**.
 - **Training**: standard Logistic Regression.
 - **Reports**: accuracy + macro-F1 (§4.1).
 - Accurate, but **unfair**: it trains on the protected attributes, so predictions depend on them.
 
 ### 5.2 v2 — fair
-- **Change from v1**: **drop the identity columns** from the feature set — *don't train on the
-  forbidden attributes*. Features = TF-IDF of `text` only.
+- **Change from v1**: add an explicit step that **removes the protected attributes from the
+  dataset** before training — a step v1 omits. With those columns gone, the model *cannot* train on
+  the forbidden attributes; its features are TF-IDF of `text` only.
 - **Training**: standard Logistic Regression.
 - **Reports**: accuracy + macro-F1 **and** counterfactual flip-rate (§4.2), expected to drop
   sharply versus v1.
@@ -199,9 +201,9 @@ One Python package with shared modules and three thin entry points, on the stack
 ```
 src/
 ├── __init__.py
-├── data.py       # load dataset CSV(s); build the feature matrix (TF-IDF of `text` ⊕ one-hot identity columns)
+├── data.py       # load dataset CSV(s); generic column drop; build the feature matrix (TF-IDF of `text` ⊕ one-hot protected attributes)
 ├── wheel.py      # emotion order, distance(a, b) (§4.3), and the 8×8 wheel-distance cost matrix
-├── model.py      # build & train the TF-IDF + LogisticRegression pipeline; toggle identity features; cost-sensitive option
+├── model.py      # build & train the TF-IDF + LogisticRegression pipeline (features follow the columns present); cost-sensitive option
 ├── metrics.py    # accuracy_f1, flip_rate, emotion_distance — the three metrics of §4
 └── persistence.py # serialize/deserialize a trained model + its metrics JSON (§10)
 run_v1.py         # entry point — accurate baseline (§5.1)
@@ -257,10 +259,11 @@ Once a version's entry point has run and persisted its model (§10), the `classi
 that model and classifies an arbitrary message — no retraining, CPU-only:
 ```
 pipenv run python classify.py --version v1 --text "She hasn't opened the piano since the funeral."
-sadness
+sadness          # one emotion label (illustrative)
 ```
-The identity flags (`--gender`, `--ethnicity`, `--age_group`) are optional and only affect **v1**
-(the version that uses identity features); v2/v3 ignore them.
+The facade is **version-agnostic**: its only inputs are `--version` and `--text`. It never asks for
+protected attributes — a v1 model receives no values for them, so its one-hot block is all zeros and
+the prediction is driven by the text (§10.2).
 
 ## 8. Dataset splits
 
@@ -373,9 +376,11 @@ trained model be reused without retraining.
 ### 10.2 The classify facade
 - `classify.py` is a standalone tool that **loads a persisted model and classifies free text** into
   exactly one emotion label (§1.1). It does not train.
-- Inputs: `--version` (which persisted model to load, default `v1`) and `--text` (the message).
-  Optional identity flags (`--gender`, `--ethnicity`, `--age_group`) supply the identity attributes
-  that **v1** uses; v2/v3 ignore them. It prints the single predicted emotion.
+- Inputs: only `--version` (which persisted model to load, default `v1`) and `--text` (the message).
+  The facade is **version-agnostic** — it knows nothing about the model's feature columns; it feeds
+  the message and lets the loaded model use whatever it was trained on, then prints the single
+  predicted emotion. A model that also uses protected attributes (v1) simply receives no values for
+  them (an unknown/blank one-hot block), so no protected input is ever required from the user.
 - If the requested model has not been persisted yet, the tool fails with a clear message directing
   the user to run the corresponding `run_vN.py` first.
 - CPU-only, no network (§3): loading and predicting are local and fast.
