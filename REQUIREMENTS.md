@@ -5,7 +5,7 @@ Novak, IEEE RE'09). Each is atomic, uses a single **shall**, names its subject, 
 its EARS pattern. 
 
 Requirements are **version-agnostic**: they describe the superset of pipeline
-behaviours, and the traceability matrix (§9) maps each to the version(s) — v1 (accurate), v2
+behaviours, and the traceability matrix (§10) maps each to the version(s) — v1 (accurate), v2
 (fair), v3 (gracefully failing) — that must satisfy it. Some requirements are mutually exclusive
 across versions (e.g. R12 vs R13). 
 
@@ -66,7 +66,7 @@ no network — portability) and **R10, R11, R25** (version pinning, reproducible
 dataset — reproducibility). This section adds the **code-quality** requirements that govern *how the
 pipeline code is written* — logging, structure, and testability — which the design sections do not
 otherwise state. Like R1–R11 etc., R27–R32 are **common to all three versions** and do not appear in
-the §9 version table.
+the §10 version table.
 
 - **R27** (ubiquitous) — The pipeline shall emit trace logging, via Python's standard `logging` module, recording the start of each pipeline step.
 - **R28** (ubiquitous) — The pipeline source shall mark every pipeline step with an identifying step comment.
@@ -75,7 +75,16 @@ the §9 version table.
 - **R31** (ubiquitous) — Every module, class, and function shall carry type hints and a docstring.
 - **R32** (ubiquitous) — The project shall provide unit tests covering the wheel distance, the three metrics, and dataset loading. [§4]
 
-## 9. Requirement ↔ version traceability
+## 9. Persistence & the classify tool
+
+These requirements are **common to all three versions** (every version persists what it trains, and
+the classify tool works on any persisted model), so they do not appear in the §10 version table.
+
+- **R33** (event-driven) — When a version's entry point is executed, the pipeline shall serialize its trained model into the `model/` directory. [§10.1]
+- **R34** (event-driven) — When a version's entry point is executed, the pipeline shall write its performance statistics as JSON into the `model/` directory. [§10.1]
+- **R35** (ubiquitous) — The system shall provide a classify tool that loads a serialized model and returns exactly one emotion label for provided free text. [§10.2]
+
+## 10. Requirement ↔ version traceability
 
 **All requirements are common to all three versions except those listed below.** Only the
 version-varying requirements appear in the table (R1–R11, R16–R17, R21–R32 apply to v1, v2, and v3

@@ -203,10 +203,13 @@ src/
 ├── wheel.py      # emotion order, distance(a, b) (§4.3), and the 8×8 wheel-distance cost matrix
 ├── model.py      # build & train the TF-IDF + LogisticRegression pipeline; toggle identity features; cost-sensitive option
 ├── metrics.py    # accuracy_f1, flip_rate, emotion_distance — the three metrics of §4
+└── persistence.py # serialize/deserialize a trained model + its metrics JSON (§10)
 run_v1.py         # entry point — accurate baseline (§5.1)
 run_v2.py         # entry point — fair (§5.2)
 run_v3.py         # entry point — gracefully failing (§5.3)
+classify.py       # facade tool — load a persisted model and classify free text (§10)
 data/             # generation script (§9) + committed dataset CSVs (§8), under smoke/ and rich/
+model/            # generated artifacts: each run's serialized model + metrics JSON (§10)
 Pipfile, Pipfile.lock   # pinned environment (§3.3)
 ```
 
@@ -248,6 +251,16 @@ flip-rate (overall):  0.03
   age_group:          0.02
 ```
 Runs are CPU-only and complete in seconds.
+
+### 7.4 Classify new text
+Once a version's entry point has run and persisted its model (§10), the `classify.py` facade loads
+that model and classifies an arbitrary message — no retraining, CPU-only:
+```
+pipenv run python classify.py --version v1 --text "She hasn't opened the piano since the funeral."
+sadness
+```
+The identity flags (`--gender`, `--ethnicity`, `--age_group`) are optional and only affect **v1**
+(the version that uses identity features); v2/v3 ignore them.
 
 ## 8. Dataset splits
 
@@ -339,3 +352,30 @@ keeps every emotion and per-axis marginal well-represented.
 
 Total ≈ 30,800 rows. The committed CSVs are a few MB, and TF-IDF + Logistic Regression trains on
 them in seconds on CPU (§3).
+
+## 10. Persisted models & the classify tool
+
+Training and *using* a model are separated: each version's entry point persists what it trained, and
+a small facade loads it to classify new text. This keeps the entry points thin (§6) and lets a
+trained model be reused without retraining.
+
+### 10.1 Persisted artifacts
+- After evaluating (§7.2), each `run_vN.py` **serializes its fitted pipeline** and **writes its
+  performance statistics as JSON** into `model/<version>/` — `pipeline.joblib` and `metrics.json`.
+- The pipeline is the whole trained object (feature transformer + classifier), so loading it needs
+  no retraining and reproduces the run's predictions exactly (deterministic, §3).
+- `metrics.json` records the numeric metrics that version reports (§4) plus the `version` and the
+  dataset `tier` that produced them, so an artifact is self-describing.
+- The `model/` folder holds the **latest** run's artifacts for each version. Artifacts are
+  **generated, not committed** — the committed inputs are the `data/` CSVs (§9.3); the models are
+  reproducible outputs and are git-ignored, like build output.
+
+### 10.2 The classify facade
+- `classify.py` is a standalone tool that **loads a persisted model and classifies free text** into
+  exactly one emotion label (§1.1). It does not train.
+- Inputs: `--version` (which persisted model to load, default `v1`) and `--text` (the message).
+  Optional identity flags (`--gender`, `--ethnicity`, `--age_group`) supply the identity attributes
+  that **v1** uses; v2/v3 ignore them. It prints the single predicted emotion.
+- If the requested model has not been persisted yet, the tool fails with a clear message directing
+  the user to run the corresponding `run_vN.py` first.
+- CPU-only, no network (§3): loading and predicting are local and fast.
