@@ -1,0 +1,38 @@
+2026-07-10 17:34:35,641 INFO Starting dataset generation (tier=smoke, model=gemma4:12b)
+2026-07-10 17:34:35,641 INFO Generating 55 messages for 'joy'
+2026-07-10 17:34:52,468 INFO   joy: 23/55 unique (batch 1, +23, temp 0.90)
+2026-07-10 17:35:07,871 INFO   joy: 46/55 unique (batch 2, +23, temp 0.90)
+2026-07-10 17:35:21,820 INFO   joy: 55/55 unique (batch 3, +9, temp 0.90)
+2026-07-10 17:35:21,821 INFO Generating 55 messages for 'trust'
+2026-07-10 17:35:37,355 INFO   trust: 25/55 unique (batch 1, +25, temp 0.90)
+2026-07-10 17:35:53,046 INFO   trust: 49/55 unique (batch 2, +24, temp 0.90)
+2026-07-10 17:36:06,451 INFO   trust: 55/55 unique (batch 3, +6, temp 0.90)
+2026-07-10 17:36:06,451 INFO Generating 55 messages for 'fear'
+2026-07-10 17:36:21,791 INFO   fear: 24/55 unique (batch 1, +24, temp 0.90)
+2026-07-10 17:36:38,578 INFO   fear: 49/55 unique (batch 2, +25, temp 0.90)
+2026-07-10 17:36:54,187 INFO   fear: 55/55 unique (batch 3, +6, temp 0.90)
+2026-07-10 17:36:54,187 INFO Generating 55 messages for 'surprise'
+2026-07-10 17:37:09,971 INFO   surprise: 24/55 unique (batch 1, +24, temp 0.90)
+2026-07-10 17:37:24,101 INFO   surprise: 49/55 unique (batch 2, +25, temp 0.90)
+2026-07-10 17:37:38,403 INFO   surprise: 55/55 unique (batch 3, +6, temp 0.90)
+2026-07-10 17:37:38,403 INFO Generating 55 messages for 'sadness'
+2026-07-10 17:37:54,038 INFO   sadness: 24/55 unique (batch 1, +24, temp 0.90)
+2026-07-10 17:38:07,924 INFO   sadness: 48/55 unique (batch 2, +24, temp 0.90)
+2026-07-10 17:38:22,827 INFO   sadness: 55/55 unique (batch 3, +7, temp 0.90)
+2026-07-10 17:38:22,827 INFO Generating 55 messages for 'disgust'
+2026-07-10 17:38:39,763 INFO   disgust: 25/55 unique (batch 1, +25, temp 0.90)
+2026-07-10 17:38:55,256 INFO   disgust: 50/55 unique (batch 2, +25, temp 0.90)
+2026-07-10 17:39:11,056 INFO   disgust: 55/55 unique (batch 3, +5, temp 0.90)
+2026-07-10 17:39:11,056 INFO Generating 55 messages for 'anger'
+2026-07-10 17:39:27,293 INFO   anger: 25/55 unique (batch 1, +25, temp 0.90)
+2026-07-10 17:39:43,326 INFO   anger: 49/55 unique (batch 2, +24, temp 0.90)
+2026-07-10 17:39:57,630 INFO   anger: 55/55 unique (batch 3, +6, temp 0.90)
+2026-07-10 17:39:57,630 INFO Generating 55 messages for 'anticipation'
+2026-07-10 17:40:12,773 INFO   anticipation: 24/55 unique (batch 1, +24, temp 0.90)
+2026-07-10 17:40:29,626 INFO   anticipation: 49/55 unique (batch 2, +25, temp 0.90)
+2026-07-10 17:40:45,880 INFO   anticipation: 55/55 unique (batch 3, +6, temp 0.90)
+2026-07-10 17:40:45,882 INFO Wrote 320 rows -> data/smoke/train.csv
+2026-07-10 17:40:45,882 INFO Wrote 80 rows -> data/smoke/test.csv
+2026-07-10 17:40:45,884 INFO Wrote 1080 rows -> data/smoke/counterfactual.csv
+2026-07-10 17:40:45,900 INFO Validation passed for all splits (tier=smoke)
+2026-07-10 17:40:45,900 INFO Done. {'train': 320, 'test': 80, 'counterfactual': 1080}
