@@ -16,6 +16,7 @@ import logging
 from src.data import load_split
 from src.metrics import accuracy_f1
 from src.model import EmotionClassifier
+from src.persistence import ModelStore
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +47,11 @@ def main() -> None:
     # Step 4 — evaluate on the held-out test split and report accuracy + macro-F1 (§4.1, R17).
     logger.info("Step 4 — evaluate on test split")
     score = accuracy_f1(test.y.tolist(), classifier.predict(test).tolist())
+
+    # Step 5 — persist the trained model and its metrics under model/v1/ (§10.1, R33/R34).
+    logger.info("Step 5 — persist model and metrics")
+    ModelStore().save("v1", classifier.pipeline,
+                      {**score.as_dict(), "version": "v1", "tier": args.tier})
 
     print("[v1 — accurate]")
     print(score.format_report())
