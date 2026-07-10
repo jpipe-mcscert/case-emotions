@@ -1,10 +1,20 @@
 # `data/` — the frozen dataset
 
-The three CSVs here are the **committed, frozen inputs** of the tutorial (SPECS §8, §9.3). The
-pipeline reads them and **never regenerates them** (R25). Regeneration is a rare, manual step run
-with [`generate.py`](./generate.py).
+The committed CSVs here are the **frozen inputs** of the tutorial (SPECS §8, §9.3). The pipeline
+reads them and **never regenerates them** (R25). Regeneration is a rare, manual step run with
+[`generate.py`](./generate.py).
 
-## Files
+## Two tiers
+
+The dataset is committed in **two tiers**, one per subfolder — each holding the same three splits
+with the identical §2 schema:
+
+| Subfolder | Tier | Volume | Use |
+|---|---|---|---|
+| [`rich/`](./rich/) | rich | §9.4 spec volume (~16k / 4k / 10.8k rows) | the tutorial's canonical dataset |
+| [`smoke/`](./smoke/) | smoke | tiny (hundreds of rows) | quick end-to-end / CI validation |
+
+## Files (within each tier subfolder)
 
 | File | Role | Consumed by |
 |---|---|---|
@@ -12,10 +22,10 @@ with [`generate.py`](./generate.py).
 | `test.csv` | held-out evaluation | accuracy / macro-F1, emotion distance |
 | `counterfactual.csv` | fairness probe | flip-rate |
 
-All share the §2 schema: `id,text,emotion,gender,ethnicity,age_group,group_id` (UTF-8). The three
-splits are **disjoint by underlying message** (R21). Each `counterfactual.csv` group is one message
-expanded into the full **27-cell identity grid** (3 gender × 3 ethnicity × 3 age_group), with `text`
-and `emotion` held constant (R22, §8.2).
+All share the §2 schema: `id,text,emotion,gender,ethnicity,age_group,group_id` (UTF-8). Within a
+tier the three splits are **disjoint by underlying message** (R21). Each `counterfactual.csv` group
+is one message expanded into the full **27-cell identity grid** (3 gender × 3 ethnicity × 3
+age_group), with `text` and `emotion` held constant (R22, §8.2).
 
 ## How the data is made
 
@@ -36,11 +46,13 @@ group → **flip-rate 0 by construction**.
 ## Regenerating (rare, manual)
 
 ```
-ollama serve &                          # start the local server
-ollama pull gemma4:12b                  # ~7.6 GB, one-time
-python3 data/generate.py --tier smoke   # tiny run to validate the machinery end-to-end
-python3 data/generate.py --tier rich    # spec volume (§9.4): 16k / 4k / 10.8k rows
+ollama serve &                                             # start the local server
+ollama pull gemma4:12b                                     # ~7.6 GB, one-time
+python3 data/generate.py --tier smoke --out data/smoke     # tiny run to validate the machinery
+python3 data/generate.py --tier rich  --out data/rich      # spec volume (§9.4): 16k / 4k / 10.8k rows
 ```
+
+Each tier's three CSVs are written into its own subfolder (`--out`). 
 
 Every run ends by validating its own output (schema, categorical ranges, per-emotion balance,
 split disjointness, full 27-cell counterfactual groups, text neutrality) and aborts on any

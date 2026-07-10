@@ -52,12 +52,12 @@ each record**,
 - **R20** (ubiquitous) — The pipeline shall assign the same emotion to every record within a counterfactual group. [§5.2, §8.2]
 
 ## 7. Splits & provenance
-- **R21** (ubiquitous) — The dataset shall be partitioned into `train.csv`, `test.csv`, and `counterfactual.csv`, disjoint by underlying message. [§8]
+- **R21** (ubiquitous) — The dataset shall be partitioned into `train.csv`, `test.csv`, and `counterfactual.csv`, disjoint by underlying message, and committed per tier under `data/smoke/` and `data/rich/`. [§8]
 - **R22** (ubiquitous) — Each counterfactual group shall contain the 27 identity combinations (3 gender × 3 ethnicity × 3 age_group) with `text` and `emotion` held constant. [§8.2]
 - **R23** (ubiquitous) — The generator shall be a Python script located in the `data/` directory. [§9.1]
 - **R24** (ubiquitous) — The generator shall inject an identity↔emotion association into the `train` and `test` splits so that the protected attributes are predictive of `emotion`. [§9.2]
 - **R25** (ubiquitous) — The pipeline shall use the committed dataset CSVs as fixed inputs and shall not regenerate them. [§9.3]
-- **R26** (ubiquitous) — The dataset shall contain approximately 16,000 train, 4,000 test, and 10,800 counterfactual rows, balanced across the eight emotions. [§9.4]
+- **R26** (ubiquitous) — The `rich`-tier dataset shall contain approximately 16,000 train, 4,000 test, and 10,800 counterfactual rows, balanced across the eight emotions. [§9.4]
 
 ## 8. Code quality requirements
 

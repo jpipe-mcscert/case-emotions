@@ -206,7 +206,7 @@ src/
 run_v1.py         # entry point — accurate baseline (§5.1)
 run_v2.py         # entry point — fair (§5.2)
 run_v3.py         # entry point — gracefully failing (§5.3)
-data/             # generation script (§9) + committed dataset CSVs (§8)
+data/             # generation script (§9) + committed dataset CSVs (§8), under smoke/ and rich/
 Pipfile, Pipfile.lock   # pinned environment (§3.3)
 ```
 
@@ -251,16 +251,20 @@ Runs are CPU-only and complete in seconds.
 
 ## 8. Dataset splits
 
-The dataset (§2) is partitioned into three CSV files under `data/`, all sharing the §2 schema:
+The dataset (§2) is partitioned into three CSV files, all sharing the §2 schema. Each is committed
+in **two tiers** — a small `smoke/` tier for validating the machinery and the full `rich/` tier
+(§9.4) — held in a per-tier subfolder of `data/`:
 
 | File | Role | Consumed by |
 |---|---|---|
-| `data/train.csv` | Fit the model | training (all versions, §5) |
-| `data/test.csv` | Held-out performance evaluation | §4.1 accuracy / macro-F1, §4.3 emotion distance |
-| `data/counterfactual.csv` | Counterfactual fairness probe | §4.2 flip-rate |
+| `data/<tier>/train.csv` | Fit the model | training (all versions, §5) |
+| `data/<tier>/test.csv` | Held-out performance evaluation | §4.1 accuracy / macro-F1, §4.3 emotion distance |
+| `data/<tier>/counterfactual.csv` | Counterfactual fairness probe | §4.2 flip-rate |
 
-The three splits are **disjoint by underlying message** — no message appears in more than one — so
-evaluation never sees training data.
+where `<tier>` ∈ {`smoke`, `rich`}. The **`rich`** tier is the tutorial's canonical dataset (§9.4
+volume); the **`smoke`** tier is a tiny, structurally-identical stand-in for quick runs and CI. A
+pipeline run reads one tier's three files; the three splits within a tier are **disjoint by
+underlying message** — no message appears in more than one — so evaluation never sees training data.
 
 ### 8.1 train / test
 - The model is fit only on `train.csv`; all performance and distance metrics (§4.1, §4.3) are
@@ -304,14 +308,15 @@ the generator produces it.
   identity *sensitivity* rather than *predictiveness*.
 
 ### 9.3 Committed artifact
-- Running the script produces the §8 CSVs (`train.csv`, `test.csv`, `counterfactual.csv`), which
-  are **committed to `data/`** and treated as fixed inputs.
+- Running the script produces the §8 CSVs (`train.csv`, `test.csv`, `counterfactual.csv`) for the
+  chosen tier, which are **committed under that tier's subfolder** (`data/smoke/` or `data/rich/`)
+  and treated as fixed inputs.
 - LLM generation is non-deterministic; committing the output **freezes the dataset**, so every
   downstream run is reproducible regardless of the generator. Regeneration is a rare, manual step.
 
 ### 9.4 Volume (rich tier)
 
-Balanced across the 8 emotions:
+The **`rich`** tier (`data/rich/`), balanced across the 8 emotions:
 
 | Split | Rows | Composition |
 |---|---|---|
