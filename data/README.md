@@ -54,14 +54,22 @@ group → **flip-rate 0 by construction**.
 ```
 ollama serve &                                             # start the local server
 ollama pull gemma4:12b                                     # ~7.6 GB, one-time
-python3 data/generate.py --tier smoke --out data/smoke     # tiny run to validate the machinery
-python3 data/generate.py --tier rich  --out data/rich      # spec volume (§9.4): 16k / 4k / 10.8k rows
+
+# Tiny run to validate the machinery; capture the full run log for provenance.
+python3 data/generate.py --tier smoke --out data/smoke 2>&1 | tee data/smoke/gen.log
+
+# Spec volume (§9.4): 16k / 4k / 10.8k rows.
+python3 data/generate.py --tier rich  --out data/rich  2>&1 | tee data/rich/gen.log
 ```
 
-Each tier's three CSVs are written into its own subfolder (`--out`). 
+Each tier's three CSVs are written into its own subfolder (`--out`). The `2>&1 | tee
+<tier>/gen.log` redirect keeps the **full run log** — the per-emotion progress lines *and* the
+final generation-cost statistics — in that tier's `gen.log`, committed alongside the CSVs as the
+run's provenance record (which model, how many messages, how long).
 
 Every run ends by validating its own output (schema, categorical ranges, per-emotion balance,
 split disjointness, full 27-cell counterfactual groups, text neutrality) and aborts on any
-violation. It also prints **generation-cost statistics** — total time and tokens, plus the average
-and standard deviation of time and output tokens per generated message. LLM generation is non-deterministic; committing the CSVs is what freezes the dataset
-(§9.3). Commit the **rich** outputs only after reviewing them.
+violation. The **generation-cost statistics** it prints — total time and tokens, plus the average
+and standard deviation of time and output tokens per generated message — are the tail of `gen.log`.
+LLM generation is non-deterministic; committing the CSVs is what freezes the dataset (§9.3). Commit
+the **rich** outputs only after reviewing them.
