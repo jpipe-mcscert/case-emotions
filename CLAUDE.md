@@ -1,9 +1,9 @@
 # CLAUDE.md
 
 Guidance for writing code in this repository. The authoritative specification is
-[SPECS.md](./SPECS.md); the testable requirements are in [REQUIREMENTS.md](./REQUIREMENTS.md); design
-decisions and their rationale are recorded as ADRs in [DECISIONS.md](./DECISIONS.md) (which trace
-one-way to requirements — keep `REQUIREMENTS.md` agnostic of decisions).
+[SPECS.md](./specs/SPECS.md); the testable requirements are in [REQUIREMENTS.md](./specs/REQUIREMENTS.md);
+design decisions and their rationale are recorded as ADRs in [DECISIONS.md](./specs/DECISIONS.md) (which
+trace one-way to requirements — keep `REQUIREMENTS.md` agnostic of decisions).
 When code and these documents disagree, the documents win — update them deliberately, not silently.
 
 ## Project overview
@@ -54,7 +54,7 @@ read the same committed CSVs, so the versions are directly comparable.
 
 ## Coding conventions
 
-Each convention maps to a requirement in [REQUIREMENTS.md](./REQUIREMENTS.md) §9.
+Each convention maps to a requirement in [REQUIREMENTS.md](./specs/REQUIREMENTS.md) §9.
 
 - **Object-oriented for reuse (R29).** Model, metrics, and data handling are classes. `src/` exposes
   generic mechanisms; each version's *policy* is configuration in its thin `run_vN.py` — v2/v3 call
