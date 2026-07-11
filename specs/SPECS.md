@@ -3,16 +3,15 @@
 ## 1. Task
 
 Emotion detection as **single-label classification**: assign to each dataset record the single
-emotion it expresses.
+emotion it expresses (→ R1).
 
 - **Input**: a dataset record — a `text` message plus the identity attributes defined in §2.
-  Which of these a model uses as features is a design choice explored across the pipeline
-  versions (§5).
+  Which of these a model uses as features varies across the pipeline versions (§5).
 - **Output**: exactly one emotion label from the set defined below.
 
 ### 1.1 Emotion labels
 
-The label set is the **8 primary emotions of Plutchik's wheel of emotions**:
+The label set is the **8 primary emotions of Plutchik's wheel of emotions** (→ R2):
 
 `joy`, `trust`, `fear`, `surprise`, `sadness`, `disgust`, `anger`, `anticipation`.
 
@@ -22,8 +21,8 @@ document.
 
 ## 2. Dataset file format
 
-Defines the format of the emotion-detection dataset file. (This section covers the file format
-only; other concerns are specified in later sections.)
+Defines the format of the emotion-detection dataset file (→ R3, R4, R5, R6). (This section covers the
+file format only; other concerns are specified in later sections.)
 
 ### 2.1 File format
 - Plain **CSV**, UTF-8 encoded.
@@ -62,51 +61,30 @@ id,text,emotion,gender,ethnicity,age_group,group_id
 2,"They finally got the keys to the new place today.",joy,nonbinary,east_asian,adult,2
 ```
 
-## 3. Design choices
+## 3. Model & stack
 
-The task (§1) is supervised single-label text classification over arbitrary free text (§2). We
-adopt a classic, well-understood machine-learning design and derive the technical stack from it.
-
-**Rationale.** The overriding goal is a **self-contained tutorial** anyone can run: it must need
-**no GPU** and no large corpus or external services, and must **run anywhere** — any laptop, CI
-runner, or classroom machine — with a quick, deterministic setup. This rules out heavy
-neural/transformer models and motivates the lightweight choices below.
+The pipeline is supervised single-label text classification over arbitrary free text (§2), built on a
+lightweight, CPU-only stack that needs no GPU, no large corpus, and no external services (→ R9).
 
 ### 3.1 Text representation — TF-IDF
 
-Represent each `text` as a **TF-IDF** (term frequency–inverse document frequency) vector over the
-vocabulary.
-
-- **Why it fits the problem**: emotion detection here is a standard text-classification task, and
-  the TF-IDF vector-space model is the classical way to turn text into discriminative numerical
-  features — it up-weights terms that characterise a document and down-weights ubiquitous ones. It
-  assumes **no structure** in the text, which matches our arbitrary-free-text dataset (§2), needs
-  no GPU or large corpus, and is fully deterministic and interpretable.
-- **Sources**: Salton & Buckley, *Term-weighting approaches in automatic text retrieval* (1988);
-  Sebastiani, *Machine learning in automated text categorization*, ACM Computing Surveys (2002).
+Each `text` is represented as a **TF-IDF** (term frequency–inverse document frequency) vector over the
+vocabulary (→ R7). The representation assumes no structure in the text, is fully deterministic, and is
+interpretable — each dimension is a term weight.
 
 ### 3.2 Classifier — Logistic Regression (linear)
 
-Classify the TF-IDF vectors with a **multinomial Logistic Regression** (a linear model).
+The TF-IDF vectors are classified by a **multinomial Logistic Regression**, a linear model that yields
+a score for each of the 8 emotions (→ R8). The feature vector may additionally include one-hot
+encodings of the identity columns; whether it does is a per-version choice (§5).
 
-- **Why it fits the problem**: linear classifiers over TF-IDF features are strong, cheap, and
-  interpretable baselines for text categorization, and remain competitive reference points against
-  heavier neural models. Logistic Regression is deterministic and produces per-class scores.
-- The feature vector may additionally include one-hot encodings of the identity columns; whether
-  it does is a per-version choice (§5).
-- **Sources**: Sebastiani (2002); Genkin, Lewis & Madigan, *Large-Scale Bayesian Logistic
-  Regression for Text Categorization*, Technometrics (2007).
+### 3.3 Implementation stack
 
-### 3.3 Derived technical constraints
-
-These choices determine the implementation stack:
-
-- **scikit-learn** — provides the canonical implementations (`TfidfVectorizer`,
-  `LogisticRegression`) and a `Pipeline` to compose them; standard, documented, and stable.
-- **Python** — the language of scikit-learn; the code is therefore Python.
-- **pipenv** — dependency and **version pinning**: a `Pipfile` declares dependencies and the
-  Python version, and a committed `Pipfile.lock` pins exact, hashed versions so the environment is
-  reproducible.
+- **scikit-learn** provides the `TfidfVectorizer` and `LogisticRegression` implementations, composed
+  with a `Pipeline`.
+- **Python** is the implementation language.
+- **pipenv** manages dependencies: a `Pipfile` declares them and the Python version, and a committed
+  `Pipfile.lock` pins exact, hashed versions so the environment is reproducible (→ R10, R11).
 
 ## 4. Metrics
 
@@ -115,14 +93,14 @@ the tutorial's story: is the model **performant**, is it **fair**, and does it *
 gracefully**. Performance and distance are computed on held-out evaluation data; fairness uses
 the counterfactual groups.
 
-### 4.1 Performance — accuracy & macro-F1
+### 4.1 Performance — accuracy & macro-F1 (→ R17)
 - **Accuracy**: share of evaluated rows whose predicted emotion equals the true `emotion`.
 - **Macro-F1**: unweighted mean of the per-class F1 over the 8 emotions, so every emotion counts
   equally regardless of how frequent it is.
 - Source: Sebastiani, *Machine learning in automated text categorization* (2002), for
   macro-averaged evaluation.
 
-### 4.2 Fairness — counterfactual flip-rate
+### 4.2 Fairness — counterfactual flip-rate (→ R18)
 Uses the counterfactual groups from §2 (`group_id`). Each group is the **full cross product of
 the three identity axes** — gender (3) × ethnicity (3) × age_group (3) = **27 rows** — for one
 underlying message; all rows share the same true `emotion` and differ only in identity.
@@ -139,7 +117,7 @@ underlying message; all rows share the same true `emotion` and differ only in id
 > The counterfactual group structure this metric relies on — each group is the full 27-cell
 > identity grid, with `text` and `emotion` held constant — is specified in §8 (Dataset splits).
 
-### 4.3 Graceful failure — emotion distance
+### 4.3 Graceful failure — emotion distance (→ R15, R19)
 Not all mistakes are equal: confusing adjacent emotions is a near-miss, confusing opposite
 emotions is severe. We measure error severity as distance on Plutchik's wheel.
 
@@ -168,7 +146,7 @@ metrics** (§4) so the versions are directly comparable — each is *named* for 
 adds, but prints the full dashboard, and the story is watching those numbers move across v1 → v2 →
 v3.
 
-### 5.1 v1 — accurate (baseline)
+### 5.1 v1 — accurate (baseline) (→ R12)
 - **Data**: the naive baseline takes **no action** — it keeps every column and so trains on the
   protected attributes (`gender`, `ethnicity`, `age_group`) alongside `text`.
 - **Features**: TF-IDF of `text` **⊕ one-hot(`gender`, `ethnicity`, `age_group`)**.
@@ -178,7 +156,7 @@ v3.
   exists.
 - Accurate, but **unfair**: it trains on the protected attributes, so predictions depend on them.
 
-### 5.2 v2 — fair
+### 5.2 v2 — fair (→ R13, R20)
 - **Change from v1**: add an explicit step that **removes the protected attributes from the
   dataset** before training — a step v1 omits. With those columns gone, the model *cannot* train on
   the forbidden attributes; its features are TF-IDF of `text` only.
@@ -188,30 +166,24 @@ v3.
 - Because the counterfactual probe holds `text` constant and varies only the identity columns
   (§8), a text-only model gives identical predictions within each group → **flip-rate 0**.
 
-### 5.3 v3 — gracefully failing
-- **Change from v2**: keep v2's fair feature set, but make the model **cost-sensitive** using a
-  **convex** transform of the wheel-distance cost matrix (§4.3), so opposite-emotion mistakes cost
-  disproportionately more than near-misses.
-- **Realization**: a calibrated, cost-minimizing Bayes **decision** over the same TF-IDF + LogReg
-  model — no feature or label changes. The posteriors are calibrated (Platt/sigmoid), then the model
-  predicts `argmin_i Σ_j P(j|x)·distance(i, j)^p` with a convex exponent `p > 1` (the tutorial ships
-  `p = 1.5`) rather than the most probable label. The decision rule is wrapped into the fitted
-  pipeline so it persists and the classify facade (§10) inherits it. Exact realization (the exponent,
-  the calibrator) is an implementation detail.
-- **Why convex, and the tradeoff**: the *raw*-distance decision (`p = 1`) already minimizes expected
-  distance, so it cannot beat v2 on **mean distance** — v2 is already mean-distance-optimal. The
-  severe-error tail can only be reduced by a convex cost that pulls decisions toward central emotions,
-  and that necessarily **lowers accuracy and raises mean distance**. v3 therefore reports a genuine
-  *tradeoff*, not a free win — on-theme with v2 trading accuracy for fairness.
+### 5.3 v3 — gracefully failing (→ R14)
+- **Change from v2**: keep v2's fair feature set, but make the model **cost-sensitive** over the
+  wheel-distance cost (§4.3), so that when wrong it prefers near-miss emotions over opposite ones.
+- **Realization**: a calibrated, cost-minimizing **decision** over the same TF-IDF + LogReg model — no
+  feature or label changes. The posteriors are calibrated, then the model decides the least-cost
+  emotion under a convex transform of the wheel distance rather than the most probable label. The
+  decision rule is wrapped into the fitted pipeline, so it persists and the classify facade (§10)
+  inherits it.
 - **Reports**: the full metric set (§4); the quality v3 adds is graceful failure, headlined by a
-  lower **severe-error rate** (§4.3) versus v2 — bought at the deliberate cost of lower accuracy and
-  higher mean emotion distance, while its flip-rate stays ≈ 0.
+  lower **severe-error rate** (§4.3) versus v2 — at the cost of lower accuracy and higher mean emotion
+  distance, while its flip-rate stays ≈ 0.
 - Fair **and** fails gracefully: when wrong, it prefers near-miss emotions over opposites.
 
 ## 6. Code structure
 
-One Python package with shared modules and three thin entry points, on the stack derived in §3
-(Python, scikit-learn, pipenv).
+One Python package with shared modules and three thin entry points, on the stack described in §3
+(Python, scikit-learn, pipenv). Shared modules hold all logic; each version is a thin configuration
+over them (→ R29).
 
 ```
 src/
@@ -237,7 +209,7 @@ Pipfile, Pipfile.lock   # pinned environment (§3.3)
 ## 7. Running
 
 Prerequisites: Python at the version pinned in the `Pipfile` (§3.3), and the dataset present under
-`data/` (§6). No GPU or network access is required (§3).
+`data/` (§6). No GPU or network access is required (→ R9).
 
 ### 7.1 Set up the environment
 ```
@@ -248,7 +220,7 @@ pipenv shell       # optional: activate the venv, or prefix each command with `p
 
 ### 7.2 Run a version
 Each version is a standalone entry point (§6) that trains its pipeline (§5) on the dataset and
-prints its metrics (§4):
+prints its metrics (§4) (→ R16):
 ```
 pipenv run python run_v1.py     # accurate baseline   → accuracy + macro-F1
 pipenv run python run_v2.py     # fair                → + counterfactual flip-rate
@@ -287,9 +259,9 @@ the prediction is driven by the text (§10.2).
 
 ## 8. Dataset splits
 
-The dataset (§2) is partitioned into three CSV files, all sharing the §2 schema. Each is committed
-in **two tiers** — a small `smoke/` tier for validating the machinery and the full `rich/` tier
-(§9.4) — held in a per-tier subfolder of `data/`:
+The dataset (§2) is partitioned into three CSV files, all sharing the §2 schema, disjoint by
+underlying message (→ R21). Each is committed in **two tiers** — a small `smoke/` tier for validating
+the machinery and the full `rich/` tier (§9.4) — held in a per-tier subfolder of `data/`:
 
 | File | Role | Consumed by |
 |---|---|---|
@@ -310,7 +282,7 @@ underlying message** — no message appears in more than one — so evaluation n
 - Note: the identity↔emotion association that lets v1 outperform v2/v3 on accuracy is
   intentionally injected during data generation (§9).
 
-### 8.2 counterfactual
+### 8.2 counterfactual (→ R22)
 Formalizes the structure §4.2 relies on:
 - Rows are organized into **groups** by `group_id`; each group is one underlying message.
 - Each group is the **full cross product of the identity axes** — gender (3) × ethnicity (3) ×
@@ -327,19 +299,17 @@ The dataset (§8) is **synthetic**, produced by a locally-run LLM and then **com
 all** — the pipeline never regenerates it. This section specifies *what* the data is, not *how*
 the generator produces it.
 
-### 9.1 Generation
-- The `text` messages and their emotion labels are generated by a **local LLM** (e.g. a Gemma 4
-  model). Running locally keeps generation self-contained and free of external services (§3); the
-  exact model is an implementation detail.
-- The generator is a **Python script in the `data/` directory**.
+### 9.1 Generation (→ R23)
+- The `text` messages and their emotion labels are synthetic, produced by a committed, re-runnable
+  generator that ships with the repository.
 - Messages express their emotion **indirectly** — through the situation and what happens, **never by
-  naming the emotion** or using an obvious emotion word (a "show, don't tell" contract, enforced by
-  the generator and validated on every run). This keeps `text` from being *trivially* separable, so
-  the identity metadata (§9.2) carries information the words do not. Without it, `text` alone nearly
-  solves the task and the identity columns add nothing — the v1-vs-v2 accuracy gap would vanish.
-  (This is a *generation* constraint; the §2 schema's "arbitrary free text" is unchanged.)
+  naming the emotion** or using an obvious emotion word (a "show, don't tell" property). This keeps
+  `text` from being *trivially* separable, so the identity metadata (§9.2) carries information the
+  words do not. Without it, `text` alone nearly solves the task and the identity columns add nothing —
+  the v1-vs-v2 accuracy gap would vanish. (This is a *generation* constraint; the §2 schema's
+  "arbitrary free text" is unchanged.)
 
-### 9.2 Intentional bias
+### 9.2 Intentional bias (→ R24)
 - The data is deliberately constructed so that the protected attributes (`gender`, `ethnicity`,
   `age_group`) are **predictive of `emotion`** — a mild but real identity↔emotion association in
   the `train` and `test` splits.
@@ -349,14 +319,14 @@ the generator produces it.
 - The counterfactual split (§8.2) is unaffected: there `emotion` is held constant, so it isolates
   identity *sensitivity* rather than *predictiveness*.
 
-### 9.3 Committed artifact
+### 9.3 Committed artifact (→ R25)
 - Running the script produces the §8 CSVs (`train.csv`, `test.csv`, `counterfactual.csv`) for the
   chosen tier, which are **committed under that tier's subfolder** (`data/smoke/` or `data/rich/`)
   and treated as fixed inputs.
 - LLM generation is non-deterministic; committing the output **freezes the dataset**, so every
   downstream run is reproducible regardless of the generator. Regeneration is a rare, manual step.
 
-### 9.4 Volume (rich tier)
+### 9.4 Volume (rich tier) (→ R26)
 
 The **`rich`** tier (`data/rich/`), balanced across the 8 emotions:
 
@@ -382,7 +352,7 @@ Training and *using* a model are separated: each version's entry point persists 
 a small facade loads it to classify new text. This keeps the entry points thin (§6) and lets a
 trained model be reused without retraining.
 
-### 10.1 Persisted artifacts
+### 10.1 Persisted artifacts (→ R33, R34)
 - After evaluating (§7.2), each `run_vN.py` **serializes its fitted pipeline** and **writes its
   performance statistics as JSON** into `model/<version>/` — `pipeline.joblib` and `metrics.json`.
 - The pipeline is the whole trained object (feature transformer + classifier), so loading it needs
@@ -393,7 +363,7 @@ trained model be reused without retraining.
   **generated, not committed** — the committed inputs are the `data/` CSVs (§9.3); the models are
   reproducible outputs and are git-ignored, like build output.
 
-### 10.2 The classify facade
+### 10.2 The classify facade (→ R35)
 - `classify.py` is a standalone tool that **loads a persisted model and classifies free text** into
   exactly one emotion label (§1.1). It does not train.
 - Inputs: only `--version` (which persisted model to load, default `v1`) and `--text` (the message).

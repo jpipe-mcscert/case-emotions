@@ -13,8 +13,8 @@ achieved, and often in **tension** with one another — which is the whole point
 
 **Traceability is one-directional: GOALS → REQUIREMENTS.** Each goal names the requirement(s) (`Rnn`,
 defined in [`REQUIREMENTS.md`](./REQUIREMENTS.md)) that operationalize it. `REQUIREMENTS.md` stays
-**agnostic** of goals — it never points back here — so it remains the stable hub, referenced from above
-(goals) and below (decisions). This file cites **requirements only**.
+**agnostic** of goals — it never points back here — so it remains the stable hub. This file cites
+**requirements only**, and is agnostic of how or why the system is built.
 
 ## Legend — contribution links
 
@@ -78,15 +78,15 @@ shown once, on the group's first row), with the requirement's title and its cont
 The code is built to be lived with — read, changed, and trusted over time.
 
 **G1.1 Maintainability & reuse.** The three versions share a single implementation: a version is a thin
-configuration over common mechanisms, never a fork. Consistent naming, type hints, docstrings, and
-numbered step comments keep the pipeline legible, so a change lands in one place.
+configuration over common mechanisms, never a fork. Consistent naming and self-documenting, legible
+source keep the pipeline easy to follow, so a change lands in one place.
 
 **G1.2 Testability.** The load-bearing logic — the wheel distance, the three metrics, and dataset
 loading — is covered by unit tests, so a regression is caught mechanically rather than by inspection.
 
 **G1.3 Traceability & analyzability.** Each pipeline step announces itself in the logs, so a run can be
-followed and diagnosed after the fact. The specification chain (goals → requirements → decisions) makes
-the *why* behind the code as traceable as the code itself.
+followed and diagnosed after the fact. The specification traces goals to the requirements that serve
+them, making the *why* behind the code as legible as the code itself.
 
 | Goal | Requirement | Title | Contribution |
 |---|---|---|:--:|
@@ -108,8 +108,8 @@ deliberately keeps those columns and so violates the goal — the very failure t
 the trained model and a self-describing metrics record, so results can be reproduced and audited rather
 than taken on trust.
 
-**G2.3 Transparency.** The model is inspectable by construction — TF-IDF features and linear
-Logistic-Regression weights, no black box — and every version reports the same full metric dashboard, so
+**G2.3 Transparency.** The model is inspectable by construction — interpretable features and linear
+model weights, no black box — and every version reports the same full metric dashboard, so
 nothing hides behind a single headline number.
 
 **G2.4 Ethics.** The identity↔emotion association the tutorial depends on is a synthetic, arbitrary
@@ -210,7 +210,7 @@ what makes the accuracy-versus-fairness tension visible at all.
 
 ### G6 — Efficiency / Green AI
 The tutorial must run anywhere, cheaply. It is CPU-only with no GPU and no network, and its lightweight
-TF-IDF + linear model trains in seconds on a laptop or CI runner (cf. Schwartz et al., *Green AI*, 2019).
+linear model trains in seconds on a laptop or CI runner (cf. Schwartz et al., *Green AI*, 2019).
 
 | Goal | Requirement | Title | Contribution |
 |---|---|---|:--:|

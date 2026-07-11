@@ -164,10 +164,15 @@ corpus.
 **Decision.** Represent each `text` as a **TF-IDF** vector (`sklearn.feature_extraction.text.TfidfVectorizer`).
 It assumes no structure in the text, up-weights discriminative terms, is fully deterministic and
 inspectable (each dimension is a term weight), and needs no GPU or external corpus — the classical
-vector-space model for text classification (SPECS §3.1).
+vector-space model for text classification. **scikit-learn** is the toolkit: it provides the canonical
+`TfidfVectorizer` and a `Pipeline` to compose the stages, so **Python** is the implementation language
+(this choice is shared with ADR-005 and ADR-006).
+
+**Sources.** Salton & Buckley, *Term-weighting approaches in automatic text retrieval* (1988);
+Sebastiani, *Machine learning in automated text categorization*, ACM Computing Surveys (2002).
 
 **Consequences.** Features stay human-readable and align with the linear model's weights, keeping the
-whole pipeline transparent (G2.3). No pretrained assets, so the tutorial remains self-contained and
+whole pipeline transparent (R7, R8). No pretrained assets, so the tutorial remains self-contained and
 runs on CPU in seconds (R9). The one-hot protected-attribute block (v1, R12) is concatenated onto this
 TF-IDF vector.
 
@@ -185,10 +190,14 @@ naive Bayes); heavier neural/transformer classifiers are ruled out by R9 and the
 **Decision.** Classify the feature vectors with a **multinomial Logistic Regression**
 (`sklearn.linear_model`, L-BFGS solver, multinomial for multiclass). It is a strong, cheap,
 interpretable baseline whose per-class weights are directly readable, and it produces calibrated-able
-posteriors that v3's cost-sensitive decision (ADR-001) builds on (SPECS §3.2). Its regularization
+posteriors that v3's cost-sensitive decision (ADR-001) builds on. Its regularization
 strength `C` is selected per [ADR-002](#adr-002--select-logistic-regression-c-by-cross-validation-not-a-fixed-c).
 
-**Consequences.** Linear weights over TF-IDF terms make predictions inspectable (G2.3). The model is
+**Sources.** Sebastiani, *Machine learning in automated text categorization*, ACM Computing Surveys
+(2002); Genkin, Lewis & Madigan, *Large-Scale Bayesian Logistic Regression for Text Categorization*,
+Technometrics (2007).
+
+**Consequences.** Linear weights over TF-IDF terms make predictions inspectable (R8). The model is
 deterministic given a fixed solver and seed (R30) and trains in seconds on CPU (R9). Because it exposes
 per-class probabilities, v3 can wrap it in a calibrated cost-minimizing decision without changing the
 model or the features.
@@ -206,10 +215,10 @@ reconstructible to exactly those versions from a committed lock. Python offers s
 
 **Decision.** Manage the environment with **pipenv**: a `Pipfile` declares the dependencies and the
 Python version, and a committed **`Pipfile.lock`** pins exact, hashed versions. `pipenv sync` installs
-precisely the locked versions (SPECS §3.3, §7.1).
+precisely the locked versions (R10, R11).
 
 **Consequences.** Anyone re-running the tutorial gets the identical dependency set, so results
-reproduce (G3.1). The lock is a committed artifact, versioned alongside the frozen data (R25). No
+reproduce (R10, R11). The lock is a committed artifact, versioned alongside the frozen data (R25). No
 change to the pipeline code — this is purely an environment decision.
 
 ---
@@ -226,9 +235,9 @@ cost-sensitive). The risk is copy-pasted `run_vN.py` scripts that drift apart.
 **Decision.** Put **all mechanism in object-oriented `src/` modules** (`Dataset`, the model/feature
 classes, `metrics`, `wheel`, `ModelStore`) and keep each `run_vN.py` **thin** — it only configures its
 version and prints metrics. v2/v3 call the generic `Dataset.drop(*PROTECTED_ATTRIBUTES)`; v3 additionally
-flips the cost-sensitive flag (SPECS §6, CLAUDE.md conventions).
+flips the cost-sensitive flag.
 
-**Consequences.** A change lands in one place and all three versions inherit it (G1.1); the versions
+**Consequences.** A change lands in one place and all three versions inherit it (R29); the versions
 stay directly comparable because only their configuration differs. Duplicated logic across entry points
 is treated as a defect to be pushed down into `src/`.
 
@@ -245,9 +254,9 @@ framework.
 
 **Decision.** Use Python's **standard `logging` module** — a module-level `logger =
 logging.getLogger(__name__)` per module, at a configurable level, logging the start of each pipeline
-step. `print` is reserved for the final metrics report only (SPECS §7.3, CLAUDE.md).
+step. `print` is reserved for the final metrics report only.
 
-**Consequences.** Runs are traceable at a configurable verbosity with no added dependency (R9, G1.3).
+**Consequences.** Runs are traceable at a configurable verbosity with no added dependency (R9, R27).
 Keeping tracing out of `print` leaves the metrics report clean and machine-scrapeable.
 
 ---
@@ -263,10 +272,10 @@ many possible conventions.
 
 **Decision.** Adopt two conventions: **numbered step comments** marking each stage so a pipeline reads
 top-to-bottom as its stages (`# Step 1 — load dataset`, `# Step 2 — build features`, …), and **type
-hints plus a docstring on every module, class, and function** (SPECS §6, CLAUDE.md conventions).
+hints plus a docstring on every module, class, and function**.
 
 **Consequences.** The pipeline's structure is visible without running it, and signatures document
-themselves (G1.1, G5). The conventions are enforced by review rather than tooling in this tutorial.
+themselves (R28, R31). The conventions are enforced by review rather than tooling in this tutorial.
 
 ---
 
@@ -280,12 +289,12 @@ loading — to be covered by automated tests, so a regression is caught mechanic
 inspection.
 
 **Decision.** Provide a **pytest** suite under `tests/` covering `wheel.distance`, the three metrics
-(`accuracy_f1`, `flip_rate`, `emotion_distance`), and dataset loading / feature-space construction
-(SPECS §6). Tests run via `pipenv run pytest`.
+(`accuracy_f1`, `flip_rate`, `emotion_distance`), and dataset loading / feature-space construction.
+Tests run via `pipenv run pytest`.
 
-**Consequences.** The pure functions the whole pipeline depends on are verified in isolation (G1.2),
+**Consequences.** The pure functions the whole pipeline depends on are verified in isolation (R32),
 and the suite runs in seconds on CPU (R9). Tests are the executable check behind R15's definition and
-the §4 metrics.
+the metrics R17–R19.
 
 ---
 
@@ -299,12 +308,12 @@ R33/R34 the persistence of a trained model and its metrics — but each leaves t
 on-disk layout* open.
 
 **Decision.** Serialize the dataset as **UTF-8 CSV** (the columns of R3), committed per tier under
-`data/smoke/` and `data/rich/` — a small `smoke` tier for CI and the canonical `rich` tier (SPECS §8).
+`data/smoke/` and `data/rich/` — a small `smoke` tier for CI and the canonical `rich` tier (R21, R26).
 Persist each run's fitted pipeline as **`pipeline.joblib`** and its statistics as **`metrics.json`**
-(self-describing: version + tier) under `model/<version>/`; `model/` is generated, not committed (SPECS
-§10.1).
+(self-describing: version + tier) under `model/<version>/`; `model/` is generated, not committed
+(R33, R34).
 
-**Consequences.** CSV keeps the data open and diffable (G3.2); joblib round-trips the whole scikit-learn
+**Consequences.** CSV keeps the data open and diffable (R3); joblib round-trips the whole scikit-learn
 pipeline so a model reloads without retraining and reproduces predictions exactly (R30); JSON metrics
 are self-describing and machine-readable. The tiered layout lets a run pick one tier's three files
 without touching the pipeline code.

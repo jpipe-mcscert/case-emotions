@@ -11,8 +11,9 @@ done that way*):
    goal traced to the requirements that serve it.
 2. **[REQUIREMENTS.md](./REQUIREMENTS.md) — what must hold.** The testable requirements (EARS),
    version-agnostic, each mapped to the pipeline version(s) that must satisfy it.
-3. **[SPECS.md](./SPECS.md) — how it is done.** The authoritative specification: the task, dataset
-   format, design choices, the three pipeline versions, the metrics, and how to run everything.
+3. **[SPECS.md](./SPECS.md) — how it is done.** The authoritative, purely descriptive specification:
+   the task, dataset format, the model and stack, the three pipeline versions, the metrics, and how to
+   run everything.
 4. **[DECISIONS.md](./DECISIONS.md) — why it is done this way.** Architecture Decision Records: the
    rationale and evidence behind specific design and implementation choices.
 
@@ -24,7 +25,8 @@ flowchart TD
     DEC(["DECISIONS.md\n why it is done this way"])
 
     GOALS --> REQ
-    REQ --> SPECS & DEC
+    SPECS --> REQ
+    DEC --> REQ
 
     classDef doc fill:#eef4ff,stroke:#4062bb;
     class GOALS,REQ,SPECS,DEC doc; 
@@ -32,15 +34,15 @@ flowchart TD
 
 ## How the layers trace to one another
 
-The diagram shows the **structure**: `REQUIREMENTS.md` is the hub, with `SPECS.md` and `DECISIONS.md`
-beneath it as two linked views — *how* it is done and *why* that way. The machine-checkable
-**cross-references** are one-directional and anchored on the requirements, so `REQUIREMENTS.md` stays
-the stable hub and never needs to know about the layers around it:
+The diagram shows the **structure**: `REQUIREMENTS.md` is the hub, with `GOALS.md` above it and
+`SPECS.md` and `DECISIONS.md` beside it as two linked views — *how* it is done and *why* that way. The
+machine-checkable **cross-references all point one way, *into* the requirements**, so `REQUIREMENTS.md`
+stays the stable hub and never needs to know about the layers around it:
 
 - **GOALS → REQUIREMENTS** — each goal names the requirements (`Rnn`) that operationalize it.
+- **SPECS → REQUIREMENTS** — each spec section names the requirements it satisfies (`→ Rnn`).
 - **DECISIONS → REQUIREMENTS** — each ADR names the requirements its choice realizes.
-- **REQUIREMENTS → SPECS** — each requirement's bracketed `[§…]` reference points into the spec.
 
-`REQUIREMENTS.md` itself cites only the spec; it stays agnostic of the goals and decisions that point at
-it. `SPECS.md` and `DECISIONS.md` describe the same choices from two angles — the *how* and the *why* —
-so they are peers under the requirements; neither file references the other.
+`REQUIREMENTS.md` itself cites **nothing**; it stays agnostic of the goals, specs, and decisions that
+all point at it. `SPECS.md` and `DECISIONS.md` describe the same system from two angles — the *how* and
+the *why* — so they are peers under the requirements; **neither file references the other**.
