@@ -19,7 +19,8 @@ is watching those numbers move across v1 → v2 → v3: v1 wins on accuracy *onl
 protected attributes.
 
 The authoritative specification is [SPECS.md](./SPECS.md); the testable requirements are in
-[REQUIREMENTS.md](./REQUIREMENTS.md); guidance for contributors is in [CLAUDE.md](./CLAUDE.md).
+[REQUIREMENTS.md](./REQUIREMENTS.md); the design decisions and their rationale are recorded as ADRs in
+[DECISIONS.md](./DECISIONS.md); guidance for contributors is in [CLAUDE.md](./CLAUDE.md).
 
 ## Authors
 

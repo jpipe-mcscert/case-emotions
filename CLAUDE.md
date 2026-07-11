@@ -1,7 +1,9 @@
 # CLAUDE.md
 
 Guidance for writing code in this repository. The authoritative specification is
-[SPECS.md](./SPECS.md); the testable requirements are in [REQUIREMENTS.md](./REQUIREMENTS.md).
+[SPECS.md](./SPECS.md); the testable requirements are in [REQUIREMENTS.md](./REQUIREMENTS.md); design
+decisions and their rationale are recorded as ADRs in [DECISIONS.md](./DECISIONS.md) (which trace
+one-way to requirements — keep `REQUIREMENTS.md` agnostic of decisions).
 When code and these documents disagree, the documents win — update them deliberately, not silently.
 
 ## Project overview
