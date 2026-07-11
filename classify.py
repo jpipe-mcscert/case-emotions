@@ -1,12 +1,12 @@
-"""Facade tool — classify free text with a persisted model (SPECS §10.2, R35).
+"""Facade tool - classify free text with a persisted model (SPECS section 10.2, R35).
 
-Loads a model that a ``run_vN.py`` entry point already trained and serialized (SPECS §10.1) and
-prints the single emotion it predicts for a message — no retraining, CPU-only. Like the entry
-points, this script is thin (SPECS §6): all logic lives in :mod:`src` (:class:`ModelStore`,
+Loads a model that a ``run_vN.py`` entry point already trained and serialized (SPECS section 10.1) and
+prints the single emotion it predicts for a message - no retraining, CPU-only. Like the entry
+points, this script is thin (SPECS section 6): all logic lives in :mod:`src` (:class:`ModelStore`,
 :class:`EmotionClassifier`); here we only parse arguments, load, and print the result.
 
 It is **version-agnostic**: the only inputs are which model to load and the text to classify. It
-knows nothing about the model's feature columns — a v1/v2/v3 model uses whatever it was trained on.
+knows nothing about the model's feature columns - a v1/v2/v3 model uses whatever it was trained on.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 def main() -> None:
     """Load a persisted model and print the emotion it predicts for ``--text``."""
-    parser = argparse.ArgumentParser(description="Classify text with a persisted model (SPECS §10.2)")
+    parser = argparse.ArgumentParser(description="Classify text with a persisted model (SPECS section 10.2)")
     parser.add_argument("--version", choices=("v1", "v2", "v3"), default="v1",
                         help="which persisted model to load from model/<version>/ (default: v1)")
     parser.add_argument("--text", required=True, help="the message to classify")

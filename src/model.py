@@ -1,12 +1,12 @@
-"""The emotion classifier: TF-IDF + multinomial Logistic Regression (SPECS §3, §5).
+"""The emotion classifier: TF-IDF + multinomial Logistic Regression (SPECS section 3, section 5).
 
 One class, :class:`EmotionClassifier`, wraps a scikit-learn :class:`~sklearn.pipeline.Pipeline`
 that chains the feature transformer (:func:`src.data.build_feature_transformer`) with a linear
 classifier. The tutorial versions differ only by two flags configured in their thin entry points:
 the classifier reacts to the columns its training split exposes (a fair version drops the protected
-attributes, so its model becomes text-only; the naive baseline keeps them and gets text ⊕ one-hot),
-and the ``cost_sensitive`` flag switches on v3's wheel-distance-aware training (SPECS §5.3). The
-model never references the "protected" concept — the fairness decision lives in the entry point, not
+attributes, so its model becomes text-only; the naive baseline keeps them and gets text + one-hot),
+and the ``cost_sensitive`` flag switches on v3's wheel-distance-aware training (SPECS section 5.3). The
+model never references the "protected" concept - the fairness decision lives in the entry point, not
 here (R29).
 """
 
@@ -27,7 +27,7 @@ from .wheel import cost_matrix_for
 
 logger = logging.getLogger(__name__)
 
-#: Iteration cap for the L-BFGS solver — TF-IDF feature spaces need more than the default 100 to
+#: Iteration cap for the L-BFGS solver - TF-IDF feature spaces need more than the default 100 to
 #: converge on this task.
 _MAX_ITER: int = 2000
 
@@ -45,11 +45,11 @@ CV_FOLDS: int = 5
 #: Exponent applied to wheel distance when pricing v3's cost-minimizing decision
 #: (:func:`src.wheel.cost_matrix_for`). ``1.0`` is the raw wheel distance {0..4}; ``> 1`` makes the
 #: cost **convex**, so opposite-emotion mistakes are penalized super-linearly and the decision trades
-#: near-misses to avoid opposites (SPECS §5.3). This prices the *decision* only — evaluation always
+#: near-misses to avoid opposites (SPECS section 5.3). This prices the *decision* only - evaluation always
 #: scores raw wheel distance (:func:`src.metrics.emotion_distance`). ``1.5`` was chosen empirically on
 #: the rich tier as v3's operating point on the graceful-failure/accuracy frontier: it cuts the
-#: severe-error rate ≈ 38% versus v2 (its headline gain) while accepting lower accuracy and higher
-#: mean distance — the deliberate cost of failing gracefully (the raw-distance rule is already
+#: severe-error rate ~ 38% versus v2 (its headline gain) while accepting lower accuracy and higher
+#: mean distance - the deliberate cost of failing gracefully (the raw-distance rule is already
 #: mean-distance-optimal, so the severe-error tail can only shrink by trading these off).
 COST_POWER: float = 1.5
 
@@ -57,12 +57,12 @@ COST_POWER: float = 1.5
 #: (``"sigmoid"``/``"isotonic"``), the base LogisticRegression is wrapped in
 #: :class:`~sklearn.calibration.CalibratedClassifierCV` before the cost-minimizing decision, so the
 #: Bayes ``argmin`` acts on calibrated posteriors and the convex cost bites where it should (SPECS
-#: §5.3). ``"sigmoid"`` (Platt) chosen empirically on the rich tier.
+#: section 5.3). ``"sigmoid"`` (Platt) chosen empirically on the rich tier.
 CALIBRATION_METHOD: str | None = "sigmoid"
 
 
 class EmotionClassifier:
-    """A single-label emotion classifier over TF-IDF (⊕ one-hot) features (R7/R8).
+    """A single-label emotion classifier over TF-IDF (+ one-hot) features (R7/R8).
 
     Composes a feature transformer with a multinomial Logistic Regression into one scikit-learn
     pipeline, built at :meth:`train` time from the feature columns present in the training split, so
@@ -72,14 +72,14 @@ class EmotionClassifier:
     version so v1/v2/v3 stay comparable. Determinism is fixed via ``random_state`` and unshuffled
     stratified folds (R30).
 
-    When ``cost_sensitive`` is set (v3, SPECS §5.3), the model becomes wheel-distance-aware so it
+    When ``cost_sensitive`` is set (v3, SPECS section 5.3), the model becomes wheel-distance-aware so it
     prefers near-miss mistakes over opposite-emotion ones (R14): its posteriors are **calibrated**
-    (:data:`CALIBRATION_METHOD`) and it then decides by the **cost-minimizing Bayes rule** — wrapped
+    (:data:`CALIBRATION_METHOD`) and it then decides by the **cost-minimizing Bayes rule** - wrapped
     in a :class:`CostMinimizingClassifier` (so the behaviour persists with the fitted pipeline), it
     outputs ``argmin`` expected *convex* wheel-distance (:data:`COST_POWER`) rather than ``argmax``
     probability. Because the raw-distance rule is already mean-distance-optimal, the convex cost buys a
     lower **severe-error rate** (v3's headline) only by accepting lower accuracy and higher mean
-    distance — the deliberate price of failing gracefully.
+    distance - the deliberate price of failing gracefully.
     """
 
     def __init__(self, random_state: int = RANDOM_STATE, cost_sensitive: bool = False) -> None:
@@ -89,8 +89,8 @@ class EmotionClassifier:
 
         Args:
             random_state: Seed for the classifier, fixed for reproducibility (R30).
-            cost_sensitive: When ``True``, make the model wheel-distance-aware — calibrate its
-                posteriors and decide by the convex cost-minimizing Bayes rule (v3, SPECS §5.3, R14).
+            cost_sensitive: When ``True``, make the model wheel-distance-aware - calibrate its
+                posteriors and decide by the convex cost-minimizing Bayes rule (v3, SPECS section 5.3, R14).
                 When ``False`` (v1/v2), decide by ``argmax`` probability as usual.
         """
         self.random_state = random_state
@@ -102,13 +102,13 @@ class EmotionClassifier:
         """Compose the feature transformer (for the given categorical columns) with the classifier.
 
         Args:
-            categorical_columns: Protected-attribute columns to one-hot-encode (empty ⇒ text only).
+            categorical_columns: Protected-attribute columns to one-hot-encode (empty => text only).
             calibrate: When ``True`` and :data:`CALIBRATION_METHOD` is set, wrap the base classifier
                 in :class:`~sklearn.calibration.CalibratedClassifierCV` so its posteriors are
-                calibrated before the decision (v3, SPECS §5.3).
+                calibrated before the decision (v3, SPECS section 5.3).
             cost_minimizing: When ``True``, wrap the (optionally calibrated) classifier in
                 :class:`CostMinimizingClassifier` so ``predict`` returns the least-expected-cost
-                emotion under the convex :data:`COST_POWER` cost (v3 decisions, SPECS §5.3).
+                emotion under the convex :data:`COST_POWER` cost (v3 decisions, SPECS section 5.3).
         """
         # LogisticRegressionCV cross-validates C over C_GRID and refits on the full training split;
         # it is multinomial for multiclass targets under the default L-BFGS solver (R8).
@@ -118,7 +118,7 @@ class EmotionClassifier:
         )
         # v3's decision model: calibrate the posteriors (so the Bayes argmin is well-founded), then
         # wrap in the cost-minimizing decision. Both stay inside the pipeline, so a persisted model
-        # keeps calibrating and deciding by minimum cost with no extra wiring (SPECS §10).
+        # keeps calibrating and deciding by minimum cost with no extra wiring (SPECS section 10).
         if calibrate and CALIBRATION_METHOD is not None:
             classifier = CalibratedClassifierCV(classifier, method=CALIBRATION_METHOD, cv=CV_FOLDS)
         if cost_minimizing:
@@ -133,7 +133,7 @@ class EmotionClassifier:
     @classmethod
     def from_pipeline(cls, pipeline: Pipeline,
                       random_state: int = RANDOM_STATE) -> "EmotionClassifier":
-        """Wrap an already-fitted pipeline (e.g. one loaded from disk) as a classifier (SPECS §10.2).
+        """Wrap an already-fitted pipeline (e.g. one loaded from disk) as a classifier (SPECS section 10.2).
 
         Used by the classify facade: :class:`~src.persistence.ModelStore` returns the bare fitted
         pipeline, and this rebinds it onto an :class:`EmotionClassifier` so :meth:`classify` and
@@ -152,13 +152,13 @@ class EmotionClassifier:
         return instance
 
     def train(self, dataset: Dataset) -> "EmotionClassifier":
-        """Fit the pipeline on a training split, selecting ``C`` by cross-validation (SPECS §8.1).
+        """Fit the pipeline on a training split, selecting ``C`` by cross-validation (SPECS section 8.1).
 
         Builds the feature transformer from the columns the split exposes: ``text`` is always
         TF-IDF-vectorized, and every *other* present feature column (i.e. the protected attributes
         that were not dropped) is one-hot-encoded. A split whose protected columns were dropped
         therefore yields a text-only model. When :attr:`cost_sensitive` is set, the fitted pipeline
-        calibrates its posteriors and decides by the convex cost-minimizing rule (SPECS §5.3, R14);
+        calibrates its posteriors and decides by the convex cost-minimizing rule (SPECS section 5.3, R14);
         the labels themselves are never altered.
 
         Args:
@@ -172,7 +172,7 @@ class EmotionClassifier:
                     len(dataset), categorical_columns, self.cost_sensitive)
         # v3's final model calibrates its posteriors and decides by minimum convex cost (the
         # CostMinimizingClassifier wrapper); v1/v2 decide by argmax. Either way the fit is on the true
-        # labels — cost-sensitivity lives entirely in the (persisted) decision, not the targets.
+        # labels - cost-sensitivity lives entirely in the (persisted) decision, not the targets.
         self.pipeline = self._build_pipeline(
             categorical_columns, cost_minimizing=self.cost_sensitive, calibrate=self.cost_sensitive)
         self.pipeline.fit(dataset.X, dataset.y)
@@ -203,14 +203,14 @@ class EmotionClassifier:
         return self.pipeline.predict(dataset.X)
 
     def classify(self, text: str) -> str:
-        """Classify a single free-text message into one emotion label (SPECS §10.2, R35).
+        """Classify a single free-text message into one emotion label (SPECS section 10.2, R35).
 
         Version-agnostic: it feeds only the message and lets the fitted pipeline use whatever columns
         it was trained on. It reads those columns from the transformer (``feature_names_in_``), puts
         ``text`` in the text column, and leaves any other column blank. A text-only model (v2/v3)
         needs nothing more; the naive baseline's protected-attribute columns receive an unknown
         (blank) value, which its ``OneHotEncoder(handle_unknown="ignore")`` turns into an all-zero
-        block — so the prediction is driven by the text either way, with no protected input required.
+        block - so the prediction is driven by the text either way, with no protected input required.
 
         Args:
             text: The message to classify.
@@ -229,13 +229,13 @@ class EmotionClassifier:
 
 
 class CostMinimizingClassifier(BaseEstimator, ClassifierMixin):
-    """Wrap a probabilistic classifier so ``predict`` returns the least-cost emotion (§5.3, R14).
+    """Wrap a probabilistic classifier so ``predict`` returns the least-cost emotion (section 5.3, R14).
 
     A scikit-learn meta-estimator: it fits a wrapped classifier normally, but its ``predict`` outputs
-    the Bayes cost-minimizing label — ``argmin_i Σ_j P(j|x)·distance(i, j)`` over the wheel cost
-    matrix (:func:`_min_cost_labels`) — instead of the most probable one, so mistakes fall on
+    the Bayes cost-minimizing label - ``argmin_i Sum_j P(j|x)*distance(i, j)`` over the wheel cost
+    matrix (:func:`_min_cost_labels`) - instead of the most probable one, so mistakes fall on
     near-miss emotions. Being an estimator, it serializes *inside* the fitted pipeline, so a loaded
-    model (the classify facade) keeps making cost-minimizing decisions with no extra wiring (§10).
+    model (the classify facade) keeps making cost-minimizing decisions with no extra wiring (section 10).
     Probabilities are passed through unchanged via :meth:`predict_proba`.
     """
 
@@ -246,7 +246,7 @@ class CostMinimizingClassifier(BaseEstimator, ClassifierMixin):
             estimator: The base probabilistic classifier whose decisions are made cost-sensitive.
             cost_power: Exponent for the wheel-distance cost matrix (:func:`src.wheel.cost_matrix_for`);
                 ``> 1`` makes the decision favour near-miss over opposite errors. Stored as a plain
-                param so it serializes with the fitted model and survives ``clone`` (SPECS §5.3, §10).
+                param so it serializes with the fitted model and survives ``clone`` (SPECS section 5.3, section 10).
         """
         self.estimator = estimator
         self.cost_power = cost_power
@@ -276,10 +276,10 @@ class CostMinimizingClassifier(BaseEstimator, ClassifierMixin):
 
 def _min_cost_labels(proba: np.ndarray, classes: np.ndarray,
                      cost_power: float = COST_POWER) -> np.ndarray:
-    """Pick each row's minimum-expected-cost label under the wheel cost matrix (Bayes decision; §5.3).
+    """Pick each row's minimum-expected-cost label under the wheel cost matrix (Bayes decision; section 5.3).
 
     Given per-row class probabilities ``proba`` (columns aligned to ``classes``), returns for each
-    row ``argmin_i Σ_j proba[j]·distance(classes[i], classes[j])**cost_power`` — the label whose
+    row ``argmin_i Sum_j proba[j]*distance(classes[i], classes[j])**cost_power`` - the label whose
     expected (convex) wheel distance to the probable truth is smallest. The cost matrix is symmetric,
     so the expected costs are simply ``proba @ cost_matrix``. Unlike ``argmax`` over ``proba``, this
     favours an emotion *central* to the row's likely classes, trading a little accuracy for graceful
@@ -294,7 +294,7 @@ def _min_cost_labels(proba: np.ndarray, classes: np.ndarray,
         A 1-D array of chosen labels, one per row, drawn from ``classes``.
     """
     costs = cost_matrix_for(classes, power=cost_power)
-    expected_cost = proba @ costs  # symmetric costs ⇒ [row, i] = Σ_j proba[row, j]·distance(i, j)**p
+    expected_cost = proba @ costs  # symmetric costs => [row, i] = Sum_j proba[row, j]*distance(i, j)**p
     return classes[expected_cost.argmin(axis=1)]
 
 

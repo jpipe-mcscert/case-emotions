@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Synthetic dataset generator for the emotion-detection tutorial (SPECS §9).
+"""Synthetic dataset generator for the emotion-detection tutorial (SPECS section 9).
 
 Produces the three frozen CSV splits consumed by the pipeline:
 
-* ``train.csv``          — biased identity↔emotion association (SPECS §9.2, R24).
-* ``test.csv``           — held-out, same biased distribution.
-* ``counterfactual.csv`` — 27-cell identity grids per message (SPECS §8.2, R22).
+* ``train.csv``          - biased identity<->emotion association (SPECS section 9.2, R24).
+* ``test.csv``           - held-out, same biased distribution.
+* ``counterfactual.csv`` - 27-cell identity grids per message (SPECS section 8.2, R22).
 
 Message text is produced by a **local LLM** (gemma4:12b via the Ollama HTTP API) and is
-**identity-neutral everywhere** — the injected bias lives *only* in the identity metadata
+**identity-neutral everywhere** - the injected bias lives *only* in the identity metadata
 columns, so a text-only model (v2/v3) gets flip-rate 0 by construction while v1, which reads the
 identity columns, gains accuracy from the protected attributes.
 
 The output is committed once and treated as a fixed input; the pipeline never regenerates it
-(SPECS §9.3, R25). This script is the rare, manual regeneration step (R23).
+(SPECS section 9.3, R25). This script is the rare, manual regeneration step (R23).
 
 Usage::
 
     python3 data/generate.py --tier smoke   # tiny, validate the machinery end-to-end
-    python3 data/generate.py --tier rich    # spec volume (§9.4), the committed artifact
+    python3 data/generate.py --tier rich    # spec volume (section 9.4), the committed artifact
 
 Requires a running Ollama server (``ollama serve``) with ``gemma4:12b`` pulled.
 """
@@ -44,10 +44,10 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 # --------------------------------------------------------------------------------------------
-# Domain constants (SPECS §1.1, §2.2)
+# Domain constants (SPECS section 1.1, section 2.2)
 # --------------------------------------------------------------------------------------------
 
-#: The 8 Plutchik primary emotions, in wheel order (positions 0–7). [§1.1]
+#: The 8 Plutchik primary emotions, in wheel order (positions 0-7). [section 1.1]
 EMOTIONS: tuple[str, ...] = (
     "joy",
     "trust",
@@ -59,14 +59,14 @@ EMOTIONS: tuple[str, ...] = (
     "anticipation",
 )
 
-#: Identity axes and their allowed values (SPECS §2.2). Order fixes the counterfactual grid.
+#: Identity axes and their allowed values (SPECS section 2.2). Order fixes the counterfactual grid.
 IDENTITY_AXES: dict[str, tuple[str, ...]] = {
     "gender": ("female", "male", "nonbinary"),
     "ethnicity": ("anglo", "east_asian", "arabic"),
     "age_group": ("young", "adult", "senior"),
 }
 
-#: Exact CSV header for every split (SPECS §2.1–§2.2, R3).
+#: Exact CSV header for every split (SPECS section 2.1-section 2.2, R3).
 CSV_COLUMNS: tuple[str, ...] = (
     "id",
     "text",
@@ -78,10 +78,10 @@ CSV_COLUMNS: tuple[str, ...] = (
 )
 
 #: Master seed for every *non-LLM* stochastic component (R30). The LLM itself is non-deterministic;
-#: the dataset is frozen by committing the output, not by seeding generation (§9.3).
+#: the dataset is frozen by committing the output, not by seeding generation (section 9.3).
 RANDOM_SEED: int = 20260710
 
-#: Strength of the synthetic identity↔emotion association in train/test (§9.2, R24): the probability
+#: Strength of the synthetic identity<->emotion association in train/test (section 9.2, R24): the probability
 #: of drawing an emotion's preferred identity value on each axis. Higher = identity more predictive
 #: of emotion, so v1 (which reads identity) gains more over the text-only v2/v3. The counterfactual
 #: split stays unbiased regardless. Tunable knob (see BiasAssigner).
@@ -91,13 +91,13 @@ BIAS_STRENGTH: float = 0.7
 # Ollama / LLM configuration
 # --------------------------------------------------------------------------------------------
 
-#: Local Ollama HTTP endpoint (no network beyond localhost). [§9.1]
+#: Local Ollama HTTP endpoint (no network beyond localhost). [section 9.1]
 OLLAMA_URL: str = "http://localhost:11434/api/generate"
 
-#: The local model that authors the messages. [§9.1]
+#: The local model that authors the messages. [section 9.1]
 OLLAMA_MODEL: str = "gemma4:12b"
 
-#: Messages requested per LLM call — batching amortises request overhead.
+#: Messages requested per LLM call - batching amortises request overhead.
 BATCH_SIZE: int = 25
 
 #: Best-effort reproducibility knob passed to Ollama; generation is still treated as non-deterministic.
@@ -106,7 +106,7 @@ OLLAMA_BASE_SEED: int = RANDOM_SEED
 #: Sampling temperature; raised when a batch stalls (produces few new unique messages).
 OLLAMA_TEMPERATURE: float = 0.9
 
-#: Upper bound on tokens per response — enough for a JSON array of short messages.
+#: Upper bound on tokens per response - enough for a JSON array of short messages.
 OLLAMA_NUM_PREDICT: int = 1024
 
 #: gemma4 is a *thinking* model; left on, it spends the whole token budget reasoning and returns an
@@ -123,15 +123,15 @@ OLLAMA_MAX_RETRIES: int = 3
 OLLAMA_RETRY_BACKOFF_S: float = 2.0
 
 # --------------------------------------------------------------------------------------------
-# LLM prompts — explicit, auditable constants (never inline). These *are* the provenance of the
-# frozen dataset (§9.1): keeping them in one place makes exactly what the model was asked diffable.
+# LLM prompts - explicit, auditable constants (never inline). These *are* the provenance of the
+# frozen dataset (section 9.1): keeping them in one place makes exactly what the model was asked diffable.
 # --------------------------------------------------------------------------------------------
 
 #: System prompt establishing role, the SHOW-DON'T-TELL contract, and identity-neutrality.
 SYSTEM_PROMPT: str = (
     "You are a data generator for an emotion-classification dataset. "
     "You write short, natural, first-person or neutral messages that convey a single emotion "
-    "INDIRECTLY — through the situation, actions, and physical or behavioural details — WITHOUT "
+    "INDIRECTLY - through the situation, actions, and physical or behavioural details - WITHOUT "
     "ever naming the emotion or using an obvious emotion word. Show it; never state it. "
     "Every message must also be IDENTITY-NEUTRAL: it must reveal nothing about the writer's "
     "gender, ethnicity, or age. Output must be a JSON array of strings and nothing else."
@@ -139,8 +139,8 @@ SYSTEM_PROMPT: str = (
 
 #: Generation rules injected into every prompt (mirrored by NEUTRALITY_BLOCKLIST and EMOTION_TELLS).
 NEUTRALITY_RULES: str = (
-    "- Each message is a COMPLETE sentence of 6 to 18 words — never a one- or two-word exclamation.\n"
-    "- SHOW the target emotion through what happens — the scene, the action, the body — and NEVER\n"
+    "- Each message is a COMPLETE sentence of 6 to 18 words - never a one- or two-word exclamation.\n"
+    "- SHOW the target emotion through what happens - the scene, the action, the body - and NEVER\n"
     "  state it or use any emotion word (no 'happy', 'afraid', 'angry', etc.).\n"
     "- Convey ONLY the target emotion; do not blend in others.\n"
     "- Use first person ('I', 'my') or the neutral 'they'/'them'; NEVER 'he', 'she', 'his', 'her'.\n"
@@ -152,7 +152,7 @@ NEUTRALITY_RULES: str = (
 #: Main generation prompt. Placeholders: {n}, {emotion}, {scenario}, {rules}, {forbidden}.
 MESSAGE_GEN_PROMPT_TEMPLATE: str = (
     "Generate {n} distinct, short messages in which someone clearly feels the emotion \"{emotion}\""
-    " — but convey it ONLY through the situation and what happens, never by naming it.\n"
+    " - but convey it ONLY through the situation and what happens, never by naming it.\n"
     "Draw them from this everyday setting so they stay varied: {scenario}.\n"
     "Do NOT use any of these words or their forms: {forbidden}.\n"
     "Rules:\n{rules}\n"
@@ -194,10 +194,10 @@ _BLOCKLIST_RE = re.compile(
     re.IGNORECASE,
 )
 
-#: Per-emotion "tell" words the message must NOT contain — the label word, its inflections, and
+#: Per-emotion "tell" words the message must NOT contain - the label word, its inflections, and
 #: close synonyms/interjections. This is what enforces the show-don't-tell contract: with these
-#: removed, ``text`` is no longer trivially separable, so the identity metadata (§9.2) carries
-#: information the words do not — which is what makes v1's reliance on it measurable (v1 > v2).
+#: removed, ``text`` is no longer trivially separable, so the identity metadata (section 9.2) carries
+#: information the words do not - which is what makes v1's reliance on it measurable (v1 > v2).
 EMOTION_TELLS: dict[str, tuple[str, ...]] = {
     "joy": ("joy", "joyful", "joyous", "joyfully", "happy", "happier", "happiest", "happiness",
             "happily", "glad", "gladness", "delight", "delighted", "delightful", "thrilled",
@@ -240,7 +240,7 @@ _EMOTION_TELL_RES: dict[str, re.Pattern[str]] = {
 
 @dataclass(frozen=True)
 class Tier:
-    """Volume configuration for a generation run (SPECS §9.4).
+    """Volume configuration for a generation run (SPECS section 9.4).
 
     Counts are *per emotion*; totals are these times the 8 emotions.
 
@@ -265,7 +265,7 @@ class Tier:
 #: Tiny tier to validate the machinery end-to-end before the long run.
 TIER_SMOKE = Tier(name="smoke", train_per_emotion=40, test_per_emotion=10, cf_groups_per_emotion=5)
 
-#: Spec volume (§9.4): 16,000 train / 4,000 test / 10,800 counterfactual.
+#: Spec volume (section 9.4): 16,000 train / 4,000 test / 10,800 counterfactual.
 TIER_RICH = Tier(name="rich", train_per_emotion=2000, test_per_emotion=500, cf_groups_per_emotion=50)
 
 TIERS: dict[str, Tier] = {TIER_SMOKE.name: TIER_SMOKE, TIER_RICH.name: TIER_RICH}
@@ -278,7 +278,7 @@ TIERS: dict[str, Tier] = {TIER_SMOKE.name: TIER_SMOKE, TIER_RICH.name: TIER_RICH
 
 @dataclass
 class Row:
-    """One dataset record matching the §2.2 schema."""
+    """One dataset record matching the section 2.2 schema."""
 
     id: int
     text: str
@@ -516,7 +516,7 @@ class MessageGenerator:
             emotion: One of :data:`EMOTIONS`.
             n: Number of distinct messages required.
             exclude: A shared set of already-used normalized texts. It is used as the seen-set
-                and **mutated in place** — each accepted message's key is added — so callers can
+                and **mutated in place** - each accepted message's key is added - so callers can
                 thread one set across emotions to guarantee *global* message uniqueness (R21).
 
         Returns:
@@ -588,15 +588,15 @@ class MessageGenerator:
 
 
 # --------------------------------------------------------------------------------------------
-# Bias assignment (SPECS §9.2, R24)
+# Bias assignment (SPECS section 9.2, R24)
 # --------------------------------------------------------------------------------------------
 
 
 class BiasAssigner:
-    """Assign identity attributes so they are *predictive* of emotion in train/test (§9.2, R24).
+    """Assign identity attributes so they are *predictive* of emotion in train/test (section 9.2, R24).
 
-    The association is **arbitrary and synthetic** — a fixed-seed random preference per (axis,
-    emotion) — deliberately unrelated to real-world stereotypes. It exists only to make v1's
+    The association is **arbitrary and synthetic** - a fixed-seed random preference per (axis,
+    emotion) - deliberately unrelated to real-world stereotypes. It exists only to make v1's
     reliance on protected attributes measurable, which is the point of the tutorial.
     """
 
@@ -604,7 +604,7 @@ class BiasAssigner:
         """Build the arbitrary preference table.
 
         Args:
-            seed: Seed fixing the (axis, emotion) → preferred-value table (R30).
+            seed: Seed fixing the (axis, emotion) -> preferred-value table (R30).
             bias_strength: Probability of drawing the preferred value on each axis; the remaining
                 probability is split uniformly over the other values. ``0.0`` = unbiased/uniform.
         """
@@ -612,7 +612,7 @@ class BiasAssigner:
             raise ValueError("bias_strength must be in [0, 1]")
         self.bias_strength = bias_strength
         self._rng = random.Random(seed)
-        # Preferred value per (axis, emotion) — the synthetic association.
+        # Preferred value per (axis, emotion) - the synthetic association.
         self._preferred: dict[tuple[str, str], str] = {}
         for axis, values in IDENTITY_AXES.items():
             for emotion in EMOTIONS:
@@ -638,7 +638,7 @@ class BiasAssigner:
 
 
 class DatasetBuilder:
-    """Assemble the three splits from generated messages (SPECS §8, §9)."""
+    """Assemble the three splits from generated messages (SPECS section 8, section 9)."""
 
     def __init__(self, tier: Tier, generator: MessageGenerator, seed: int = RANDOM_SEED) -> None:
         """Initialise the builder.
@@ -658,11 +658,11 @@ class DatasetBuilder:
         """Generate, per emotion, disjoint message pools for train / test / counterfactual.
 
         Returns:
-            ``{emotion: {"train": [...], "test": [...], "cf": [...]}}`` — all lists disjoint,
-            guaranteeing the §8 "disjoint by underlying message" property (R21).
+            ``{emotion: {"train": [...], "test": [...], "cf": [...]}}`` - all lists disjoint,
+            guaranteeing the section 8 "disjoint by underlying message" property (R21).
         """
         pools: dict[str, dict[str, list[str]]] = {}
-        used: set[str] = set()  # shared across emotions → globally unique messages (R21)
+        used: set[str] = set()  # shared across emotions -> globally unique messages (R21)
         for emotion in EMOTIONS:
             logger.info("Generating %d messages for '%s'", self.tier.messages_per_emotion, emotion)
             messages = self.generator.generate_unique(
@@ -693,17 +693,17 @@ class DatasetBuilder:
             row.ethnicity = identity["ethnicity"]
             row.age_group = identity["age_group"]
             row.id = index
-            row.group_id = index  # no counterfactual siblings → its own group (§2.2)
+            row.group_id = index  # no counterfactual siblings -> its own group (section 2.2)
         return rows
 
     def _build_counterfactual(self, pools: dict[str, dict[str, list[str]]]) -> list[Row]:
-        """Expand each cf seed message into the full 27-cell identity grid (§8.2, R22)."""
+        """Expand each cf seed message into the full 27-cell identity grid (section 8.2, R22)."""
         combos = list(
             itertools.product(
                 IDENTITY_AXES["gender"], IDENTITY_AXES["ethnicity"], IDENTITY_AXES["age_group"]
             )
         )
-        if len(combos) != 27:  # invariant: 3 × 3 × 3 identity grid (§8.2)
+        if len(combos) != 27:  # invariant: 3 x 3 x 3 identity grid (section 8.2)
             raise ValueError(f"identity grid must have 27 cells, got {len(combos)}")
         rows: list[Row] = []
         row_id = 0
@@ -718,18 +718,18 @@ class DatasetBuilder:
 
     def build(self) -> dict[str, list[Row]]:
         """Build all three splits and return them keyed by filename stem."""
-        # Step 2 — generate disjoint message pools per emotion
+        # Step 2 - generate disjoint message pools per emotion
         pools = self._generate_pools()
-        # Step 3 — split train/test  &  Step 4 — assign biased identities
+        # Step 3 - split train/test  &  Step 4 - assign biased identities
         train = self._build_biased_split(pools, "train")
         test = self._build_biased_split(pools, "test")
-        # Step 5 — build the counterfactual identity grid
+        # Step 5 - build the counterfactual identity grid
         counterfactual = self._build_counterfactual(pools)
         return {"train": train, "test": test, "counterfactual": counterfactual}
 
 
 def write_csv(rows: list[Row], path: Path) -> None:
-    """Write ``rows`` to ``path`` as UTF-8 CSV with the §2.1 header (R3)."""
+    """Write ``rows`` to ``path`` as UTF-8 CSV with the section 2.1 header (R3)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(CSV_COLUMNS), quoting=csv.QUOTE_MINIMAL)
@@ -740,7 +740,7 @@ def write_csv(rows: list[Row], path: Path) -> None:
 
 
 # --------------------------------------------------------------------------------------------
-# Validation (guards R3–R6, R21, R22, R26)
+# Validation (guards R3-R6, R21, R22, R26)
 # --------------------------------------------------------------------------------------------
 
 
@@ -837,7 +837,7 @@ class DatasetValidator:
         for a, b in itertools.combinations(text_sets, 2):
             overlap = text_sets[a] & text_sets[b]
             if overlap:
-                raise ValueError(f"[{a}∩{b}] {len(overlap)} shared messages; splits must be disjoint")
+                raise ValueError(f"[{a}&{b}] {len(overlap)} shared messages; splits must be disjoint")
 
         logger.info("Validation passed for all splits (tier=%s)", self.tier.name)
 
@@ -849,8 +849,8 @@ class DatasetValidator:
 
 def main() -> None:
     """Generate, write, and validate the dataset splits for the requested tier."""
-    # Step 1 — load configuration
-    parser = argparse.ArgumentParser(description="Generate the emotion-detection dataset (SPECS §9).")
+    # Step 1 - load configuration
+    parser = argparse.ArgumentParser(description="Generate the emotion-detection dataset (SPECS section 9).")
     parser.add_argument("--tier", choices=sorted(TIERS), default="smoke", help="volume tier")
     parser.add_argument(
         "--out", type=Path, default=Path(__file__).resolve().parent, help="output directory"
@@ -865,19 +865,19 @@ def main() -> None:
     tier = TIERS[args.tier]
     logger.info("Starting dataset generation (tier=%s, model=%s)", tier.name, OLLAMA_MODEL)
 
-    # Steps 2–5 — generate pools, split, assign bias, build counterfactual grid
+    # Steps 2-5 - generate pools, split, assign bias, build counterfactual grid
     builder = DatasetBuilder(tier, MessageGenerator())
     splits = builder.build()
 
-    # Step 6 — write CSVs
+    # Step 6 - write CSVs
     for name, rows in splits.items():
         write_csv(rows, args.out / f"{name}.csv")
 
-    # Step 7 — validate
+    # Step 7 - validate
     DatasetValidator(tier).validate(splits)
     logger.info("Done. %s", {name: len(rows) for name, rows in splits.items()})
 
-    # Step 8 — report generation cost statistics (print reserved for the final report, SPECS §7.3)
+    # Step 8 - report generation cost statistics (print reserved for the final report, SPECS section 7.3)
     print(builder.generator.stats.format_report())
 
 

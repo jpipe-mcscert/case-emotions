@@ -1,4 +1,4 @@
-"""Tests for the cost-minimizing decision — v3's graceful-failure mechanism (SPECS §5.3, R14)."""
+"""Tests for the cost-minimizing decision - v3's graceful-failure mechanism (SPECS section 5.3, R14)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ def test_min_cost_label_prefers_a_central_emotion_over_the_mode() -> None:
 
     proba is 0.45 joy / 0.10 fear / 0.45 sadness (columns in wheel order). ``argmax`` would pick
     joy, but predicting joy risks the opposite (sadness, distance 4). The least-expected-cost label
-    is fear — central to the two modes — so a wrong prediction is a near-miss, not an opposite.
+    is fear - central to the two modes - so a wrong prediction is a near-miss, not an opposite.
     """
     classes = np.array(EMOTIONS)
     proba = np.zeros((1, len(EMOTIONS)))

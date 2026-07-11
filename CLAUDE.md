@@ -4,9 +4,9 @@ Guidance for writing code in this repository. The authoritative specification is
 [SPECS.md](./specs/SPECS.md); the higher-level goals are modelled in [GOALS.md](./specs/GOALS.md); the
 testable requirements are in [REQUIREMENTS.md](./specs/REQUIREMENTS.md); design decisions and their
 rationale are recorded as ADRs in [DECISIONS.md](./specs/DECISIONS.md). GOALS, SPECS, and DECISIONS all
-trace **one-way into requirements** — keep `REQUIREMENTS.md` a stable hub, agnostic of all three (it
+trace **one-way into requirements** - keep `REQUIREMENTS.md` a stable hub, agnostic of all three (it
 references nothing). SPECS is *purely descriptive* (how it is built); every *why* lives in DECISIONS.
-When code and these documents disagree, the documents win — update them deliberately, not silently.
+When code and these documents disagree, the documents win - update them deliberately, not silently.
 
 ## Project overview
 
@@ -14,17 +14,17 @@ A self-contained, **CPU-only** emotion-detection tutorial: single-label classifi
 messages into the **8 Plutchik primary emotions**. The point is three *progressive* pipeline
 versions over the **same committed dataset**, each named for one quality it adds:
 
-- **v1 — accurate**: TF-IDF(`text`) ⊕ one-hot protected attributes → accurate but unfair.
-- **v2 — fair**: drop the protected attributes from the data (text only) → counterfactual flip-rate ≈ 0.
-- **v3 — gracefully failing**: v2 features, made cost-sensitive by a calibrated, convex
+- **v1 - accurate**: TF-IDF(`text`) ⊕ one-hot protected attributes → accurate but unfair.
+- **v2 - fair**: drop the protected attributes from the data (text only) → counterfactual flip-rate ≈ 0.
+- **v3 - gracefully failing**: v2 features, made cost-sensitive by a calibrated, convex
   cost-minimizing decision → lower **severe-error rate**, traded for some accuracy and higher mean
   distance (v2 is already mean-distance-optimal, so graceful failure has a price).
 
 **Every version reports all three metrics** (accuracy/macro-F1, flip-rate, emotion distance) so the
-versions are directly comparable — the story is watching those numbers move across v1 → v2 → v3, and
+versions are directly comparable - the story is watching those numbers move across v1 → v2 → v3, and
 that v1 wins on accuracy *only* by leaning on protected attributes (its flip-rate is high).
 
-## Technology stack (locked — see SPECS §3)
+## Technology stack (locked - see SPECS §3)
 
 Do **not** substitute heavier ML; these choices are the point.
 
@@ -41,16 +41,16 @@ src/
 ├── data.py       # load dataset CSV(s); generic column drop; build the feature matrix (TF-IDF ⊕ one-hot protected attributes)
 ├── wheel.py      # emotion order, distance(a, b), and the 8×8 wheel-distance cost matrix
 ├── model.py      # build & train TF-IDF + LogisticRegression (features follow the columns present); cost-sensitive option
-├── metrics.py    # accuracy_f1, flip_rate, emotion_distance — the three metrics of §4
-run_v1.py         # entry point — accurate baseline
-run_v2.py         # entry point — fair
-run_v3.py         # entry point — gracefully failing
+├── metrics.py    # accuracy_f1, flip_rate, emotion_distance - the three metrics of §4
+run_v1.py         # entry point - accurate baseline
+run_v2.py         # entry point - fair
+run_v3.py         # entry point - gracefully failing
 data/             # generation script + committed dataset CSVs
 Pipfile, Pipfile.lock
 tests/            # pytest suite (see R32)
 ```
 
-**Rule:** shared modules under `src/` hold *all* logic. Each `run_vN.py` is thin — it only
+**Rule:** shared modules under `src/` hold *all* logic. Each `run_vN.py` is thin - it only
 configures its version (feature set, training scheme) and prints that version's metrics. All three
 read the same committed CSVs, so the versions are directly comparable.
 
@@ -59,19 +59,19 @@ read the same committed CSVs, so the versions are directly comparable.
 Each convention maps to a requirement in [REQUIREMENTS.md](./specs/REQUIREMENTS.md) §9.
 
 - **Object-oriented for reuse (R29).** Model, metrics, and data handling are classes. `src/` exposes
-  generic mechanisms; each version's *policy* is configuration in its thin `run_vN.py` — v2/v3 call
+  generic mechanisms; each version's *policy* is configuration in its thin `run_vN.py` - v2/v3 call
   the generic `Dataset.drop(*PROTECTED_ATTRIBUTES)` (the drop step v1 omits), and v3 adds the
   cost-sensitive flag. Never fork behaviour by copied code; if you duplicate logic across
   `run_vN.py`, push the mechanism into `src/` and keep the choice in the entry point.
-- **Logging / traceability (R27).** Use the stdlib `logging` module — a module-level
+- **Logging / traceability (R27).** Use the stdlib `logging` module - a module-level
   `logger = logging.getLogger(__name__)`, configurable level. Log the start of each pipeline step so
   a run can be traced. Never use bare `print` for tracing; reserve `print` for the final metrics
   report (SPECS §7.3).
 - **Pipeline-step comments (R28).** Mark each stage with a numbered step comment so the pipeline
-  reads top-to-bottom as its stages, e.g. `# Step 1 — load dataset`, `# Step 2 — build features`,
-  `# Step 3 — train`, `# Step 4 — evaluate`.
+  reads top-to-bottom as its stages, e.g. `# Step 1 - load dataset`, `# Step 2 - build features`,
+  `# Step 3 - train`, `# Step 4 - evaluate`.
 - **Determinism (R30).** Fix `random_state` on every stochastic component. Never regenerate the
-  committed dataset (SPECS §9.3) — treat the CSVs as fixed inputs.
+  committed dataset (SPECS §9.3) - treat the CSVs as fixed inputs.
 - **Type hints + docstrings (R31).** Annotate every signature; docstring every module, class, and
   function.
 - **Unit tests (R32).** pytest tests for `wheel.distance`, the three metrics, and dataset loading.
@@ -100,7 +100,7 @@ Splits under `data/` (all share the §2 schema):
 
 | File | Role | Evaluates |
 |---|---|---|
-| `train.csv` | fit the model | — |
+| `train.csv` | fit the model | - |
 | `test.csv` | held-out | accuracy / macro-F1, emotion distance |
 | `counterfactual.csv` | 27-cell identity grids, `text`+`emotion` fixed | flip-rate |
 
@@ -109,6 +109,6 @@ Per-version differences: **v1** keeps the protected attributes; **v2** drops the
 
 ## Guardrails
 
-- The dataset is **frozen and committed** — don't regenerate it in the pipeline (SPECS §9.3).
+- The dataset is **frozen and committed** - don't regenerate it in the pipeline (SPECS §9.3).
 - Keep the three `run_vN.py` entry points **thin**; all logic lives in `src/`.
-- Don't reach for anything heavier than TF-IDF + Logistic Regression — CPU-only, no GPU, no network.
+- Don't reach for anything heavier than TF-IDF + Logistic Regression - CPU-only, no GPU, no network.

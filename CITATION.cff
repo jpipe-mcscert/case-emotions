@@ -18,9 +18,9 @@ abstract: >-
   A self-contained, A-to-Z machine-learning tutorial for
   text-based emotion detection. It builds a TF-IDF and
   Logistic Regression pipeline over Plutchik's eight primary
-  emotions and evolves it across three versions — accurate,
+  emotions and evolves it across three versions - accurate,
   fair (counterfactual flip-rate), and gracefully failing
-  (emotion-wheel distance) — to illustrate the
+  (emotion-wheel distance) - to illustrate the
   accuracy, fairness, and robustness trade-offs. Companion to
   the jPipe project.
 keywords:

@@ -1,4 +1,4 @@
-"""Tests for dataset loading and feature-space construction (R32; SPECS §2, §5)."""
+"""Tests for dataset loading and feature-space construction (R32; SPECS section 2, section 5)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from src.data import Dataset, FEATURE_COLUMNS, build_feature_transformer, load_s
 
 
 def test_load_smoke_train_shape_and_schema() -> None:
-    """The committed smoke train split loads with the §2 schema and expected row count."""
+    """The committed smoke train split loads with the section 2 schema and expected row count."""
     train = load_split("smoke", "train")
     assert len(train) == 320
     assert list(train.frame.columns) == list(CSV_COLUMNS)

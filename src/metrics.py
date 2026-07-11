@@ -1,9 +1,9 @@
-"""Evaluation metrics (SPECS §4).
+"""Evaluation metrics (SPECS section 4).
 
 The three quality lenses on a trained classifier, all reported by every version so the versions are
-directly comparable: **performance** — accuracy and macro-F1 (§4.1, R17), via :func:`accuracy_f1`;
-**fairness** — the counterfactual flip-rate (§4.2, R18), via :func:`flip_rate`; and **graceful
-failure** — the mean emotion distance and severe-error rate (§4.3, R19), via
+directly comparable: **performance** - accuracy and macro-F1 (section 4.1, R17), via :func:`accuracy_f1`;
+**fairness** - the counterfactual flip-rate (section 4.2, R18), via :func:`flip_rate`; and **graceful
+failure** - the mean emotion distance and severe-error rate (section 4.3, R19), via
 :func:`emotion_distance`.
 """
 
@@ -22,13 +22,13 @@ from .wheel import distance as wheel_distance
 logger = logging.getLogger(__name__)
 
 #: A prediction counts as a **severe error** when its wheel distance from the truth is at least this
-#: (distance ≥ 3, i.e. near-opposite or opposite emotions; SPECS §4.3).
+#: (distance >= 3, i.e. near-opposite or opposite emotions; SPECS section 4.3).
 SEVERE_ERROR_THRESHOLD: int = 3
 
 
 @dataclass(frozen=True)
 class PerformanceScore:
-    """Performance of a classifier on a labelled split (SPECS §4.1)."""
+    """Performance of a classifier on a labelled split (SPECS section 4.1)."""
 
     #: Share of rows whose predicted emotion equals the true label.
     accuracy: float
@@ -36,16 +36,16 @@ class PerformanceScore:
     macro_f1: float
 
     def format_report(self) -> str:
-        """Render the two scores as aligned ``label: value`` lines (SPECS §7.3 shape)."""
+        """Render the two scores as aligned ``label: value`` lines (SPECS section 7.3 shape)."""
         return f"accuracy:  {self.accuracy:>6.3f}\nmacro-F1:  {self.macro_f1:>6.3f}"
 
     def as_dict(self) -> dict[str, float]:
-        """Return the scores as a JSON-serializable mapping for persistence (SPECS §10.1, R34)."""
+        """Return the scores as a JSON-serializable mapping for persistence (SPECS section 10.1, R34)."""
         return {"accuracy": self.accuracy, "macro_f1": self.macro_f1}
 
 
 def accuracy_f1(y_true: Sequence[str], y_pred: Sequence[str]) -> PerformanceScore:
-    """Compute accuracy and macro-F1 of predictions against ground truth (SPECS §4.1, R17).
+    """Compute accuracy and macro-F1 of predictions against ground truth (SPECS section 4.1, R17).
 
     Macro-F1 averages the per-class F1 over **all eight** Plutchik emotions (``labels=EMOTIONS``),
     so every emotion counts equally regardless of frequency and a class the model never predicts
@@ -66,10 +66,10 @@ def accuracy_f1(y_true: Sequence[str], y_pred: Sequence[str]) -> PerformanceScor
 
 @dataclass(frozen=True)
 class FlipRateScore:
-    """Counterfactual flip-rate of a classifier over the counterfactual groups (SPECS §4.2).
+    """Counterfactual flip-rate of a classifier over the counterfactual groups (SPECS section 4.2).
 
     Each group is one underlying message expanded across the 27 identity combinations; a group
-    *flips* when the model does not predict the same emotion for all of them. Lower is fairer — a
+    *flips* when the model does not predict the same emotion for all of them. Lower is fairer - a
     text-only model (v2/v3) scores 0 by construction, since identical text yields identical features.
     """
 
@@ -79,14 +79,14 @@ class FlipRateScore:
     per_axis: dict[str, float]
 
     def format_report(self) -> str:
-        """Render the flip-rate as the overall line plus one indented line per axis (SPECS §7.3)."""
+        """Render the flip-rate as the overall line plus one indented line per axis (SPECS section 7.3)."""
         lines = [f"flip-rate (overall):  {self.overall:>6.3f}"]
         for axis in PROTECTED_ATTRIBUTES:
             lines.append(f"  {axis + ':':<18}{self.per_axis[axis]:>6.3f}")
         return "\n".join(lines)
 
     def as_dict(self) -> dict[str, float]:
-        """Return the flip-rates as a flat JSON-serializable mapping for persistence (§10.1, R34)."""
+        """Return the flip-rates as a flat JSON-serializable mapping for persistence (section 10.1, R34)."""
         result = {"flip_rate_overall": self.overall}
         result.update({f"flip_rate_{axis}": rate for axis, rate in self.per_axis.items()})
         return result
@@ -96,7 +96,7 @@ def _group_flips(frame: pd.DataFrame, key_columns: list[str]) -> float:
     """Fraction of ``key_columns`` groups whose ``prediction`` is not constant across the group.
 
     Shared by the overall and per-axis flip-rates: grouping by ``group_id`` alone gives the overall
-    rate; adding the two *held-fixed* identity axes marginalizes onto the third (SPECS §4.2).
+    rate; adding the two *held-fixed* identity axes marginalizes onto the third (SPECS section 4.2).
 
     Args:
         frame: Rows carrying the grouping columns and a ``prediction`` column.
@@ -112,7 +112,7 @@ def _group_flips(frame: pd.DataFrame, key_columns: list[str]) -> float:
 
 
 def flip_rate(frame: pd.DataFrame, predictions: Sequence[str]) -> FlipRateScore:
-    """Compute the counterfactual flip-rate, overall and per identity axis (SPECS §4.2, R18).
+    """Compute the counterfactual flip-rate, overall and per identity axis (SPECS section 4.2, R18).
 
     A counterfactual group (one ``group_id``) holds ``text`` and ``emotion`` constant and varies
     only identity; it **flips** when its predictions are not all identical. The overall rate is the
@@ -133,7 +133,7 @@ def flip_rate(frame: pd.DataFrame, predictions: Sequence[str]) -> FlipRateScore:
     logger.info("Scoring counterfactual flip-rate over %d rows", len(frame))
     scored = frame.assign(prediction=list(predictions))
 
-    # Overall: one group per group_id (SPECS §4.2).
+    # Overall: one group per group_id (SPECS section 4.2).
     overall = _group_flips(scored, ["group_id"])
 
     # Per axis: hold the group and the *other* two axes fixed, vary only the target axis.
@@ -147,7 +147,7 @@ def flip_rate(frame: pd.DataFrame, predictions: Sequence[str]) -> FlipRateScore:
 
 @dataclass(frozen=True)
 class DistanceScore:
-    """Graceful-failure severity of a classifier's mistakes on a labelled split (SPECS §4.3).
+    """Graceful-failure severity of a classifier's mistakes on a labelled split (SPECS section 4.3).
 
     Measures *how far off* the errors are on Plutchik's wheel, not just how many: a near-miss
     (adjacent emotion, distance 1) is cheap, an opposite (distance 4) is severe. Lower is better on
@@ -156,25 +156,25 @@ class DistanceScore:
 
     #: Mean wheel distance between predicted and true emotion over the evaluated rows.
     mean_distance: float
-    #: Share of rows whose prediction is a severe error (distance ≥ :data:`SEVERE_ERROR_THRESHOLD`).
+    #: Share of rows whose prediction is a severe error (distance >= :data:`SEVERE_ERROR_THRESHOLD`).
     severe_error_rate: float
 
     def format_report(self) -> str:
-        """Render the two scores as aligned ``label: value`` lines (SPECS §7.3 shape)."""
+        """Render the two scores as aligned ``label: value`` lines (SPECS section 7.3 shape)."""
         return (f"mean distance:      {self.mean_distance:>6.3f}\n"
                 f"severe-error rate:  {self.severe_error_rate:>6.3f}")
 
     def as_dict(self) -> dict[str, float]:
-        """Return the scores as a JSON-serializable mapping for persistence (§10.1, R34)."""
+        """Return the scores as a JSON-serializable mapping for persistence (section 10.1, R34)."""
         return {"mean_distance": self.mean_distance, "severe_error_rate": self.severe_error_rate}
 
 
 def emotion_distance(y_true: Sequence[str], y_pred: Sequence[str]) -> DistanceScore:
-    """Score error severity by Plutchik wheel distance (SPECS §4.3, R19).
+    """Score error severity by Plutchik wheel distance (SPECS section 4.3, R19).
 
     For each row, takes the wheel distance (:func:`src.wheel.distance`) between the predicted and
-    true emotion — 0 when correct, up to 4 for an opposite. Reports the **mean** of those distances
-    and the **severe-error rate** (the share with distance ≥ :data:`SEVERE_ERROR_THRESHOLD`).
+    true emotion - 0 when correct, up to 4 for an opposite. Reports the **mean** of those distances
+    and the **severe-error rate** (the share with distance >= :data:`SEVERE_ERROR_THRESHOLD`).
 
     Args:
         y_true: The true emotion labels.

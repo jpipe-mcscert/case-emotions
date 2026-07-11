@@ -8,33 +8,33 @@
 
 ## Overview
 
-A model can be accurate and unfair at the same time — and it is surprisingly easy to notice only the
+A model can be accurate and unfair at the same time - and it is surprisingly easy to notice only the
 accuracy. This tutorial makes that tension concrete, and keeps it small enough to run end to end on any
 laptop with **no GPU and no network**.
 
 It builds the *same* emotion classifier three times over the *same* committed data, each version adding
-one quality the previous one lacked. The task is deliberately classic — single-label classification of
+one quality the previous one lacked. The task is deliberately classic - single-label classification of
 short free-text messages into the **eight primary emotions of Plutchik's wheel** (`joy`, `trust`,
 `fear`, `surprise`, `sadness`, `disgust`, `anger`, `anticipation`), with TF-IDF features and a linear
-Logistic-Regression model — so the story is never about model complexity, only about the choices we
+Logistic-Regression model - so the story is never about model complexity, only about the choices we
 make and what each one costs.
 
 The three versions read as a short arc about tradeoffs:
 
-- **v1 — accurate.** The naive baseline feeds the model everything, protected attributes (gender,
-  ethnicity, age) included. It is the most accurate of the three — but that accuracy leans on identity,
+- **v1 - accurate.** The naive baseline feeds the model everything, protected attributes (gender,
+  ethnicity, age) included. It is the most accurate of the three - but that accuracy leans on identity,
   and the model quietly changes its answer when *only* a person's identity changes. Accurate, and
   **unfair**.
-- **v2 — fair.** One change: drop the protected attributes before training, so the model sees text
-  alone. It can no longer treat two otherwise-identical messages differently — its counterfactual
-  flip-rate falls to zero — and it concedes a little accuracy to get there.
-- **v3 — gracefully failing.** Keeping v2's fair features, v3 changes *how it decides*: a calibrated,
+- **v2 - fair.** One change: drop the protected attributes before training, so the model sees text
+  alone. It can no longer treat two otherwise-identical messages differently - its counterfactual
+  flip-rate falls to zero - and it concedes a little accuracy to get there.
+- **v3 - gracefully failing.** Keeping v2's fair features, v3 changes *how it decides*: a calibrated,
   convex cost on Plutchik's wheel makes it prefer near-miss emotions over opposite ones. When it is
-  wrong, it is now wrong by *less* — its severe-error rate drops — again at some cost to accuracy.
+  wrong, it is now wrong by *less* - its severe-error rate drops - again at some cost to accuracy.
   Graceful failure has a price of its own.
 
-Every version prints the *same* three metrics — **performance**, **fairness**, and **graceful
-failure** — over the *same* data, so the lesson is simply watching those numbers move from v1 to v2 to
+Every version prints the *same* three metrics - **performance**, **fairness**, and **graceful
+failure** - over the *same* data, so the lesson is simply watching those numbers move from v1 to v2 to
 v3, and seeing that v1's accuracy edge came only from leaning on identity.
 
 The authoritative specification is [SPECS.md](./specs/SPECS.md); the higher-level goals the
@@ -54,7 +54,7 @@ pipenv sync        # (reproducible) install exactly the versions pinned in Pipfi
 ```
 
 This one-time install step downloads the pinned dependencies from PyPI, so it needs network access.
-Everything *afterwards* — training every version, classifying, and the tests — runs **CPU-only and
+Everything *afterwards* - training every version, classifying, and the tests - runs **CPU-only and
 fully offline**: no GPU, no network, and no external services (the dataset is committed under
 `data/`).
 
@@ -71,7 +71,7 @@ pipenv run python run_v3.py     # gracefully failing
 
 Each run also persists its fitted model and metrics under `model/<version>/` (git-ignored,
 regenerated on every run). Once a version has run, the **classify** facade loads that model and
-labels arbitrary free text — no retraining, CPU-only:
+labels arbitrary free text - no retraining, CPU-only:
 
 ```sh
 pipenv run python classify.py --version v1 --text "I can't wait to see what tomorrow brings."
@@ -86,7 +86,7 @@ pipenv run pytest
 
 ## Metrics
 
-Every version reports the same three lenses on its trained classifier — **performance**, **fairness**,
+Every version reports the same three lenses on its trained classifier - **performance**, **fairness**,
 and **graceful failure**. Performance and distance are measured on the held-out **test** split;
 fairness uses the **counterfactual** groups (each message's `text` and `emotion` held fixed while the
 27 `gender` × `ethnicity` × `age_group` identity variants vary).
@@ -100,42 +100,42 @@ fairness uses the **counterfactual** groups (each message's `text` and `emotion`
 | | **Severe-error rate** | share of predictions with wheel distance ≥ 3 (near-opposite/opposite) | lower |
 
 **Wheel distance** places the 8 emotions on Plutchik's wheel and takes the shorter arc between
-positions `i`, `j` — so a mistake's *severity* is graded, not just counted:
+positions `i`, `j` - so a mistake's *severity* is graded, not just counted:
 
 ```
 d = min(|i − j|, 8 − |i − j|)   ∈ {0, 1, 2, 3, 4}     0 = same · 1 = adjacent (near-miss) · 4 = opposite
 ```
 
 A flip means the prediction changed for a person described identically except for a protected
-attribute — a fairness violation; flip-rate is **0 by construction** for a text-only model (v2/v3) and
+attribute - a fairness violation; flip-rate is **0 by construction** for a text-only model (v2/v3) and
 is also reported per identity axis (gender / ethnicity / age).
 
 ## Results (rich tier)
 
-Metrics on the canonical **`rich`** tier (16k train / 4k test / 10.8k counterfactual) — reproduce
+Metrics on the canonical **`rich`** tier (16k train / 4k test / 10.8k counterfactual) - reproduce
 with `pipenv run python run_vN.py --tier rich`.
 
 | Version | Accuracy | Macro-F1 | Flip-rate (overall) | Mean distance | Severe-error rate |
 |---|:--:|:--:|:--:|:--:|:--:|
-| **v1 — accurate** | 0.924 | 0.925 | 0.613 | 0.187 | 0.042 |
-| **v2 — fair** | 0.907 | 0.908 | 0.000 | 0.232 | 0.051 |
-| **v3 — gracefully failing** | 0.818 | 0.816 | 0.000 | 0.289 | 0.030 |
+| **v1 - accurate** | 0.924 | 0.925 | 0.613 | 0.187 | 0.042 |
+| **v2 - fair** | 0.907 | 0.908 | 0.000 | 0.232 | 0.051 |
+| **v3 - gracefully failing** | 0.818 | 0.816 | 0.000 | 0.289 | 0.030 |
 
-Reading the table — each version trades one quality for the one it is named after:
+Reading the table - each version trades one quality for the one it is named after:
 
-- **v1 → v2** — dropping the protected attributes takes the flip-rate from **0.613** (v1 changes its
-  prediction on ~61% of the counterfactual groups when *only* identity varies — a clear fairness
+- **v1 → v2** - dropping the protected attributes takes the flip-rate from **0.613** (v1 changes its
+  prediction on ~61% of the counterfactual groups when *only* identity varies - a clear fairness
   violation) to **0.000** (fair by construction), at a real accuracy cost (0.924 → 0.907).
-- **v2 → v3** — the calibrated, convex cost-minimizing decision keeps fairness (flip-rate 0.000) and
+- **v2 → v3** - the calibrated, convex cost-minimizing decision keeps fairness (flip-rate 0.000) and
   cuts the **severe-error rate by ≈ 41% relative** (0.051 → 0.030, i.e. `(0.051 − 0.030) / 0.051`):
   far fewer opposite-emotion blunders. That is
-  v3's headline, and it is a genuine **tradeoff** — accuracy falls (0.907 → 0.818) and mean distance
+  v3's headline, and it is a genuine **tradeoff** - accuracy falls (0.907 → 0.818) and mean distance
   *rises* (0.232 → 0.289). Mean distance rises **by design**: the raw-distance decision is already
   mean-distance-optimal (v2 can't be beaten on the average), so the only way to shrink the
   opposite-emotion *tail* is to accept more mid-distance near-misses. v3 chooses to fail *gracefully*
-  — rarely catastrophically — and pays accuracy and mean distance for it, just as v2 paid accuracy
+  - rarely catastrophically - and pays accuracy and mean distance for it, just as v2 paid accuracy
   for fairness.
 
 > **Smoke tier.** The structurally-identical `smoke` tier (hundreds of rows, `--tier smoke`, the
 > default) exists for quick runs and CI. Its numbers are noisier and not the tutorial's canonical
-> figures — the table above is the reference.
+> figures - the table above is the reference.

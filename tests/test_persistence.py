@@ -1,4 +1,4 @@
-"""Tests for model persistence and the classify facade (R33/R34/R35; SPECS §10)."""
+"""Tests for model persistence and the classify facade (R33/R34/R35; SPECS section 10)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from src.persistence import ModelStore
 
 _HEADER = "id,text,emotion,gender,ethnicity,age_group,group_id\n"
 
-#: Two well-separated emotions, five rows each — enough for the classifier's 5-fold C search while
+#: Two well-separated emotions, five rows each - enough for the classifier's 5-fold C search while
 #: keeping the round-trip test fast.
 _TOKENS = {"joy": "sunshine bright warm garden bloom", "fear": "midnight shadow cold locked alarm"}
 
@@ -36,7 +36,7 @@ def _tiny_dataset(tmp_path: Path, per_class: int = 5) -> Dataset:
 
 
 def test_save_load_reproduces_predictions(tmp_path: Path) -> None:
-    """A saved pipeline, reloaded, reproduces the same predictions (R33, deterministic §3)."""
+    """A saved pipeline, reloaded, reproduces the same predictions (R33, deterministic section 3)."""
     dataset = _tiny_dataset(tmp_path)
     classifier = EmotionClassifier().train(dataset)
     before = list(classifier.predict(dataset))
@@ -76,7 +76,7 @@ def test_fair_model_is_text_only_but_classify_still_works(tmp_path: Path) -> Non
     dataset = _tiny_dataset(tmp_path).drop(*PROTECTED_ATTRIBUTES)
     classifier = EmotionClassifier().train(dataset)
 
-    # The fitted transformer has no one-hot ("categorical") block — it learned from text only.
+    # The fitted transformer has no one-hot ("categorical") block - it learned from text only.
     transformer_names = {name for name, _, _ in classifier.pipeline.named_steps["features"].transformers}
     assert "categorical" not in transformer_names
     # The facade classifies from text alone.
@@ -86,7 +86,7 @@ def test_fair_model_is_text_only_but_classify_still_works(tmp_path: Path) -> Non
 
 def test_cost_sensitive_model_persists_its_decision_rule(tmp_path: Path) -> None:
     """A v3 cost-sensitive model bakes the min-cost decision into the pipeline, so a reloaded model
-    keeps it with no extra wiring — the classify facade inherits graceful decisions (SPECS §5.3, §10)."""
+    keeps it with no extra wiring - the classify facade inherits graceful decisions (SPECS section 5.3, section 10)."""
     dataset = _tiny_dataset(tmp_path, per_class=8).drop(*PROTECTED_ATTRIBUTES)
     classifier = EmotionClassifier(cost_sensitive=True).train(dataset)
     before = list(classifier.predict(dataset))
@@ -106,6 +106,6 @@ def test_cost_sensitive_model_persists_its_decision_rule(tmp_path: Path) -> None
 
 
 def test_load_missing_model_raises(tmp_path: Path) -> None:
-    """Loading a version that was never persisted fails with a clear error (SPECS §10.2)."""
+    """Loading a version that was never persisted fails with a clear error (SPECS section 10.2)."""
     with pytest.raises(FileNotFoundError, match="run run_v1.py first"):
         ModelStore(root=tmp_path / "model").load("v1")

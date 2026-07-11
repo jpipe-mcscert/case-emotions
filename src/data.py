@@ -1,11 +1,11 @@
-"""Dataset loading and feature-space construction (SPECS §2, §6).
+"""Dataset loading and feature-space construction (SPECS section 2, section 6).
 
 Two responsibilities, both shared by all pipeline versions:
 
-* :class:`Dataset` — load one committed CSV split into a validated pandas frame and expose its
+* :class:`Dataset` - load one committed CSV split into a validated pandas frame and expose its
   feature columns (``.X``), label (``.y``), and counterfactual grouping key (``.group_ids``).
-* :func:`build_feature_transformer` — assemble the (unfitted) scikit-learn column transformer that
-  turns a row into features: TF-IDF over ``text`` (R7), optionally ⊕ one-hot of the identity
+* :func:`build_feature_transformer` - assemble the (unfitted) scikit-learn column transformer that
+  turns a row into features: TF-IDF over ``text`` (R7), optionally + one-hot of the identity
   columns (R12/R13). Returning it *unfitted* lets the model fit it on train data only, inside the
   pipeline, so the vocabulary never leaks from test into training.
 """
@@ -26,11 +26,11 @@ from . import CSV_COLUMNS, LABEL_COLUMN, PROTECTED_ATTRIBUTES, TEXT_COLUMN
 
 logger = logging.getLogger(__name__)
 
-#: Repository root — the parent of the ``src/`` package — used to resolve ``data/<tier>/…`` paths.
+#: Repository root - the parent of the ``src/`` package - used to resolve ``data/<tier>/...`` paths.
 _REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 
 #: All feature columns a model *could* use, in a stable order: the text message then the protected
-#: attributes. Which are *actually* used depends on the columns still present in a split — a fair
+#: attributes. Which are *actually* used depends on the columns still present in a split - a fair
 #: version drops the protected columns (see :meth:`Dataset.drop`), leaving text only.
 FEATURE_COLUMNS: tuple[str, ...] = (TEXT_COLUMN, *PROTECTED_ATTRIBUTES)
 
@@ -40,7 +40,7 @@ class Dataset:
     """One loaded dataset split (``train``, ``test``, or ``counterfactual``).
 
     Wraps the split's rows as a :class:`pandas.DataFrame` and exposes the views the pipeline needs.
-    Construct via :meth:`from_csv` or :func:`load_split`, which validate the §2 schema on load.
+    Construct via :meth:`from_csv` or :func:`load_split`, which validate the section 2 schema on load.
     """
 
     #: The split's rows, columns exactly as in :data:`src.CSV_COLUMNS`.
@@ -48,10 +48,10 @@ class Dataset:
 
     @classmethod
     def from_csv(cls, path: Path) -> "Dataset":
-        """Load and validate a CSV split from ``path`` (SPECS §2.1).
+        """Load and validate a CSV split from ``path`` (SPECS section 2.1).
 
         Args:
-            path: Path to a ``train``/``test``/``counterfactual`` CSV with the §2 schema.
+            path: Path to a ``train``/``test``/``counterfactual`` CSV with the section 2 schema.
 
         Returns:
             The validated :class:`Dataset`.
@@ -73,7 +73,7 @@ class Dataset:
 
     @staticmethod
     def _validate(frame: pd.DataFrame, path: Path) -> None:
-        """Check the frame against the §2 schema (R3/R4/R5); raise ``ValueError`` on any violation."""
+        """Check the frame against the section 2 schema (R3/R4/R5); raise ``ValueError`` on any violation."""
         # Schema: exactly the expected columns must be present (R3).
         missing = [col for col in CSV_COLUMNS if col not in frame.columns]
         if missing:
@@ -93,9 +93,9 @@ class Dataset:
 
         Mirrors :meth:`pandas.DataFrame.drop`: it drops whatever column names it is given and knows
         nothing about their meaning. This is the *mechanism*; deciding *which* columns to drop is the
-        caller's configuration — e.g. a fair pipeline version drops
-        :data:`~src.PROTECTED_ATTRIBUTES` in its entry point (SPECS §5.2), which the naive baseline
-        omits. Intentionally does not re-validate the §2 schema, since dropping columns breaks it.
+        caller's configuration - e.g. a fair pipeline version drops
+        :data:`~src.PROTECTED_ATTRIBUTES` in its entry point (SPECS section 5.2), which the naive baseline
+        omits. Intentionally does not re-validate the section 2 schema, since dropping columns breaks it.
 
         Args:
             *columns: Column names to remove.
@@ -107,23 +107,23 @@ class Dataset:
         return Dataset(frame=self.frame.drop(columns=list(columns)))
 
     @property
-    def X(self) -> pd.DataFrame:  # noqa: N802 — scikit-learn convention: capital X for features.
+    def X(self) -> pd.DataFrame:  # noqa: N802 - scikit-learn convention: capital X for features.
         """The feature columns still present in the frame, in :data:`FEATURE_COLUMNS` order.
 
         Always includes ``text``; includes each protected attribute unless it was dropped
         (:meth:`drop`). So a fair version's split exposes text only, and the naive baseline's exposes
-        text ⊕ protected attributes — the model builds its features from whatever is here.
+        text + protected attributes - the model builds its features from whatever is here.
         """
         return self.frame[[col for col in FEATURE_COLUMNS if col in self.frame.columns]]
 
     @property
     def y(self) -> pd.Series:
-        """The emotion label for each row (the single-label target, SPECS §1)."""
+        """The emotion label for each row (the single-label target, SPECS section 1)."""
         return self.frame[LABEL_COLUMN]
 
     @property
     def group_ids(self) -> pd.Series:
-        """The counterfactual grouping key for each row (SPECS §2.2, §8.2)."""
+        """The counterfactual grouping key for each row (SPECS section 2.2, section 8.2)."""
         return self.frame["group_id"]
 
     def __len__(self) -> int:
@@ -132,10 +132,10 @@ class Dataset:
 
 
 def load_split(tier: str, name: str) -> Dataset:
-    """Load a committed split by tier and split name (SPECS §8).
+    """Load a committed split by tier and split name (SPECS section 8).
 
     Args:
-        tier: Dataset tier, ``"smoke"`` or ``"rich"`` — resolves ``data/<tier>/`` (SPECS §8, §9.4).
+        tier: Dataset tier, ``"smoke"`` or ``"rich"`` - resolves ``data/<tier>/`` (SPECS section 8, section 9.4).
         name: Split name without extension: ``"train"``, ``"test"``, or ``"counterfactual"``.
 
     Returns:
@@ -145,15 +145,15 @@ def load_split(tier: str, name: str) -> Dataset:
 
 
 def build_feature_transformer(categorical_columns: Sequence[str]) -> ColumnTransformer:
-    """Build the (unfitted) feature transformer for the given feature columns (SPECS §5).
+    """Build the (unfitted) feature transformer for the given feature columns (SPECS section 5).
 
     Always TF-IDF-vectorizes ``text`` (R7). Additionally one-hot-encodes each column in
-    ``categorical_columns`` and concatenates them (R12) — pass the protected attributes still present
+    ``categorical_columns`` and concatenates them (R12) - pass the protected attributes still present
     in the training split for the naive baseline (v1), or an empty sequence for a fair, text-only
     version (R13). Returned **unfitted** so the model fits it on training data only.
 
     Args:
-        categorical_columns: Protected-attribute columns to one-hot-encode; empty ⇒ text only.
+        categorical_columns: Protected-attribute columns to one-hot-encode; empty => text only.
 
     Returns:
         An unfitted :class:`~sklearn.compose.ColumnTransformer`.
@@ -166,7 +166,7 @@ def build_feature_transformer(categorical_columns: Sequence[str]) -> ColumnTrans
         ("text", TfidfVectorizer(ngram_range=(1, 2)), TEXT_COLUMN),
     ]
     if categorical_columns:
-        # Fixed category order per column → deterministic one-hot layout; ``ignore`` keeps predict
+        # Fixed category order per column -> deterministic one-hot layout; ``ignore`` keeps predict
         # robust to any unseen value rather than raising.
         transformers.append(
             (
