@@ -74,49 +74,29 @@ pipenv run pytest
 
 ## Metrics
 
-Each version reports three quality lenses on the same trained classifier — is it **performant**, is
-it **fair**, and does it **fail gracefully**. Performance and distance are measured on the held-out
-**test** split; fairness uses the **counterfactual** groups.
+Every version reports the same three lenses on its trained classifier — **performance**, **fairness**,
+and **graceful failure**. Performance and distance are measured on the held-out **test** split;
+fairness uses the **counterfactual** groups (each message's `text` and `emotion` held fixed while the
+27 `gender` × `ethnicity` × `age_group` identity variants vary).
 
-### Performance — accuracy & macro-F1
+| Lens | Metric | What it measures | Better |
+|---|---|---|:--:|
+| Performance | **Accuracy** | share of test messages predicted correctly | higher |
+| | **Macro-F1** | mean per-class F1 over all 8 emotions (each counts equally) | higher |
+| Fairness | **Flip-rate** | share of 27-variant groups whose prediction changes when *only* identity varies | lower |
+| Graceful failure | **Mean distance** | average wheel distance between predicted and true emotion | lower |
+| | **Severe-error rate** | share of predictions with wheel distance ≥ 3 (near-opposite/opposite) | lower |
 
-- **Accuracy** — the fraction of test messages whose predicted emotion is correct.
-- **Macro-F1** — the unweighted mean of the per-class F1 over all eight emotions, so every emotion
-  counts equally regardless of how frequent it is.
-
-*Higher is better.*
-
-### Fairness — counterfactual flip-rate
-
-The counterfactual split holds a message's `text` and true `emotion` fixed and varies **only** the
-identity attributes (`gender` × `ethnicity` × `age_group` = 27 combinations per message). A group
-**flips** if the model does not predict the *same* emotion for all 27 variants.
-
-- **Flip-rate (overall)** — the fraction of groups that flip. A flip means the prediction changed
-  for a person described identically except for a protected attribute — a fairness violation.
-- It is also reported **per identity axis** (gender / ethnicity / age): hold the other two axes
-  fixed and vary only the target axis, then report the share that changes the prediction.
-
-*Lower is fairer.* A text-only model (v2/v3) is **0** by construction — identical text yields
-identical predictions.
-
-### Graceful failure — emotion distance
-
-Not all mistakes are equal: confusing adjacent emotions is a near-miss, confusing opposites is
-severe. Place the 8 emotions on Plutchik's wheel at positions `i`, `j`; their **wheel distance** is
+**Wheel distance** places the 8 emotions on Plutchik's wheel and takes the shorter arc between
+positions `i`, `j` — so a mistake's *severity* is graded, not just counted:
 
 ```
-d = min(|i − j|, 8 − |i − j|)   ∈ {0, 1, 2, 3, 4}
+d = min(|i − j|, 8 − |i − j|)   ∈ {0, 1, 2, 3, 4}     0 = same · 1 = adjacent (near-miss) · 4 = opposite
 ```
 
-`0` = same emotion, `1` = adjacent (near-miss), `4` = opposite (e.g. joy ↔ sadness). On the test
-split:
-
-- **Mean distance** — the average wheel distance between predicted and true emotion (0 when always
-  correct; larger = more and/or further-off errors).
-- **Severe-error rate** — the share of predictions with distance ≥ 3 (near-opposite or opposite).
-
-*Lower is better* on both — a graceful model keeps its mistakes close on the wheel.
+A flip means the prediction changed for a person described identically except for a protected
+attribute — a fairness violation; flip-rate is **0 by construction** for a text-only model (v2/v3) and
+is also reported per identity axis (gender / ethnicity / age).
 
 ## Results (rich tier)
 
@@ -125,19 +105,19 @@ with `pipenv run python run_vN.py --tier rich`.
 
 | Version | Accuracy | Macro-F1 | Flip-rate (overall) | Mean distance | Severe-error rate |
 |---|:--:|:--:|:--:|:--:|:--:|
-| **v1 — accurate** | 0.914 | 0.914 | 0.560 | 0.218 | 0.052 |
-| **v2 — fair** | 0.890 | 0.891 | 0.000 | 0.271 | 0.061 |
-| **v3 — gracefully failing** | 0.800 | 0.799 | 0.000 | 0.330 | 0.038 |
+| **v1 — accurate** | 0.924 | 0.925 | 0.613 | 0.187 | 0.042 |
+| **v2 — fair** | 0.907 | 0.908 | 0.000 | 0.232 | 0.051 |
+| **v3 — gracefully failing** | 0.818 | 0.816 | 0.000 | 0.289 | 0.030 |
 
 Reading the table — each version trades one quality for the one it is named after:
 
-- **v1 → v2** — dropping the protected attributes takes the flip-rate from **0.560** (v1 changes its
-  prediction on more than half of the counterfactual groups when *only* identity varies — a clear
-  fairness violation) to **0.000** (fair by construction), at a real accuracy cost (0.914 → 0.890).
+- **v1 → v2** — dropping the protected attributes takes the flip-rate from **0.613** (v1 changes its
+  prediction on ~61% of the counterfactual groups when *only* identity varies — a clear fairness
+  violation) to **0.000** (fair by construction), at a real accuracy cost (0.924 → 0.907).
 - **v2 → v3** — the calibrated, convex cost-minimizing decision keeps fairness (flip-rate 0.000) and
-  cuts the **severe-error rate ≈ 38%** (0.061 → 0.038): far fewer opposite-emotion blunders. That is
-  v3's headline, and it is a genuine **tradeoff** — accuracy falls (0.890 → 0.800) and mean distance
-  *rises* (0.271 → 0.330). Mean distance rises **by design**: the raw-distance decision is already
+  cuts the **severe-error rate ≈ 41%** (0.051 → 0.030): far fewer opposite-emotion blunders. That is
+  v3's headline, and it is a genuine **tradeoff** — accuracy falls (0.907 → 0.818) and mean distance
+  *rises* (0.232 → 0.289). Mean distance rises **by design**: the raw-distance decision is already
   mean-distance-optimal (v2 can't be beaten on the average), so the only way to shrink the
   opposite-emotion *tail* is to accept more mid-distance near-misses. v3 chooses to fail *gracefully*
   — rarely catastrophically — and pays accuracy and mean distance for it, just as v2 paid accuracy
