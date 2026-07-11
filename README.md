@@ -63,7 +63,7 @@ labels arbitrary free text — no retraining, CPU-only:
 
 ```sh
 pipenv run python classify.py --version v3 --text "I can't wait to see what tomorrow brings."
-# anticipation
+# joy   — v3 hedges anticipation to its wheel-neighbour joy (a near-miss): graceful failure in action
 ```
 
 Run the test suite with:

@@ -159,10 +159,11 @@ def build_feature_transformer(categorical_columns: Sequence[str]) -> ColumnTrans
         An unfitted :class:`~sklearn.compose.ColumnTransformer`.
     """
     logger.info("Building feature transformer (categorical_columns=%s)", list(categorical_columns))
-    # TF-IDF over the raw message. A single string column name (not a list) hands the vectorizer a
-    # 1-D series, as it requires.
+    # TF-IDF over the raw message, unigrams + bigrams (ngram_range=(1, 2)): bigrams add ~2 accuracy
+    # points over unigrams on the rich tier and stay interpretable (DECISIONS ADR-003). A single string
+    # column name (not a list) hands the vectorizer a 1-D series, as it requires.
     transformers: list[tuple[str, object, object]] = [
-        ("text", TfidfVectorizer(), TEXT_COLUMN),
+        ("text", TfidfVectorizer(ngram_range=(1, 2)), TEXT_COLUMN),
     ]
     if categorical_columns:
         # Fixed category order per column → deterministic one-hot layout; ``ignore`` keeps predict
