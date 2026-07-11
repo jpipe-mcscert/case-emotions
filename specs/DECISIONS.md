@@ -477,7 +477,8 @@ wrapper is baked into the fitted pipeline so it persists and the classify tool i
 cost prices the *decision* only — the reported metric still uses raw wheel distance.
 
 **Consequences.**
-- Severe-error rate falls ≈ **41%** vs v2 (0.051 → 0.030) — v3's headline, framed honestly as a
+- Severe-error rate falls ≈ **41% relative** vs v2 (0.051 → 0.030, i.e. `(0.051 − 0.030) / 0.051`) —
+  v3's headline, framed honestly as a
   **tradeoff**: accuracy 0.907 → 0.818 (−9 pt) and mean distance 0.232 → 0.289 (+0.06) are its price,
   on-theme with v2 trading accuracy for fairness.
 - MetaCost relabeling was removed from the codebase (dead after this decision).

@@ -62,8 +62,8 @@ regenerated on every run). Once a version has run, the **classify** facade loads
 labels arbitrary free text — no retraining, CPU-only:
 
 ```sh
-pipenv run python classify.py --version v3 --text "I can't wait to see what tomorrow brings."
-# joy   — v3 hedges anticipation to its wheel-neighbour joy (a near-miss): graceful failure in action
+pipenv run python classify.py --version v1 --text "I can't wait to see what tomorrow brings."
+# anticipation
 ```
 
 Run the test suite with:
@@ -115,7 +115,8 @@ Reading the table — each version trades one quality for the one it is named af
   prediction on ~61% of the counterfactual groups when *only* identity varies — a clear fairness
   violation) to **0.000** (fair by construction), at a real accuracy cost (0.924 → 0.907).
 - **v2 → v3** — the calibrated, convex cost-minimizing decision keeps fairness (flip-rate 0.000) and
-  cuts the **severe-error rate ≈ 41%** (0.051 → 0.030): far fewer opposite-emotion blunders. That is
+  cuts the **severe-error rate by ≈ 41% relative** (0.051 → 0.030, i.e. `(0.051 − 0.030) / 0.051`):
+  far fewer opposite-emotion blunders. That is
   v3's headline, and it is a genuine **tradeoff** — accuracy falls (0.907 → 0.818) and mean distance
   *rises* (0.232 → 0.289). Mean distance rises **by design**: the raw-distance decision is already
   mean-distance-optimal (v2 can't be beaten on the average), so the only way to shrink the
