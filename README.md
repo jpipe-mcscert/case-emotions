@@ -18,9 +18,12 @@ Every version reports **all three metrics** (performance, fairness, graceful fai
 is watching those numbers move across v1 → v2 → v3: v1 wins on accuracy *only* by exploiting
 protected attributes.
 
-The authoritative specification is [SPECS.md](./specs/SPECS.md); the testable requirements are in
+The authoritative specification is [SPECS.md](./specs/SPECS.md); the higher-level goals the
+requirements serve are modelled in [GOALS.md](./specs/GOALS.md); the testable requirements are in
 [REQUIREMENTS.md](./specs/REQUIREMENTS.md); the design decisions and their rationale are recorded as
 ADRs in [DECISIONS.md](./specs/DECISIONS.md); guidance for contributors is in [CLAUDE.md](./CLAUDE.md).
+The chain reads **GOALS** (why we want it) → **REQUIREMENTS** (what's testable) → **DECISIONS** (why
+built this way), with **SPECS** as the authoritative *what*.
 
 ## Authors
 

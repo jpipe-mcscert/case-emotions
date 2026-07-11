@@ -1,9 +1,11 @@
 # CLAUDE.md
 
 Guidance for writing code in this repository. The authoritative specification is
-[SPECS.md](./specs/SPECS.md); the testable requirements are in [REQUIREMENTS.md](./specs/REQUIREMENTS.md);
-design decisions and their rationale are recorded as ADRs in [DECISIONS.md](./specs/DECISIONS.md) (which
-trace one-way to requirements — keep `REQUIREMENTS.md` agnostic of decisions).
+[SPECS.md](./specs/SPECS.md); the higher-level goals are modelled in [GOALS.md](./specs/GOALS.md); the
+testable requirements are in [REQUIREMENTS.md](./specs/REQUIREMENTS.md); design decisions and their
+rationale are recorded as ADRs in [DECISIONS.md](./specs/DECISIONS.md). Both GOALS and DECISIONS trace
+**one-way to requirements** — keep `REQUIREMENTS.md` agnostic of both goals and decisions. The chain is
+GOALS (why we want it) → REQUIREMENTS (what's testable) → DECISIONS (why built this way).
 When code and these documents disagree, the documents win — update them deliberately, not silently.
 
 ## Project overview
