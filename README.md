@@ -1,4 +1,6 @@
-# jpipe-tutorial-2026
+# Emotion Detection, Three Ways
+
+**Accuracy, fairness, and graceful failure — the same classifier, the same data, three versions.**
 
 ## Authors
 
