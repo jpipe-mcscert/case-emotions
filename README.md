@@ -1,13 +1,10 @@
-# One Classifier, Three Versions
-
-**Accuracy, fairness, and graceful failure — one emotion classifier over one committed dataset.**
+# Emotion Detection: One Classifier, Three Versions
 
 ## Authors
 
-- **Sébastien Mosser**
-- **Kalvin Thuan-Phong Khuu**
+- **Sébastien Mosser**, Associate Professor, McMaster Centre for Software Certification
+- **Kalvin Thuan-Phong Khuu**, PhD Student, McMaster Centre for Software Certification
 
-See [CITATION.cff](./CITATION.cff) for citation metadata.
 
 ## Overview
 
