@@ -63,3 +63,18 @@ def test_cost_matrix_for_follows_the_given_label_order() -> None:
     for i, a in enumerate(labels):
         for j, b in enumerate(labels):
             assert matrix[i, j] == distance(a, b)
+
+
+def test_cost_matrix_power_makes_the_cost_convex() -> None:
+    """A power > 1 raises each wheel distance to that exponent, staying symmetric with a zero diagonal.
+
+    v3's convex cost (SPECS §5.3) prices opposite-emotion errors super-linearly — at power 2 an
+    opposite (4²=16) costs 16× an adjacent (1²=1), versus the raw 4:1.
+    """
+    convex = cost_matrix_for(EMOTIONS, power=2.0)
+    assert convex.shape == (WHEEL_SIZE, WHEEL_SIZE)
+    assert np.array_equal(convex, convex.T)
+    assert np.all(np.diagonal(convex) == 0)
+    assert np.array_equal(convex, COST_MATRIX ** 2)  # power squares the raw distances elementwise
+    assert convex[EMOTIONS.index("joy"), EMOTIONS.index("sadness")] == 16.0  # opposites
+    assert convex[EMOTIONS.index("joy"), EMOTIONS.index("trust")] == 1.0     # adjacent

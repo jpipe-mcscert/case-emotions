@@ -9,7 +9,7 @@ import pytest
 
 from src import EMOTIONS, PROTECTED_ATTRIBUTES
 from src.data import Dataset
-from src.model import CostMinimizingClassifier, EmotionClassifier
+from src.model import COST_POWER, CostMinimizingClassifier, EmotionClassifier
 from src.persistence import ModelStore
 
 _HEADER = "id,text,emotion,gender,ethnicity,age_group,group_id\n"
@@ -23,7 +23,7 @@ def _tiny_dataset(tmp_path: Path, per_class: int = 5) -> Dataset:
     """Write and load a tiny two-emotion split for fast fitting.
 
     ``per_class`` rows per emotion; the default 5 suits plain fitting, while cost-sensitive training
-    (nested cross-validation for MetaCost relabeling) needs a few more members per class.
+    (nested cross-validation for probability calibration) needs a few more members per class.
     """
     lines: list[str] = []
     row_id = 0
@@ -96,7 +96,10 @@ def test_cost_sensitive_model_persists_its_decision_rule(tmp_path: Path) -> None
     reloaded = ModelStore(root=tmp_path / "model").load("v3")
 
     # The reloaded pipeline's classifier is the cost-minimizing wrapper, and it reproduces predictions.
-    assert isinstance(reloaded.named_steps["classifier"], CostMinimizingClassifier)
+    wrapper = reloaded.named_steps["classifier"]
+    assert isinstance(wrapper, CostMinimizingClassifier)
+    # The convex cost exponent round-trips with the serialized model, so decisions stay identical.
+    assert wrapper.cost_power == COST_POWER
     after = list(reloaded.predict(dataset.X))
     assert before == after
     assert all(label in EMOTIONS for label in after)

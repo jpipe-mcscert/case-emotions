@@ -1,4 +1,4 @@
-"""Tests for cost-sensitive relabeling — v3's graceful-failure mechanism (SPECS §5.3, R14)."""
+"""Tests for the cost-minimizing decision — v3's graceful-failure mechanism (SPECS §5.3, R14)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from src.model import _min_cost_labels
 
 
 def test_min_cost_label_prefers_a_central_emotion_over_the_mode() -> None:
-    """A row split between two opposite-ish emotions is relabeled to the emotion *between* them.
+    """A row split between two opposite-ish emotions is decided as the emotion *between* them.
 
     proba is 0.45 joy / 0.10 fear / 0.45 sadness (columns in wheel order). ``argmax`` would pick
     joy, but predicting joy risks the opposite (sadness, distance 4). The least-expected-cost label
@@ -26,7 +26,7 @@ def test_min_cost_label_prefers_a_central_emotion_over_the_mode() -> None:
 
 
 def test_min_cost_label_keeps_a_confident_row_unchanged() -> None:
-    """When the model is confident, the least-cost label is just that class (no needless relabel)."""
+    """When the model is confident, the least-cost label is just that class (no needless change)."""
     classes = np.array(EMOTIONS)
     proba = np.full((1, len(EMOTIONS)), 0.01)
     proba[0, EMOTIONS.index("anger")] = 0.93
