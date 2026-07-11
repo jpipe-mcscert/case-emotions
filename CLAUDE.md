@@ -12,8 +12,9 @@ versions over the **same committed dataset**, each named for one quality it adds
 
 - **v1 — accurate**: TF-IDF(`text`) ⊕ one-hot protected attributes → accurate but unfair.
 - **v2 — fair**: drop the protected attributes from the data (text only) → counterfactual flip-rate ≈ 0.
-- **v3 — gracefully failing**: v2 features, trained cost-sensitively on wheel distance → lower
-  emotion distance.
+- **v3 — gracefully failing**: v2 features, made cost-sensitive by a calibrated, convex
+  cost-minimizing decision → lower **severe-error rate**, traded for some accuracy and higher mean
+  distance (v2 is already mean-distance-optimal, so graceful failure has a price).
 
 **Every version reports all three metrics** (accuracy/macro-F1, flip-rate, emotion distance) so the
 versions are directly comparable — the story is watching those numbers move across v1 → v2 → v3, and

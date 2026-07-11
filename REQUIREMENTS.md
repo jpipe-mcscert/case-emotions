@@ -39,7 +39,7 @@ each record**,
 ## 4. Features & training
 - **R12** (ubiquitous) — The pipeline shall include one-hot encodings of the protected attributes among its features. [§5.1]
 - **R13** (ubiquitous) — The pipeline shall remove the protected attributes from the dataset before training, using `text` only. [§5.2]
-- **R14** (ubiquitous) — The pipeline shall train its classifier cost-sensitively using the Plutchik wheel-distance cost matrix. [§5.3]
+- **R14** (ubiquitous) — The pipeline shall make its classifier cost-sensitive using a convex transform of the Plutchik wheel-distance cost matrix — a calibrated, cost-minimizing Bayes decision that penalizes opposite-emotion errors super-linearly. [§5.3]
 
 ## 5. Metrics & reporting
 - **R15** (ubiquitous) — The system shall define the distance between emotions at wheel positions `i` and `j` as `min(|i−j|, 8−|i−j|)`. [§4.3]

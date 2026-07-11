@@ -1,11 +1,12 @@
 """Entry point — pipeline **v3, the gracefully-failing version** (SPECS §5.3).
 
 v3 keeps v2's fair feature set — it drops the protected attributes from the data (R13) so the model
-is text-only — and additionally trains **cost-sensitively** on the Plutchik wheel-distance cost
-matrix (R14): MetaCost-style relabeling makes opposite-emotion mistakes costlier than near-misses,
-so when the model is wrong it prefers a near-miss. Every version reports the same three metric lenses
-(§4); v3's quality shows up in the **emotion distance** (§4.3) — mean distance and severe-error rate
-improve versus v2, while its flip-rate stays ≈ 0.
+is text-only — and additionally makes the model **cost-sensitive** using a convex transform of the
+Plutchik wheel-distance cost matrix (R14): its posteriors are calibrated and it then decides by the
+cost-minimizing Bayes rule, which penalizes opposite-emotion errors super-linearly, so when the model
+is wrong it prefers a near-miss. Every version reports the same three metric lenses (§4); v3's
+headline gain is a lower **severe-error rate** (§4.3) — bought at the deliberate cost of some accuracy
+and higher mean distance (v2 is already mean-distance-optimal), while its flip-rate stays ≈ 0.
 
 This script is deliberately thin (SPECS §6): all logic lives in :mod:`src`; here we only configure
 v3 — drop the protected attributes *and* switch on cost-sensitive training — run the pipeline steps,

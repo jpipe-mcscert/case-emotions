@@ -189,20 +189,24 @@ v3.
   (§8), a text-only model gives identical predictions within each group → **flip-rate 0**.
 
 ### 5.3 v3 — gracefully failing
-- **Change from v2**: keep v2's fair feature set, but train **cost-sensitively** using the
-  wheel-distance cost matrix (§4.3), so opposite-emotion mistakes cost more than near-misses.
-- **Realization**: a cost-sensitive scheme over the same TF-IDF + LogReg model on two fronts.
-  (1) *Training* — MetaCost-style relabeling (Domingos, KDD 1999): using out-of-fold class
-  probabilities, a training row is relabeled to the least-expected-cost emotion when that clearly
-  beats the model's own top pick (a confidence margin keeps noisy near-ties untouched). (2)
-  *Prediction* — the Bayes cost-minimizing decision: predict `argmin_i Σ_j P(j|x)·distance(i, j)`
-  rather than the most probable label. The decision rule is wrapped into the fitted pipeline so it
-  persists and the classify facade (§10) inherits it. On the tiny `smoke` tier the relabeling is a
-  near no-op and the decision rule carries the effect; on the `rich` tier the relabeling contributes
-  more. Exact realization is an implementation detail.
-- **Reports**: the full metric set (§4); the quality v3 adds is graceful failure — the **mean
-  emotion distance + severe-error rate** (§4.3) improve versus v2, while its flip-rate stays ≈ 0.
-- Fair **and** fails gracefully: when wrong, it prefers near-miss emotions.
+- **Change from v2**: keep v2's fair feature set, but make the model **cost-sensitive** using a
+  **convex** transform of the wheel-distance cost matrix (§4.3), so opposite-emotion mistakes cost
+  disproportionately more than near-misses.
+- **Realization**: a calibrated, cost-minimizing Bayes **decision** over the same TF-IDF + LogReg
+  model — no feature or label changes. The posteriors are calibrated (Platt/sigmoid), then the model
+  predicts `argmin_i Σ_j P(j|x)·distance(i, j)^p` with a convex exponent `p > 1` (the tutorial ships
+  `p = 1.5`) rather than the most probable label. The decision rule is wrapped into the fitted
+  pipeline so it persists and the classify facade (§10) inherits it. Exact realization (the exponent,
+  the calibrator) is an implementation detail.
+- **Why convex, and the tradeoff**: the *raw*-distance decision (`p = 1`) already minimizes expected
+  distance, so it cannot beat v2 on **mean distance** — v2 is already mean-distance-optimal. The
+  severe-error tail can only be reduced by a convex cost that pulls decisions toward central emotions,
+  and that necessarily **lowers accuracy and raises mean distance**. v3 therefore reports a genuine
+  *tradeoff*, not a free win — on-theme with v2 trading accuracy for fairness.
+- **Reports**: the full metric set (§4); the quality v3 adds is graceful failure, headlined by a
+  lower **severe-error rate** (§4.3) versus v2 — bought at the deliberate cost of lower accuracy and
+  higher mean emotion distance, while its flip-rate stays ≈ 0.
+- Fair **and** fails gracefully: when wrong, it prefers near-miss emotions over opposites.
 
 ## 6. Code structure
 
@@ -248,7 +252,7 @@ prints its metrics (§4):
 ```
 pipenv run python run_v1.py     # accurate baseline   → accuracy + macro-F1
 pipenv run python run_v2.py     # fair                → + counterfactual flip-rate
-pipenv run python run_v3.py     # gracefully failing  → + mean emotion distance
+pipenv run python run_v3.py     # gracefully failing  → + lower severe-error rate
 ```
 
 ### 7.3 Expected output (illustrative)
@@ -266,7 +270,8 @@ mean distance:        0.21
 severe-error rate:    0.02
 ```
 Every version prints this same block (the metric set of §4); only the header line and the numbers
-differ. v1's flip-rate is high, v2's ≈ 0, and v3 improves the distance lines.
+differ. v1's flip-rate is high, v2's ≈ 0, and v3 lowers the severe-error rate (its headline) at the
+cost of some accuracy and higher mean distance.
 Runs are CPU-only and complete in seconds.
 
 ### 7.4 Classify new text
