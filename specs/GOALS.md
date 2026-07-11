@@ -90,11 +90,11 @@ the *why* behind the code as traceable as the code itself.
 
 | Goal | Requirement | Title | Contribution |
 |---|---|---|:--:|
-| **G1.1 · Maintainability & reuse** | R29 | Object-oriented shared design | + |
-| | R28 | Numbered step comments | + |
-| | R31 | Type hints + docstrings | + |
-| **G1.2 · Testability** | R32 | Unit tests | + |
-| **G1.3 · Traceability & analyzability** | R27 | Trace logging per step | + |
+| **G1.1 · Maintainability & reuse** | R29 | Single shared implementation | + |
+| | R28 | Legible pipeline stages | + |
+| | R31 | Self-documenting code | + |
+| **G1.2 · Testability** | R32 | Core logic under automated tests | + |
+| **G1.3 · Traceability & analyzability** | R27 | Per-step traceability | + |
 
 ### G2 — FATES for AI (Fairness, Accountability, Transparency, Ethics, Safety)
 The responsible-AI qualities the tutorial exists to exercise.
@@ -128,19 +128,19 @@ gradient and the severe-error rate measures the dangerous tail.
 | | R18 | Report counterfactual flip-rate | + |
 | | R12 | Include protected attributes | − |
 | **G2.2 · Accountability** | R16 | Run trains & prints metrics | + |
-| | R33 | Serialize trained model | + |
-| | R34 | Persist metrics JSON | + |
-| | R27 | Trace logging per step | + |
-| **G2.3 · Transparency** | R7 | TF-IDF text representation | + |
-| | R8 | Multinomial Logistic Regression | + |
+| | R33 | Persist trained model | + |
+| | R34 | Persist metrics record | + |
+| | R27 | Per-step traceability | + |
+| **G2.3 · Transparency** | R7 | Interpretable text features | + |
+| | R8 | Interpretable linear classifier | + |
 | | R17 | Report accuracy & macro-F1 | + |
 | | R18 | Report counterfactual flip-rate | + |
 | | R19 | Report distance & severe-error rate | + |
-| | R28 | Numbered step comments | + |
+| | R28 | Legible pipeline stages | + |
 | **G2.4 · Ethics** | R24 | Inject identity↔emotion bias | + |
-| **G2.5 · Safety** | R14 | Cost-sensitive convex decision | + |
+| **G2.5 · Safety** | R14 | Prefer near-miss over opposite errors | + |
 | | R19 | Report distance & severe-error rate | + |
-| | R15 | Wheel-distance definition | + |
+| | R15 | Error severity as wheel distance | + |
 
 ### G3 — Reproducible science & open data
 Science others can re-run, over data others can inspect.
@@ -158,20 +158,20 @@ CSVs are the frozen artifact it produced, and each metrics file names the versio
 | Goal | Requirement | Title | Contribution |
 |---|---|---|:--:|
 | **G3.1 · Reproducibility** | R10 | Pinned dependencies | + |
-| | R11 | pipenv sync installs exact versions | + |
+| | R11 | Exact environment from lock | + |
 | | R25 | Frozen dataset, no regeneration | + |
 | | R30 | Determinism / fixed seeds | + |
-| | R33 | Serialize trained model | + |
-| | R34 | Persist metrics JSON | + |
-| **G3.2 · Open dataset** | R3 | UTF-8 CSV schema | + |
+| | R33 | Persist trained model | + |
+| | R34 | Persist metrics record | + |
+| **G3.2 · Open dataset** | R3 | Dataset column schema | + |
 | | R4 | All columns present & non-empty | + |
 | | R5 | Allowed categorical values | + |
 | | R6 | group_id shares text & emotion | + |
 | | R21 | Disjoint committed splits | + |
 | | R26 | Rich-tier volume, balanced | + |
-| **G3.3 · Provenance** | R23 | Generator script in data/ | + |
+| **G3.3 · Provenance** | R23 | Committed re-runnable generator | + |
 | | R25 | Frozen dataset, no regeneration | + |
-| | R34 | Persist metrics JSON | + |
+| | R34 | Persist metrics record | + |
 
 ### G4 — Utility (predictive performance)
 The baseline machine-learning objective: the classifier should actually be good at its job — assign one
@@ -183,12 +183,12 @@ the one that fairness (R13) and safety (R14) knowingly trade against — so the 
 |---|---|---|:--:|
 | **G4 · Utility** | R1 | Single label per record | + |
 | | R2 | Labels from 8 Plutchik primaries | + |
-| | R7 | TF-IDF text representation | + |
-| | R8 | Multinomial Logistic Regression | + |
+| | R7 | Interpretable text features | + |
+| | R8 | Interpretable linear classifier | + |
 | | R17 | Report accuracy & macro-F1 | + |
 | | R35 | Classify tool over saved model | + |
 | | R13 | Remove protected attributes | − |
-| | R14 | Cost-sensitive convex decision | − |
+| | R14 | Prefer near-miss over opposite errors | − |
 
 ### G5 — Pedagogical clarity
 The artifact exists to teach, so the v1 → v2 → v3 story must be legible and the versions directly
@@ -202,8 +202,8 @@ what makes the accuracy-versus-fairness tension visible at all.
 | | R17 | Report accuracy & macro-F1 | + |
 | | R18 | Report counterfactual flip-rate | + |
 | | R19 | Report distance & severe-error rate | + |
-| | R29 | Object-oriented shared design | + |
-| | R28 | Numbered step comments | + |
+| | R29 | Single shared implementation | + |
+| | R28 | Legible pipeline stages | + |
 | | R21 | Disjoint committed splits | + |
 | | R25 | Frozen dataset, no regeneration | + |
 | | R24 | Inject identity↔emotion bias | + |
@@ -215,8 +215,8 @@ TF-IDF + linear model trains in seconds on a laptop or CI runner (cf. Schwartz e
 | Goal | Requirement | Title | Contribution |
 |---|---|---|:--:|
 | **G6 · Efficiency / Green AI** | R9 | CPU-only, no GPU/network | + |
-| | R7 | TF-IDF text representation | + |
-| | R8 | Multinomial Logistic Regression | + |
+| | R7 | Interpretable text features | + |
+| | R8 | Interpretable linear classifier | + |
 
 ### G7 — Methodological rigor
 The evaluation must be scientifically valid, not gamed. Splits are disjoint by underlying message, so
@@ -244,7 +244,7 @@ another; the three versions are three different **satisficing points** over exac
 flowchart LR
     R12["R12 · keep protected attrs  (v1)"]
     R13["R13 · drop protected attrs  (v2, v3)"]
-    R14["R14 · cost-sensitive decision  (v3)"]
+    R14["R14 · prefer near-miss errors  (v3)"]
     R24["R24 · inject identity↔emotion bias  (data)"]
 
     G4(["G4 · Utility"])
