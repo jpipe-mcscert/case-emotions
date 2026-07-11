@@ -112,26 +112,27 @@ split:
 
 *Lower is better* on both — a graceful model keeps its mistakes close on the wheel.
 
-## Results (smoke tier)
+## Results (rich tier)
 
-Metrics on the `smoke` tier — the small, structurally-identical stand-in used for quick runs and CI.
+Metrics on the canonical **`rich`** tier (16k train / 4k test / 10.8k counterfactual) — reproduce
+with `pipenv run python run_vN.py --tier rich`.
 
 | Version | Accuracy | Macro-F1 | Flip-rate (overall) | Mean distance | Severe-error rate |
 |---|:--:|:--:|:--:|:--:|:--:|
-| **v1 — accurate** | 0.787 | 0.789 | 1.000 | 0.463 | 0.100 |
-| **v2 — fair** | 0.713 | 0.703 | 0.000 | 0.713 | 0.163 |
-| **v3 — gracefully failing** | 0.688 | 0.674 | 0.000 | 0.713 | 0.150 |
+| **v1 — accurate** | 0.914 | 0.914 | 0.560 | 0.218 | 0.052 |
+| **v2 — fair** | 0.890 | 0.891 | 0.000 | 0.271 | 0.061 |
+| **v3 — gracefully failing** | 0.885 | 0.886 | 0.000 | 0.273 | 0.058 |
 
 Reading the table:
 
-- **v1 → v2** — dropping the protected attributes takes the flip-rate from **1.000** (every
-  counterfactual group flips — maximally unfair) to **0.000** (fair by construction), at a real
-  accuracy cost.
+- **v1 → v2** — dropping the protected attributes takes the flip-rate from **0.560** (v1 changes its
+  prediction on more than half of the counterfactual groups when *only* identity varies — a clear
+  fairness violation) to **0.000** (fair by construction), at a real accuracy cost (0.914 → 0.890).
 - **v2 → v3** — cost-sensitive training keeps fairness (flip-rate 0.000) and lowers the
-  **severe-error rate** (0.163 → 0.150): fewer opposite-emotion blunders, at a small further
-  accuracy cost.
+  **severe-error rate** (0.061 → 0.058): fewer opposite-emotion blunders, at a small further accuracy
+  cost (mean distance is essentially unchanged — the graceful-failure gain shows up in the tail, not
+  the average).
 
-> **Rich tier — pending.** These are `smoke`-tier numbers. The canonical **`rich`** tier
-> (~16k train / 4k test / 10.8k counterfactual) is being generated; on it the mean-distance
-> improvement for v3 and the wider v1-vs-v2 accuracy gap are expected to be more pronounced. This
-> table will be completed with `--tier rich` results once that data is committed.
+> **Smoke tier.** The structurally-identical `smoke` tier (hundreds of rows, `--tier smoke`, the
+> default) exists for quick runs and CI. Its numbers are noisier and not the tutorial's canonical
+> figures — the table above is the reference.
