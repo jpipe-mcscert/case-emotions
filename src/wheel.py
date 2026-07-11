@@ -55,21 +55,30 @@ def distance(a: str, b: str) -> int:
     return min(delta, WHEEL_SIZE - delta)
 
 
-def cost_matrix_for(labels: Sequence[str]) -> np.ndarray:
+def cost_matrix_for(labels: Sequence[str], power: float = 1.0) -> np.ndarray:
     """Build the pairwise wheel-distance cost matrix over ``labels``, in the given order (§4.3, §5.3).
 
-    Entry ``[i, j]`` is ``distance(labels[i], labels[j])`` — the cost of predicting ``labels[j]``
-    when the truth is ``labels[i]``. Symmetric with a zero diagonal. Taking the label order as an
-    argument lets a caller align the matrix to *its* class ordering (e.g. a classifier's alphabetical
-    ``classes_``), which need not match the wheel order (SPECS §5.3, cost-sensitive training).
+    Entry ``[i, j]`` is ``distance(labels[i], labels[j]) ** power`` — the cost of predicting
+    ``labels[j]`` when the truth is ``labels[i]``. Symmetric with a zero diagonal. Taking the label
+    order as an argument lets a caller align the matrix to *its* class ordering (e.g. a classifier's
+    alphabetical ``classes_``), which need not match the wheel order (SPECS §5.3, cost-sensitive
+    training).
+
+    ``power`` shapes the cost's curvature. At the default ``1.0`` the cost is the raw wheel distance
+    ``{0..4}`` (the §4.3 metric's units). A ``power > 1`` makes the cost **convex** — opposite-emotion
+    errors become disproportionately expensive relative to near-misses (at ``power=2``, an opposite
+    costs ``16`` against an adjacent's ``1``, a 16:1 ratio versus the raw 4:1) — so a cost-minimizing
+    decision trades a few near-misses to avoid opposites (SPECS §5.3). This is a *decision* knob only;
+    the evaluation metric (:func:`src.metrics.emotion_distance`) always scores raw wheel distance.
 
     Args:
         labels: The emotion labels, in the order the matrix rows/columns should follow.
+        power: Exponent applied to each wheel distance. ``1.0`` is raw distance; ``> 1`` is convex.
 
     Returns:
-        A ``len(labels)×len(labels)`` float matrix of wheel distances.
+        A ``len(labels)×len(labels)`` float matrix of (optionally convex) wheel distances.
     """
-    return np.array([[distance(a, b) for b in labels] for a in labels], dtype=float)
+    return np.array([[distance(a, b) ** power for b in labels] for a in labels], dtype=float)
 
 
 #: The 8×8 wheel-distance cost matrix in the canonical :data:`src.EMOTIONS` order:
