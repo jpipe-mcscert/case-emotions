@@ -862,12 +862,3 @@
 2026-07-11 04:53:21,995 INFO Wrote 10800 rows -> data/rich/counterfactual.csv
 2026-07-11 04:53:22,277 INFO Validation passed for all splits (tier=rich)
 2026-07-11 04:53:22,278 INFO Done. {'train': 16000, 'test': 4000, 'counterfactual': 10800}
-=== generation statistics ===
-messages kept (dataset):  20400
-messages generated (LLM): 20667
-LLM calls:                850
-total generation time:       38515.0 s
-total output tokens:          371657  (+ 365355 prompt tokens)
-per generated message (call cost spread evenly; stddev is between-call):
-  time:   avg   1.852 s   stddev   6.390 s
-  tokens: avg    17.7     stddev     0.9
