@@ -1,22 +1,42 @@
 # jpipe-tutorial-2026
 
-A self-contained, **CPU-only** emotion-detection tutorial: single-label classification of free-text
-messages into the **8 Plutchik primary emotions** (`joy`, `trust`, `fear`, `surprise`, `sadness`,
-`disgust`, `anger`, `anticipation`). It builds **three progressive versions** of the *same* pipeline
-(TF-IDF + Logistic Regression) over the *same* committed dataset, each named for one quality it adds:
+## Authors
 
-- **v1 — accurate**: TF-IDF(`text`) ⊕ one-hot of the protected attributes. Accurate, but leans on
-  identity — so it is **unfair**.
-- **v2 — fair**: drops the protected attributes from the data before training (text only) → the
-  counterfactual flip-rate collapses to ≈ 0.
-- **v3 — gracefully failing**: v2's fair features, made **cost-sensitive** by a calibrated,
-  **convex** cost-minimizing decision on the Plutchik wheel → when wrong, it prefers near-miss
-  emotions over opposites. Its **severe-error rate** drops, traded for some accuracy and higher mean
-  distance — graceful failure has a price.
+- **Sébastien Mosser**
+- **Kalvin Thuan-Phong Khuu**
 
-Every version reports **all three metrics** (performance, fairness, graceful failure), so the story
-is watching those numbers move across v1 → v2 → v3: v1 wins on accuracy *only* by exploiting
-protected attributes.
+See [CITATION.cff](./CITATION.cff) for citation metadata.
+
+## Overview
+
+A model can be accurate and unfair at the same time — and it is surprisingly easy to notice only the
+accuracy. This tutorial makes that tension concrete, and keeps it small enough to run end to end on any
+laptop with **no GPU and no network**.
+
+It builds the *same* emotion classifier three times over the *same* committed data, each version adding
+one quality the previous one lacked. The task is deliberately classic — single-label classification of
+short free-text messages into the **eight primary emotions of Plutchik's wheel** (`joy`, `trust`,
+`fear`, `surprise`, `sadness`, `disgust`, `anger`, `anticipation`), with TF-IDF features and a linear
+Logistic-Regression model — so the story is never about model complexity, only about the choices we
+make and what each one costs.
+
+The three versions read as a short arc about tradeoffs:
+
+- **v1 — accurate.** The naive baseline feeds the model everything, protected attributes (gender,
+  ethnicity, age) included. It is the most accurate of the three — but that accuracy leans on identity,
+  and the model quietly changes its answer when *only* a person's identity changes. Accurate, and
+  **unfair**.
+- **v2 — fair.** One change: drop the protected attributes before training, so the model sees text
+  alone. It can no longer treat two otherwise-identical messages differently — its counterfactual
+  flip-rate falls to zero — and it concedes a little accuracy to get there.
+- **v3 — gracefully failing.** Keeping v2's fair features, v3 changes *how it decides*: a calibrated,
+  convex cost on Plutchik's wheel makes it prefer near-miss emotions over opposite ones. When it is
+  wrong, it is now wrong by *less* — its severe-error rate drops — again at some cost to accuracy.
+  Graceful failure has a price of its own.
+
+Every version prints the *same* three metrics — **performance**, **fairness**, and **graceful
+failure** — over the *same* data, so the lesson is simply watching those numbers move from v1 to v2 to
+v3, and seeing that v1's accuracy edge came only from leaning on identity.
 
 The authoritative specification is [SPECS.md](./specs/SPECS.md); the higher-level goals the
 requirements serve are modelled in [GOALS.md](./specs/GOALS.md); the testable requirements are in
@@ -24,13 +44,6 @@ requirements serve are modelled in [GOALS.md](./specs/GOALS.md); the testable re
 ADRs in [DECISIONS.md](./specs/DECISIONS.md); guidance for contributors is in [CLAUDE.md](./CLAUDE.md).
 The chain reads **GOALS** (why we want it) → **REQUIREMENTS** (what's testable) → **DECISIONS** (why
 built this way), with **SPECS** as the authoritative *what*.
-
-## Authors
-
-- **Sébastien Mosser**
-- **Kalvin Thuan-Phong Khuu**
-
-See [CITATION.cff](./CITATION.cff) for citation metadata.
 
 ## Setup
 
