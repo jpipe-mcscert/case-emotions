@@ -1,6 +1,6 @@
-# Emotion Detection, Three Ways
+# One Classifier, Three Versions
 
-**Accuracy, fairness, and graceful failure — the same classifier, the same data, three versions.**
+**Accuracy, fairness, and graceful failure — one emotion classifier over one committed dataset.**
 
 ## Authors
 
