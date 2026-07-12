@@ -1,0 +1,109 @@
+"""Constraint and code-quality properties enforced statically (R9, R10, R23, R25, R28, R31).
+
+These requirements are properties of the *source and environment* rather than of a run, so they are
+validated by inspecting the committed files: the dependency set and its pins, the absence of
+GPU/network or generator imports in the pipeline, the numbered pipeline steps, and docstring
+coverage. No training happens here.
+"""
+
+from __future__ import annotations
+
+import ast
+import tomllib
+from pathlib import Path
+
+import pytest
+
+#: Repository root - the parent of ``tests/``.
+_REPO_ROOT: Path = Path(__file__).resolve().parent.parent
+
+#: The only third-party dependencies the CPU-only stack is allowed to declare (SPECS section 3.3).
+_ALLOWED_PACKAGES: frozenset[str] = frozenset({"scikit-learn", "pandas", "joblib"})
+
+#: Top-level modules a CPU-only, no-network pipeline must never import (R9).
+_FORBIDDEN_IMPORTS: frozenset[str] = frozenset(
+    {"torch", "tensorflow", "keras", "jax", "requests", "urllib", "urllib3", "http", "socket", "aiohttp"}
+)
+
+#: The thin entry points and facade (SPECS section 6).
+_ENTRY_POINTS: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py", "classify.py")
+
+
+def _pipeline_sources() -> list[Path]:
+    """All first-party pipeline source files: the ``src/`` package plus the entry points."""
+    return sorted((_REPO_ROOT / "src").glob("*.py")) + [_REPO_ROOT / name for name in _ENTRY_POINTS]
+
+
+def _imported_top_level_modules(path: Path) -> set[str]:
+    """The set of top-level module names imported by a source file (via ``import``/``from``)."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    modules: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            modules.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            modules.add(node.module.split(".")[0])
+    return modules
+
+
+def _pipfile_packages() -> dict[str, object]:
+    """The ``[packages]`` table of the committed ``Pipfile``."""
+    data = tomllib.loads((_REPO_ROOT / "Pipfile").read_text(encoding="utf-8"))
+    return data.get("packages", {})
+
+
+def test_dependencies_are_cpu_only_stack() -> None:
+    """The declared dependencies are the allowed CPU-only stack, nothing heavier (R9)."""
+    assert set(_pipfile_packages()) <= _ALLOWED_PACKAGES
+
+
+def test_pipeline_imports_no_gpu_or_network_libraries() -> None:
+    """No pipeline source imports a GPU or network library (R9)."""
+    for path in _pipeline_sources():
+        offending = _imported_top_level_modules(path) & _FORBIDDEN_IMPORTS
+        assert not offending, f"{path.name} imports forbidden module(s) {sorted(offending)}"
+
+
+def test_dependencies_are_pinned_to_exact_versions() -> None:
+    """Every dependency pins an exact version with ``==`` (R10)."""
+    for name, spec in _pipfile_packages().items():
+        version = spec if isinstance(spec, str) else spec.get("version", "")
+        assert version.startswith("=="), f"{name} is not pinned to an exact version: {spec!r}"
+
+
+def test_lock_file_is_committed() -> None:
+    """A ``Pipfile.lock`` is committed so the environment can be reconstructed exactly (R10, R11)."""
+    assert (_REPO_ROOT / "Pipfile.lock").exists()
+
+
+def test_generator_is_committed() -> None:
+    """The dataset generator ships with the repository as a committed script (R23)."""
+    assert (_REPO_ROOT / "data" / "generate.py").exists()
+
+
+def test_pipeline_never_imports_the_generator() -> None:
+    """No pipeline source imports the generator: runs use the committed CSVs, never regenerate (R25)."""
+    for path in _pipeline_sources():
+        assert "generate" not in _imported_top_level_modules(path), f"{path.name} imports the generator"
+
+
+@pytest.mark.parametrize("entry_point", ("run_v1.py", "run_v2.py", "run_v3.py"))
+def test_entry_point_marks_numbered_pipeline_steps(entry_point: str) -> None:
+    """Each entry point marks its ordered stages with numbered ``# Step N`` comments (R28)."""
+    source = (_REPO_ROOT / entry_point).read_text(encoding="utf-8")
+    for step in range(1, 6):
+        assert f"# Step {step}" in source, f"{entry_point} is missing '# Step {step}'"
+
+
+def test_src_modules_classes_and_functions_are_documented() -> None:
+    """Every module, class, and function under ``src/`` has a docstring (R31)."""
+    missing: list[str] = []
+    for path in sorted((_REPO_ROOT / "src").glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        if ast.get_docstring(tree) is None:
+            missing.append(f"{path.name}: module docstring")
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                if ast.get_docstring(node) is None:
+                    missing.append(f"{path.name}:{node.lineno} {node.name}")
+    assert not missing, "undocumented definitions: " + "; ".join(missing)

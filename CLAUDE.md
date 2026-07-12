@@ -3,9 +3,10 @@
 Guidance for writing code in this repository. The authoritative specification is
 [SPECS.md](./specs/SPECS.md); the higher-level goals are modelled in [GOALS.md](./specs/GOALS.md); the
 testable requirements are in [REQUIREMENTS.md](./specs/REQUIREMENTS.md); design decisions and their
-rationale are recorded as ADRs in [DECISIONS.md](./specs/DECISIONS.md). GOALS, SPECS, and DECISIONS all
-trace **one-way into requirements** - keep `REQUIREMENTS.md` a stable hub, agnostic of all three (it
-references nothing). SPECS is *purely descriptive* (how it is built); every *why* lives in DECISIONS.
+rationale are recorded as ADRs in [DECISIONS.md](./specs/DECISIONS.md); how each requirement is
+validated (method + evidence) is in [VALIDATION.md](./specs/VALIDATION.md). GOALS, SPECS, DECISIONS,
+and VALIDATION all trace **one-way into requirements** - keep `REQUIREMENTS.md` a stable hub, agnostic
+of all four (it references nothing). SPECS is *purely descriptive* (how it is built); every *why* lives in DECISIONS.
 When code and these documents disagree, the documents win - update them deliberately, not silently.
 
 ## Project overview
