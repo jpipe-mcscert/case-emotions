@@ -19,7 +19,14 @@ utility   (GOALS.md G4 - "The classifier is useful")     =  assemble(r17, r1)
 ├── r17   R17 - accuracy & macro-F1 both >= 0.85               -> metrics.json accuracy, macro_f1
 └── r1    R1 - exactly one Plutchik label per record           -> test_predict_returns_exactly_one_label...
                                                                   + every_prediction_is_a_plutchik...  (R2)
+
+deployable ("fair and useful")                           =  assemble(fairness, utility)
+└── the deploy gate: green only when every quality goal holds (extensible to Safety G2.5, ...)
 ```
+
+Composed goals nest: `assemble(fairness, utility)` re-namespaces every node under `deployable:`
+(e.g. `deployable:fairness:r20:s`), so `steps/deployable.py` re-binds them - but reuses the *same*
+checks from `steps/_common.py`, so there is one source of truth for each requirement's evidence.
 
 Layout - **goal** files sit at the top level (prefixed by their goal number); **requirement**
 arguments are goal-agnostic and shared under `requirements/`; sources and generated artifacts are kept
@@ -27,14 +34,14 @@ apart:
 
 ```
 justifications/
-  g2_1_fairness.jd   g4_utility.jd     # goal arguments (top level)
+  g2_1_fairness.jd  g4_utility.jd  deployable.jd   # goal arguments (top level)
   requirements/
-    r13.jd  r20.jd  r17.jd  r1.jd      # requirement arguments (shared across goals)
+    r13.jd  r20.jd  r17.jd  r1.jd                  # requirement arguments (shared across goals)
   steps/
-    _common.py                         # shared evidence helpers (model/tier, ensure_metrics, run_pytest)
-    g2_1_fairness.py  g4_utility.py    # real evidence, one @jpipe_link per node
-  models/    *.json                    # compiled executable models (committed)
-  diagrams/  *.svg                     # rendered diagrams (committed)
+    _common.py                                     # shared checks + helpers (one source of truth)
+    g2_1_fairness.py  g4_utility.py  deployable.py # real evidence, one @jpipe_link per node
+  models/    *.json                                # compiled executable models (committed)
+  diagrams/  *.svg                                 # rendered diagrams (committed)
 ```
 
 ## Compile and run
@@ -58,19 +65,21 @@ environment knobs (see `steps/_common.py`) select what is argued:
 
 ## The accuracy-vs-fairness tension (`JPIPE_MODEL`)
 
-Pointing both goals at each model makes the tutorial's central tradeoff executable (rich tier):
+Pointing every goal at each model makes the tutorial's central tradeoff executable (rich tier). The
+composed `deployable` goal is the gate: it is green only when **both** quality goals hold.
 
-| `JPIPE_MODEL` | Utility (acc & macro-F1 >= 0.85) | Fairness (flip-rate == 0) |
-|---|---|---|
-| `v2` (fair, text-only) | **PASS** (0.907 / 0.908) | **PASS** (0.000) |
-| `v1` (keeps identity)  | **PASS** (0.924 / 0.925) | **FAIL** at `fairness:r20:s` (flip-rate 0.612) |
+| `JPIPE_MODEL` | Utility (acc & macro-F1 >= 0.85) | Fairness (flip-rate == 0) | Deployable |
+|---|---|---|---|
+| `v2` (fair, text-only) | **PASS** (0.907 / 0.908) | **PASS** (0.000) | **PASS** (20/20) |
+| `v1` (keeps identity)  | **PASS** (0.924 / 0.925) | **FAIL** (flip-rate 0.612) | **FAIL** (blocked at fairness) |
 
 ```
-JPIPE_MODEL=v1 pipenv run jpipe-runner --library steps/g2_1_fairness.py --diagram fairness models/g2_1_fairness.json
+JPIPE_MODEL=v1 pipenv run jpipe-runner --library steps/deployable.py --diagram deployable models/deployable.json
 ```
 
 v1 buys its accuracy by leaning on the identity columns, so it clears Utility but fails Fairness -
-proof that the arguments really discriminate, and the same story the metrics tell, now as an argument.
+and therefore is **not deployable**. That is the same story the metrics tell, now as an argument that
+gates deployment.
 
 ## Conventions
 

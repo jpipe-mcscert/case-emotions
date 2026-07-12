@@ -1,0 +1,11 @@
+/**
+ * Goal argument - deployment readiness: the classifier is deployable when its quality goals hold.
+ * A synthesis over the GOALS.md quality goals argued so far - G2.1 Fairness and G4 Utility
+ * (extensible to G2.5 Safety, ...). Assembles the two goal arguments into one deploy gate.
+ */
+load "g2_1_fairness.jd"
+load "g4_utility.jd"
+justification deployable is assemble(fairness, utility) {
+    conclusionLabel: "The classifier is deployable (fair and useful)"
+    strategyLabel:   "All quality goals are met"
+}

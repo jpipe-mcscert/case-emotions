@@ -1,13 +1,14 @@
 """Shared evidence helpers for the jPipe goal justifications.
 
-Every goal's step library (`g*_*.py`) imports these so the "run a real check" mechanics live in one
-place. The checks run in the tutorial's pipenv env (`pipenv run ...`) from the repo root, so the step
-libraries need only the standard library and the jpipe decorators.
+Every goal's step library (`g*_*.py`, `deployable.py`) imports these so the "run a real check"
+mechanics live in one place - and the composed `deployable` argument reuses the *same* checks as the
+standalone goals. The checks run in the tutorial's pipenv env (`pipenv run ...`) from the repo root,
+so the step libraries need only the standard library and the jpipe decorators.
 
 Two environment knobs, shared across all goals so a composed run argues one consistent model:
 
 * ``JPIPE_MODEL`` - which persisted model the arguments read (default ``v2``, the fair model). Set to
-  ``v1`` for the negative control / the accuracy-vs-fairness tension (v1 wins Utility, loses Fairness).
+  ``v1`` for the accuracy-vs-fairness tension (v1 clears Utility but fails Fairness).
 * ``JPIPE_TIER``  - dataset tier the metrics come from (default ``rich``, the canonical dataset, so
   accuracy is meaningful; flip-rate is 0 for a text-only model on any tier).
 """
@@ -26,6 +27,17 @@ REPO_ROOT: Path = Path(__file__).resolve().parents[2]
 #: The model under argument and the tier its metrics come from (shared across goals).
 MODEL: str = os.environ.get("JPIPE_MODEL", "v2")
 TIER: str = os.environ.get("JPIPE_TIER", "rich")
+
+#: The performance bar the Utility goal asserts (SPECS 4.1; both accuracy and macro-F1 must clear it).
+BAR: float = 0.85
+
+#: VALIDATION-matrix pytest nodes the evidence delegates to.
+DROP_TEST: str = "tests/test_data.py::test_drop_removes_named_columns_and_shrinks_X"
+GRID_TEST: str = (
+    "tests/test_dataset_integrity.py::test_counterfactual_group_is_the_full_27_cell_identity_grid"
+)
+ONE_LABEL_TEST: str = "tests/test_predictions.py::test_predict_returns_exactly_one_label_per_row"
+VALID_LABEL_TEST: str = "tests/test_predictions.py::test_every_prediction_is_a_plutchik_primary"
 
 
 def run(*cmd: str) -> subprocess.CompletedProcess[str]:
@@ -56,3 +68,35 @@ def ensure_metrics() -> dict[str, Any] | None:
     if not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+# --- The requirement checks, reused by every goal (standalone and composed) ---------------------
+
+def check_drop() -> bool:
+    """R13 - Dataset.drop removes exactly the protected columns."""
+    return run_pytest(DROP_TEST)
+
+
+def check_grid() -> bool:
+    """R22 - each counterfactual group is the full 27-cell identity grid."""
+    return run_pytest(GRID_TEST)
+
+
+def check_one_label() -> bool:
+    """R1 - the classifier returns exactly one label per input row."""
+    return run_pytest(ONE_LABEL_TEST)
+
+
+def check_valid_labels() -> bool:
+    """R2 - every predicted label is one of the eight Plutchik primaries."""
+    return run_pytest(VALID_LABEL_TEST)
+
+
+def flip_rate_is_zero(metrics: dict[str, Any]) -> bool:
+    """R20/R18 - the reported counterfactual flip-rate is zero."""
+    return metrics.get("flip_rate_overall") == 0.0
+
+
+def performance_meets_bar(metrics: dict[str, Any]) -> bool:
+    """R17 - reported accuracy and macro-F1 both clear the bar."""
+    return metrics.get("accuracy", 0.0) >= BAR and metrics.get("macro_f1", 0.0) >= BAR

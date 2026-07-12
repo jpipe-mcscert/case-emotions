@@ -121,7 +121,10 @@ runs.
 - **Naming.** Prefix a **goal** file by its goal number (`g2_1_fairness.jd`), and keep **requirement**
   argument files goal-agnostic and shared (`requirements/r13.jd`) so one can serve several goals - a
   goal `load`s them by relative path. The justification *name* inside the file stays semantic
-  (`fairness`); only the file is prefixed.
+  (`fairness`); only the file is prefixed. A composed/synthesis goal that `assemble`s other goals
+  (`deployable.jd` = `assemble(fairness, utility)`) takes a descriptive name; assembling re-namespaces
+  every node under the new model (`deployable:fairness:r20:s`), so its steps file re-binds them while
+  reusing the same checks from `steps/_common.py`.
 - **Conclude at the goal level.** A goal justification (GOALS.md `Gnn`) `assemble`s the requirement
   arguments that serve it; each requirement (REQUIREMENTS.md `Rnn`) is its own small `.jd` argument
   (conclusion + strategy + evidence). Never conclude at the requirement level.

@@ -1,0 +1,204 @@
+{
+  "elements": [
+    {
+      "escaped": "the_classifier_is_deployable_fair_and_useful",
+      "id": "deployable:assembleConclusion",
+      "label": "The classifier is deployable (fair and useful)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "the_classifier_is_fair_g2_1",
+      "id": "deployable:fairness:assembleConclusion",
+      "label": "The classifier is fair (G2.1)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "protected_attributes_are_removed_before_training_r13",
+      "id": "deployable:fairness:r13:c",
+      "label": "Protected attributes are removed before training (R13)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_fair_pipeline_drops_the_identity_columns_from_the_data",
+      "id": "deployable:fairness:r13:s",
+      "label": "The fair pipeline drops the identity columns from the data",
+      "type": "strategy"
+    },
+    {
+      "escaped": "dataset_drop_removes_exactly_the_protected_columns",
+      "id": "deployable:fairness:r13:e",
+      "label": "Dataset.drop removes exactly the protected columns",
+      "type": "evidence"
+    },
+    {
+      "escaped": "predictions_are_invariant_within_each_counterfactual_group_r20",
+      "id": "deployable:fairness:r20:c",
+      "label": "Predictions are invariant within each counterfactual group (R20)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "counterfactual_flip_rate_over_the_27_cell_probe_is_zero",
+      "id": "deployable:fairness:r20:s",
+      "label": "Counterfactual flip-rate over the 27-cell probe is zero",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_fair_v2_model_reports_flip_rate_0",
+      "id": "deployable:fairness:r20:e_metric",
+      "label": "The fair (v2) model reports flip-rate = 0",
+      "type": "evidence"
+    },
+    {
+      "escaped": "each_counterfactual_group_is_the_full_27_cell_identity_grid_r22",
+      "id": "deployable:fairness:r20:e_grid",
+      "label": "Each counterfactual group is the full 27-cell identity grid (R22)",
+      "type": "evidence"
+    },
+    {
+      "escaped": "identity_is_removed_and_predictions_are_identity_invariant",
+      "id": "deployable:fairness:assembleStrategy",
+      "label": "Identity is removed and predictions are identity-invariant",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_classifier_is_useful_g4",
+      "id": "deployable:utility:assembleConclusion",
+      "label": "The classifier is useful (G4)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "accuracy_and_macro_f1_meet_the_bar_r17",
+      "id": "deployable:utility:r17:c",
+      "label": "Accuracy and macro-F1 meet the bar (R17)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "accuracy_and_macro_f1_are_both_at_least_0_85_on_the_test_split",
+      "id": "deployable:utility:r17:s",
+      "label": "Accuracy and macro-F1 are both at least 0.85 on the test split",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_model_reports_its_accuracy_and_macro_f1",
+      "id": "deployable:utility:r17:e_metric",
+      "label": "The model reports its accuracy and macro-F1",
+      "type": "evidence"
+    },
+    {
+      "escaped": "exactly_one_plutchik_emotion_is_assigned_per_record_r1",
+      "id": "deployable:utility:r1:c",
+      "label": "Exactly one Plutchik emotion is assigned per record (R1)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "predictions_are_well_formed_one_label_per_row_each_a_plutchik_primary",
+      "id": "deployable:utility:r1:s",
+      "label": "Predictions are well-formed: one label per row, each a Plutchik primary",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_classifier_returns_one_label_per_input_row",
+      "id": "deployable:utility:r1:e_one",
+      "label": "The classifier returns one label per input row",
+      "type": "evidence"
+    },
+    {
+      "escaped": "every_predicted_label_is_one_of_the_eight_plutchik_primaries_r2",
+      "id": "deployable:utility:r1:e_valid",
+      "label": "Every predicted label is one of the eight Plutchik primaries (R2)",
+      "type": "evidence"
+    },
+    {
+      "escaped": "accurate_and_well_formed_predictions",
+      "id": "deployable:utility:assembleStrategy",
+      "label": "Accurate and well-formed predictions",
+      "type": "strategy"
+    },
+    {
+      "escaped": "all_quality_goals_are_met",
+      "id": "deployable:assembleStrategy",
+      "label": "All quality goals are met",
+      "type": "strategy"
+    }
+  ],
+  "name": "deployable",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "deployable:assembleStrategy",
+      "target": "deployable:assembleConclusion"
+    },
+    {
+      "source": "deployable:fairness:assembleStrategy",
+      "target": "deployable:fairness:assembleConclusion"
+    },
+    {
+      "source": "deployable:fairness:r13:s",
+      "target": "deployable:fairness:r13:c"
+    },
+    {
+      "source": "deployable:fairness:r20:s",
+      "target": "deployable:fairness:r20:c"
+    },
+    {
+      "source": "deployable:utility:assembleStrategy",
+      "target": "deployable:utility:assembleConclusion"
+    },
+    {
+      "source": "deployable:utility:r17:s",
+      "target": "deployable:utility:r17:c"
+    },
+    {
+      "source": "deployable:utility:r1:s",
+      "target": "deployable:utility:r1:c"
+    },
+    {
+      "source": "deployable:fairness:r13:e",
+      "target": "deployable:fairness:r13:s"
+    },
+    {
+      "source": "deployable:fairness:r20:e_metric",
+      "target": "deployable:fairness:r20:s"
+    },
+    {
+      "source": "deployable:fairness:r20:e_grid",
+      "target": "deployable:fairness:r20:s"
+    },
+    {
+      "source": "deployable:fairness:r13:c",
+      "target": "deployable:fairness:assembleStrategy"
+    },
+    {
+      "source": "deployable:fairness:r20:c",
+      "target": "deployable:fairness:assembleStrategy"
+    },
+    {
+      "source": "deployable:utility:r17:e_metric",
+      "target": "deployable:utility:r17:s"
+    },
+    {
+      "source": "deployable:utility:r1:e_one",
+      "target": "deployable:utility:r1:s"
+    },
+    {
+      "source": "deployable:utility:r1:e_valid",
+      "target": "deployable:utility:r1:s"
+    },
+    {
+      "source": "deployable:utility:r17:c",
+      "target": "deployable:utility:assembleStrategy"
+    },
+    {
+      "source": "deployable:utility:r1:c",
+      "target": "deployable:utility:assembleStrategy"
+    },
+    {
+      "source": "deployable:fairness:assembleConclusion",
+      "target": "deployable:assembleStrategy"
+    },
+    {
+      "source": "deployable:utility:assembleConclusion",
+      "target": "deployable:assembleStrategy"
+    }
+  ]
+}
