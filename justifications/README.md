@@ -7,15 +7,18 @@ piece of **evidence** is a real check that runs - it delegates to the VALIDATION
 node or a persisted `metrics.json` field). The checks that back the argument are exactly the ones the
 requirements are validated by, so the diagram is a live view of the system, not decoration.
 
-## MVP: the Fairness goal (G2.1)
+## Goals argued so far
 
 ```
-fairness  (GOALS.md G2.1 - "The classifier is fair")   =  assemble(r13, r20)
-├── r13   REQUIREMENTS.md R13 - protected attributes removed before training
-│         evidence -> tests/test_data.py::test_drop_removes_named_columns_and_shrinks_X
-└── r20   REQUIREMENTS.md R20 - predictions identity-invariant within a counterfactual group
-          strategy -> model/v2/metrics.json  flip_rate_overall == 0        (R18)
-          evidence -> tests/test_dataset_integrity.py::...full_27_cell_identity_grid  (R22)
+fairness  (GOALS.md G2.1 - "The classifier is fair")     =  assemble(r13, r20)
+├── r13   R13 - protected attributes removed before training   -> test_drop_removes_named_columns...
+└── r20   R20 - predictions identity-invariant per CF group    -> metrics.json flip_rate_overall==0 (R18)
+                                                                  + ...full_27_cell_identity_grid  (R22)
+
+utility   (GOALS.md G4 - "The classifier is useful")     =  assemble(r17, r1)
+├── r17   R17 - accuracy & macro-F1 both >= 0.85               -> metrics.json accuracy, macro_f1
+└── r1    R1 - exactly one Plutchik label per record           -> test_predict_returns_exactly_one_label...
+                                                                  + every_prediction_is_a_plutchik...  (R2)
 ```
 
 Layout - **goal** files sit at the top level (prefixed by their goal number); **requirement**
@@ -24,42 +27,50 @@ apart:
 
 ```
 justifications/
-  g2_1_fairness.jd            # goal argument (G2.1) - assemble(r13, r20)
+  g2_1_fairness.jd   g4_utility.jd     # goal arguments (top level)
   requirements/
-    r13.jd  r20.jd            # requirement arguments (shared across goals)
+    r13.jd  r20.jd  r17.jd  r1.jd      # requirement arguments (shared across goals)
   steps/
-    g2_1_fairness.py          # real evidence, one @jpipe_link per node
-  models/
-    g2_1_fairness.json        # compiled executable model (committed)
-  diagrams/
-    g2_1_fairness.svg         # rendered diagram (committed)
+    _common.py                         # shared evidence helpers (model/tier, ensure_metrics, run_pytest)
+    g2_1_fairness.py  g4_utility.py    # real evidence, one @jpipe_link per node
+  models/    *.json                    # compiled executable models (committed)
+  diagrams/  *.svg                     # rendered diagrams (committed)
 ```
 
 ## Compile and run
 
 `jpipe-runner` is a pipenv dev-package, so the whole flow runs in one environment (the compiler
-`jpipe` is the separate brew CLI):
+`jpipe` is the separate brew CLI). For a goal `G` (`fairness` / `utility`):
 
 ```
 # from this folder
-jpipe process -m fairness -i g2_1_fairness.jd -f json -o models/g2_1_fairness.json    # executable model
-jpipe process -m fairness -i g2_1_fairness.jd -f svg  -o diagrams/g2_1_fairness.svg   # diagram
-pipenv run jpipe-runner --library steps/g2_1_fairness.py --diagram fairness models/g2_1_fairness.json
+jpipe process -m G -i <goal>.jd -f json -o models/<goal>.json     # executable model
+jpipe process -m G -i <goal>.jd -f svg  -o diagrams/<goal>.svg    # diagram
+pipenv run jpipe-runner --library steps/<goal>.py --diagram G models/<goal>.json
 ```
 
-Every node reports **PASS**; the conclusion "The classifier is fair (G2.1)" holds. The evidence runs
-the real checks in the tutorial's pipenv env and will run `run_v2.py --tier smoke` once to produce
-`model/v2/metrics.json` if it is absent. (The model name is `fairness`; only the *file* carries the
-`g2_1_` goal prefix.)
+Every node reports **PASS**. The evidence runs the real checks in the pipenv env and will run
+`run_<model>.py --tier rich` once to produce `model/<model>/metrics.json` if it is absent. Two shared
+environment knobs (see `steps/_common.py`) select what is argued:
 
-**Negative control.** Point the argument at the accurate-but-unfair v1 model:
+- `JPIPE_MODEL` - which model the arguments read (default `v2`, the fair model).
+- `JPIPE_TIER`  - which dataset tier the metrics come from (default `rich`, the canonical dataset).
+
+## The accuracy-vs-fairness tension (`JPIPE_MODEL`)
+
+Pointing both goals at each model makes the tutorial's central tradeoff executable (rich tier):
+
+| `JPIPE_MODEL` | Utility (acc & macro-F1 >= 0.85) | Fairness (flip-rate == 0) |
+|---|---|---|
+| `v2` (fair, text-only) | **PASS** (0.907 / 0.908) | **PASS** (0.000) |
+| `v1` (keeps identity)  | **PASS** (0.924 / 0.925) | **FAIL** at `fairness:r20:s` (flip-rate 0.612) |
 
 ```
-FAIRNESS_MODEL=v1 pipenv run jpipe-runner --library steps/g2_1_fairness.py --diagram fairness models/g2_1_fairness.json
+JPIPE_MODEL=v1 pipenv run jpipe-runner --library steps/g2_1_fairness.py --diagram fairness models/g2_1_fairness.json
 ```
 
-v1 keeps the identity columns, so its flip-rate is non-zero and the argument **FAILs** at
-`fairness:r20:s`, skipping the goal conclusion - proof that the argument really discriminates.
+v1 buys its accuracy by leaning on the identity columns, so it clears Utility but fails Fairness -
+proof that the arguments really discriminate, and the same story the metrics tell, now as an argument.
 
 ## Conventions
 

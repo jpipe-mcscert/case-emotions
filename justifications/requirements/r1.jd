@@ -1,0 +1,13 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R1: assign exactly one emotion label per record.
+ * Serves goal: GOALS.md G4 Utility. Supported by R2 (labels drawn from the 8 Plutchik primaries).
+ */
+justification r1 {
+    conclusion  c       is "Exactly one Plutchik emotion is assigned per record (R1)"
+    strategy    s       is "Predictions are well-formed: one label per row, each a Plutchik primary"
+    evidence    e_one   is "The classifier returns one label per input row"
+    evidence    e_valid is "Every predicted label is one of the eight Plutchik primaries (R2)"
+    s supports c
+    e_one   supports s
+    e_valid supports s
+}

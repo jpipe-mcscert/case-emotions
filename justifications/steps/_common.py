@@ -1,0 +1,58 @@
+"""Shared evidence helpers for the jPipe goal justifications.
+
+Every goal's step library (`g*_*.py`) imports these so the "run a real check" mechanics live in one
+place. The checks run in the tutorial's pipenv env (`pipenv run ...`) from the repo root, so the step
+libraries need only the standard library and the jpipe decorators.
+
+Two environment knobs, shared across all goals so a composed run argues one consistent model:
+
+* ``JPIPE_MODEL`` - which persisted model the arguments read (default ``v2``, the fair model). Set to
+  ``v1`` for the negative control / the accuracy-vs-fairness tension (v1 wins Utility, loses Fairness).
+* ``JPIPE_TIER``  - dataset tier the metrics come from (default ``rich``, the canonical dataset, so
+  accuracy is meaningful; flip-rate is 0 for a text-only model on any tier).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+from pathlib import Path
+from typing import Any
+
+#: Repository root: justifications/steps/_common.py -> <repo>.
+REPO_ROOT: Path = Path(__file__).resolve().parents[2]
+
+#: The model under argument and the tier its metrics come from (shared across goals).
+MODEL: str = os.environ.get("JPIPE_MODEL", "v2")
+TIER: str = os.environ.get("JPIPE_TIER", "rich")
+
+
+def run(*cmd: str) -> subprocess.CompletedProcess[str]:
+    """Run a command in the tutorial's pipenv env from the repo root, capturing its output."""
+    return subprocess.run(
+        ["pipenv", "run", *cmd], cwd=REPO_ROOT, capture_output=True, text=True, check=False
+    )
+
+
+def run_pytest(node_id: str) -> bool:
+    """Return ``True`` iff the given pytest node passes (a VALIDATION-matrix check)."""
+    return run("pytest", "-q", node_id).returncode == 0
+
+
+def ensure_metrics() -> dict[str, Any] | None:
+    """Load the persisted metrics for the model/tier under argument, producing them if needed.
+
+    Runs ``run_<model>.py --tier <tier>`` when ``model/<model>/metrics.json`` is absent or was written
+    for a different tier, then loads it. Returns the metrics mapping, or ``None`` if it cannot be
+    produced. (This exercises the persistence requirements R33/R34 for real.)
+    """
+    path = REPO_ROOT / "model" / MODEL / "metrics.json"
+    stale = True
+    if path.exists():
+        stale = json.loads(path.read_text(encoding="utf-8")).get("tier") != TIER
+    if stale:
+        run("python", f"run_{MODEL}.py", "--tier", TIER)
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))

@@ -131,7 +131,10 @@ runs.
 - **Evidence is real and executable.** Bind each node with `@jpipe_link("model:qualified:id")` +
   `@jpipe(consume=[...], produce=[...])`; delegate to the VALIDATION.md checks by running them in the
   pipenv env (`pipenv run pytest <node>` / reading `model/<v>/metrics.json`). Each step's docstring
-  names the exact check it runs.
+  names the exact check it runs. Shared mechanics live in `steps/_common.py`; two env knobs select what
+  is argued - `JPIPE_MODEL` (default `v2`) and `JPIPE_TIER` (default `rich`, the canonical tier for
+  meaningful accuracy) - so a composed run can point every goal at `v1` to expose the
+  accuracy-vs-fairness tension (v1 clears Utility but fails Fairness).
 - **Compile & run.** `jpipe-runner` is a pipenv dev-package (the compiler `jpipe` is the brew CLI):
   `jpipe process -m MODEL -i goal.jd -f json -o models/goal.json` (and `-f svg -o diagrams/goal.svg`)
   then `pipenv run jpipe-runner --library steps/goal.py --diagram MODEL models/goal.json` - every node
