@@ -114,12 +114,14 @@ Executable **assurance cases** live under `justifications/` (see its README). Th
 [jPipe](https://www.jpipe.org) language, an *argument* for why a goal is reached - and the argument
 runs.
 
-- **Where.** `.jd` argument files and their compiled `.json`/`.svg` sit in `justifications/`; the
-  executable evidence lives in `justifications/steps/*.py`. The `.json` and `.svg` are committed as the
-  reviewable artifacts; `model/` (the `metrics.json` evidence reads) stays generated/git-ignored.
-- **Naming.** Prefix a **goal** file by its goal number in one flat folder (`g2_1_fairness.jd`), and
-  keep **requirement** argument files goal-agnostic and shared (`r13.jd`) so one can serve several
-  goals. The justification *name* inside the file stays semantic (`fairness`); only the file is prefixed.
+- **Where.** `justifications/` holds **goal** `.jd` files at the top level, `requirements/` the shared
+  requirement arguments, `steps/*.py` the executable evidence, `models/` the compiled `.json`, and
+  `diagrams/` the rendered `.svg`. The `.json`/`.svg` are committed as reviewable artifacts; `model/`
+  (the `metrics.json` the evidence reads) stays generated/git-ignored.
+- **Naming.** Prefix a **goal** file by its goal number (`g2_1_fairness.jd`), and keep **requirement**
+  argument files goal-agnostic and shared (`requirements/r13.jd`) so one can serve several goals - a
+  goal `load`s them by relative path. The justification *name* inside the file stays semantic
+  (`fairness`); only the file is prefixed.
 - **Conclude at the goal level.** A goal justification (GOALS.md `Gnn`) `assemble`s the requirement
   arguments that serve it; each requirement (REQUIREMENTS.md `Rnn`) is its own small `.jd` argument
   (conclusion + strategy + evidence). Never conclude at the requirement level.
@@ -131,8 +133,9 @@ runs.
   pipenv env (`pipenv run pytest <node>` / reading `model/<v>/metrics.json`). Each step's docstring
   names the exact check it runs.
 - **Compile & run.** `jpipe-runner` is a pipenv dev-package (the compiler `jpipe` is the brew CLI):
-  `jpipe process -m MODEL -i x.jd -f {svg,json}` then
-  `pipenv run jpipe-runner --library steps/x.py --diagram MODEL x.json` - every node must PASS.
+  `jpipe process -m MODEL -i goal.jd -f json -o models/goal.json` (and `-f svg -o diagrams/goal.svg`)
+  then `pipenv run jpipe-runner --library steps/goal.py --diagram MODEL models/goal.json` - every node
+  must PASS.
 
 ## Guardrails
 

@@ -2,8 +2,8 @@
  * Goal argument - GOALS.md G2.1 Fairness: assembled from the requirement arguments that serve it.
  * Assembles R13 (remove protected attributes) and R20 (identity-invariant predictions, + R22, R18).
  */
-load "r13.jd"
-load "r20.jd"
+load "requirements/r13.jd"
+load "requirements/r20.jd"
 justification fairness is assemble(r13, r20) {
     conclusionLabel: "The classifier is fair (G2.1)"
     strategyLabel:   "Identity is removed and predictions are identity-invariant"
