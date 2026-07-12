@@ -108,6 +108,28 @@ Splits under `data/` (all share the §2 schema):
 Per-version differences: **v1** keeps the protected attributes; **v2** drops them from the data
 (text-only); **v3** drops them too + wheel-distance cost-sensitive training.
 
+## Justifications (jPipe)
+
+Executable **assurance cases** live under `justifications/` (see its README). They express, in the
+[jPipe](https://www.jpipe.org) language, an *argument* for why a goal is reached - and the argument
+runs.
+
+- **Where.** `.jd` argument files and their compiled `.json`/`.svg` sit in `justifications/`; the
+  executable evidence lives in `justifications/steps/*.py`. The `.json` and `.svg` are committed as the
+  reviewable artifacts; `model/` (the `metrics.json` evidence reads) stays generated/git-ignored.
+- **Conclude at the goal level.** A goal justification (GOALS.md `Gnn`) `assemble`s the requirement
+  arguments that serve it; each requirement (REQUIREMENTS.md `Rnn`) is its own small `.jd` argument
+  (conclusion + strategy + evidence). Never conclude at the requirement level.
+- **Source every file (argument level).** Open each `.jd` with a `/** ... */` block comment tracing its
+  argument to GOALS / REQUIREMENTS / DECISIONS. Keep the `.jd` at *what is claimed*; the concrete *how
+  it is checked* belongs in the step code, not the `.jd`.
+- **Evidence is real and executable.** Bind each node with `@jpipe_link("model:qualified:id")` +
+  `@jpipe(consume=[...], produce=[...])`; delegate to the VALIDATION.md checks by shelling into the
+  pipenv env (`pipenv run pytest <node>` / reading `model/<v>/metrics.json`) so jpipe-runner needs no ML
+  deps of its own. Each step's docstring names the exact check it runs.
+- **Compile & run.** `jpipe process -m MODEL -i x.jd -f {svg,json}` then
+  `jpipe-runner --library steps/x.py --diagram MODEL x.json` - every node must PASS.
+
 ## Guardrails
 
 - The dataset is **frozen and committed** - don't regenerate it in the pipeline (SPECS §9.3).

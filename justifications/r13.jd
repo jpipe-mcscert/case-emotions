@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R13: remove the protected attributes before training.
+ * Serves goal: GOALS.md G2.1 Fairness (R13 is a "+" contributor).  Rationale: DECISIONS ADR-013.
+ */
+justification r13 {
+    conclusion  c is "Protected attributes are removed before training (R13)"
+    strategy    s is "The fair pipeline drops the identity columns from the data"
+    evidence    e is "Dataset.drop removes exactly the protected columns"
+    s supports c
+    e supports s
+}
