@@ -117,6 +117,9 @@ runs.
 - **Where.** `.jd` argument files and their compiled `.json`/`.svg` sit in `justifications/`; the
   executable evidence lives in `justifications/steps/*.py`. The `.json` and `.svg` are committed as the
   reviewable artifacts; `model/` (the `metrics.json` evidence reads) stays generated/git-ignored.
+- **Naming.** Prefix a **goal** file by its goal number in one flat folder (`g2_1_fairness.jd`), and
+  keep **requirement** argument files goal-agnostic and shared (`r13.jd`) so one can serve several
+  goals. The justification *name* inside the file stays semantic (`fairness`); only the file is prefixed.
 - **Conclude at the goal level.** A goal justification (GOALS.md `Gnn`) `assemble`s the requirement
   arguments that serve it; each requirement (REQUIREMENTS.md `Rnn`) is its own small `.jd` argument
   (conclusion + strategy + evidence). Never conclude at the requirement level.
@@ -124,11 +127,12 @@ runs.
   argument to GOALS / REQUIREMENTS / DECISIONS. Keep the `.jd` at *what is claimed*; the concrete *how
   it is checked* belongs in the step code, not the `.jd`.
 - **Evidence is real and executable.** Bind each node with `@jpipe_link("model:qualified:id")` +
-  `@jpipe(consume=[...], produce=[...])`; delegate to the VALIDATION.md checks by shelling into the
-  pipenv env (`pipenv run pytest <node>` / reading `model/<v>/metrics.json`) so jpipe-runner needs no ML
-  deps of its own. Each step's docstring names the exact check it runs.
-- **Compile & run.** `jpipe process -m MODEL -i x.jd -f {svg,json}` then
-  `jpipe-runner --library steps/x.py --diagram MODEL x.json` - every node must PASS.
+  `@jpipe(consume=[...], produce=[...])`; delegate to the VALIDATION.md checks by running them in the
+  pipenv env (`pipenv run pytest <node>` / reading `model/<v>/metrics.json`). Each step's docstring
+  names the exact check it runs.
+- **Compile & run.** `jpipe-runner` is a pipenv dev-package (the compiler `jpipe` is the brew CLI):
+  `jpipe process -m MODEL -i x.jd -f {svg,json}` then
+  `pipenv run jpipe-runner --library steps/x.py --diagram MODEL x.json` - every node must PASS.
 
 ## Guardrails
 

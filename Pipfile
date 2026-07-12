@@ -10,6 +10,7 @@ joblib = "==1.5.3"
 
 [dev-packages]
 pytest = "==9.1.1"
+jpipe-runner = "==3.4.1"
 
 [requires]
 python_version = "3.13"

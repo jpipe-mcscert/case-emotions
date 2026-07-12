@@ -18,33 +18,38 @@ fairness  (GOALS.md G2.1 - "The classifier is fair")   =  assemble(r13, r20)
           evidence -> tests/test_dataset_integrity.py::...full_27_cell_identity_grid  (R22)
 ```
 
-Files:
+Files (goal files are prefixed by their goal number; requirement arguments are goal-agnostic and
+shared, so one argument can serve several goals):
 
 | File | Role |
 |---|---|
-| `r13.jd`, `r20.jd` | the two requirement arguments |
-| `fairness.jd` | the goal argument - `assemble(r13, r20)` |
-| `steps/fairness.py` | real evidence, one `@jpipe_link` per node |
-| `fairness.json` | compiled, executable model (committed) |
-| `fairness.svg` | rendered diagram (committed) |
+| `g2_1_fairness.jd` | the goal argument - `assemble(r13, r20)` |
+| `r13.jd`, `r20.jd` | the two requirement arguments (shared) |
+| `steps/g2_1_fairness.py` | real evidence, one `@jpipe_link` per node |
+| `g2_1_fairness.json` | compiled, executable model (committed) |
+| `g2_1_fairness.svg` | rendered diagram (committed) |
 
 ## Compile and run
 
+`jpipe-runner` is a pipenv dev-package, so the whole flow runs in one environment (the compiler
+`jpipe` is the separate brew CLI):
+
 ```
 # from this folder
-jpipe process -m fairness -i fairness.jd -f json -o fairness.json   # executable model
-jpipe process -m fairness -i fairness.jd -f svg  -o fairness.svg    # diagram
-jpipe-runner --library steps/fairness.py --diagram fairness fairness.json
+jpipe process -m fairness -i g2_1_fairness.jd -f json -o g2_1_fairness.json   # executable model
+jpipe process -m fairness -i g2_1_fairness.jd -f svg  -o g2_1_fairness.svg    # diagram
+pipenv run jpipe-runner --library steps/g2_1_fairness.py --diagram fairness g2_1_fairness.json
 ```
 
-Every node reports **PASS**; the conclusion "The classifier is fair (G2.1)" holds. The evidence shells
-into the tutorial's pipenv env (`pipenv run ...`), so jpipe-runner needs no ML dependencies of its own,
-and it will run `run_v2.py --tier smoke` once to produce `model/v2/metrics.json` if it is absent.
+Every node reports **PASS**; the conclusion "The classifier is fair (G2.1)" holds. The evidence runs
+the real checks in the tutorial's pipenv env and will run `run_v2.py --tier smoke` once to produce
+`model/v2/metrics.json` if it is absent. (The model name is `fairness`; only the *file* carries the
+`g2_1_` goal prefix.)
 
 **Negative control.** Point the argument at the accurate-but-unfair v1 model:
 
 ```
-FAIRNESS_MODEL=v1 jpipe-runner --library steps/fairness.py --diagram fairness fairness.json
+FAIRNESS_MODEL=v1 pipenv run jpipe-runner --library steps/g2_1_fairness.py --diagram fairness g2_1_fairness.json
 ```
 
 v1 keeps the identity columns, so its flip-rate is non-zero and the argument **FAILs** at
@@ -52,6 +57,7 @@ v1 keeps the identity columns, so its flip-rate is non-zero and the argument **F
 
 ## Conventions
 
-See CLAUDE.md ("Justifications (jPipe)"). In short: conclude at the goal level; each `.jd` opens with a
-`/** ... */` block comment sourcing its argument to GOALS / REQUIREMENTS / DECISIONS; the concrete
-*how it is checked* lives in the step docstrings, not the `.jd`.
+See CLAUDE.md ("Justifications (jPipe)"). In short: conclude at the goal level; goal files are prefixed
+by their goal number (`g2_1_...`) in one flat folder while requirement arguments stay goal-agnostic and
+shared; each `.jd` opens with a `/** ... */` block comment sourcing its argument to GOALS /
+REQUIREMENTS / DECISIONS; the concrete *how it is checked* lives in the step docstrings, not the `.jd`.
