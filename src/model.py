@@ -111,10 +111,13 @@ class EmotionClassifier:
                 emotion under the convex :data:`COST_POWER` cost (v3 decisions, SPECS section 5.3).
         """
         # LogisticRegressionCV cross-validates C over C_GRID and refits on the full training split;
-        # it is multinomial for multiclass targets under the default L-BFGS solver (R8).
+        # it is multinomial for multiclass targets under the default L-BFGS solver (R8). l1_ratios
+        # (elasticnet-only; our penalty is l2) and use_legacy_attributes are pinned to their future
+        # scikit-learn 1.10 defaults to silence FutureWarnings - both are inert on the fit.
         classifier: BaseEstimator = LogisticRegressionCV(
             Cs=list(C_GRID), cv=CV_FOLDS, scoring="accuracy",
             max_iter=_MAX_ITER, random_state=self.random_state,
+            l1_ratios=(0,), use_legacy_attributes=False,
         )
         # v3's decision model: calibrate the posteriors (so the Bayes argmin is well-founded), then
         # wrap in the cost-minimizing decision. Both stay inside the pipeline, so a persisted model
