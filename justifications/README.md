@@ -20,6 +20,10 @@ utility   (GOALS.md G4 - "The classifier is useful")     =  assemble(r17, r1)
 └── r1    R1 - exactly one Plutchik label per record           -> test_predict_returns_exactly_one_label...
                                                                   + every_prediction_is_a_plutchik...  (R2)
 
+safety    (GOALS.md G2.5 - "The classifier fails safely") =  assemble(r14, r19)   [run with JPIPE_MODEL=v3]
+├── r14   R14 - prefers near-miss; severe-error rate <= 0.04    -> min_cost decision test + metrics.json severe_error_rate
+└── r19   R19 - severity measured on the wheel                  -> emotion_distance test + wheel distance (R15)
+
 deployable ("fair and useful")                           =  assemble(fairness, utility)
 └── the deploy gate: green only when every quality goal holds (extensible to Safety G2.5, ...)
 ```
@@ -34,14 +38,14 @@ apart:
 
 ```
 justifications/
-  g2_1_fairness.jd  g4_utility.jd  deployable.jd   # goal arguments (top level)
+  g2_1_fairness.jd  g4_utility.jd  g2_5_safety.jd  deployable.jd   # goal arguments (top level)
   requirements/
-    r13.jd  r20.jd  r17.jd  r1.jd                  # requirement arguments (shared across goals)
+    r13.jd  r20.jd  r17.jd  r1.jd  r14.jd  r19.jd                  # requirement arguments (shared)
   steps/
-    _common.py                                     # shared checks + helpers (one source of truth)
-    g2_1_fairness.py  g4_utility.py  deployable.py # real evidence, one @jpipe_link per node
-  models/    *.json                                # compiled executable models (committed)
-  diagrams/  *.svg                                 # rendered diagrams (committed)
+    _common.py                                                     # shared checks + helpers (one source of truth)
+    g2_1_fairness.py  g4_utility.py  g2_5_safety.py  deployable.py # real evidence, one @jpipe_link per node
+  models/    *.json                                                # compiled executable models (committed)
+  diagrams/  *.svg                                                 # rendered diagrams (committed)
 ```
 
 ## Compile and run
@@ -63,23 +67,28 @@ environment knobs (see `steps/_common.py`) select what is argued:
 - `JPIPE_MODEL` - which model the arguments read (default `v2`, the fair model).
 - `JPIPE_TIER`  - which dataset tier the metrics come from (default `rich`, the canonical dataset).
 
-## The accuracy-vs-fairness tension (`JPIPE_MODEL`)
+## The three-way tension (`JPIPE_MODEL`)
 
-Pointing every goal at each model makes the tutorial's central tradeoff executable (rich tier). The
-composed `deployable` goal is the gate: it is green only when **both** quality goals hold.
+Each version is named for the one quality it adds. Pointing every goal at each model (rich tier) makes
+the tradeoff executable - and shows that **no single model satisfies all three quality goals** at these
+bars: that is the satisficing lesson of GOALS.md, now runnable.
 
-| `JPIPE_MODEL` | Utility (acc & macro-F1 >= 0.85) | Fairness (flip-rate == 0) | Deployable |
+| model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.85) | Safety (severe-error <= 0.04) |
 |---|---|---|---|
-| `v2` (fair, text-only) | **PASS** (0.907 / 0.908) | **PASS** (0.000) | **PASS** (20/20) |
-| `v1` (keeps identity)  | **PASS** (0.924 / 0.925) | **FAIL** (flip-rate 0.612) | **FAIL** (blocked at fairness) |
+| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) |
+| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) |
+| `v3` graceful | **PASS** (0.000) | **FAIL** (0.818)         | **PASS** (0.030) |
+
+Run any goal against any model with `JPIPE_MODEL` (Safety is v3's goal, so its demo uses `v3`):
 
 ```
-JPIPE_MODEL=v1 pipenv run jpipe-runner --library steps/deployable.py --diagram deployable models/deployable.json
+JPIPE_MODEL=v3 pipenv run jpipe-runner --library steps/g2_5_safety.py --diagram safety models/g2_5_safety.json
 ```
 
-v1 buys its accuracy by leaning on the identity columns, so it clears Utility but fails Fairness -
-and therefore is **not deployable**. That is the same story the metrics tell, now as an argument that
-gates deployment.
+The composed `deployable = assemble(fairness, utility)` gate is green for v2 and blocked for v1 (fails
+fairness). Extending the gate with Safety would leave **no** model deployable at these bars - the exact
+conflict the tutorial exists to make concrete; resolving it means deliberately relaxing a bar (the
+`refine`-and-loosen arc that bellairs-cse walks through).
 
 ## Conventions
 

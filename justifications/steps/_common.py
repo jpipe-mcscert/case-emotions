@@ -31,6 +31,10 @@ TIER: str = os.environ.get("JPIPE_TIER", "rich")
 #: The performance bar the Utility goal asserts (SPECS 4.1; both accuracy and macro-F1 must clear it).
 BAR: float = 0.85
 
+#: The severe-error bar the Safety goal asserts (SPECS 4.3; share of predictions at wheel distance
+#: >= 3). Only the cost-sensitive v3 (0.030) clears it; the cost-neutral v2 (0.051) does not.
+SEVERE_BAR: float = 0.04
+
 #: VALIDATION-matrix pytest nodes the evidence delegates to.
 DROP_TEST: str = "tests/test_data.py::test_drop_removes_named_columns_and_shrinks_X"
 GRID_TEST: str = (
@@ -38,6 +42,9 @@ GRID_TEST: str = (
 )
 ONE_LABEL_TEST: str = "tests/test_predictions.py::test_predict_returns_exactly_one_label_per_row"
 VALID_LABEL_TEST: str = "tests/test_predictions.py::test_every_prediction_is_a_plutchik_primary"
+MIN_COST_TEST: str = "tests/test_model.py::test_min_cost_label_prefers_a_central_emotion_over_the_mode"
+DISTANCE_TEST: str = "tests/test_metrics.py::test_emotion_distance_averages_wheel_distance"
+WHEEL_TEST: str = "tests/test_wheel.py::test_opposite_emotions_are_distance_four"
 
 
 def run(*cmd: str) -> subprocess.CompletedProcess[str]:
@@ -100,3 +107,23 @@ def flip_rate_is_zero(metrics: dict[str, Any]) -> bool:
 def performance_meets_bar(metrics: dict[str, Any]) -> bool:
     """R17 - reported accuracy and macro-F1 both clear the bar."""
     return metrics.get("accuracy", 0.0) >= BAR and metrics.get("macro_f1", 0.0) >= BAR
+
+
+def check_min_cost_decision() -> bool:
+    """R14 - the cost-minimizing decision prefers a central (near-miss) emotion over the mode."""
+    return run_pytest(MIN_COST_TEST)
+
+
+def check_distance_metric() -> bool:
+    """R19 - mean distance and severe-error rate are computed correctly from wheel distances."""
+    return run_pytest(DISTANCE_TEST)
+
+
+def check_wheel_distance() -> bool:
+    """R15 - error severity is the Plutchik wheel distance (opposites are distance 4)."""
+    return run_pytest(WHEEL_TEST)
+
+
+def severe_error_below_bar(metrics: dict[str, Any]) -> bool:
+    """R14 - the reported severe-error rate (distance >= 3) is at most the bar."""
+    return metrics.get("severe_error_rate", 1.0) <= SEVERE_BAR
