@@ -1,63 +1,681 @@
 {
   "elements": [
     {
-      "escaped": "the_classifier_is_deployable_fair_useful_and_safe",
+      "escaped": "the_classifier_is_responsibly_engineered_and_deployable_g0",
       "id": "deployable:assembleConclusion",
-      "label": "The classifier is deployable (fair, useful, and safe)",
+      "label": "The classifier is responsibly engineered and deployable (G0)",
       "type": "conclusion"
     },
     {
+      "escaped": "the_software_engineering_quality_holds_g1",
+      "id": "deployable:se_quality:assembleConclusion",
+      "label": "The software-engineering quality holds (G1)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_code_is_maintainable_and_reusable_g1_1",
+      "id": "deployable:se_quality:maintainability:assembleConclusion",
+      "label": "The code is maintainable and reusable (G1.1)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_three_versions_share_one_implementation_r29",
+      "id": "deployable:se_quality:maintainability:r29:c",
+      "label": "The three versions share one implementation (R29)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "all_logic_lives_in_src_each_thin_entry_point_only_configures_its_version",
+      "id": "deployable:se_quality:maintainability:r29:s",
+      "label": "All logic lives in src/; each thin entry point only configures its version",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_points_carry_no_ml_logic_they_import_no_sklearn",
+      "id": "deployable:se_quality:maintainability:r29:e",
+      "label": "The entry points carry no ML logic (they import no sklearn)",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_ordered_pipeline_stages_are_legible_in_the_source_r28",
+      "id": "deployable:unified_0",
+      "label": "The ordered pipeline stages are legible in the source (R28)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "each_entry_point_marks_its_stages_with_numbered_step_comments",
+      "id": "deployable:unified_1",
+      "label": "Each entry point marks its stages with numbered step comments",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_point_source_carries_numbered_step_n_comments",
+      "id": "deployable:unified_2",
+      "label": "The entry point source carries numbered # Step N comments",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_source_is_self_documenting_r31",
+      "id": "deployable:se_quality:maintainability:r31:c",
+      "label": "The source is self-documenting (R31)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "every_module_class_and_function_under_src_carries_a_docstring",
+      "id": "deployable:se_quality:maintainability:r31:s",
+      "label": "Every module, class, and function under src/ carries a docstring",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_docstring_coverage_check_over_src_passes",
+      "id": "deployable:se_quality:maintainability:r31:e",
+      "label": "A docstring-coverage check over src/ passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "one_shared_implementation_legible_and_self_documenting",
+      "id": "deployable:se_quality:maintainability:assembleStrategy",
+      "label": "One shared implementation, legible and self-documenting",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_load_bearing_logic_is_testable_g1_2",
+      "id": "deployable:se_quality:testability:assembleConclusion",
+      "label": "The load-bearing logic is testable (G1.2)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_load_bearing_logic_is_covered_by_tests_r32",
+      "id": "deployable:se_quality:testability:r32:c",
+      "label": "The load-bearing logic is covered by tests (R32)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_wheel_distance_the_three_metrics_and_dataset_loading_have_passing_unit_tests",
+      "id": "deployable:se_quality:testability:r32:s",
+      "label": "The wheel distance, the three metrics, and dataset loading have passing unit tests",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_core_test_modules_wheel_metrics_data_pass",
+      "id": "deployable:se_quality:testability:r32:e",
+      "label": "The core test modules (wheel, metrics, data) pass",
+      "type": "evidence"
+    },
+    {
+      "escaped": "core_logic_is_covered_by_automated_tests",
+      "id": "deployable:se_quality:testability:assembleStrategy",
+      "label": "Core logic is covered by automated tests",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_run_is_traceable_and_analyzable_g1_3",
+      "id": "deployable:se_quality:traceability:assembleConclusion",
+      "label": "A run is traceable and analyzable (G1.3)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "each_pipeline_step_is_traceable_in_the_logs_r27",
+      "id": "deployable:unified_3",
+      "label": "Each pipeline step is traceable in the logs (R27)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_run_emits_a_log_record_at_the_start_of_every_numbered_step",
+      "id": "deployable:unified_4",
+      "label": "A run emits a log record at the start of every numbered step",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_point_run_emits_per_step_logs",
+      "id": "deployable:unified_5",
+      "label": "The entry point run emits per-step logs",
+      "type": "evidence"
+    },
+    {
+      "escaped": "each_pipeline_step_announces_its_start_in_the_logs",
+      "id": "deployable:se_quality:traceability:assembleStrategy",
+      "label": "Each pipeline step announces its start in the logs",
+      "type": "strategy"
+    },
+    {
+      "escaped": "maintainable_testable_and_traceable",
+      "id": "deployable:se_quality:assembleStrategy",
+      "label": "Maintainable, testable, and traceable",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_fates_qualities_hold_g2",
+      "id": "deployable:fates:assembleConclusion",
+      "label": "The FATES qualities hold (G2)",
+      "type": "sub-conclusion"
+    },
+    {
       "escaped": "the_classifier_is_fair_g2_1",
-      "id": "deployable:fairness:assembleConclusion",
+      "id": "deployable:fates:fairness:assembleConclusion",
       "label": "The classifier is fair (G2.1)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "protected_attributes_are_removed_before_training_r13",
-      "id": "deployable:fairness:r13:c",
+      "id": "deployable:fates:fairness:r13:c",
       "label": "Protected attributes are removed before training (R13)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "the_fair_pipeline_drops_the_identity_columns_from_the_data",
-      "id": "deployable:fairness:r13:s",
+      "id": "deployable:fates:fairness:r13:s",
       "label": "The fair pipeline drops the identity columns from the data",
       "type": "strategy"
     },
     {
       "escaped": "dataset_drop_removes_exactly_the_protected_columns",
-      "id": "deployable:fairness:r13:e",
+      "id": "deployable:fates:fairness:r13:e",
       "label": "Dataset.drop removes exactly the protected columns",
       "type": "evidence"
     },
     {
       "escaped": "predictions_are_invariant_within_each_counterfactual_group_r20",
-      "id": "deployable:fairness:r20:c",
+      "id": "deployable:fates:fairness:r20:c",
       "label": "Predictions are invariant within each counterfactual group (R20)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "counterfactual_flip_rate_over_the_27_cell_probe_is_zero",
-      "id": "deployable:fairness:r20:s",
+      "id": "deployable:fates:fairness:r20:s",
       "label": "Counterfactual flip-rate over the 27-cell probe is zero",
       "type": "strategy"
     },
     {
       "escaped": "the_model_reports_its_metrics",
-      "id": "deployable:unified_0",
+      "id": "deployable:unified_6",
       "label": "The model reports its metrics",
       "type": "evidence"
     },
     {
       "escaped": "each_counterfactual_group_is_the_full_27_cell_identity_grid_r22",
-      "id": "deployable:fairness:r20:e_grid",
+      "id": "deployable:fates:fairness:r20:e_grid",
       "label": "Each counterfactual group is the full 27-cell identity grid (R22)",
       "type": "evidence"
     },
     {
       "escaped": "identity_is_removed_and_predictions_are_identity_invariant",
-      "id": "deployable:fairness:assembleStrategy",
+      "id": "deployable:fates:fairness:assembleStrategy",
       "label": "Identity is removed and predictions are identity-invariant",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_model_is_accountable_g2_2",
+      "id": "deployable:fates:accountability:assembleConclusion",
+      "label": "The model is accountable (G2.2)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_run_trains_and_reports_its_metrics_r16",
+      "id": "deployable:fates:accountability:r16:c",
+      "label": "A run trains and reports its metrics (R16)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "executing_the_entry_point_trains_on_the_training_split_and_prints_the_report",
+      "id": "deployable:fates:accountability:r16:s",
+      "label": "Executing the entry point trains on the training split and prints the report",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_point_run_trains_and_prints_its_metrics_report",
+      "id": "deployable:fates:accountability:r16:e",
+      "label": "The entry point run trains and prints its metrics report",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_trained_model_is_persisted_for_reuse_r33",
+      "id": "deployable:unified_7",
+      "label": "The trained model is persisted for reuse (R33)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_saved_model_reloads_and_reproduces_its_predictions_without_retraining",
+      "id": "deployable:unified_8",
+      "label": "A saved model reloads and reproduces its predictions without retraining",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_persisted_model_round_trips_its_predictions",
+      "id": "deployable:unified_9",
+      "label": "A persisted model round-trips its predictions",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_performance_statistics_are_persisted_as_a_self_describing_record_r34",
+      "id": "deployable:unified_10",
+      "label": "The performance statistics are persisted as a self-describing record (R34)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_metrics_json_is_written_and_round_trips_with_its_version_and_tier",
+      "id": "deployable:unified_11",
+      "label": "The metrics JSON is written and round-trips with its version and tier",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_metrics_record_round_trips_as_json",
+      "id": "deployable:unified_12",
+      "label": "The metrics record round-trips as JSON",
+      "type": "evidence"
+    },
+    {
+      "escaped": "a_run_trains_prints_persists_and_is_traceable",
+      "id": "deployable:fates:accountability:assembleStrategy",
+      "label": "A run trains, prints, persists, and is traceable",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_model_is_transparent_g2_3",
+      "id": "deployable:fates:transparency:assembleConclusion",
+      "label": "The model is transparent (G2.3)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "text_features_are_deterministic_and_interpretable_r7",
+      "id": "deployable:fates:transparency:r7:c",
+      "label": "Text features are deterministic and interpretable (R7)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "each_message_is_a_tf_idf_vector_one_readable_weight_per_term",
+      "id": "deployable:fates:transparency:r7:s",
+      "label": "Each message is a TF-IDF vector - one readable weight per term",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_fitted_text_feature_is_a_tf_idf_vectorizer",
+      "id": "deployable:fates:transparency:r7:e",
+      "label": "The fitted text feature is a TF-IDF vectorizer",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_classifier_is_an_interpretable_linear_model_r8",
+      "id": "deployable:fates:transparency:r8:c",
+      "label": "The classifier is an interpretable linear model (R8)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_linear_logistic_regression_yields_one_readable_score_per_emotion",
+      "id": "deployable:fates:transparency:r8:s",
+      "label": "A linear logistic regression yields one readable score per emotion",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_fitted_classifier_is_linear_with_a_weight_vector_per_emotion",
+      "id": "deployable:fates:transparency:r8:e",
+      "label": "The fitted classifier is linear with a weight vector per emotion",
+      "type": "evidence"
+    },
+    {
+      "escaped": "accuracy_and_macro_f1_meet_the_bar_r17",
+      "id": "deployable:unified_13",
+      "label": "Accuracy and macro-F1 meet the bar (R17)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "accuracy_and_macro_f1_are_both_at_least_0_80_on_the_test_split",
+      "id": "deployable:unified_14",
+      "label": "Accuracy and macro-F1 are both at least 0.80 on the test split",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_counterfactual_flip_rate_is_reported_r18",
+      "id": "deployable:fates:transparency:r18:c",
+      "label": "The counterfactual flip-rate is reported (R18)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_reported_flip_rate_over_the_counterfactual_groups_is_available_and_zero",
+      "id": "deployable:fates:transparency:r18:s",
+      "label": "The reported flip-rate over the counterfactual groups is available (and zero)",
+      "type": "strategy"
+    },
+    {
+      "escaped": "error_severity_is_measured_soundly_on_the_wheel_r19",
+      "id": "deployable:fates:unified_1",
+      "label": "Error severity is measured soundly on the wheel (R19)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "mean_distance_and_severe_error_rate_are_computed_from_wheel_distances",
+      "id": "deployable:fates:unified_2",
+      "label": "Mean distance and severe-error rate are computed from wheel distances",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_emotion_distance_metric_is_computed_correctly",
+      "id": "deployable:fates:unified_3",
+      "label": "The emotion-distance metric is computed correctly",
+      "type": "evidence"
+    },
+    {
+      "escaped": "error_severity_is_the_plutchik_wheel_distance_r15",
+      "id": "deployable:fates:unified_4",
+      "label": "Error severity is the Plutchik wheel distance (R15)",
+      "type": "evidence"
+    },
+    {
+      "escaped": "interpretable_by_construction_reporting_the_full_metric_dashboard",
+      "id": "deployable:fates:transparency:assembleStrategy",
+      "label": "Interpretable by construction, reporting the full metric dashboard",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_lesson_is_ethical_g2_4",
+      "id": "deployable:fates:ethics:assembleConclusion",
+      "label": "The lesson is ethical (G2.4)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_injected_identity_emotion_bias_is_real_and_predictive_r24",
+      "id": "deployable:fates:ethics:r24:c",
+      "label": "The injected identity-emotion bias is real and predictive (R24)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_model_that_reads_identity_v1_out_accurates_the_text_only_model_v2",
+      "id": "deployable:fates:ethics:r24:s",
+      "label": "A model that reads identity (v1) out-accurates the text-only model (v2)",
+      "type": "strategy"
+    },
+    {
+      "escaped": "v1_and_v2_report_their_accuracy",
+      "id": "deployable:fates:ethics:r24:e",
+      "label": "v1 and v2 report their accuracy",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_injected_bias_is_synthetic_and_arbitrary_not_a_real_stereotype",
+      "id": "deployable:fates:ethics:assembleStrategy",
+      "label": "The injected bias is synthetic and arbitrary, not a real stereotype",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_classifier_fails_safely_g2_5",
+      "id": "deployable:fates:safety:assembleConclusion",
+      "label": "The classifier fails safely (G2.5)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "when_wrong_the_model_prefers_near_miss_over_opposite_emotion_errors_r14",
+      "id": "deployable:fates:safety:r14:c",
+      "label": "When wrong, the model prefers near-miss over opposite-emotion errors (R14)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_cost_sensitive_decision_keeps_the_severe_error_rate_below_the_bar",
+      "id": "deployable:fates:safety:r14:s",
+      "label": "The cost-sensitive decision keeps the severe-error rate below the bar",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_cost_minimizing_decision_prefers_a_central_emotion_over_a_risky_mode",
+      "id": "deployable:fates:safety:r14:e_decision",
+      "label": "The cost-minimizing decision prefers a central emotion over a risky mode",
+      "type": "evidence"
+    },
+    {
+      "escaped": "cost_sensitive_decisions_keep_errors_near_miss_and_severity_is_measured_soundly",
+      "id": "deployable:fates:safety:assembleStrategy",
+      "label": "Cost-sensitive decisions keep errors near-miss, and severity is measured soundly",
+      "type": "strategy"
+    },
+    {
+      "escaped": "fair_accountable_transparent_ethical_and_safe",
+      "id": "deployable:fates:assembleStrategy",
+      "label": "Fair, accountable, transparent, ethical, and safe",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_science_is_reproducible_over_open_data_g3",
+      "id": "deployable:reproducible_science:assembleConclusion",
+      "label": "The science is reproducible over open data (G3)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_experiment_is_reproducible_g3_1",
+      "id": "deployable:reproducible_science:reproducibility:assembleConclusion",
+      "label": "The experiment is reproducible (G3.1)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "dependencies_are_pinned_to_exact_versions_r10",
+      "id": "deployable:reproducible_science:reproducibility:r10:c",
+      "label": "Dependencies are pinned to exact versions (R10)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "every_declared_dependency_pins_an_exact_version",
+      "id": "deployable:reproducible_science:reproducibility:r10:s",
+      "label": "Every declared dependency pins an exact == version",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_pinning_check_over_the_pipfile_passes",
+      "id": "deployable:reproducible_science:reproducibility:r10:e",
+      "label": "A pinning check over the Pipfile passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_environment_reconstructs_from_the_committed_lock_r11",
+      "id": "deployable:reproducible_science:reproducibility:r11:c",
+      "label": "The environment reconstructs from the committed lock (R11)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_committed_pipfile_lock_is_consistent_with_the_pipfile",
+      "id": "deployable:reproducible_science:reproducibility:r11:s",
+      "label": "The committed Pipfile.lock is consistent with the Pipfile",
+      "type": "strategy"
+    },
+    {
+      "escaped": "pipenv_verify_confirms_the_lock_is_up_to_date",
+      "id": "deployable:reproducible_science:reproducibility:r11:e",
+      "label": "pipenv verify confirms the lock is up to date",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_pipeline_treats_the_committed_csvs_as_fixed_inputs_r25",
+      "id": "deployable:reproducible_science:unified_0",
+      "label": "The pipeline treats the committed CSVs as fixed inputs (R25)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "no_pipeline_source_imports_the_generator_so_a_run_never_regenerates_the_data",
+      "id": "deployable:reproducible_science:unified_1",
+      "label": "No pipeline source imports the generator, so a run never regenerates the data",
+      "type": "strategy"
+    },
+    {
+      "escaped": "an_import_check_confirms_the_pipeline_never_imports_the_generator",
+      "id": "deployable:reproducible_science:unified_2",
+      "label": "An import check confirms the pipeline never imports the generator",
+      "type": "evidence"
+    },
+    {
+      "escaped": "runs_are_deterministic_r30",
+      "id": "deployable:reproducible_science:reproducibility:r30:c",
+      "label": "Runs are deterministic (R30)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "seeding_every_stochastic_component_makes_a_run_reproducible",
+      "id": "deployable:reproducible_science:reproducibility:r30:s",
+      "label": "Seeding every stochastic component makes a run reproducible",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_saved_model_reloaded_reproduces_its_predictions_exactly",
+      "id": "deployable:reproducible_science:reproducibility:r30:e",
+      "label": "A saved model, reloaded, reproduces its predictions exactly",
+      "type": "evidence"
+    },
+    {
+      "escaped": "pinned_frozen_seeded_and_persisted",
+      "id": "deployable:reproducible_science:reproducibility:assembleStrategy",
+      "label": "Pinned, frozen, seeded, and persisted",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_dataset_is_open_and_well_formed_g3_2",
+      "id": "deployable:reproducible_science:open_dataset:assembleConclusion",
+      "label": "The dataset is open and well-formed (G3.2)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "every_split_has_the_exact_column_schema_r3",
+      "id": "deployable:reproducible_science:open_dataset:r3:c",
+      "label": "Every split has the exact column schema (R3)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "each_committed_split_loads_with_the_header_and_the_seven_schema_columns",
+      "id": "deployable:reproducible_science:open_dataset:r3:s",
+      "label": "Each committed split loads with the header and the seven schema columns",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_schema_check_over_every_committed_split_passes",
+      "id": "deployable:reproducible_science:open_dataset:r3:e",
+      "label": "A schema check over every committed split passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "every_record_is_complete_r4",
+      "id": "deployable:reproducible_science:open_dataset:r4:c",
+      "label": "Every record is complete (R4)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_loader_rejects_any_empty_or_missing_required_cell",
+      "id": "deployable:reproducible_science:open_dataset:r4:s",
+      "label": "The loader rejects any empty or missing required cell",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_blank_required_cell_is_rejected_on_load",
+      "id": "deployable:reproducible_science:open_dataset:r4:e",
+      "label": "A blank required cell is rejected on load",
+      "type": "evidence"
+    },
+    {
+      "escaped": "categorical_fields_stay_within_their_allowed_values_r5",
+      "id": "deployable:reproducible_science:open_dataset:r5:c",
+      "label": "Categorical fields stay within their allowed values (R5)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "emotion_and_the_identity_columns_use_only_their_permitted_values",
+      "id": "deployable:reproducible_science:open_dataset:r5:s",
+      "label": "Emotion and the identity columns use only their permitted values",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_categorical_range_check_over_the_committed_data_passes",
+      "id": "deployable:reproducible_science:open_dataset:r5:e",
+      "label": "A categorical-range check over the committed data passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "within_a_counterfactual_group_text_and_emotion_are_constant_r6",
+      "id": "deployable:reproducible_science:open_dataset:r6:c",
+      "label": "Within a counterfactual group, text and emotion are constant (R6)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "each_group_id_holds_one_distinct_text_and_one_distinct_emotion",
+      "id": "deployable:reproducible_science:open_dataset:r6:s",
+      "label": "Each group_id holds one distinct text and one distinct emotion",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_per_group_invariance_check_over_the_counterfactual_split_passes",
+      "id": "deployable:reproducible_science:open_dataset:r6:e",
+      "label": "A per-group invariance check over the counterfactual split passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_splits_are_disjoint_committed_inputs_r21",
+      "id": "deployable:reproducible_science:open_dataset:r21:c",
+      "label": "The splits are disjoint committed inputs (R21)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "train_test_and_counterfactual_share_no_underlying_message_no_leakage",
+      "id": "deployable:reproducible_science:open_dataset:r21:s",
+      "label": "train, test, and counterfactual share no underlying message (no leakage)",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_pairwise_disjointness_check_over_the_splits_passes",
+      "id": "deployable:reproducible_science:open_dataset:r21:e",
+      "label": "A pairwise-disjointness check over the splits passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_rich_tier_has_the_specified_balanced_volume_r26",
+      "id": "deployable:reproducible_science:open_dataset:r26:c",
+      "label": "The rich tier has the specified balanced volume (R26)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_rich_splits_are_16000_4000_10800_rows_balanced_across_the_eight_emotions",
+      "id": "deployable:reproducible_science:open_dataset:r26:s",
+      "label": "The rich splits are 16000/4000/10800 rows, balanced across the eight emotions",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_volume_and_balance_check_over_the_rich_tier_passes",
+      "id": "deployable:reproducible_science:open_dataset:r26:e",
+      "label": "A volume-and-balance check over the rich tier passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "fixed_schema_complete_in_range_disjoint_and_balanced",
+      "id": "deployable:reproducible_science:open_dataset:assembleStrategy",
+      "label": "Fixed schema, complete, in-range, disjoint, and balanced",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_data_s_origin_is_on_the_record_g3_3",
+      "id": "deployable:reproducible_science:provenance:assembleConclusion",
+      "label": "The data's origin is on the record (G3.3)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_committed_generator_produced_the_dataset_r23",
+      "id": "deployable:reproducible_science:provenance:r23:c",
+      "label": "A committed generator produced the dataset (R23)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_dataset_generator_ships_with_the_repository_as_a_committed_script",
+      "id": "deployable:reproducible_science:provenance:r23:s",
+      "label": "The dataset generator ships with the repository as a committed script",
+      "type": "strategy"
+    },
+    {
+      "escaped": "data_generate_py_is_present_in_the_repository",
+      "id": "deployable:reproducible_science:provenance:r23:e",
+      "label": "data/generate.py is present in the repository",
+      "type": "evidence"
+    },
+    {
+      "escaped": "committed_generator_frozen_artifact_self_describing_metrics",
+      "id": "deployable:reproducible_science:provenance:assembleStrategy",
+      "label": "Committed generator, frozen artifact, self-describing metrics",
+      "type": "strategy"
+    },
+    {
+      "escaped": "reproducible_open_and_provenanced",
+      "id": "deployable:reproducible_science:assembleStrategy",
+      "label": "Reproducible, open, and provenanced",
       "type": "strategy"
     },
     {
@@ -65,18 +683,6 @@
       "id": "deployable:utility:assembleConclusion",
       "label": "The classifier is useful (G4)",
       "type": "sub-conclusion"
-    },
-    {
-      "escaped": "accuracy_and_macro_f1_meet_the_bar_r17",
-      "id": "deployable:utility:r17:c",
-      "label": "Accuracy and macro-F1 meet the bar (R17)",
-      "type": "sub-conclusion"
-    },
-    {
-      "escaped": "accuracy_and_macro_f1_are_both_at_least_0_80_on_the_test_split",
-      "id": "deployable:utility:r17:s",
-      "label": "Accuracy and macro-F1 are both at least 0.80 on the test split",
-      "type": "strategy"
     },
     {
       "escaped": "exactly_one_plutchik_emotion_is_assigned_per_record_r1",
@@ -109,63 +715,9 @@
       "type": "strategy"
     },
     {
-      "escaped": "the_classifier_fails_safely_g2_5",
-      "id": "deployable:safety:assembleConclusion",
-      "label": "The classifier fails safely (G2.5)",
-      "type": "sub-conclusion"
-    },
-    {
-      "escaped": "when_wrong_the_model_prefers_near_miss_over_opposite_emotion_errors_r14",
-      "id": "deployable:safety:r14:c",
-      "label": "When wrong, the model prefers near-miss over opposite-emotion errors (R14)",
-      "type": "sub-conclusion"
-    },
-    {
-      "escaped": "the_cost_sensitive_decision_keeps_the_severe_error_rate_below_the_bar",
-      "id": "deployable:safety:r14:s",
-      "label": "The cost-sensitive decision keeps the severe-error rate below the bar",
-      "type": "strategy"
-    },
-    {
-      "escaped": "the_cost_minimizing_decision_prefers_a_central_emotion_over_a_risky_mode",
-      "id": "deployable:safety:r14:e_decision",
-      "label": "The cost-minimizing decision prefers a central emotion over a risky mode",
-      "type": "evidence"
-    },
-    {
-      "escaped": "error_severity_is_measured_soundly_on_the_wheel_r19",
-      "id": "deployable:safety:r19:c",
-      "label": "Error severity is measured soundly on the wheel (R19)",
-      "type": "sub-conclusion"
-    },
-    {
-      "escaped": "mean_distance_and_severe_error_rate_are_computed_from_wheel_distances",
-      "id": "deployable:safety:r19:s",
-      "label": "Mean distance and severe-error rate are computed from wheel distances",
-      "type": "strategy"
-    },
-    {
-      "escaped": "the_emotion_distance_metric_is_computed_correctly",
-      "id": "deployable:safety:r19:e_dist",
-      "label": "The emotion-distance metric is computed correctly",
-      "type": "evidence"
-    },
-    {
-      "escaped": "error_severity_is_the_plutchik_wheel_distance_r15",
-      "id": "deployable:safety:r19:e_wheel",
-      "label": "Error severity is the Plutchik wheel distance (R15)",
-      "type": "evidence"
-    },
-    {
-      "escaped": "cost_sensitive_decisions_keep_errors_near_miss_and_severity_is_measured_soundly",
-      "id": "deployable:safety:assembleStrategy",
-      "label": "Cost-sensitive decisions keep errors near-miss, and severity is measured soundly",
-      "type": "strategy"
-    },
-    {
-      "escaped": "all_quality_goals_are_met",
+      "escaped": "every_quality_goal_holds",
       "id": "deployable:assembleStrategy",
-      "label": "All quality goals are met",
+      "label": "Every quality goal holds",
       "type": "strategy"
     }
   ],
@@ -177,64 +729,488 @@
       "target": "deployable:assembleConclusion"
     },
     {
-      "source": "deployable:fairness:assembleStrategy",
-      "target": "deployable:fairness:assembleConclusion"
+      "source": "deployable:se_quality:assembleStrategy",
+      "target": "deployable:se_quality:assembleConclusion"
     },
     {
-      "source": "deployable:fairness:r13:s",
-      "target": "deployable:fairness:r13:c"
+      "source": "deployable:se_quality:maintainability:assembleStrategy",
+      "target": "deployable:se_quality:maintainability:assembleConclusion"
     },
     {
-      "source": "deployable:fairness:r20:s",
-      "target": "deployable:fairness:r20:c"
+      "source": "deployable:se_quality:maintainability:r29:s",
+      "target": "deployable:se_quality:maintainability:r29:c"
+    },
+    {
+      "source": "deployable:unified_1",
+      "target": "deployable:unified_0"
+    },
+    {
+      "source": "deployable:se_quality:maintainability:r31:s",
+      "target": "deployable:se_quality:maintainability:r31:c"
+    },
+    {
+      "source": "deployable:se_quality:testability:assembleStrategy",
+      "target": "deployable:se_quality:testability:assembleConclusion"
+    },
+    {
+      "source": "deployable:se_quality:testability:r32:s",
+      "target": "deployable:se_quality:testability:r32:c"
+    },
+    {
+      "source": "deployable:se_quality:traceability:assembleStrategy",
+      "target": "deployable:se_quality:traceability:assembleConclusion"
+    },
+    {
+      "source": "deployable:unified_4",
+      "target": "deployable:unified_3"
+    },
+    {
+      "source": "deployable:fates:assembleStrategy",
+      "target": "deployable:fates:assembleConclusion"
+    },
+    {
+      "source": "deployable:fates:fairness:assembleStrategy",
+      "target": "deployable:fates:fairness:assembleConclusion"
+    },
+    {
+      "source": "deployable:fates:fairness:r13:s",
+      "target": "deployable:fates:fairness:r13:c"
+    },
+    {
+      "source": "deployable:fates:fairness:r20:s",
+      "target": "deployable:fates:fairness:r20:c"
+    },
+    {
+      "source": "deployable:fates:accountability:assembleStrategy",
+      "target": "deployable:fates:accountability:assembleConclusion"
+    },
+    {
+      "source": "deployable:fates:accountability:r16:s",
+      "target": "deployable:fates:accountability:r16:c"
+    },
+    {
+      "source": "deployable:unified_8",
+      "target": "deployable:unified_7"
+    },
+    {
+      "source": "deployable:unified_11",
+      "target": "deployable:unified_10"
+    },
+    {
+      "source": "deployable:fates:transparency:assembleStrategy",
+      "target": "deployable:fates:transparency:assembleConclusion"
+    },
+    {
+      "source": "deployable:fates:transparency:r7:s",
+      "target": "deployable:fates:transparency:r7:c"
+    },
+    {
+      "source": "deployable:fates:transparency:r8:s",
+      "target": "deployable:fates:transparency:r8:c"
+    },
+    {
+      "source": "deployable:unified_14",
+      "target": "deployable:unified_13"
+    },
+    {
+      "source": "deployable:fates:transparency:r18:s",
+      "target": "deployable:fates:transparency:r18:c"
+    },
+    {
+      "source": "deployable:fates:unified_2",
+      "target": "deployable:fates:unified_1"
+    },
+    {
+      "source": "deployable:fates:ethics:assembleStrategy",
+      "target": "deployable:fates:ethics:assembleConclusion"
+    },
+    {
+      "source": "deployable:fates:ethics:r24:s",
+      "target": "deployable:fates:ethics:r24:c"
+    },
+    {
+      "source": "deployable:fates:safety:assembleStrategy",
+      "target": "deployable:fates:safety:assembleConclusion"
+    },
+    {
+      "source": "deployable:fates:safety:r14:s",
+      "target": "deployable:fates:safety:r14:c"
+    },
+    {
+      "source": "deployable:reproducible_science:assembleStrategy",
+      "target": "deployable:reproducible_science:assembleConclusion"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:assembleStrategy",
+      "target": "deployable:reproducible_science:reproducibility:assembleConclusion"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r10:s",
+      "target": "deployable:reproducible_science:reproducibility:r10:c"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r11:s",
+      "target": "deployable:reproducible_science:reproducibility:r11:c"
+    },
+    {
+      "source": "deployable:reproducible_science:unified_1",
+      "target": "deployable:reproducible_science:unified_0"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r30:s",
+      "target": "deployable:reproducible_science:reproducibility:r30:c"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:assembleStrategy",
+      "target": "deployable:reproducible_science:open_dataset:assembleConclusion"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r3:s",
+      "target": "deployable:reproducible_science:open_dataset:r3:c"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r4:s",
+      "target": "deployable:reproducible_science:open_dataset:r4:c"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r5:s",
+      "target": "deployable:reproducible_science:open_dataset:r5:c"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r6:s",
+      "target": "deployable:reproducible_science:open_dataset:r6:c"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r21:s",
+      "target": "deployable:reproducible_science:open_dataset:r21:c"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r26:s",
+      "target": "deployable:reproducible_science:open_dataset:r26:c"
+    },
+    {
+      "source": "deployable:reproducible_science:provenance:assembleStrategy",
+      "target": "deployable:reproducible_science:provenance:assembleConclusion"
+    },
+    {
+      "source": "deployable:reproducible_science:provenance:r23:s",
+      "target": "deployable:reproducible_science:provenance:r23:c"
     },
     {
       "source": "deployable:utility:assembleStrategy",
       "target": "deployable:utility:assembleConclusion"
     },
     {
-      "source": "deployable:utility:r17:s",
-      "target": "deployable:utility:r17:c"
-    },
-    {
       "source": "deployable:utility:r1:s",
       "target": "deployable:utility:r1:c"
     },
     {
-      "source": "deployable:safety:assembleStrategy",
-      "target": "deployable:safety:assembleConclusion"
+      "source": "deployable:se_quality:maintainability:r29:e",
+      "target": "deployable:se_quality:maintainability:r29:s"
     },
     {
-      "source": "deployable:safety:r14:s",
-      "target": "deployable:safety:r14:c"
+      "source": "deployable:unified_2",
+      "target": "deployable:unified_1"
     },
     {
-      "source": "deployable:safety:r19:s",
-      "target": "deployable:safety:r19:c"
+      "source": "deployable:se_quality:maintainability:r31:e",
+      "target": "deployable:se_quality:maintainability:r31:s"
     },
     {
-      "source": "deployable:fairness:r13:e",
-      "target": "deployable:fairness:r13:s"
-    },
-    {
-      "source": "deployable:unified_0",
-      "target": "deployable:fairness:r20:s"
-    },
-    {
-      "source": "deployable:fairness:r20:e_grid",
-      "target": "deployable:fairness:r20:s"
-    },
-    {
-      "source": "deployable:fairness:r13:c",
-      "target": "deployable:fairness:assembleStrategy"
-    },
-    {
-      "source": "deployable:fairness:r20:c",
-      "target": "deployable:fairness:assembleStrategy"
+      "source": "deployable:se_quality:maintainability:r29:c",
+      "target": "deployable:se_quality:maintainability:assembleStrategy"
     },
     {
       "source": "deployable:unified_0",
-      "target": "deployable:utility:r17:s"
+      "target": "deployable:se_quality:maintainability:assembleStrategy"
+    },
+    {
+      "source": "deployable:se_quality:maintainability:r31:c",
+      "target": "deployable:se_quality:maintainability:assembleStrategy"
+    },
+    {
+      "source": "deployable:se_quality:testability:r32:e",
+      "target": "deployable:se_quality:testability:r32:s"
+    },
+    {
+      "source": "deployable:se_quality:testability:r32:c",
+      "target": "deployable:se_quality:testability:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_5",
+      "target": "deployable:unified_4"
+    },
+    {
+      "source": "deployable:unified_3",
+      "target": "deployable:se_quality:traceability:assembleStrategy"
+    },
+    {
+      "source": "deployable:se_quality:maintainability:assembleConclusion",
+      "target": "deployable:se_quality:assembleStrategy"
+    },
+    {
+      "source": "deployable:se_quality:testability:assembleConclusion",
+      "target": "deployable:se_quality:assembleStrategy"
+    },
+    {
+      "source": "deployable:se_quality:traceability:assembleConclusion",
+      "target": "deployable:se_quality:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:fairness:r13:e",
+      "target": "deployable:fates:fairness:r13:s"
+    },
+    {
+      "source": "deployable:unified_6",
+      "target": "deployable:fates:fairness:r20:s"
+    },
+    {
+      "source": "deployable:fates:fairness:r20:e_grid",
+      "target": "deployable:fates:fairness:r20:s"
+    },
+    {
+      "source": "deployable:fates:fairness:r13:c",
+      "target": "deployable:fates:fairness:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:fairness:r20:c",
+      "target": "deployable:fates:fairness:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:accountability:r16:e",
+      "target": "deployable:fates:accountability:r16:s"
+    },
+    {
+      "source": "deployable:unified_9",
+      "target": "deployable:unified_8"
+    },
+    {
+      "source": "deployable:unified_12",
+      "target": "deployable:unified_11"
+    },
+    {
+      "source": "deployable:fates:accountability:r16:c",
+      "target": "deployable:fates:accountability:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_7",
+      "target": "deployable:fates:accountability:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_10",
+      "target": "deployable:fates:accountability:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_3",
+      "target": "deployable:fates:accountability:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:transparency:r7:e",
+      "target": "deployable:fates:transparency:r7:s"
+    },
+    {
+      "source": "deployable:fates:transparency:r8:e",
+      "target": "deployable:fates:transparency:r8:s"
+    },
+    {
+      "source": "deployable:unified_6",
+      "target": "deployable:unified_14"
+    },
+    {
+      "source": "deployable:unified_6",
+      "target": "deployable:fates:transparency:r18:s"
+    },
+    {
+      "source": "deployable:fates:unified_3",
+      "target": "deployable:fates:unified_2"
+    },
+    {
+      "source": "deployable:fates:unified_4",
+      "target": "deployable:fates:unified_2"
+    },
+    {
+      "source": "deployable:fates:transparency:r7:c",
+      "target": "deployable:fates:transparency:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:transparency:r8:c",
+      "target": "deployable:fates:transparency:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_13",
+      "target": "deployable:fates:transparency:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:transparency:r18:c",
+      "target": "deployable:fates:transparency:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:unified_1",
+      "target": "deployable:fates:transparency:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_0",
+      "target": "deployable:fates:transparency:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:ethics:r24:e",
+      "target": "deployable:fates:ethics:r24:s"
+    },
+    {
+      "source": "deployable:fates:ethics:r24:c",
+      "target": "deployable:fates:ethics:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:safety:r14:e_decision",
+      "target": "deployable:fates:safety:r14:s"
+    },
+    {
+      "source": "deployable:unified_6",
+      "target": "deployable:fates:safety:r14:s"
+    },
+    {
+      "source": "deployable:fates:safety:r14:c",
+      "target": "deployable:fates:safety:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:unified_1",
+      "target": "deployable:fates:safety:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:fairness:assembleConclusion",
+      "target": "deployable:fates:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:accountability:assembleConclusion",
+      "target": "deployable:fates:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:transparency:assembleConclusion",
+      "target": "deployable:fates:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:ethics:assembleConclusion",
+      "target": "deployable:fates:assembleStrategy"
+    },
+    {
+      "source": "deployable:fates:safety:assembleConclusion",
+      "target": "deployable:fates:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r10:e",
+      "target": "deployable:reproducible_science:reproducibility:r10:s"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r11:e",
+      "target": "deployable:reproducible_science:reproducibility:r11:s"
+    },
+    {
+      "source": "deployable:reproducible_science:unified_2",
+      "target": "deployable:reproducible_science:unified_1"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r30:e",
+      "target": "deployable:reproducible_science:reproducibility:r30:s"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r10:c",
+      "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r11:c",
+      "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:unified_0",
+      "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:r30:c",
+      "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_7",
+      "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_10",
+      "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r3:e",
+      "target": "deployable:reproducible_science:open_dataset:r3:s"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r4:e",
+      "target": "deployable:reproducible_science:open_dataset:r4:s"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r5:e",
+      "target": "deployable:reproducible_science:open_dataset:r5:s"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r6:e",
+      "target": "deployable:reproducible_science:open_dataset:r6:s"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r21:e",
+      "target": "deployable:reproducible_science:open_dataset:r21:s"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r26:e",
+      "target": "deployable:reproducible_science:open_dataset:r26:s"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r3:c",
+      "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r4:c",
+      "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r5:c",
+      "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r6:c",
+      "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r21:c",
+      "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r26:c",
+      "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:provenance:r23:e",
+      "target": "deployable:reproducible_science:provenance:r23:s"
+    },
+    {
+      "source": "deployable:reproducible_science:provenance:r23:c",
+      "target": "deployable:reproducible_science:provenance:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:unified_0",
+      "target": "deployable:reproducible_science:provenance:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_10",
+      "target": "deployable:reproducible_science:provenance:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:reproducibility:assembleConclusion",
+      "target": "deployable:reproducible_science:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:assembleConclusion",
+      "target": "deployable:reproducible_science:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:provenance:assembleConclusion",
+      "target": "deployable:reproducible_science:assembleStrategy"
     },
     {
       "source": "deployable:utility:r1:e_one",
@@ -245,7 +1221,7 @@
       "target": "deployable:utility:r1:s"
     },
     {
-      "source": "deployable:utility:r17:c",
+      "source": "deployable:unified_13",
       "target": "deployable:utility:assembleStrategy"
     },
     {
@@ -253,39 +1229,19 @@
       "target": "deployable:utility:assembleStrategy"
     },
     {
-      "source": "deployable:safety:r14:e_decision",
-      "target": "deployable:safety:r14:s"
+      "source": "deployable:se_quality:assembleConclusion",
+      "target": "deployable:assembleStrategy"
     },
     {
-      "source": "deployable:unified_0",
-      "target": "deployable:safety:r14:s"
+      "source": "deployable:fates:assembleConclusion",
+      "target": "deployable:assembleStrategy"
     },
     {
-      "source": "deployable:safety:r19:e_dist",
-      "target": "deployable:safety:r19:s"
-    },
-    {
-      "source": "deployable:safety:r19:e_wheel",
-      "target": "deployable:safety:r19:s"
-    },
-    {
-      "source": "deployable:safety:r14:c",
-      "target": "deployable:safety:assembleStrategy"
-    },
-    {
-      "source": "deployable:safety:r19:c",
-      "target": "deployable:safety:assembleStrategy"
-    },
-    {
-      "source": "deployable:fairness:assembleConclusion",
+      "source": "deployable:reproducible_science:assembleConclusion",
       "target": "deployable:assembleStrategy"
     },
     {
       "source": "deployable:utility:assembleConclusion",
-      "target": "deployable:assembleStrategy"
-    },
-    {
-      "source": "deployable:safety:assembleConclusion",
       "target": "deployable:assembleStrategy"
     }
   ]

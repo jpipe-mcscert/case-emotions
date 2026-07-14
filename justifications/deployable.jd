@@ -1,13 +1,15 @@
 /**
- * Goal argument - deployment readiness: the classifier is deployable when its quality goals hold.
- * A synthesis over the GOALS.md quality goals - G2.1 Fairness, G4 Utility, and G2.5 Safety - assembled
- * into one deploy gate. With the Utility bar relaxed to 0.80, exactly one model clears all three:
- * the gracefully-failing v3 (fair, useful-enough, and safe). Run with JPIPE_MODEL=v3.
+ * GOALS.md G0 - Responsible AI engineering, by example. THE entry point: the one and only
+ * executable model. Assembles the quality-goal branches built so far (G1, G2, G3, G4); extend the
+ * assemble as G5/G6/G7 are added. Only the gracefully-failing v3 is deployable - v1 fails Fairness
+ * (inside G2), v2 fails Safety (inside G2). Run with JPIPE_MODEL=v3.
  */
-load "g2_1_fairness.jd"
+load "g1_se_quality.jd"
+load "g2_fates.jd"
+load "g3_reproducible_science.jd"
 load "g4_utility.jd"
-load "g2_5_safety.jd"
-justification deployable is assemble(fairness, utility, safety) {
-    conclusionLabel: "The classifier is deployable (fair, useful, and safe)"
-    strategyLabel:   "All quality goals are met"
+
+justification deployable is assemble(se_quality, fates, reproducible_science, utility) {
+    conclusionLabel: "The classifier is responsibly engineered and deployable (G0)"
+    strategyLabel:   "Every quality goal holds"
 }

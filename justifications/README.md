@@ -43,53 +43,53 @@ reproducible_science (GOALS.md G3)                       =  assemble(reproducibi
 └── provenance      G3.3 = assemble(r23, r25, r34)                 -> committed generator + frozen + self-describing
     R25 and R34 are shared by G3.1 and G3.3 -> each collapses to one sub-tree  [version-independent]
 
-deployable ("fair, useful, and safe")                    =  assemble(fairness, utility, safety)
-└── the deploy gate: green only for v3, once the Utility bar is relaxed to 0.80 (see the tension below)
+deployable (GOALS.md G0 - responsibly engineered) = assemble(se_quality, fates, reproducible_science, utility)
+└── THE entry point: the one and only executable model. Green only for v3 (v1 fails Fairness, v2 fails
+    Safety - both inside FATES); extend the assemble as G5/G6/G7 are added.
 ```
 
-Composed goals nest: `assemble(...)` re-namespaces every node under the parent (e.g.
-`fates:fairness:r20:s`), so the composite's step file re-binds them - but reuses the *same* checks from
-`steps/_common.py`, one source of truth per requirement. **Sharing collapses the tree:** identically
-labelled evidence *and* whole shared requirement arguments unify. In `fates`, the metrics evidence is
-one node feeding four branch strategies (`fates:unified_0`), and the entire **R19** argument - reused by
-Transparency and Safety - collapses to a single shared sub-tree (`fates:unified_1..4`). So a requirement
-appears once no matter how many goals cite it, and the full hierarchy stays small (no code generation
-needed).
+**One entry point.** `deployable` is the single runnable model (`models/deployable.json`, ~120 nodes).
+The other goals are sub-trees of it - compiled to diagrams for viewing, but not separately executed - so
+every node is bound exactly **once**, under the `deployable:...` namespace. `assemble` renames each
+node under its parent; binding only at the `deployable` root means one rename, no per-goal duplication.
 
-Layout - **goal** files sit at the top level (prefixed by their goal number); **requirement**
-arguments are goal-agnostic and shared under `requirements/`; sources and generated artifacts are kept
-apart:
+**Sharing collapses the tree.** Requirements cited by more than one branch unify into a single
+`deployable:unified_*` node (R28, R27, R33, R34, R17, and the metrics evidence), plus within-branch
+shares (R19 in FATES, R25 in reproducible_science). So ~120 nodes cover the whole hierarchy and each
+check is bound once.
+
+**Modular bindings.** The step functions live in a `steps/deployable/` package, one small module per
+branch. `jpipe-runner` loads them together (it merges every module's `@jpipe_link` functions and errors
+on any duplicate id) via a single glob, so the file stays maintainable while there is one entry point.
 
 ```
 justifications/
-  g2_1_fairness.jd  g4_utility.jd  g2_5_safety.jd     # sub-goal arguments (top level)
-  g2_2_accountability.jd  g2_3_transparency.jd  g2_4_ethics.jd
-  g1_1_maintainability.jd  g1_2_testability.jd  g1_3_traceability.jd
-  g3_1_reproducibility.jd  g3_2_open_dataset.jd  g3_3_provenance.jd
-  g1_se_quality.jd  g2_fates.jd  g3_reproducible_science.jd  deployable.jd   # composite goals
+  deployable.jd                                      # THE entry point (G0 = assemble the branches)
+  g1_se_quality.jd  g2_fates.jd  g3_reproducible_science.jd  g4_utility.jd   # branch goals (sub-goals inlined)
   requirements/
-    r*.jd                                             # 29 shared requirement arguments (goal-agnostic)
+    r*.jd                                            # 29 shared requirement arguments (goal-agnostic)
   steps/
-    _common.py                                         # shared checks + helpers (one source of truth)
-    g2_1_fairness.py  g4_utility.py  g2_5_safety.py    # real evidence, one @jpipe_link per node
-    g1_se_quality.py  g2_fates.py  g3_reproducible_science.py  deployable.py  # composite step files
-  models/    *.json                                    # compiled executable models (committed)
-  diagrams/  *.svg                                     # rendered diagrams (committed)
+    _common.py                                       # shared checks + helpers (one source of truth)
+    deployable/                                      # the one entry point's bindings, split by branch
+      shared.py  fates.py  se_quality.py  reproducible_science.py  utility.py
+  models/    deployable.json                         # the one runnable model (committed)
+  diagrams/  *.svg                                   # deployable + per-branch diagrams (committed)
 ```
 
 ## Compile and run
 
 `jpipe-runner` is a pipenv dev-package, so the whole flow runs in one environment (the compiler
-`jpipe` is the separate brew CLI). For a goal `G` (`fairness` / `utility`):
+`jpipe` is the separate brew CLI):
 
 ```
-# from this folder
-jpipe process -m G -i <goal>.jd -f json -o models/<goal>.json     # executable model
-jpipe process -m G -i <goal>.jd -f svg  -o diagrams/<goal>.svg    # diagram
-pipenv run jpipe-runner --library steps/<goal>.py --diagram G models/<goal>.json
+# from this folder - the one entry point
+jpipe process -m deployable -i deployable.jd -f json -o models/deployable.json   # the model
+jpipe process -m deployable -i deployable.jd -f svg  -o diagrams/deployable.svg   # its diagram
+JPIPE_MODEL=v3 pipenv run jpipe-runner -l 'steps/deployable/*.py' --diagram deployable models/deployable.json
 ```
 
-Every node reports **PASS**. The evidence runs the real checks in the pipenv env and will run
+Any single goal's diagram still compiles for viewing, e.g. `jpipe process -m fates -i g2_fates.jd -f svg`.
+Every node reports **PASS** for v3. The evidence runs the real checks in the pipenv env and will run
 `run_<model>.py --tier rich` once to produce `model/<model>/metrics.json` if it is absent. Two shared
 environment knobs (see `steps/_common.py`) select what is argued:
 
@@ -102,18 +102,19 @@ Each version is named for the one quality it adds. Pointing every goal at each m
 the tradeoff executable. The **Utility bar is 0.80** (deliberately relaxed from 0.85) so the
 gracefully-failing v3 still clears it - the concession that lets exactly one model pass all three gates:
 
-| model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.80) | Safety (severe-error <= 0.04) | **Deployable** |
+| model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.80) | Safety (severe-error <= 0.04) | **Deployable (G0)** |
 |---|---|---|---|---|
-| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** (fairness) |
-| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** (safety) |
-| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** (30/30) |
+| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 104p/3f/13s |
+| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 112p/1f/7s |
+| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 120/120 |
 
-`deployable = assemble(fairness, utility, safety)` is the gate, and **v3 is the unique model that
-deploys** - fair, useful-enough, and safe. v1 buys accuracy by leaning on identity (fails fairness);
-v2 is fair and accurate but not graceful (fails safety); only v3 satisfices all three. Run it:
+`deployable` (G0) assembles all four quality branches, and **v3 is the unique model that deploys** -
+fair, useful-enough, and safe (and, version-independently, of good SE quality and reproducible over open
+data). v1 buys accuracy by leaning on identity (fails Fairness inside FATES); v2 is fair and accurate but
+not graceful (fails Safety inside FATES); only v3 satisfices every gate. Run it:
 
 ```
-JPIPE_MODEL=v3 pipenv run jpipe-runner --library steps/deployable.py --diagram deployable models/deployable.json
+JPIPE_MODEL=v3 pipenv run jpipe-runner -l 'steps/deployable/*.py' --diagram deployable models/deployable.json
 ```
 
 At the original 0.85 bar no model deployed (v3 failed Utility too) - the goals genuinely conflict, and

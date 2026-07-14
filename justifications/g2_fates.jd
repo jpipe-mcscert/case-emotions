@@ -1,13 +1,48 @@
 /**
- * Goal argument - GOALS.md G2 FATES: Fairness, Accountability, Transparency, Ethics, Safety.
- * Assembles the five sub-goal arguments into the responsible-AI goal the tutorial exercises. Only the
- * gracefully-failing v3 clears all five - v1 fails Fairness, v2 fails Safety. Run with JPIPE_MODEL=v3.
+ * GOALS.md G2 FATES - Fairness, Accountability, Transparency, Ethics, Safety.
+ * The five sub-goals and their composite are defined together here (one file per branch).
+ * Only the gracefully-failing v3 clears all five - v1 fails Fairness, v2 fails Safety.
  */
-load "g2_1_fairness.jd"
-load "g2_2_accountability.jd"
-load "g2_3_transparency.jd"
-load "g2_4_ethics.jd"
-load "g2_5_safety.jd"
+load "requirements/r13.jd"
+load "requirements/r20.jd"
+load "requirements/r16.jd"
+load "requirements/r33.jd"
+load "requirements/r34.jd"
+load "requirements/r27.jd"
+load "requirements/r7.jd"
+load "requirements/r8.jd"
+load "requirements/r17.jd"
+load "requirements/r18.jd"
+load "requirements/r19.jd"
+load "requirements/r28.jd"
+load "requirements/r24.jd"
+load "requirements/r14.jd"
+
+justification fairness is assemble(r13, r20) {
+    conclusionLabel: "The classifier is fair (G2.1)"
+    strategyLabel:   "Identity is removed and predictions are identity-invariant"
+}
+
+justification accountability is assemble(r16, r33, r34, r27) {
+    conclusionLabel: "The model is accountable (G2.2)"
+    strategyLabel:   "A run trains, prints, persists, and is traceable"
+}
+
+justification transparency is assemble(r7, r8, r17, r18, r19, r28) {
+    conclusionLabel: "The model is transparent (G2.3)"
+    strategyLabel:   "Interpretable by construction, reporting the full metric dashboard"
+}
+
+justification ethics is assemble(r24) {
+    conclusionLabel: "The lesson is ethical (G2.4)"
+    strategyLabel:   "The injected bias is synthetic and arbitrary, not a real stereotype"
+}
+
+justification safety is assemble(r14, r19) {
+    conclusionLabel: "The classifier fails safely (G2.5)"
+    strategyLabel:   "Cost-sensitive decisions keep errors near-miss, and severity is measured soundly"
+}
+
 justification fates is assemble(fairness, accountability, transparency, ethics, safety) {
     conclusionLabel: "The FATES qualities hold (G2)"
     strategyLabel:   "Fair, accountable, transparent, ethical, and safe"

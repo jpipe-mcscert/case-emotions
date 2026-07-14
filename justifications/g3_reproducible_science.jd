@@ -1,11 +1,36 @@
 /**
- * Goal argument - GOALS.md G3 Reproducible science & open data: assembled from its sub-goals.
- * Science others can re-run (G3.1), over data others can inspect (G3.2), with its origin on the record
- * (G3.3). Version-independent: holds for every pipeline version.
+ * GOALS.md G3 Reproducible science & open data - Reproducibility, Open dataset, Provenance.
+ * Sub-goals and composite defined together here. Version-independent: holds for every version.
  */
-load "g3_1_reproducibility.jd"
-load "g3_2_open_dataset.jd"
-load "g3_3_provenance.jd"
+load "requirements/r10.jd"
+load "requirements/r11.jd"
+load "requirements/r25.jd"
+load "requirements/r30.jd"
+load "requirements/r33.jd"
+load "requirements/r34.jd"
+load "requirements/r3.jd"
+load "requirements/r4.jd"
+load "requirements/r5.jd"
+load "requirements/r6.jd"
+load "requirements/r21.jd"
+load "requirements/r26.jd"
+load "requirements/r23.jd"
+
+justification reproducibility is assemble(r10, r11, r25, r30, r33, r34) {
+    conclusionLabel: "The experiment is reproducible (G3.1)"
+    strategyLabel:   "Pinned, frozen, seeded, and persisted"
+}
+
+justification open_dataset is assemble(r3, r4, r5, r6, r21, r26) {
+    conclusionLabel: "The dataset is open and well-formed (G3.2)"
+    strategyLabel:   "Fixed schema, complete, in-range, disjoint, and balanced"
+}
+
+justification provenance is assemble(r23, r25, r34) {
+    conclusionLabel: "The data's origin is on the record (G3.3)"
+    strategyLabel:   "Committed generator, frozen artifact, self-describing metrics"
+}
+
 justification reproducible_science is assemble(reproducibility, open_dataset, provenance) {
     conclusionLabel: "The science is reproducible over open data (G3)"
     strategyLabel:   "Reproducible, open, and provenanced"

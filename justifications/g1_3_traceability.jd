@@ -1,9 +1,0 @@
-/**
- * Goal argument - GOALS.md G1.3 Traceability & analyzability: each pipeline step announces itself in
- * the logs (R27), so a run can be followed and diagnosed after the fact.
- */
-load "requirements/r27.jd"
-justification traceability is assemble(r27) {
-    conclusionLabel: "A run is traceable and analyzable (G1.3)"
-    strategyLabel:   "Each pipeline step announces its start in the logs"
-}

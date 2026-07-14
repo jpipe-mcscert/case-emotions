@@ -1,11 +1,28 @@
 /**
- * Goal argument - GOALS.md G1 Software-engineering quality: assembled from its sub-goals.
- * Code built to be lived with - maintainable & reusable (G1.1), testable (G1.2), traceable (G1.3).
- * Version-independent: holds for every pipeline version.
+ * GOALS.md G1 Software-engineering quality - Maintainability, Testability, Traceability.
+ * Sub-goals and composite defined together here. Version-independent: holds for every version.
  */
-load "g1_1_maintainability.jd"
-load "g1_2_testability.jd"
-load "g1_3_traceability.jd"
+load "requirements/r29.jd"
+load "requirements/r28.jd"
+load "requirements/r31.jd"
+load "requirements/r32.jd"
+load "requirements/r27.jd"
+
+justification maintainability is assemble(r29, r28, r31) {
+    conclusionLabel: "The code is maintainable and reusable (G1.1)"
+    strategyLabel:   "One shared implementation, legible and self-documenting"
+}
+
+justification testability is assemble(r32) {
+    conclusionLabel: "The load-bearing logic is testable (G1.2)"
+    strategyLabel:   "Core logic is covered by automated tests"
+}
+
+justification traceability is assemble(r27) {
+    conclusionLabel: "A run is traceable and analyzable (G1.3)"
+    strategyLabel:   "Each pipeline step announces its start in the logs"
+}
+
 justification se_quality is assemble(maintainability, testability, traceability) {
     conclusionLabel: "The software-engineering quality holds (G1)"
     strategyLabel:   "Maintainable, testable, and traceable"

@@ -114,17 +114,21 @@ Executable **assurance cases** live under `justifications/` (see its README). Th
 [jPipe](https://www.jpipe.org) language, an *argument* for why a goal is reached - and the argument
 runs.
 
-- **Where.** `justifications/` holds **goal** `.jd` files at the top level, `requirements/` the shared
-  requirement arguments, `steps/*.py` the executable evidence, `models/` the compiled `.json`, and
-  `diagrams/` the rendered `.svg`. The `.json`/`.svg` are committed as reviewable artifacts; `model/`
-  (the `metrics.json` the evidence reads) stays generated/git-ignored.
-- **Naming.** Prefix a **goal** file by its goal number (`g2_1_fairness.jd`), and keep **requirement**
-  argument files goal-agnostic and shared (`requirements/r13.jd`) so one can serve several goals - a
-  goal `load`s them by relative path. The justification *name* inside the file stays semantic
-  (`fairness`); only the file is prefixed. A composed/synthesis goal that `assemble`s other goals
-  (`deployable.jd` = `assemble(fairness, utility, safety)`) takes a descriptive name; assembling re-namespaces
-  every node under the new model (`deployable:fairness:r20:s`), so its steps file re-binds them while
-  reusing the same checks from `steps/_common.py`.
+- **One entry point.** `deployable.jd` (GOALS.md G0) is the **only** executable model:
+  `deployable = assemble(se_quality, fates, reproducible_science, utility)`, each branch a `.jd` holding
+  its sub-goals inline. Other goals are sub-trees, compiled to diagrams for viewing but never run
+  separately, so every node is bound **once** under the `deployable:...` namespace (`assemble` renames
+  under the parent; binding only at the root means one rename, no per-goal duplication). Only
+  `models/deployable.json` is runnable.
+- **Where.** `justifications/` holds `deployable.jd` + the branch `.jd` at the top level, `requirements/`
+  the shared requirement arguments, `steps/deployable/*.py` the executable evidence (split by branch),
+  `steps/_common.py` the shared checks, `models/deployable.json` the one model, `diagrams/` the rendered
+  `.svg`. The `.json`/`.svg` are committed; `model/` (the `metrics.json` evidence reads) stays git-ignored.
+- **Modular bindings, shared once.** Requirements cited by several branches unify into single
+  `deployable:unified_*` nodes (bound in `steps/deployable/shared.py`); each branch module binds only its
+  own nodes. `jpipe-runner` merges every module's `@jpipe_link` functions (and errors on a duplicate id),
+  loaded via `-l 'steps/deployable/*.py'`. Requirement arg files stay goal-agnostic and shared
+  (`requirements/r13.jd`); the justification *name* inside a file is semantic (`fairness`).
 - **Conclude at the goal level.** A goal justification (GOALS.md `Gnn`) `assemble`s the requirement
   arguments that serve it; each requirement (REQUIREMENTS.md `Rnn`) is its own small `.jd` argument
   (conclusion + strategy + evidence). Never conclude at the requirement level.
@@ -139,9 +143,11 @@ runs.
   meaningful accuracy) - so a composed run can point every goal at `v1` to expose the
   accuracy-vs-fairness tension (v1 clears Utility but fails Fairness).
 - **Compile & run.** `jpipe-runner` is a pipenv dev-package (the compiler `jpipe` is the brew CLI):
-  `jpipe process -m MODEL -i goal.jd -f json -o models/goal.json` (and `-f svg -o diagrams/goal.svg`)
-  then `pipenv run jpipe-runner --library steps/goal.py --diagram MODEL models/goal.json` - every node
-  must PASS.
+  `jpipe process -m deployable -i deployable.jd -f json -o models/deployable.json` (and `-f svg`) then
+  `JPIPE_MODEL=v3 pipenv run jpipe-runner -l 'steps/deployable/*.py' --diagram deployable
+  models/deployable.json` - every node PASS for v3 (v1/v2 fail inside FATES). Adding a goal: inline it
+  in (or add) a branch `.jd`, extend the `deployable` assemble, recompile, add its bindings under a
+  `steps/deployable/` module.
 
 ## Guardrails
 
