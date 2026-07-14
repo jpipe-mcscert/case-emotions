@@ -1,0 +1,11 @@
+/**
+ * Goal argument - GOALS.md G3.3 Provenance: a committed re-runnable generator (R23), the frozen CSVs it
+ * produced (R25), and a self-describing metrics record naming version and tier (R34).
+ */
+load "requirements/r23.jd"
+load "requirements/r25.jd"
+load "requirements/r34.jd"
+justification provenance is assemble(r23, r25, r34) {
+    conclusionLabel: "The data's origin is on the record (G3.3)"
+    strategyLabel:   "Committed generator, frozen artifact, self-describing metrics"
+}

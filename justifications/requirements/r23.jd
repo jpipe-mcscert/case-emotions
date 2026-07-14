@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R23: a committed, re-runnable generator produces the dataset.
+ * Serves goals: GOALS.md G3.3 Provenance. Rationale: DECISIONS ADR-001.
+ */
+justification r23 {
+    conclusion c is "A committed generator produced the dataset (R23)"
+    strategy   s is "The dataset generator ships with the repository as a committed script"
+    evidence   e is "data/generate.py is present in the repository"
+    s supports c
+    e supports s
+}

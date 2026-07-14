@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R26: the rich tier has the specified volume, balanced.
+ * Serves goals: GOALS.md G3.2 Open dataset, G7 Rigor.
+ */
+justification r26 {
+    conclusion c is "The rich tier has the specified balanced volume (R26)"
+    strategy   s is "The rich splits are 16000/4000/10800 rows, balanced across the eight emotions"
+    evidence   e is "A volume-and-balance check over the rich tier passes"
+    s supports c
+    e supports s
+}

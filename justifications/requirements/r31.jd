@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R31: every module, class, and function is self-documenting.
+ * Serves goals: GOALS.md G1.1 Maintainability. Rationale: DECISIONS ADR-009.
+ */
+justification r31 {
+    conclusion c is "The source is self-documenting (R31)"
+    strategy   s is "Every module, class, and function under src/ carries a docstring"
+    evidence   e is "A docstring-coverage check over src/ passes"
+    s supports c
+    e supports s
+}

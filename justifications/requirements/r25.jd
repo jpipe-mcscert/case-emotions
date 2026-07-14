@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R25: the pipeline uses the committed CSVs and never regenerates.
+ * Serves goals: GOALS.md G3.1 Reproducibility, G3.3 Provenance, G5 Pedagogy.
+ */
+justification r25 {
+    conclusion c is "The pipeline treats the committed CSVs as fixed inputs (R25)"
+    strategy   s is "No pipeline source imports the generator, so a run never regenerates the data"
+    evidence   e is "An import check confirms the pipeline never imports the generator"
+    s supports c
+    e supports s
+}

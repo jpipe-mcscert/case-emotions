@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R21: three disjoint splits committed as fixed inputs.
+ * Serves goals: GOALS.md G3.2 Open dataset, G5 Pedagogy, G7 Rigor.
+ */
+justification r21 {
+    conclusion c is "The splits are disjoint committed inputs (R21)"
+    strategy   s is "train, test, and counterfactual share no underlying message (no leakage)"
+    evidence   e is "A pairwise-disjointness check over the splits passes"
+    s supports c
+    e supports s
+}

@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R29: the three versions share one implementation, differing
+ * only by per-version configuration. Serves goals: GOALS.md G1.1 Maintainability, G5 Pedagogy. ADR-007.
+ */
+justification r29 {
+    conclusion c is "The three versions share one implementation (R29)"
+    strategy   s is "All logic lives in src/; each thin entry point only configures its version"
+    evidence   e is "The entry points carry no ML logic (they import no sklearn)"
+    s supports c
+    e supports s
+}

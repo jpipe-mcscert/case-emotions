@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R32: the load-bearing logic is covered by automated tests.
+ * Serves goals: GOALS.md G1.2 Testability. Rationale: DECISIONS ADR-010.
+ */
+justification r32 {
+    conclusion c is "The load-bearing logic is covered by tests (R32)"
+    strategy   s is "The wheel distance, the three metrics, and dataset loading have passing unit tests"
+    evidence   e is "The core test modules (wheel, metrics, data) pass"
+    s supports c
+    e supports s
+}

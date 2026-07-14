@@ -1,0 +1,9 @@
+/**
+ * Goal argument - GOALS.md G1.2 Testability: the load-bearing logic is covered by unit tests (R32),
+ * so a regression is caught mechanically rather than by inspection.
+ */
+load "requirements/r32.jd"
+justification testability is assemble(r32) {
+    conclusionLabel: "The load-bearing logic is testable (G1.2)"
+    strategyLabel:   "Core logic is covered by automated tests"
+}

@@ -1,0 +1,12 @@
+/**
+ * Goal argument - GOALS.md G3 Reproducible science & open data: assembled from its sub-goals.
+ * Science others can re-run (G3.1), over data others can inspect (G3.2), with its origin on the record
+ * (G3.3). Version-independent: holds for every pipeline version.
+ */
+load "g3_1_reproducibility.jd"
+load "g3_2_open_dataset.jd"
+load "g3_3_provenance.jd"
+justification reproducible_science is assemble(reproducibility, open_dataset, provenance) {
+    conclusionLabel: "The science is reproducible over open data (G3)"
+    strategyLabel:   "Reproducible, open, and provenanced"
+}

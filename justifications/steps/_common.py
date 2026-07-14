@@ -55,6 +55,16 @@ REPORT_TEST: str = "tests/test_end_to_end.py::test_entry_point_trains_and_prints
 STEP_COMMENT_TEST: str = "tests/test_constraints.py::test_entry_point_marks_numbered_pipeline_steps[run_v3.py]"
 PERSIST_TEST: str = "tests/test_persistence.py::test_save_load_reproduces_predictions"
 METRICS_JSON_TEST: str = "tests/test_persistence.py::test_metrics_json_round_trips"
+DOCSTRING_TEST: str = "tests/test_constraints.py::test_src_modules_classes_and_functions_are_documented"
+SCHEMA_TEST: str = "tests/test_dataset_integrity.py::test_committed_split_loads_with_schema"
+EMPTY_TEST: str = "tests/test_data.py::test_validation_rejects_empty_cell"
+CATEGORICAL_TEST: str = "tests/test_data.py::test_categoricals_within_allowed_ranges"
+GROUP_CONST_TEST: str = "tests/test_dataset_integrity.py::test_counterfactual_group_holds_text_and_emotion_constant"
+DISJOINT_TEST: str = "tests/test_dataset_integrity.py::test_splits_are_disjoint_by_underlying_message"
+VOLUME_TEST: str = "tests/test_dataset_integrity.py::test_rich_tier_row_counts_and_balance"
+PINNED_TEST: str = "tests/test_constraints.py::test_dependencies_are_pinned_to_exact_versions"
+GENERATOR_TEST: str = "tests/test_constraints.py::test_generator_is_committed"
+NO_REGEN_TEST: str = "tests/test_constraints.py::test_pipeline_never_imports_the_generator"
 
 
 def run(*cmd: str) -> subprocess.CompletedProcess[str]:
@@ -197,3 +207,85 @@ def bias_is_predictive() -> bool:
     if v1 is None or v2 is None:
         return False
     return v1.get("accuracy", 0.0) > v2.get("accuracy", 0.0)
+
+
+# --- G1 (SE quality) additions ------------------------------------------------------------------
+
+def check_shared_implementation() -> bool:
+    """R29 - one shared implementation: the thin entry points hold no ML logic (import no sklearn)."""
+    for name in ("run_v1.py", "run_v2.py", "run_v3.py"):
+        src = (REPO_ROOT / name).read_text(encoding="utf-8")
+        if "import sklearn" in src or "from sklearn" in src:
+            return False
+    return True
+
+
+def check_docstrings() -> bool:
+    """R31 - every module, class, and function under src/ is documented."""
+    return run_pytest(DOCSTRING_TEST)
+
+
+def check_core_tests() -> bool:
+    """R32 - the load-bearing logic (wheel, metrics, dataset loading) is covered by passing tests."""
+    return run(
+        "pytest", "-q", "tests/test_wheel.py", "tests/test_metrics.py", "tests/test_data.py"
+    ).returncode == 0
+
+
+# --- G3 (Reproducible science & open data) additions --------------------------------------------
+
+def check_schema() -> bool:
+    """R3 - every committed split loads with the exact column schema."""
+    return run_pytest(SCHEMA_TEST)
+
+
+def check_no_empty_cells() -> bool:
+    """R4 - required cells are present and non-empty (a blank cell is rejected on load)."""
+    return run_pytest(EMPTY_TEST)
+
+
+def check_categoricals() -> bool:
+    """R5 - categorical fields use only their allowed values."""
+    return run_pytest(CATEGORICAL_TEST)
+
+
+def check_group_constant() -> bool:
+    """R6 - within a group_id, text and emotion are constant."""
+    return run_pytest(GROUP_CONST_TEST)
+
+
+def check_pinned_dependencies() -> bool:
+    """R10 - every dependency pins an exact version."""
+    return run_pytest(PINNED_TEST)
+
+
+def check_lock_current() -> bool:
+    """R11 - the environment reconstructs from the committed lock (Pipfile.lock matches the Pipfile)."""
+    return subprocess.run(
+        ["pipenv", "verify"], cwd=REPO_ROOT, capture_output=True, text=True, check=False
+    ).returncode == 0
+
+
+def check_disjoint_splits() -> bool:
+    """R21 - the three splits are disjoint by underlying message (no train/test leakage)."""
+    return run_pytest(DISJOINT_TEST)
+
+
+def check_generator_committed() -> bool:
+    """R23 - the dataset generator ships with the repository."""
+    return run_pytest(GENERATOR_TEST)
+
+
+def check_no_regeneration() -> bool:
+    """R25 - the pipeline uses the committed CSVs and never imports the generator."""
+    return run_pytest(NO_REGEN_TEST)
+
+
+def check_volume() -> bool:
+    """R26 - the rich tier has the specified volume, balanced across the eight emotions."""
+    return run_pytest(VOLUME_TEST)
+
+
+def check_determinism() -> bool:
+    """R30 - determinism: a saved model reloaded reproduces its predictions exactly."""
+    return run_pytest(PERSIST_TEST)

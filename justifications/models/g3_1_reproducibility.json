@@ -1,0 +1,204 @@
+{
+  "elements": [
+    {
+      "escaped": "the_experiment_is_reproducible_g3_1",
+      "id": "reproducibility:assembleConclusion",
+      "label": "The experiment is reproducible (G3.1)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "dependencies_are_pinned_to_exact_versions_r10",
+      "id": "reproducibility:r10:c",
+      "label": "Dependencies are pinned to exact versions (R10)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "every_declared_dependency_pins_an_exact_version",
+      "id": "reproducibility:r10:s",
+      "label": "Every declared dependency pins an exact == version",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_pinning_check_over_the_pipfile_passes",
+      "id": "reproducibility:r10:e",
+      "label": "A pinning check over the Pipfile passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_environment_reconstructs_from_the_committed_lock_r11",
+      "id": "reproducibility:r11:c",
+      "label": "The environment reconstructs from the committed lock (R11)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_committed_pipfile_lock_is_consistent_with_the_pipfile",
+      "id": "reproducibility:r11:s",
+      "label": "The committed Pipfile.lock is consistent with the Pipfile",
+      "type": "strategy"
+    },
+    {
+      "escaped": "pipenv_verify_confirms_the_lock_is_up_to_date",
+      "id": "reproducibility:r11:e",
+      "label": "pipenv verify confirms the lock is up to date",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_pipeline_treats_the_committed_csvs_as_fixed_inputs_r25",
+      "id": "reproducibility:r25:c",
+      "label": "The pipeline treats the committed CSVs as fixed inputs (R25)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "no_pipeline_source_imports_the_generator_so_a_run_never_regenerates_the_data",
+      "id": "reproducibility:r25:s",
+      "label": "No pipeline source imports the generator, so a run never regenerates the data",
+      "type": "strategy"
+    },
+    {
+      "escaped": "an_import_check_confirms_the_pipeline_never_imports_the_generator",
+      "id": "reproducibility:r25:e",
+      "label": "An import check confirms the pipeline never imports the generator",
+      "type": "evidence"
+    },
+    {
+      "escaped": "runs_are_deterministic_r30",
+      "id": "reproducibility:r30:c",
+      "label": "Runs are deterministic (R30)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "seeding_every_stochastic_component_makes_a_run_reproducible",
+      "id": "reproducibility:r30:s",
+      "label": "Seeding every stochastic component makes a run reproducible",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_saved_model_reloaded_reproduces_its_predictions_exactly",
+      "id": "reproducibility:r30:e",
+      "label": "A saved model, reloaded, reproduces its predictions exactly",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_trained_model_is_persisted_for_reuse_r33",
+      "id": "reproducibility:r33:c",
+      "label": "The trained model is persisted for reuse (R33)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_saved_model_reloads_and_reproduces_its_predictions_without_retraining",
+      "id": "reproducibility:r33:s",
+      "label": "A saved model reloads and reproduces its predictions without retraining",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_persisted_model_round_trips_its_predictions",
+      "id": "reproducibility:r33:e",
+      "label": "A persisted model round-trips its predictions",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_performance_statistics_are_persisted_as_a_self_describing_record_r34",
+      "id": "reproducibility:r34:c",
+      "label": "The performance statistics are persisted as a self-describing record (R34)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_metrics_json_is_written_and_round_trips_with_its_version_and_tier",
+      "id": "reproducibility:r34:s",
+      "label": "The metrics JSON is written and round-trips with its version and tier",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_metrics_record_round_trips_as_json",
+      "id": "reproducibility:r34:e",
+      "label": "The metrics record round-trips as JSON",
+      "type": "evidence"
+    },
+    {
+      "escaped": "pinned_frozen_seeded_and_persisted",
+      "id": "reproducibility:assembleStrategy",
+      "label": "Pinned, frozen, seeded, and persisted",
+      "type": "strategy"
+    }
+  ],
+  "name": "reproducibility",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "reproducibility:assembleStrategy",
+      "target": "reproducibility:assembleConclusion"
+    },
+    {
+      "source": "reproducibility:r10:s",
+      "target": "reproducibility:r10:c"
+    },
+    {
+      "source": "reproducibility:r11:s",
+      "target": "reproducibility:r11:c"
+    },
+    {
+      "source": "reproducibility:r25:s",
+      "target": "reproducibility:r25:c"
+    },
+    {
+      "source": "reproducibility:r30:s",
+      "target": "reproducibility:r30:c"
+    },
+    {
+      "source": "reproducibility:r33:s",
+      "target": "reproducibility:r33:c"
+    },
+    {
+      "source": "reproducibility:r34:s",
+      "target": "reproducibility:r34:c"
+    },
+    {
+      "source": "reproducibility:r10:e",
+      "target": "reproducibility:r10:s"
+    },
+    {
+      "source": "reproducibility:r11:e",
+      "target": "reproducibility:r11:s"
+    },
+    {
+      "source": "reproducibility:r25:e",
+      "target": "reproducibility:r25:s"
+    },
+    {
+      "source": "reproducibility:r30:e",
+      "target": "reproducibility:r30:s"
+    },
+    {
+      "source": "reproducibility:r33:e",
+      "target": "reproducibility:r33:s"
+    },
+    {
+      "source": "reproducibility:r34:e",
+      "target": "reproducibility:r34:s"
+    },
+    {
+      "source": "reproducibility:r10:c",
+      "target": "reproducibility:assembleStrategy"
+    },
+    {
+      "source": "reproducibility:r11:c",
+      "target": "reproducibility:assembleStrategy"
+    },
+    {
+      "source": "reproducibility:r25:c",
+      "target": "reproducibility:assembleStrategy"
+    },
+    {
+      "source": "reproducibility:r30:c",
+      "target": "reproducibility:assembleStrategy"
+    },
+    {
+      "source": "reproducibility:r33:c",
+      "target": "reproducibility:assembleStrategy"
+    },
+    {
+      "source": "reproducibility:r34:c",
+      "target": "reproducibility:assembleStrategy"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "elements": [
+    {
+      "escaped": "a_run_is_traceable_and_analyzable_g1_3",
+      "id": "traceability:assembleConclusion",
+      "label": "A run is traceable and analyzable (G1.3)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "each_pipeline_step_is_traceable_in_the_logs_r27",
+      "id": "traceability:r27:c",
+      "label": "Each pipeline step is traceable in the logs (R27)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_run_emits_a_log_record_at_the_start_of_every_numbered_step",
+      "id": "traceability:r27:s",
+      "label": "A run emits a log record at the start of every numbered step",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_point_run_emits_per_step_logs",
+      "id": "traceability:r27:e",
+      "label": "The entry point run emits per-step logs",
+      "type": "evidence"
+    },
+    {
+      "escaped": "each_pipeline_step_announces_its_start_in_the_logs",
+      "id": "traceability:assembleStrategy",
+      "label": "Each pipeline step announces its start in the logs",
+      "type": "strategy"
+    }
+  ],
+  "name": "traceability",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "traceability:assembleStrategy",
+      "target": "traceability:assembleConclusion"
+    },
+    {
+      "source": "traceability:r27:s",
+      "target": "traceability:r27:c"
+    },
+    {
+      "source": "traceability:r27:e",
+      "target": "traceability:r27:s"
+    },
+    {
+      "source": "traceability:r27:c",
+      "target": "traceability:assembleStrategy"
+    }
+  ]
+}

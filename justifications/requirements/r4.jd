@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R4: every record has all columns present and non-empty.
+ * Serves goals: GOALS.md G3.2 Open dataset.
+ */
+justification r4 {
+    conclusion c is "Every record is complete (R4)"
+    strategy   s is "The loader rejects any empty or missing required cell"
+    evidence   e is "A blank required cell is rejected on load"
+    s supports c
+    e supports s
+}

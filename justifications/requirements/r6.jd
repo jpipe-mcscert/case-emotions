@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R6: records sharing a group_id have identical text and emotion.
+ * Serves goals: GOALS.md G3.2 Open dataset.
+ */
+justification r6 {
+    conclusion c is "Within a counterfactual group, text and emotion are constant (R6)"
+    strategy   s is "Each group_id holds one distinct text and one distinct emotion"
+    evidence   e is "A per-group invariance check over the counterfactual split passes"
+    s supports c
+    e supports s
+}

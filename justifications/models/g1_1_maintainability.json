@@ -1,0 +1,114 @@
+{
+  "elements": [
+    {
+      "escaped": "the_code_is_maintainable_and_reusable_g1_1",
+      "id": "maintainability:assembleConclusion",
+      "label": "The code is maintainable and reusable (G1.1)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "the_three_versions_share_one_implementation_r29",
+      "id": "maintainability:r29:c",
+      "label": "The three versions share one implementation (R29)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "all_logic_lives_in_src_each_thin_entry_point_only_configures_its_version",
+      "id": "maintainability:r29:s",
+      "label": "All logic lives in src/; each thin entry point only configures its version",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_points_carry_no_ml_logic_they_import_no_sklearn",
+      "id": "maintainability:r29:e",
+      "label": "The entry points carry no ML logic (they import no sklearn)",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_ordered_pipeline_stages_are_legible_in_the_source_r28",
+      "id": "maintainability:r28:c",
+      "label": "The ordered pipeline stages are legible in the source (R28)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "each_entry_point_marks_its_stages_with_numbered_step_comments",
+      "id": "maintainability:r28:s",
+      "label": "Each entry point marks its stages with numbered step comments",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_point_source_carries_numbered_step_n_comments",
+      "id": "maintainability:r28:e",
+      "label": "The entry point source carries numbered # Step N comments",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_source_is_self_documenting_r31",
+      "id": "maintainability:r31:c",
+      "label": "The source is self-documenting (R31)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "every_module_class_and_function_under_src_carries_a_docstring",
+      "id": "maintainability:r31:s",
+      "label": "Every module, class, and function under src/ carries a docstring",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_docstring_coverage_check_over_src_passes",
+      "id": "maintainability:r31:e",
+      "label": "A docstring-coverage check over src/ passes",
+      "type": "evidence"
+    },
+    {
+      "escaped": "one_shared_implementation_legible_and_self_documenting",
+      "id": "maintainability:assembleStrategy",
+      "label": "One shared implementation, legible and self-documenting",
+      "type": "strategy"
+    }
+  ],
+  "name": "maintainability",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "maintainability:assembleStrategy",
+      "target": "maintainability:assembleConclusion"
+    },
+    {
+      "source": "maintainability:r29:s",
+      "target": "maintainability:r29:c"
+    },
+    {
+      "source": "maintainability:r28:s",
+      "target": "maintainability:r28:c"
+    },
+    {
+      "source": "maintainability:r31:s",
+      "target": "maintainability:r31:c"
+    },
+    {
+      "source": "maintainability:r29:e",
+      "target": "maintainability:r29:s"
+    },
+    {
+      "source": "maintainability:r28:e",
+      "target": "maintainability:r28:s"
+    },
+    {
+      "source": "maintainability:r31:e",
+      "target": "maintainability:r31:s"
+    },
+    {
+      "source": "maintainability:r29:c",
+      "target": "maintainability:assembleStrategy"
+    },
+    {
+      "source": "maintainability:r28:c",
+      "target": "maintainability:assembleStrategy"
+    },
+    {
+      "source": "maintainability:r31:c",
+      "target": "maintainability:assembleStrategy"
+    }
+  ]
+}

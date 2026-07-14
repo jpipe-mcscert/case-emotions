@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R30: the pipeline is deterministic (every seed fixed).
+ * Serves goals: GOALS.md G3.1 Reproducibility, G7 Rigor. Rationale: DECISIONS ADR-002.
+ */
+justification r30 {
+    conclusion c is "Runs are deterministic (R30)"
+    strategy   s is "Seeding every stochastic component makes a run reproducible"
+    evidence   e is "A saved model, reloaded, reproduces its predictions exactly"
+    s supports c
+    e supports s
+}

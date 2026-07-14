@@ -1,0 +1,54 @@
+{
+  "elements": [
+    {
+      "escaped": "the_load_bearing_logic_is_testable_g1_2",
+      "id": "testability:assembleConclusion",
+      "label": "The load-bearing logic is testable (G1.2)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "the_load_bearing_logic_is_covered_by_tests_r32",
+      "id": "testability:r32:c",
+      "label": "The load-bearing logic is covered by tests (R32)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_wheel_distance_the_three_metrics_and_dataset_loading_have_passing_unit_tests",
+      "id": "testability:r32:s",
+      "label": "The wheel distance, the three metrics, and dataset loading have passing unit tests",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_core_test_modules_wheel_metrics_data_pass",
+      "id": "testability:r32:e",
+      "label": "The core test modules (wheel, metrics, data) pass",
+      "type": "evidence"
+    },
+    {
+      "escaped": "core_logic_is_covered_by_automated_tests",
+      "id": "testability:assembleStrategy",
+      "label": "Core logic is covered by automated tests",
+      "type": "strategy"
+    }
+  ],
+  "name": "testability",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "testability:assembleStrategy",
+      "target": "testability:assembleConclusion"
+    },
+    {
+      "source": "testability:r32:s",
+      "target": "testability:r32:c"
+    },
+    {
+      "source": "testability:r32:e",
+      "target": "testability:r32:s"
+    },
+    {
+      "source": "testability:r32:c",
+      "target": "testability:assembleStrategy"
+    }
+  ]
+}

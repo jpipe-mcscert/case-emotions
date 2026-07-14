@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R3: each dataset file carries the header and the exact columns.
+ * Serves goals: GOALS.md G3.2 Open dataset. Rationale: DECISIONS ADR-011.
+ */
+justification r3 {
+    conclusion c is "Every split has the exact column schema (R3)"
+    strategy   s is "Each committed split loads with the header and the seven schema columns"
+    evidence   e is "A schema check over every committed split passes"
+    s supports c
+    e supports s
+}

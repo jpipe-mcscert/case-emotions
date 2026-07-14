@@ -1,0 +1,11 @@
+/**
+ * Goal argument - GOALS.md G1.1 Maintainability & reuse: one shared implementation (R29), legible
+ * numbered stages (R28), and self-documenting source (R31) - so a change lands in one place.
+ */
+load "requirements/r29.jd"
+load "requirements/r28.jd"
+load "requirements/r31.jd"
+justification maintainability is assemble(r29, r28, r31) {
+    conclusionLabel: "The code is maintainable and reusable (G1.1)"
+    strategyLabel:   "One shared implementation, legible and self-documenting"
+}

@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R5: categorical fields use only their allowed values.
+ * Serves goals: GOALS.md G3.2 Open dataset.
+ */
+justification r5 {
+    conclusion c is "Categorical fields stay within their allowed values (R5)"
+    strategy   s is "Emotion and the identity columns use only their permitted values"
+    evidence   e is "A categorical-range check over the committed data passes"
+    s supports c
+    e supports s
+}

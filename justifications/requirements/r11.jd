@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R11: the environment reconstructs from the committed lock.
+ * Serves goals: GOALS.md G3.1 Reproducibility. Rationale: DECISIONS ADR-006.
+ */
+justification r11 {
+    conclusion c is "The environment reconstructs from the committed lock (R11)"
+    strategy   s is "The committed Pipfile.lock is consistent with the Pipfile"
+    evidence   e is "pipenv verify confirms the lock is up to date"
+    s supports c
+    e supports s
+}

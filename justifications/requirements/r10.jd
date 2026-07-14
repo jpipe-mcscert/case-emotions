@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R10: dependencies are pinned to exact versions.
+ * Serves goals: GOALS.md G3.1 Reproducibility. Rationale: DECISIONS ADR-006.
+ */
+justification r10 {
+    conclusion c is "Dependencies are pinned to exact versions (R10)"
+    strategy   s is "Every declared dependency pins an exact == version"
+    evidence   e is "A pinning check over the Pipfile passes"
+    s supports c
+    e supports s
+}

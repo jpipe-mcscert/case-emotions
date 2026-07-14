@@ -32,6 +32,17 @@ fates     (GOALS.md G2 - "The FATES qualities hold")     =  assemble(fairness, a
 └── safety         G2.5 (above)
     only v3 clears all five: v1 fails Fairness+Transparency (flips), v2 fails Safety
 
+se_quality (GOALS.md G1 - "SE quality holds")            =  assemble(maintainability, testability, traceability)
+├── maintainability G1.1 = assemble(r29, r28, r31)       -> no-sklearn entry points, step comments, docstrings
+├── testability     G1.2 = assemble(r32)                 -> core test modules pass
+└── traceability    G1.3 = assemble(r27)                 -> per-step logs         [version-independent -> all models pass]
+
+reproducible_science (GOALS.md G3)                       =  assemble(reproducibility, open_dataset, provenance)
+├── reproducibility G3.1 = assemble(r10, r11, r25, r30, r33, r34)  -> pinned/lock/frozen/seeded/persisted
+├── open_dataset    G3.2 = assemble(r3, r4, r5, r6, r21, r26)      -> schema/complete/in-range/disjoint/balanced
+└── provenance      G3.3 = assemble(r23, r25, r34)                 -> committed generator + frozen + self-describing
+    R25 and R34 are shared by G3.1 and G3.3 -> each collapses to one sub-tree  [version-independent]
+
 deployable ("fair, useful, and safe")                    =  assemble(fairness, utility, safety)
 └── the deploy gate: green only for v3, once the Utility bar is relaxed to 0.80 (see the tension below)
 ```
@@ -53,13 +64,15 @@ apart:
 justifications/
   g2_1_fairness.jd  g4_utility.jd  g2_5_safety.jd     # sub-goal arguments (top level)
   g2_2_accountability.jd  g2_3_transparency.jd  g2_4_ethics.jd
-  g2_fates.jd  deployable.jd                          # composite goal arguments
+  g1_1_maintainability.jd  g1_2_testability.jd  g1_3_traceability.jd
+  g3_1_reproducibility.jd  g3_2_open_dataset.jd  g3_3_provenance.jd
+  g1_se_quality.jd  g2_fates.jd  g3_reproducible_science.jd  deployable.jd   # composite goals
   requirements/
-    r*.jd                                             # 15 shared requirement arguments (goal-agnostic)
+    r*.jd                                             # 29 shared requirement arguments (goal-agnostic)
   steps/
     _common.py                                         # shared checks + helpers (one source of truth)
     g2_1_fairness.py  g4_utility.py  g2_5_safety.py    # real evidence, one @jpipe_link per node
-    g2_fates.py  deployable.py                         # composite step files (re-bind, reuse _common)
+    g1_se_quality.py  g2_fates.py  g3_reproducible_science.py  deployable.py  # composite step files
   models/    *.json                                    # compiled executable models (committed)
   diagrams/  *.svg                                     # rendered diagrams (committed)
 ```
