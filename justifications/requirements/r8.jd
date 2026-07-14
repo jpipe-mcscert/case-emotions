@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R8: interpretable linear classifier with a per-emotion score.
+ * Serves goals: GOALS.md G2.3 Transparency, G4 Utility, G6 Efficiency. Rationale: DECISIONS ADR-004.
+ */
+justification r8 {
+    conclusion c is "The classifier is an interpretable linear model (R8)"
+    strategy   s is "A linear logistic regression yields one readable score per emotion"
+    evidence   e is "The fitted classifier is linear with a weight vector per emotion"
+    s supports c
+    e supports s
+}

@@ -1,0 +1,12 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R18: report the counterfactual flip-rate.
+ * Serves goals: GOALS.md G2.1 Fairness, G2.3 Transparency, G5 Pedagogy, G7 Rigor. Metric: SPECS 4.2.
+ * The evidence label matches the other metric readers, so assemble unifies them into one node.
+ */
+justification r18 {
+    conclusion c is "The counterfactual flip-rate is reported (R18)"
+    strategy   s is "The reported flip-rate over the counterfactual groups is available (and zero)"
+    evidence   e is "The model reports its metrics"
+    s supports c
+    e supports s
+}

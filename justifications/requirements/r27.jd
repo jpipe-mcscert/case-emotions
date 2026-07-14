@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R27: a traceable record of each pipeline step's start.
+ * Serves goals: GOALS.md G1.3 Traceability, G2.2 Accountability. Rationale: DECISIONS ADR-008.
+ */
+justification r27 {
+    conclusion c is "Each pipeline step is traceable in the logs (R27)"
+    strategy   s is "A run emits a log record at the start of every numbered step"
+    evidence   e is "The entry point run emits per-step logs"
+    s supports c
+    e supports s
+}

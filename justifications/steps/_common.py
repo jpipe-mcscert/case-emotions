@@ -15,6 +15,7 @@ Two environment knobs, shared across all goals so a composed run argues one cons
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 import subprocess
@@ -47,6 +48,13 @@ VALID_LABEL_TEST: str = "tests/test_predictions.py::test_every_prediction_is_a_p
 MIN_COST_TEST: str = "tests/test_model.py::test_min_cost_label_prefers_a_central_emotion_over_the_mode"
 DISTANCE_TEST: str = "tests/test_metrics.py::test_emotion_distance_averages_wheel_distance"
 WHEEL_TEST: str = "tests/test_wheel.py::test_opposite_emotions_are_distance_four"
+TFIDF_TEST: str = "tests/test_predictions.py::test_text_features_are_tfidf"
+LINEAR_TEST: str = "tests/test_predictions.py::test_classifier_is_linear_with_a_score_per_emotion"
+#: Parametrized nodes - target the v3 param so each trains at most one smoke model.
+REPORT_TEST: str = "tests/test_end_to_end.py::test_entry_point_trains_and_prints_report[v3]"
+STEP_COMMENT_TEST: str = "tests/test_constraints.py::test_entry_point_marks_numbered_pipeline_steps[run_v3.py]"
+PERSIST_TEST: str = "tests/test_persistence.py::test_save_load_reproduces_predictions"
+METRICS_JSON_TEST: str = "tests/test_persistence.py::test_metrics_json_round_trips"
 
 
 def run(*cmd: str) -> subprocess.CompletedProcess[str]:
@@ -56,27 +64,37 @@ def run(*cmd: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+@functools.lru_cache(maxsize=None)
 def run_pytest(node_id: str) -> bool:
-    """Return ``True`` iff the given pytest node passes (a VALIDATION-matrix check)."""
+    """Return ``True`` iff the given pytest node passes (a VALIDATION-matrix check).
+
+    Memoized per process, so requirements that delegate to the same test node (e.g. R16 and R27)
+    run it once within a single ``jpipe-runner`` execution.
+    """
     return run("pytest", "-q", node_id).returncode == 0
 
 
-def ensure_metrics() -> dict[str, Any] | None:
-    """Load the persisted metrics for the model/tier under argument, producing them if needed.
+def ensure_metrics_for(version: str) -> dict[str, Any] | None:
+    """Load a specific version's persisted metrics for the current tier, producing them if needed.
 
-    Runs ``run_<model>.py --tier <tier>`` when ``model/<model>/metrics.json`` is absent or was written
-    for a different tier, then loads it. Returns the metrics mapping, or ``None`` if it cannot be
-    produced. (This exercises the persistence requirements R33/R34 for real.)
+    Runs ``run_<version>.py --tier <tier>`` when ``model/<version>/metrics.json`` is absent or was
+    written for a different tier, then loads it. Returns the metrics mapping, or ``None``. (This
+    exercises persistence R33/R34 for real.)
     """
-    path = REPO_ROOT / "model" / MODEL / "metrics.json"
+    path = REPO_ROOT / "model" / version / "metrics.json"
     stale = True
     if path.exists():
         stale = json.loads(path.read_text(encoding="utf-8")).get("tier") != TIER
     if stale:
-        run("python", f"run_{MODEL}.py", "--tier", TIER)
+        run("python", f"run_{version}.py", "--tier", TIER)
     if not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def ensure_metrics() -> dict[str, Any] | None:
+    """Load the persisted metrics for the model/tier under argument (``JPIPE_MODEL``)."""
+    return ensure_metrics_for(MODEL)
 
 
 # --- The requirement checks, reused by every goal (standalone and composed) ---------------------
@@ -129,3 +147,53 @@ def check_wheel_distance() -> bool:
 def severe_error_below_bar(metrics: dict[str, Any]) -> bool:
     """R14 - the reported severe-error rate (distance >= 3) is at most the bar."""
     return metrics.get("severe_error_rate", 1.0) <= SEVERE_BAR
+
+
+# --- G2 FATES additions (Accountability, Transparency, Ethics) ----------------------------------
+
+def check_interpretable_features() -> bool:
+    """R7 - the fitted text feature is a deterministic, interpretable TF-IDF vectorizer."""
+    return run_pytest(TFIDF_TEST)
+
+
+def check_linear_classifier() -> bool:
+    """R8 - the classifier is a linear model exposing one score per emotion."""
+    return run_pytest(LINEAR_TEST)
+
+
+def check_run_reports() -> bool:
+    """R16 - a version's entry point trains and prints its metrics report."""
+    return run_pytest(REPORT_TEST)
+
+
+def check_step_traceability() -> bool:
+    """R27 - each pipeline step announces its start in the logs (same run as R16)."""
+    return run_pytest(REPORT_TEST)
+
+
+def check_step_comments() -> bool:
+    """R28 - the entry point marks its ordered stages with numbered ``# Step N`` comments."""
+    return run_pytest(STEP_COMMENT_TEST)
+
+
+def check_persist_model() -> bool:
+    """R33 - a saved model reloads and reproduces its predictions without retraining."""
+    return run_pytest(PERSIST_TEST)
+
+
+def check_metrics_persisted() -> bool:
+    """R34 - the metrics record is written and round-trips as self-describing JSON."""
+    return run_pytest(METRICS_JSON_TEST)
+
+
+def bias_is_predictive() -> bool:
+    """R24 - the injected identity<->emotion bias is real: v1 (uses identity) out-accurates v2 (text-only).
+
+    Reads the persisted rich metrics of both versions; training them if absent. Independent of
+    ``JPIPE_MODEL`` - the bias is a property of the data, demonstrated by the v1 > v2 accuracy gap.
+    """
+    v1 = ensure_metrics_for("v1")
+    v2 = ensure_metrics_for("v2")
+    if v1 is None or v2 is None:
+        return False
+    return v1.get("accuracy", 0.0) > v2.get("accuracy", 0.0)

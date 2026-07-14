@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R7: deterministic, interpretable text features.
+ * Serves goals: GOALS.md G2.3 Transparency, G4 Utility, G6 Efficiency. Rationale: DECISIONS ADR-003.
+ */
+justification r7 {
+    conclusion c is "Text features are deterministic and interpretable (R7)"
+    strategy   s is "Each message is a TF-IDF vector - one readable weight per term"
+    evidence   e is "The fitted text feature is a TF-IDF vectorizer"
+    s supports c
+    e supports s
+}

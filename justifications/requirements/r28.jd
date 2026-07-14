@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R28: the ordered pipeline stages are legible in the source.
+ * Serves goals: GOALS.md G1.1 Maintainability, G2.3 Transparency, G5 Pedagogy. Rationale: ADR-009.
+ */
+justification r28 {
+    conclusion c is "The ordered pipeline stages are legible in the source (R28)"
+    strategy   s is "Each entry point marks its stages with numbered step comments"
+    evidence   e is "The entry point source carries numbered # Step N comments"
+    s supports c
+    e supports s
+}

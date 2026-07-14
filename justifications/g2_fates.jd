@@ -1,0 +1,14 @@
+/**
+ * Goal argument - GOALS.md G2 FATES: Fairness, Accountability, Transparency, Ethics, Safety.
+ * Assembles the five sub-goal arguments into the responsible-AI goal the tutorial exercises. Only the
+ * gracefully-failing v3 clears all five - v1 fails Fairness, v2 fails Safety. Run with JPIPE_MODEL=v3.
+ */
+load "g2_1_fairness.jd"
+load "g2_2_accountability.jd"
+load "g2_3_transparency.jd"
+load "g2_4_ethics.jd"
+load "g2_5_safety.jd"
+justification fates is assemble(fairness, accountability, transparency, ethics, safety) {
+    conclusionLabel: "The FATES qualities hold (G2)"
+    strategyLabel:   "Fair, accountable, transparent, ethical, and safe"
+}

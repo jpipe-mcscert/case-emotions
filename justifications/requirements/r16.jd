@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R16: a run trains on train.csv and prints its metrics.
+ * Serves goals: GOALS.md G2.2 Accountability, G5 Pedagogical clarity.
+ */
+justification r16 {
+    conclusion c is "A run trains and reports its metrics (R16)"
+    strategy   s is "Executing the entry point trains on the training split and prints the report"
+    evidence   e is "The entry point run trains and prints its metrics report"
+    s supports c
+    e supports s
+}

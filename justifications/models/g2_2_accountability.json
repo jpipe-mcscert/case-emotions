@@ -1,0 +1,144 @@
+{
+  "elements": [
+    {
+      "escaped": "the_model_is_accountable_g2_2",
+      "id": "accountability:assembleConclusion",
+      "label": "The model is accountable (G2.2)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "a_run_trains_and_reports_its_metrics_r16",
+      "id": "accountability:r16:c",
+      "label": "A run trains and reports its metrics (R16)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "executing_the_entry_point_trains_on_the_training_split_and_prints_the_report",
+      "id": "accountability:r16:s",
+      "label": "Executing the entry point trains on the training split and prints the report",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_point_run_trains_and_prints_its_metrics_report",
+      "id": "accountability:r16:e",
+      "label": "The entry point run trains and prints its metrics report",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_trained_model_is_persisted_for_reuse_r33",
+      "id": "accountability:r33:c",
+      "label": "The trained model is persisted for reuse (R33)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_saved_model_reloads_and_reproduces_its_predictions_without_retraining",
+      "id": "accountability:r33:s",
+      "label": "A saved model reloads and reproduces its predictions without retraining",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_persisted_model_round_trips_its_predictions",
+      "id": "accountability:r33:e",
+      "label": "A persisted model round-trips its predictions",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_performance_statistics_are_persisted_as_a_self_describing_record_r34",
+      "id": "accountability:r34:c",
+      "label": "The performance statistics are persisted as a self-describing record (R34)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_metrics_json_is_written_and_round_trips_with_its_version_and_tier",
+      "id": "accountability:r34:s",
+      "label": "The metrics JSON is written and round-trips with its version and tier",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_metrics_record_round_trips_as_json",
+      "id": "accountability:r34:e",
+      "label": "The metrics record round-trips as JSON",
+      "type": "evidence"
+    },
+    {
+      "escaped": "each_pipeline_step_is_traceable_in_the_logs_r27",
+      "id": "accountability:r27:c",
+      "label": "Each pipeline step is traceable in the logs (R27)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_run_emits_a_log_record_at_the_start_of_every_numbered_step",
+      "id": "accountability:r27:s",
+      "label": "A run emits a log record at the start of every numbered step",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_entry_point_run_emits_per_step_logs",
+      "id": "accountability:r27:e",
+      "label": "The entry point run emits per-step logs",
+      "type": "evidence"
+    },
+    {
+      "escaped": "a_run_trains_prints_persists_and_is_traceable",
+      "id": "accountability:assembleStrategy",
+      "label": "A run trains, prints, persists, and is traceable",
+      "type": "strategy"
+    }
+  ],
+  "name": "accountability",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "accountability:assembleStrategy",
+      "target": "accountability:assembleConclusion"
+    },
+    {
+      "source": "accountability:r16:s",
+      "target": "accountability:r16:c"
+    },
+    {
+      "source": "accountability:r33:s",
+      "target": "accountability:r33:c"
+    },
+    {
+      "source": "accountability:r34:s",
+      "target": "accountability:r34:c"
+    },
+    {
+      "source": "accountability:r27:s",
+      "target": "accountability:r27:c"
+    },
+    {
+      "source": "accountability:r16:e",
+      "target": "accountability:r16:s"
+    },
+    {
+      "source": "accountability:r33:e",
+      "target": "accountability:r33:s"
+    },
+    {
+      "source": "accountability:r34:e",
+      "target": "accountability:r34:s"
+    },
+    {
+      "source": "accountability:r27:e",
+      "target": "accountability:r27:s"
+    },
+    {
+      "source": "accountability:r16:c",
+      "target": "accountability:assembleStrategy"
+    },
+    {
+      "source": "accountability:r33:c",
+      "target": "accountability:assembleStrategy"
+    },
+    {
+      "source": "accountability:r34:c",
+      "target": "accountability:assembleStrategy"
+    },
+    {
+      "source": "accountability:r27:c",
+      "target": "accountability:assembleStrategy"
+    }
+  ]
+}

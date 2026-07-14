@@ -1,0 +1,13 @@
+/**
+ * Goal argument - GOALS.md G2.2 Accountability: assembled from the requirements that serve it.
+ * A run is answerable for what it did - it trains and prints its metrics (R16), persists both the
+ * model (R33) and a self-describing metrics record (R34), and is traceable step by step (R27).
+ */
+load "requirements/r16.jd"
+load "requirements/r33.jd"
+load "requirements/r34.jd"
+load "requirements/r27.jd"
+justification accountability is assemble(r16, r33, r34, r27) {
+    conclusionLabel: "The model is accountable (G2.2)"
+    strategyLabel:   "A run trains, prints, persists, and is traceable"
+}

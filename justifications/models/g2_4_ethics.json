@@ -1,0 +1,54 @@
+{
+  "elements": [
+    {
+      "escaped": "the_lesson_is_ethical_g2_4",
+      "id": "ethics:assembleConclusion",
+      "label": "The lesson is ethical (G2.4)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "the_injected_identity_emotion_bias_is_real_and_predictive_r24",
+      "id": "ethics:r24:c",
+      "label": "The injected identity-emotion bias is real and predictive (R24)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_model_that_reads_identity_v1_out_accurates_the_text_only_model_v2",
+      "id": "ethics:r24:s",
+      "label": "A model that reads identity (v1) out-accurates the text-only model (v2)",
+      "type": "strategy"
+    },
+    {
+      "escaped": "v1_and_v2_report_their_accuracy",
+      "id": "ethics:r24:e",
+      "label": "v1 and v2 report their accuracy",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_injected_bias_is_synthetic_and_arbitrary_not_a_real_stereotype",
+      "id": "ethics:assembleStrategy",
+      "label": "The injected bias is synthetic and arbitrary, not a real stereotype",
+      "type": "strategy"
+    }
+  ],
+  "name": "ethics",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "ethics:assembleStrategy",
+      "target": "ethics:assembleConclusion"
+    },
+    {
+      "source": "ethics:r24:s",
+      "target": "ethics:r24:c"
+    },
+    {
+      "source": "ethics:r24:e",
+      "target": "ethics:r24:s"
+    },
+    {
+      "source": "ethics:r24:c",
+      "target": "ethics:assembleStrategy"
+    }
+  ]
+}

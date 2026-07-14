@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R33: persist the trained model so it reloads without retraining.
+ * Serves goals: GOALS.md G2.2 Accountability, G3.1 Reproducibility. Rationale: DECISIONS ADR-011.
+ */
+justification r33 {
+    conclusion c is "The trained model is persisted for reuse (R33)"
+    strategy   s is "A saved model reloads and reproduces its predictions without retraining"
+    evidence   e is "A persisted model round-trips its predictions"
+    s supports c
+    e supports s
+}

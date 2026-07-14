@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R34: persist the performance statistics as a self-describing
+ * record. Serves goals: GOALS.md G2.2 Accountability, G3.1 Reproducibility, G3.3 Provenance. ADR-011.
+ */
+justification r34 {
+    conclusion c is "The performance statistics are persisted as a self-describing record (R34)"
+    strategy   s is "The metrics JSON is written and round-trips with its version and tier"
+    evidence   e is "The metrics record round-trips as JSON"
+    s supports c
+    e supports s
+}

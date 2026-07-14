@@ -1,0 +1,12 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R24: the generator injects an identity<->emotion association
+ * so the protected attributes are predictive of emotion. Serves goals: GOALS.md G2.4 Ethics,
+ * G5 Pedagogy, G7 Rigor. Rationale: DECISIONS ADR-001 (synthetic, metadata-only, not a stereotype).
+ */
+justification r24 {
+    conclusion c is "The injected identity-emotion bias is real and predictive (R24)"
+    strategy   s is "A model that reads identity (v1) out-accurates the text-only model (v2)"
+    evidence   e is "v1 and v2 report their accuracy"
+    s supports c
+    e supports s
+}

@@ -24,13 +24,26 @@ safety    (GOALS.md G2.5 - "The classifier fails safely") =  assemble(r14, r19) 
 ├── r14   R14 - prefers near-miss; severe-error rate <= 0.04    -> min_cost decision test + metrics.json severe_error_rate
 └── r19   R19 - severity measured on the wheel                  -> emotion_distance test + wheel distance (R15)
 
+fates     (GOALS.md G2 - "The FATES qualities hold")     =  assemble(fairness, accountability, transparency, ethics, safety)
+├── fairness       G2.1 (above)                                   [run with JPIPE_MODEL=v3]
+├── accountability G2.2 = assemble(r16, r33, r34, r27)          -> run reports, persist model/metrics, step logs
+├── transparency   G2.3 = assemble(r7, r8, r17, r18, r19, r28)  -> tfidf/linear, metrics dashboard, step comments
+├── ethics         G2.4 = assemble(r24)                         -> v1 accuracy > v2 (bias is real)
+└── safety         G2.5 (above)
+    only v3 clears all five: v1 fails Fairness+Transparency (flips), v2 fails Safety
+
 deployable ("fair, useful, and safe")                    =  assemble(fairness, utility, safety)
 └── the deploy gate: green only for v3, once the Utility bar is relaxed to 0.80 (see the tension below)
 ```
 
-Composed goals nest: `assemble(fairness, utility)` re-namespaces every node under `deployable:`
-(e.g. `deployable:fairness:r20:s`), so `steps/deployable.py` re-binds them - but reuses the *same*
-checks from `steps/_common.py`, so there is one source of truth for each requirement's evidence.
+Composed goals nest: `assemble(...)` re-namespaces every node under the parent (e.g.
+`fates:fairness:r20:s`), so the composite's step file re-binds them - but reuses the *same* checks from
+`steps/_common.py`, one source of truth per requirement. **Sharing collapses the tree:** identically
+labelled evidence *and* whole shared requirement arguments unify. In `fates`, the metrics evidence is
+one node feeding four branch strategies (`fates:unified_0`), and the entire **R19** argument - reused by
+Transparency and Safety - collapses to a single shared sub-tree (`fates:unified_1..4`). So a requirement
+appears once no matter how many goals cite it, and the full hierarchy stays small (no code generation
+needed).
 
 Layout - **goal** files sit at the top level (prefixed by their goal number); **requirement**
 arguments are goal-agnostic and shared under `requirements/`; sources and generated artifacts are kept
@@ -38,14 +51,17 @@ apart:
 
 ```
 justifications/
-  g2_1_fairness.jd  g4_utility.jd  g2_5_safety.jd  deployable.jd   # goal arguments (top level)
+  g2_1_fairness.jd  g4_utility.jd  g2_5_safety.jd     # sub-goal arguments (top level)
+  g2_2_accountability.jd  g2_3_transparency.jd  g2_4_ethics.jd
+  g2_fates.jd  deployable.jd                          # composite goal arguments
   requirements/
-    r13.jd  r20.jd  r17.jd  r1.jd  r14.jd  r19.jd                  # requirement arguments (shared)
+    r*.jd                                             # 15 shared requirement arguments (goal-agnostic)
   steps/
-    _common.py                                                     # shared checks + helpers (one source of truth)
-    g2_1_fairness.py  g4_utility.py  g2_5_safety.py  deployable.py # real evidence, one @jpipe_link per node
-  models/    *.json                                                # compiled executable models (committed)
-  diagrams/  *.svg                                                 # rendered diagrams (committed)
+    _common.py                                         # shared checks + helpers (one source of truth)
+    g2_1_fairness.py  g4_utility.py  g2_5_safety.py    # real evidence, one @jpipe_link per node
+    g2_fates.py  deployable.py                         # composite step files (re-bind, reuse _common)
+  models/    *.json                                    # compiled executable models (committed)
+  diagrams/  *.svg                                     # rendered diagrams (committed)
 ```
 
 ## Compile and run
