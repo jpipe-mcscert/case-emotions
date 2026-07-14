@@ -7,7 +7,7 @@ justification r14 {
     conclusion  c          is "When wrong, the model prefers near-miss over opposite-emotion errors (R14)"
     strategy    s          is "The cost-sensitive decision keeps the severe-error rate below the bar"
     evidence    e_decision is "The cost-minimizing decision prefers a central emotion over a risky mode"
-    evidence    e_severe   is "The model reports its severe-error rate"
+    evidence    e_severe   is "The model reports its metrics"
     s supports c
     e_decision supports s
     e_severe   supports s

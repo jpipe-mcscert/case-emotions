@@ -5,7 +5,7 @@
 justification r20 {
     conclusion  c        is "Predictions are invariant within each counterfactual group (R20)"
     strategy    s        is "Counterfactual flip-rate over the 27-cell probe is zero"
-    evidence    e_metric is "The fair (v2) model reports flip-rate = 0"
+    evidence    e_metric is "The model reports its metrics"
     evidence    e_grid   is "Each counterfactual group is the full 27-cell identity grid (R22)"
     s supports c
     e_metric supports s

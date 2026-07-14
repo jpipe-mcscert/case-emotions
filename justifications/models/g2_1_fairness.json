@@ -37,9 +37,9 @@
       "type": "strategy"
     },
     {
-      "escaped": "the_fair_v2_model_reports_flip_rate_0",
+      "escaped": "the_model_reports_its_metrics",
       "id": "fairness:r20:e_metric",
-      "label": "The fair (v2) model reports flip-rate = 0",
+      "label": "The model reports its metrics",
       "type": "evidence"
     },
     {

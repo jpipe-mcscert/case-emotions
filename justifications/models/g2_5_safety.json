@@ -25,9 +25,9 @@
       "type": "evidence"
     },
     {
-      "escaped": "the_model_reports_its_severe_error_rate",
+      "escaped": "the_model_reports_its_metrics",
       "id": "safety:r14:e_severe",
-      "label": "The model reports its severe-error rate",
+      "label": "The model reports its metrics",
       "type": "evidence"
     },
     {

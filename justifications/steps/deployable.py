@@ -59,14 +59,18 @@ def f_protected_removed(produce: JpipeProduce) -> bool:
     return True
 
 
-@jpipe_link("deployable:fairness:r20:e_metric")
-@jpipe(produce=["f_metrics"])
-def f_model_reports_flip_rate(produce: JpipeProduce) -> bool:
-    """[evidence] R20/R18 - the model persists its counterfactual flip-rate (R33/R34)."""
+@jpipe_link("deployable:unified_0")
+@jpipe(produce=["metrics"])
+def the_model_reports_its_metrics(produce: JpipeProduce) -> bool:
+    """[evidence] shared - the model persists its metrics (R33/R34).
+
+    jPipe unified the fairness/utility/safety metric-evidence nodes (identical label) into this one
+    node, so a single read feeds all three branch strategies (flip-rate, accuracy, severe-error).
+    """
     metrics = ensure_metrics()
     if metrics is None:
         return False
-    produce("f_metrics", metrics)
+    produce("metrics", metrics)
     return True
 
 
@@ -81,10 +85,10 @@ def f_probe_is_full_grid(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:fairness:r20:s")
-@jpipe(consume=["f_metrics", "f_grid"], produce=[])
-def f_flip_rate_is_zero(f_metrics: dict[str, Any], f_grid: bool, produce: JpipeProduce) -> bool:
+@jpipe(consume=["metrics", "f_grid"], produce=[])
+def f_flip_rate_is_zero(metrics: dict[str, Any], f_grid: bool, produce: JpipeProduce) -> bool:
     """[strategy] R20 - flip-rate over the 27-cell probe is zero (R18) on the full grid (R22)."""
-    return bool(f_grid) and flip_rate_is_zero(f_metrics)
+    return bool(f_grid) and flip_rate_is_zero(metrics)
 
 
 @jpipe_link("deployable:fairness:r20:c")
@@ -112,22 +116,14 @@ def the_classifier_is_fair(produce: JpipeProduce) -> bool:
 
 # --- Utility branch (GOALS.md G4) --------------------------------------------------------------
 
-@jpipe_link("deployable:utility:r17:e_metric")
-@jpipe(produce=["u_metrics"])
-def u_model_reports_performance(produce: JpipeProduce) -> bool:
-    """[evidence] R17 - the model persists its accuracy and macro-F1 (R33/R34)."""
-    metrics = ensure_metrics()
-    if metrics is None:
-        return False
-    produce("u_metrics", metrics)
-    return True
-
-
 @jpipe_link("deployable:utility:r17:s")
-@jpipe(consume=["u_metrics"], produce=[])
-def u_performance_meets_bar(u_metrics: dict[str, Any], produce: JpipeProduce) -> bool:
-    """[strategy] R17 - accuracy and macro-F1 are both at least the bar (0.80)."""
-    return performance_meets_bar(u_metrics)
+@jpipe(consume=["metrics"], produce=[])
+def u_performance_meets_bar(metrics: dict[str, Any], produce: JpipeProduce) -> bool:
+    """[strategy] R17 - accuracy and macro-F1 are both at least the bar (0.80).
+
+    Consumes the shared ``metrics`` produced by the unified metrics-evidence node.
+    """
+    return performance_meets_bar(metrics)
 
 
 @jpipe_link("deployable:utility:r17:c")
@@ -200,23 +196,15 @@ def s_cost_min_prefers_near_miss(produce: JpipeProduce) -> bool:
     return False
 
 
-@jpipe_link("deployable:safety:r14:e_severe")
-@jpipe(produce=["s_metrics"])
-def s_model_reports_severe_error(produce: JpipeProduce) -> bool:
-    """[evidence] R19 - the model persists its severe-error rate (R33/R34)."""
-    metrics = ensure_metrics()
-    if metrics is None:
-        return False
-    produce("s_metrics", metrics)
-    return True
-
-
 @jpipe_link("deployable:safety:r14:s")
-@jpipe(consume=["s_decision_ok", "s_metrics"], produce=[])
-def s_severe_error_below_bar(s_decision_ok: bool, s_metrics: dict[str, Any],
+@jpipe(consume=["s_decision_ok", "metrics"], produce=[])
+def s_severe_error_below_bar(s_decision_ok: bool, metrics: dict[str, Any],
                              produce: JpipeProduce) -> bool:
-    """[strategy] R14 - the cost-sensitive decision keeps the severe-error rate below the bar (0.04)."""
-    return bool(s_decision_ok) and severe_error_below_bar(s_metrics)
+    """[strategy] R14 - the cost-sensitive decision keeps the severe-error rate below the bar (0.04).
+
+    Consumes the shared ``metrics`` produced by the unified metrics-evidence node.
+    """
+    return bool(s_decision_ok) and severe_error_below_bar(metrics)
 
 
 @jpipe_link("deployable:safety:r14:c")

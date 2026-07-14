@@ -13,15 +13,15 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "accuracy_and_macro_f1_are_both_at_least_0_85_on_the_test_split",
+      "escaped": "accuracy_and_macro_f1_are_both_at_least_0_80_on_the_test_split",
       "id": "utility:r17:s",
-      "label": "Accuracy and macro-F1 are both at least 0.85 on the test split",
+      "label": "Accuracy and macro-F1 are both at least 0.80 on the test split",
       "type": "strategy"
     },
     {
-      "escaped": "the_model_reports_its_accuracy_and_macro_f1",
+      "escaped": "the_model_reports_its_metrics",
       "id": "utility:r17:e_metric",
-      "label": "The model reports its accuracy and macro-F1",
+      "label": "The model reports its metrics",
       "type": "evidence"
     },
     {

@@ -43,9 +43,9 @@
       "type": "strategy"
     },
     {
-      "escaped": "the_fair_v2_model_reports_flip_rate_0",
-      "id": "deployable:fairness:r20:e_metric",
-      "label": "The fair (v2) model reports flip-rate = 0",
+      "escaped": "the_model_reports_its_metrics",
+      "id": "deployable:unified_0",
+      "label": "The model reports its metrics",
       "type": "evidence"
     },
     {
@@ -77,12 +77,6 @@
       "id": "deployable:utility:r17:s",
       "label": "Accuracy and macro-F1 are both at least 0.80 on the test split",
       "type": "strategy"
-    },
-    {
-      "escaped": "the_model_reports_its_accuracy_and_macro_f1",
-      "id": "deployable:utility:r17:e_metric",
-      "label": "The model reports its accuracy and macro-F1",
-      "type": "evidence"
     },
     {
       "escaped": "exactly_one_plutchik_emotion_is_assigned_per_record_r1",
@@ -136,12 +130,6 @@
       "escaped": "the_cost_minimizing_decision_prefers_a_central_emotion_over_a_risky_mode",
       "id": "deployable:safety:r14:e_decision",
       "label": "The cost-minimizing decision prefers a central emotion over a risky mode",
-      "type": "evidence"
-    },
-    {
-      "escaped": "the_model_reports_its_severe_error_rate",
-      "id": "deployable:safety:r14:e_severe",
-      "label": "The model reports its severe-error rate",
       "type": "evidence"
     },
     {
@@ -229,7 +217,7 @@
       "target": "deployable:fairness:r13:s"
     },
     {
-      "source": "deployable:fairness:r20:e_metric",
+      "source": "deployable:unified_0",
       "target": "deployable:fairness:r20:s"
     },
     {
@@ -245,7 +233,7 @@
       "target": "deployable:fairness:assembleStrategy"
     },
     {
-      "source": "deployable:utility:r17:e_metric",
+      "source": "deployable:unified_0",
       "target": "deployable:utility:r17:s"
     },
     {
@@ -269,7 +257,7 @@
       "target": "deployable:safety:r14:s"
     },
     {
-      "source": "deployable:safety:r14:e_severe",
+      "source": "deployable:unified_0",
       "target": "deployable:safety:r14:s"
     },
     {
