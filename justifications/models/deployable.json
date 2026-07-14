@@ -1,9 +1,9 @@
 {
   "elements": [
     {
-      "escaped": "the_classifier_is_deployable_fair_and_useful",
+      "escaped": "the_classifier_is_deployable_fair_useful_and_safe",
       "id": "deployable:assembleConclusion",
-      "label": "The classifier is deployable (fair and useful)",
+      "label": "The classifier is deployable (fair, useful, and safe)",
       "type": "conclusion"
     },
     {
@@ -73,9 +73,9 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "accuracy_and_macro_f1_are_both_at_least_0_85_on_the_test_split",
+      "escaped": "accuracy_and_macro_f1_are_both_at_least_0_80_on_the_test_split",
       "id": "deployable:utility:r17:s",
-      "label": "Accuracy and macro-F1 are both at least 0.85 on the test split",
+      "label": "Accuracy and macro-F1 are both at least 0.80 on the test split",
       "type": "strategy"
     },
     {
@@ -115,6 +115,66 @@
       "type": "strategy"
     },
     {
+      "escaped": "the_classifier_fails_safely_g2_5",
+      "id": "deployable:safety:assembleConclusion",
+      "label": "The classifier fails safely (G2.5)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "when_wrong_the_model_prefers_near_miss_over_opposite_emotion_errors_r14",
+      "id": "deployable:safety:r14:c",
+      "label": "When wrong, the model prefers near-miss over opposite-emotion errors (R14)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_cost_sensitive_decision_keeps_the_severe_error_rate_below_the_bar",
+      "id": "deployable:safety:r14:s",
+      "label": "The cost-sensitive decision keeps the severe-error rate below the bar",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_cost_minimizing_decision_prefers_a_central_emotion_over_a_risky_mode",
+      "id": "deployable:safety:r14:e_decision",
+      "label": "The cost-minimizing decision prefers a central emotion over a risky mode",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_model_reports_its_severe_error_rate",
+      "id": "deployable:safety:r14:e_severe",
+      "label": "The model reports its severe-error rate",
+      "type": "evidence"
+    },
+    {
+      "escaped": "error_severity_is_measured_soundly_on_the_wheel_r19",
+      "id": "deployable:safety:r19:c",
+      "label": "Error severity is measured soundly on the wheel (R19)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "mean_distance_and_severe_error_rate_are_computed_from_wheel_distances",
+      "id": "deployable:safety:r19:s",
+      "label": "Mean distance and severe-error rate are computed from wheel distances",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_emotion_distance_metric_is_computed_correctly",
+      "id": "deployable:safety:r19:e_dist",
+      "label": "The emotion-distance metric is computed correctly",
+      "type": "evidence"
+    },
+    {
+      "escaped": "error_severity_is_the_plutchik_wheel_distance_r15",
+      "id": "deployable:safety:r19:e_wheel",
+      "label": "Error severity is the Plutchik wheel distance (R15)",
+      "type": "evidence"
+    },
+    {
+      "escaped": "cost_sensitive_decisions_keep_errors_near_miss_and_severity_is_measured_soundly",
+      "id": "deployable:safety:assembleStrategy",
+      "label": "Cost-sensitive decisions keep errors near-miss, and severity is measured soundly",
+      "type": "strategy"
+    },
+    {
       "escaped": "all_quality_goals_are_met",
       "id": "deployable:assembleStrategy",
       "label": "All quality goals are met",
@@ -151,6 +211,18 @@
     {
       "source": "deployable:utility:r1:s",
       "target": "deployable:utility:r1:c"
+    },
+    {
+      "source": "deployable:safety:assembleStrategy",
+      "target": "deployable:safety:assembleConclusion"
+    },
+    {
+      "source": "deployable:safety:r14:s",
+      "target": "deployable:safety:r14:c"
+    },
+    {
+      "source": "deployable:safety:r19:s",
+      "target": "deployable:safety:r19:c"
     },
     {
       "source": "deployable:fairness:r13:e",
@@ -193,11 +265,39 @@
       "target": "deployable:utility:assembleStrategy"
     },
     {
+      "source": "deployable:safety:r14:e_decision",
+      "target": "deployable:safety:r14:s"
+    },
+    {
+      "source": "deployable:safety:r14:e_severe",
+      "target": "deployable:safety:r14:s"
+    },
+    {
+      "source": "deployable:safety:r19:e_dist",
+      "target": "deployable:safety:r19:s"
+    },
+    {
+      "source": "deployable:safety:r19:e_wheel",
+      "target": "deployable:safety:r19:s"
+    },
+    {
+      "source": "deployable:safety:r14:c",
+      "target": "deployable:safety:assembleStrategy"
+    },
+    {
+      "source": "deployable:safety:r19:c",
+      "target": "deployable:safety:assembleStrategy"
+    },
+    {
       "source": "deployable:fairness:assembleConclusion",
       "target": "deployable:assembleStrategy"
     },
     {
       "source": "deployable:utility:assembleConclusion",
+      "target": "deployable:assembleStrategy"
+    },
+    {
+      "source": "deployable:safety:assembleConclusion",
       "target": "deployable:assembleStrategy"
     }
   ]

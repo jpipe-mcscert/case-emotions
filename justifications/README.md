@@ -16,7 +16,7 @@ fairness  (GOALS.md G2.1 - "The classifier is fair")     =  assemble(r13, r20)
                                                                   + ...full_27_cell_identity_grid  (R22)
 
 utility   (GOALS.md G4 - "The classifier is useful")     =  assemble(r17, r1)
-├── r17   R17 - accuracy & macro-F1 both >= 0.85               -> metrics.json accuracy, macro_f1
+├── r17   R17 - accuracy & macro-F1 both >= 0.80               -> metrics.json accuracy, macro_f1
 └── r1    R1 - exactly one Plutchik label per record           -> test_predict_returns_exactly_one_label...
                                                                   + every_prediction_is_a_plutchik...  (R2)
 
@@ -24,8 +24,8 @@ safety    (GOALS.md G2.5 - "The classifier fails safely") =  assemble(r14, r19) 
 ├── r14   R14 - prefers near-miss; severe-error rate <= 0.04    -> min_cost decision test + metrics.json severe_error_rate
 └── r19   R19 - severity measured on the wheel                  -> emotion_distance test + wheel distance (R15)
 
-deployable ("fair and useful")                           =  assemble(fairness, utility)
-└── the deploy gate: green only when every quality goal holds (extensible to Safety G2.5, ...)
+deployable ("fair, useful, and safe")                    =  assemble(fairness, utility, safety)
+└── the deploy gate: green only for v3, once the Utility bar is relaxed to 0.80 (see the tension below)
 ```
 
 Composed goals nest: `assemble(fairness, utility)` re-namespaces every node under `deployable:`
@@ -70,25 +70,26 @@ environment knobs (see `steps/_common.py`) select what is argued:
 ## The three-way tension (`JPIPE_MODEL`)
 
 Each version is named for the one quality it adds. Pointing every goal at each model (rich tier) makes
-the tradeoff executable - and shows that **no single model satisfies all three quality goals** at these
-bars: that is the satisficing lesson of GOALS.md, now runnable.
+the tradeoff executable. The **Utility bar is 0.80** (deliberately relaxed from 0.85) so the
+gracefully-failing v3 still clears it - the concession that lets exactly one model pass all three gates:
 
-| model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.85) | Safety (severe-error <= 0.04) |
-|---|---|---|---|
-| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) |
-| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) |
-| `v3` graceful | **PASS** (0.000) | **FAIL** (0.818)         | **PASS** (0.030) |
+| model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.80) | Safety (severe-error <= 0.04) | **Deployable** |
+|---|---|---|---|---|
+| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** (fairness) |
+| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** (safety) |
+| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** (30/30) |
 
-Run any goal against any model with `JPIPE_MODEL` (Safety is v3's goal, so its demo uses `v3`):
+`deployable = assemble(fairness, utility, safety)` is the gate, and **v3 is the unique model that
+deploys** - fair, useful-enough, and safe. v1 buys accuracy by leaning on identity (fails fairness);
+v2 is fair and accurate but not graceful (fails safety); only v3 satisfices all three. Run it:
 
 ```
-JPIPE_MODEL=v3 pipenv run jpipe-runner --library steps/g2_5_safety.py --diagram safety models/g2_5_safety.json
+JPIPE_MODEL=v3 pipenv run jpipe-runner --library steps/deployable.py --diagram deployable models/deployable.json
 ```
 
-The composed `deployable = assemble(fairness, utility)` gate is green for v2 and blocked for v1 (fails
-fairness). Extending the gate with Safety would leave **no** model deployable at these bars - the exact
-conflict the tutorial exists to make concrete; resolving it means deliberately relaxing a bar (the
-`refine`-and-loosen arc that bellairs-cse walks through).
+At the original 0.85 bar no model deployed (v3 failed Utility too) - the goals genuinely conflict, and
+deploying anything required *deliberately loosening* a bar. That is the `v1 -> v2 -> v3` story, resolved:
+the tutorial ships v3, and the assurance case says exactly why.
 
 ## Conventions
 

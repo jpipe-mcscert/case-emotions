@@ -4,7 +4,7 @@
  */
 justification r17 {
     conclusion  c        is "Accuracy and macro-F1 meet the bar (R17)"
-    strategy    s        is "Accuracy and macro-F1 are both at least 0.85 on the test split"
+    strategy    s        is "Accuracy and macro-F1 are both at least 0.80 on the test split"
     evidence    e_metric is "The model reports its accuracy and macro-F1"
     s supports c
     e_metric supports s

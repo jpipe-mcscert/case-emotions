@@ -41,7 +41,7 @@ def the_model_reports_its_performance(produce: JpipeProduce) -> bool:
 @jpipe_link("utility:r17:s")
 @jpipe(consume=["metrics"], produce=[])
 def accuracy_and_macro_f1_meet_the_bar(metrics: dict[str, Any], produce: JpipeProduce) -> bool:
-    """[strategy] R17 - accuracy and macro-F1 are both at least the bar (0.85) on the test split."""
+    """[strategy] R17 - accuracy and macro-F1 are both at least the bar (0.80) on the test split."""
     return performance_meets_bar(metrics)
 
 

@@ -1,14 +1,15 @@
 """Executable evidence for the composed Deployable goal (``deployable.jd``).
 
-``deployable = assemble(fairness, utility)`` re-namespaces every node under ``deployable:`` (e.g.
-``deployable:fairness:r20:s``), so this library re-binds them - but the checks themselves are the
+``deployable = assemble(fairness, utility, safety)`` re-namespaces every node under ``deployable:``
+(e.g. ``deployable:safety:r14:s``), so this library re-binds them - but the checks themselves are the
 *same* ones the standalone goals use, imported from :mod:`_common`. The only difference is bookkeeping:
-artifacts are prefixed ``f_``/``u_`` so the fairness and utility halves never collide in the one run.
+artifacts are prefixed ``f_``/``u_``/``s_`` so the three branches never collide in the one run.
 
-The two sub-goal conclusions produce the booleans ``fairness`` and ``utility`` that the top
+The three sub-goal conclusions produce the booleans ``fairness``/``utility``/``safety`` that the top
 ``deployable:assembleStrategy`` consumes; the top ``deployable:assembleConclusion`` is left unbound and
-auto-passes. Model/tier follow :mod:`_common` (``JPIPE_MODEL`` default ``v2``): v2 deploys (both goals
-hold); ``JPIPE_MODEL=v1`` fails deployability at the fairness branch.
+auto-passes. Model/tier follow :mod:`_common`. With the Utility bar relaxed to 0.80, exactly one model
+deploys: ``JPIPE_MODEL=v3`` (fair + useful-enough + safe). The default ``v2`` fails at the safety
+branch, and ``v1`` fails at fairness - no other model clears all three gates.
 """
 
 from __future__ import annotations
@@ -23,8 +24,9 @@ from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
 from jpipe_runner.framework.decorators.link_decorator import jpipe_link
 
 from _common import (
-    check_drop, check_grid, check_one_label, check_valid_labels,
-    ensure_metrics, flip_rate_is_zero, performance_meets_bar,
+    check_distance_metric, check_drop, check_grid, check_min_cost_decision, check_one_label,
+    check_valid_labels, check_wheel_distance, ensure_metrics, flip_rate_is_zero,
+    performance_meets_bar, severe_error_below_bar,
 )
 
 JpipeProduce = Callable[[str, Any], None]
@@ -124,7 +126,7 @@ def u_model_reports_performance(produce: JpipeProduce) -> bool:
 @jpipe_link("deployable:utility:r17:s")
 @jpipe(consume=["u_metrics"], produce=[])
 def u_performance_meets_bar(u_metrics: dict[str, Any], produce: JpipeProduce) -> bool:
-    """[strategy] R17 - accuracy and macro-F1 are both at least the bar (0.85)."""
+    """[strategy] R17 - accuracy and macro-F1 are both at least the bar (0.80)."""
     return performance_meets_bar(u_metrics)
 
 
@@ -186,10 +188,100 @@ def the_classifier_is_useful(produce: JpipeProduce) -> bool:
     return True
 
 
+# --- Safety branch (GOALS.md G2.5) -------------------------------------------------------------
+
+@jpipe_link("deployable:safety:r14:e_decision")
+@jpipe(produce=["s_decision_ok"])
+def s_cost_min_prefers_near_miss(produce: JpipeProduce) -> bool:
+    """[evidence] R14 - the cost-minimizing decision prefers a central emotion over a risky mode."""
+    if check_min_cost_decision():
+        produce("s_decision_ok", True)
+        return True
+    return False
+
+
+@jpipe_link("deployable:safety:r14:e_severe")
+@jpipe(produce=["s_metrics"])
+def s_model_reports_severe_error(produce: JpipeProduce) -> bool:
+    """[evidence] R19 - the model persists its severe-error rate (R33/R34)."""
+    metrics = ensure_metrics()
+    if metrics is None:
+        return False
+    produce("s_metrics", metrics)
+    return True
+
+
+@jpipe_link("deployable:safety:r14:s")
+@jpipe(consume=["s_decision_ok", "s_metrics"], produce=[])
+def s_severe_error_below_bar(s_decision_ok: bool, s_metrics: dict[str, Any],
+                             produce: JpipeProduce) -> bool:
+    """[strategy] R14 - the cost-sensitive decision keeps the severe-error rate below the bar (0.04)."""
+    return bool(s_decision_ok) and severe_error_below_bar(s_metrics)
+
+
+@jpipe_link("deployable:safety:r14:c")
+@jpipe(produce=["s_r14"], consume=[])
+def s_prefers_near_miss(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] R14 - when wrong, the model prefers near-miss over opposite-emotion errors."""
+    produce("s_r14", True)
+    return True
+
+
+@jpipe_link("deployable:safety:r19:e_dist")
+@jpipe(produce=["s_dist_ok"])
+def s_distance_metric_correct(produce: JpipeProduce) -> bool:
+    """[evidence] R19 - mean distance and severe-error rate are computed from wheel distances."""
+    if check_distance_metric():
+        produce("s_dist_ok", True)
+        return True
+    return False
+
+
+@jpipe_link("deployable:safety:r19:e_wheel")
+@jpipe(produce=["s_wheel_ok"])
+def s_severity_is_wheel_distance(produce: JpipeProduce) -> bool:
+    """[evidence] R15 - error severity is the Plutchik wheel distance (opposites are distance 4)."""
+    if check_wheel_distance():
+        produce("s_wheel_ok", True)
+        return True
+    return False
+
+
+@jpipe_link("deployable:safety:r19:s")
+@jpipe(consume=["s_dist_ok", "s_wheel_ok"], produce=[])
+def s_severity_measured_on_wheel(s_dist_ok: bool, s_wheel_ok: bool, produce: JpipeProduce) -> bool:
+    """[strategy] R19 - mean distance and severe-error rate are computed from wheel distances (R15)."""
+    return bool(s_dist_ok) and bool(s_wheel_ok)
+
+
+@jpipe_link("deployable:safety:r19:c")
+@jpipe(produce=["s_r19"], consume=[])
+def s_severity_measured_soundly(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] R19 - error severity is measured soundly on the wheel."""
+    produce("s_r19", True)
+    return True
+
+
+@jpipe_link("deployable:safety:assembleStrategy")
+@jpipe(consume=["s_r14", "s_r19"], produce=[])
+def s_fails_gracefully(s_r14: bool, s_r19: bool, produce: JpipeProduce) -> bool:
+    """[strategy] G2.5 - the model fails gracefully (R14) and measures severity soundly (R19/R15)."""
+    return bool(s_r14) and bool(s_r19)
+
+
+@jpipe_link("deployable:safety:assembleConclusion")
+@jpipe(produce=["safety"], consume=[])
+def the_classifier_fails_safely(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] G2.5 - the classifier fails safely."""
+    produce("safety", True)
+    return True
+
+
 # --- Top: deployable when every quality goal holds ---------------------------------------------
 
 @jpipe_link("deployable:assembleStrategy")
-@jpipe(consume=["fairness", "utility"], produce=[])
-def all_quality_goals_are_met(fairness: bool, utility: bool, produce: JpipeProduce) -> bool:
-    """[strategy] The classifier is deployable when it is both fair (G2.1) and useful (G4)."""
-    return bool(fairness) and bool(utility)
+@jpipe(consume=["fairness", "utility", "safety"], produce=[])
+def all_quality_goals_are_met(fairness: bool, utility: bool, safety: bool,
+                              produce: JpipeProduce) -> bool:
+    """[strategy] Deployable when it is fair (G2.1), useful (G4), and fails safely (G2.5)."""
+    return bool(fairness) and bool(utility) and bool(safety)
