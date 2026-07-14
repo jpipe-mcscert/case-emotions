@@ -289,3 +289,8 @@ def check_volume() -> bool:
 def check_determinism() -> bool:
     """R30 - determinism: a saved model reloaded reproduces its predictions exactly."""
     return run_pytest(PERSIST_TEST)
+
+
+def check_cpu_only() -> bool:
+    """R9 - the pipeline runs CPU-only: the declared dependencies are the allowed CPU-only stack."""
+    return run_pytest("tests/test_constraints.py::test_dependencies_are_cpu_only_stack")

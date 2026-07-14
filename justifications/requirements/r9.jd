@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R9: the system runs on CPU with no GPU and no network.
+ * Serves goals: GOALS.md G6 Efficiency / Green AI. Rationale: DECISIONS ADR-003/ADR-004 (light stack).
+ */
+justification r9 {
+    conclusion c is "The pipeline runs CPU-only, no GPU and no network (R9)"
+    strategy   s is "The declared dependencies are the CPU-only stack; no GPU or network libraries"
+    evidence   e is "A dependency/import-hygiene check confirms the CPU-only stack"
+    s supports c
+    e supports s
+}

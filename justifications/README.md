@@ -43,9 +43,14 @@ reproducible_science (GOALS.md G3)                       =  assemble(reproducibi
 └── provenance      G3.3 = assemble(r23, r25, r34)                 -> committed generator + frozen + self-describing
     R25 and R34 are shared by G3.1 and G3.3 -> each collapses to one sub-tree  [version-independent]
 
-deployable (GOALS.md G0 - responsibly engineered) = assemble(se_quality, fates, reproducible_science, utility)
-└── THE entry point: the one and only executable model. Green only for v3 (v1 fails Fairness, v2 fails
-    Safety - both inside FATES); extend the assemble as G5/G6/G7 are added.
+pedagogy   (GOALS.md G5 - "pedagogically clear")         =  assemble(r16, r17, r18, r19, r29, r28, r21, r25, r24)
+efficiency (GOALS.md G6 - "efficient / Green AI")        =  assemble(r9, r7, r8)
+rigor      (GOALS.md G7 - "methodologically rigorous")   =  assemble(r21, r30, r22, r24, r26, r17, r18, r19)
+    [G5-G7 are leaf goals, version-independent; they reuse args already argued -> heavy unification]
+
+deployable (GOALS.md G0 - responsibly engineered) = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)
+└── THE entry point: the one and only executable model, all seven quality goals. Green only for v3
+    (v1 fails Fairness, v2 fails Safety - both inside FATES).
 ```
 
 **One entry point.** `deployable` is the single runnable model (`models/deployable.json`, ~120 nodes).
@@ -64,14 +69,16 @@ on any duplicate id) via a single glob, so the file stays maintainable while the
 
 ```
 justifications/
-  deployable.jd                                      # THE entry point (G0 = assemble the branches)
+  deployable.jd                                      # THE entry point (G0 = assemble the seven branches)
   g1_se_quality.jd  g2_fates.jd  g3_reproducible_science.jd  g4_utility.jd   # branch goals (sub-goals inlined)
+  g5_pedagogy.jd  g6_efficiency.jd  g7_rigor.jd
   requirements/
-    r*.jd                                            # 29 shared requirement arguments (goal-agnostic)
+    r*.jd                                            # 31 shared requirement arguments (goal-agnostic)
   steps/
     _common.py                                       # shared checks + helpers (one source of truth)
     deployable/                                      # the one entry point's bindings, split by branch
       shared.py  fates.py  se_quality.py  reproducible_science.py  utility.py
+      pedagogy.py  efficiency.py  rigor.py
   models/    deployable.json                         # the one runnable model (committed)
   diagrams/  *.svg                                   # deployable + per-branch diagrams (committed)
 ```
@@ -104,9 +111,9 @@ gracefully-failing v3 still clears it - the concession that lets exactly one mod
 
 | model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.80) | Safety (severe-error <= 0.04) | **Deployable (G0)** |
 |---|---|---|---|---|
-| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 104p/3f/13s |
-| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 112p/1f/7s |
-| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 120/120 |
+| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 112p/3f/17s |
+| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 124p/1f/7s |
+| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 132/132 |
 
 `deployable` (G0) assembles all four quality branches, and **v3 is the unique model that deploys** -
 fair, useful-enough, and safe (and, version-independently, of good SE quality and reproducible over open

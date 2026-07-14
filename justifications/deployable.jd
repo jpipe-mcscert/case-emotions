@@ -1,15 +1,17 @@
 /**
- * GOALS.md G0 - Responsible AI engineering, by example. THE entry point: the one and only
- * executable model. Assembles the quality-goal branches built so far (G1, G2, G3, G4); extend the
- * assemble as G5/G6/G7 are added. Only the gracefully-failing v3 is deployable - v1 fails Fairness
- * (inside G2), v2 fails Safety (inside G2). Run with JPIPE_MODEL=v3.
+ * GOALS.md G0 - Responsible AI engineering, by example. THE entry point: the one and only executable
+ * model. Assembles all seven quality-goal branches (G1..G7). Only the gracefully-failing v3 is
+ * deployable - v1 fails Fairness, v2 fails Safety (both inside G2 FATES). Run with JPIPE_MODEL=v3.
  */
 load "g1_se_quality.jd"
 load "g2_fates.jd"
 load "g3_reproducible_science.jd"
 load "g4_utility.jd"
+load "g5_pedagogy.jd"
+load "g6_efficiency.jd"
+load "g7_rigor.jd"
 
-justification deployable is assemble(se_quality, fates, reproducible_science, utility) {
+justification deployable is assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor) {
     conclusionLabel: "The classifier is responsibly engineered and deployable (G0)"
     strategyLabel:   "Every quality goal holds"
 }

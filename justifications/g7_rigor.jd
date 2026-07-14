@@ -1,0 +1,16 @@
+/**
+ * GOALS.md G7 Methodological rigor - the evaluation is scientifically valid, not gamed.
+ * Leaf goal. Version-independent as a structural/data claim.
+ */
+load "requirements/r21.jd"
+load "requirements/r30.jd"
+load "requirements/r22.jd"
+load "requirements/r24.jd"
+load "requirements/r26.jd"
+load "requirements/r17.jd"
+load "requirements/r18.jd"
+load "requirements/r19.jd"
+justification rigor is assemble(r21, r30, r22, r24, r26, r17, r18, r19) {
+    conclusionLabel: "The evaluation is methodologically rigorous (G7)"
+    strategyLabel:   "Disjoint deterministic splits, the 27-cell probe, injected bias, honest metrics"
+}
