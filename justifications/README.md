@@ -109,19 +109,19 @@ justifications/
 
 ### Why 34 requirement files and not 35
 
-REQUIREMENTS.md numbers requirements R1 through R35, but one of them intentionally has no file of its
-own:
+REQUIREMENTS.md numbers requirements R1 through R35. Thirty-four have a file under `requirements/`;
+**R12 is the only one that doesn't.** R12 (include the protected attributes) is a *negative*
+contribution: it's the property only the rejected v1 satisfies, and it's exactly what breaks Fairness
+(G2.1). An assurance case argues for goals being *met*, and the model we ship satisfies R12's
+opposite, R13 — so there's nothing to claim on R12's behalf. Its role is spelled out instead in the
+tension table in GOALS.md.
 
-- **R2** (labels are Plutchik primaries) and **R15** (severity is the wheel distance) are *supporting*
-  requirements: each is the conclusion that a parent requirement's evidence leaf really rests on — R2
-  under R1's `e_valid`, R15 under R19's `e_wheel`. Rather than restate them as bare leaves, each is
-  argued in its own file (`r2.jd`, `r15.jd`) and `refine`d into its parent (`r1.jd`, `r19.jd`), so the
-  leaf is discharged by a real sub-argument. (R22 is the same pattern for fairness's grid evidence.)
-- **R12** (include the protected attributes) is the odd one out: it's a *negative* contribution. It's
-  the property only the rejected v1 satisfies, and it's exactly what breaks Fairness (G2.1). An
-  assurance case argues for goals being *met*, and the model we ship satisfies R12's opposite, R13.
-  So there's nothing to claim on R12's behalf — its role is spelled out instead in the tension table
-  in GOALS.md.
+**Some files are refine-only.** Not every requirement file is `assemble`d into a goal. `r2.jd`
+(labels are Plutchik primaries) and `r15.jd` (severity is the wheel distance) exist *only* to be
+`refine`d into the parent whose evidence leaf they discharge — R2 into R1's `e_valid`, R15 into R19's
+`e_wheel` — so they never appear in a goal's `assemble`. `r22.jd` is refined into R20 the same way
+*and* also stands on its own under rigor (G7). So a file with no matching `assemble` entry (`r2`,
+`r15`) isn't an omission — it's a supporting argument reached through `refine`.
 
 ## Running it
 
