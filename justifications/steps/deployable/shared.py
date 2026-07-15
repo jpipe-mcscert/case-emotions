@@ -261,71 +261,90 @@ def unified_34(produce: JpipeProduce) -> bool:
     return False
 
 
+# R19's wheel-distance evidence is refined by R15: instead of a bare leaf, "severity IS the wheel
+# distance" is argued as its own sub-tree - unified_35 (R15 conclusion) <- unified_36 (strategy) <-
+# unified_37 (evidence / check_wheel_distance). r19 is shared, so this R15 argument is unified once and
+# supports safety, transparency, rigor, and pedagogy alike.
 @jpipe_link("deployable:unified_35")
-@jpipe(produce=["a_unified_35"])
+@jpipe(produce=["a_unified_35"], consume=[])
 def unified_35(produce: JpipeProduce) -> bool:
-    """[evidence] Error severity is the Plutchik wheel distance (R15)"""
-    if check_wheel_distance():
-        produce("a_unified_35", True)
-        return True
-    return False
+    """[sub-conclusion] Error severity is the Plutchik wheel distance (R15)"""
+    produce("a_unified_35", True)
+    return True
 
 
 @jpipe_link("deployable:unified_36")
-@jpipe(produce=["a_unified_36"], consume=[])
-def unified_36(produce: JpipeProduce) -> bool:
-    """[sub-conclusion] The injected identity-emotion bias is real and predictive (R24)"""
-    produce("a_unified_36", True)
-    return True
+@jpipe(consume=['a_unified_37'], produce=[])
+def unified_36(a_unified_37, produce: JpipeProduce) -> bool:
+    """[strategy] Misclassification cost is min(|i-j|, 8-|i-j|) over wheel positions"""
+    return all([a_unified_37])
 
 
 @jpipe_link("deployable:unified_37")
-@jpipe(consume=['a_unified_38'], produce=[])
-def unified_37(a_unified_38, produce: JpipeProduce) -> bool:
-    """[strategy] A model that reads identity (v1) out-accurates the text-only model (v2)"""
-    return all([a_unified_38])
+@jpipe(produce=["a_unified_37"])
+def unified_37(produce: JpipeProduce) -> bool:
+    """[evidence] A wheel-distance check (opposites are distance 4) passes"""
+    if check_wheel_distance():
+        produce("a_unified_37", True)
+        return True
+    return False
 
 
 @jpipe_link("deployable:unified_38")
-@jpipe(produce=["a_unified_38"])
+@jpipe(produce=["a_unified_38"], consume=[])
 def unified_38(produce: JpipeProduce) -> bool:
-    """[evidence] v1 and v2 report their accuracy"""
-    if bias_is_predictive():
-        produce("a_unified_38", True)
-        return True
-    return False
-
-
-@jpipe_link("deployable:unified_39")
-@jpipe(produce=["a_unified_39"], consume=[])
-def unified_39(produce: JpipeProduce) -> bool:
-    """[sub-conclusion] The pipeline treats the committed CSVs as fixed inputs (R25)"""
-    produce("a_unified_39", True)
+    """[sub-conclusion] The injected identity-emotion bias is real and predictive (R24)"""
+    produce("a_unified_38", True)
     return True
 
 
+@jpipe_link("deployable:unified_39")
+@jpipe(consume=['a_unified_40'], produce=[])
+def unified_39(a_unified_40, produce: JpipeProduce) -> bool:
+    """[strategy] A model that reads identity (v1) out-accurates the text-only model (v2)"""
+    return all([a_unified_40])
+
+
 @jpipe_link("deployable:unified_40")
-@jpipe(consume=['a_unified_41'], produce=[])
-def unified_40(a_unified_41, produce: JpipeProduce) -> bool:
-    """[strategy] No pipeline source imports the generator, so a run never regenerates the data"""
-    return all([a_unified_41])
-
-
-@jpipe_link("deployable:unified_41")
-@jpipe(produce=["a_unified_41"])
-def unified_41(produce: JpipeProduce) -> bool:
-    """[evidence] An import check confirms the pipeline never imports the generator"""
-    if check_no_regeneration():
-        produce("a_unified_41", True)
+@jpipe(produce=["a_unified_40"])
+def unified_40(produce: JpipeProduce) -> bool:
+    """[evidence] v1 and v2 report their accuracy"""
+    if bias_is_predictive():
+        produce("a_unified_40", True)
         return True
     return False
 
 
+@jpipe_link("deployable:unified_41")
+@jpipe(produce=["a_unified_41"], consume=[])
+def unified_41(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] The pipeline treats the committed CSVs as fixed inputs (R25)"""
+    produce("a_unified_41", True)
+    return True
+
+
 @jpipe_link("deployable:unified_42")
-@jpipe(produce=["a_unified_42"], consume=[])
-def unified_42(produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_43'], produce=[])
+def unified_42(a_unified_43, produce: JpipeProduce) -> bool:
+    """[strategy] No pipeline source imports the generator, so a run never regenerates the data"""
+    return all([a_unified_43])
+
+
+@jpipe_link("deployable:unified_43")
+@jpipe(produce=["a_unified_43"])
+def unified_43(produce: JpipeProduce) -> bool:
+    """[evidence] An import check confirms the pipeline never imports the generator"""
+    if check_no_regeneration():
+        produce("a_unified_43", True)
+        return True
+    return False
+
+
+@jpipe_link("deployable:unified_44")
+@jpipe(produce=["a_unified_44"], consume=[])
+def unified_44(produce: JpipeProduce) -> bool:
     """[sub-conclusion] Runs are deterministic (R30)"""
-    produce("a_unified_42", True)
+    produce("a_unified_44", True)
     return True
 
 
@@ -336,69 +355,69 @@ def unified_4(a_unified_5, produce: JpipeProduce) -> bool:
     return all([a_unified_5])
 
 
-@jpipe_link("deployable:unified_43")
-@jpipe(consume=['a_unified_44'], produce=[])
-def unified_43(a_unified_44, produce: JpipeProduce) -> bool:
-    """[strategy] Seeding every stochastic component makes a run reproducible"""
-    return all([a_unified_44])
-
-
-@jpipe_link("deployable:unified_44")
-@jpipe(produce=["a_unified_44"])
-def unified_44(produce: JpipeProduce) -> bool:
-    """[evidence] A saved model, reloaded, reproduces its predictions exactly"""
-    if check_determinism():
-        produce("a_unified_44", True)
-        return True
-    return False
-
-
 @jpipe_link("deployable:unified_45")
-@jpipe(produce=["a_unified_45"], consume=[])
-def unified_45(produce: JpipeProduce) -> bool:
-    """[sub-conclusion] The splits are disjoint committed inputs (R21)"""
-    produce("a_unified_45", True)
-    return True
+@jpipe(consume=['a_unified_46'], produce=[])
+def unified_45(a_unified_46, produce: JpipeProduce) -> bool:
+    """[strategy] Seeding every stochastic component makes a run reproducible"""
+    return all([a_unified_46])
 
 
 @jpipe_link("deployable:unified_46")
-@jpipe(consume=['a_unified_47'], produce=[])
-def unified_46(a_unified_47, produce: JpipeProduce) -> bool:
-    """[strategy] train, test, and counterfactual share no underlying message (no leakage)"""
-    return all([a_unified_47])
-
-
-@jpipe_link("deployable:unified_47")
-@jpipe(produce=["a_unified_47"])
-def unified_47(produce: JpipeProduce) -> bool:
-    """[evidence] A pairwise-disjointness check over the splits passes"""
-    if check_disjoint_splits():
-        produce("a_unified_47", True)
+@jpipe(produce=["a_unified_46"])
+def unified_46(produce: JpipeProduce) -> bool:
+    """[evidence] A saved model, reloaded, reproduces its predictions exactly"""
+    if check_determinism():
+        produce("a_unified_46", True)
         return True
     return False
 
 
-@jpipe_link("deployable:unified_48")
-@jpipe(produce=["a_unified_48"], consume=[])
-def unified_48(produce: JpipeProduce) -> bool:
-    """[sub-conclusion] The rich tier has the specified balanced volume (R26)"""
-    produce("a_unified_48", True)
+@jpipe_link("deployable:unified_47")
+@jpipe(produce=["a_unified_47"], consume=[])
+def unified_47(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] The splits are disjoint committed inputs (R21)"""
+    produce("a_unified_47", True)
     return True
 
 
+@jpipe_link("deployable:unified_48")
+@jpipe(consume=['a_unified_49'], produce=[])
+def unified_48(a_unified_49, produce: JpipeProduce) -> bool:
+    """[strategy] train, test, and counterfactual share no underlying message (no leakage)"""
+    return all([a_unified_49])
+
+
 @jpipe_link("deployable:unified_49")
-@jpipe(consume=['a_unified_50'], produce=[])
-def unified_49(a_unified_50, produce: JpipeProduce) -> bool:
-    """[strategy] The rich splits are 16000/4000/10800 rows, balanced across the eight emotions"""
-    return all([a_unified_50])
+@jpipe(produce=["a_unified_49"])
+def unified_49(produce: JpipeProduce) -> bool:
+    """[evidence] A pairwise-disjointness check over the splits passes"""
+    if check_disjoint_splits():
+        produce("a_unified_49", True)
+        return True
+    return False
 
 
 @jpipe_link("deployable:unified_50")
-@jpipe(produce=["a_unified_50"])
+@jpipe(produce=["a_unified_50"], consume=[])
 def unified_50(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] The rich tier has the specified balanced volume (R26)"""
+    produce("a_unified_50", True)
+    return True
+
+
+@jpipe_link("deployable:unified_51")
+@jpipe(consume=['a_unified_52'], produce=[])
+def unified_51(a_unified_52, produce: JpipeProduce) -> bool:
+    """[strategy] The rich splits are 16000/4000/10800 rows, balanced across the eight emotions"""
+    return all([a_unified_52])
+
+
+@jpipe_link("deployable:unified_52")
+@jpipe(produce=["a_unified_52"])
+def unified_52(produce: JpipeProduce) -> bool:
     """[evidence] A volume-and-balance check over the rich tier passes"""
     if check_volume():
-        produce("a_unified_50", True)
+        produce("a_unified_52", True)
         return True
     return False
 

@@ -27,17 +27,17 @@ def utility_assembleStrategy(a_unified_28, a_utility_r1_c, a_utility_r35_c, prod
     return all([a_unified_28, a_utility_r1_c, a_utility_r35_c])
 
 
-@jpipe_link("deployable:utility:r1:c")
+@jpipe_link("deployable:utility:r1:r1_base:c")
 @jpipe(produce=["a_utility_r1_c"], consume=[])
-def utility_r1_c(produce: JpipeProduce) -> bool:
+def utility_r1_r1_base_c(produce: JpipeProduce) -> bool:
     """[sub-conclusion] Exactly one Plutchik emotion is assigned per record (R1)"""
     produce("a_utility_r1_c", True)
     return True
 
 
-@jpipe_link("deployable:utility:r1:e_one")
+@jpipe_link("deployable:utility:r1:r1_base:e_one")
 @jpipe(produce=["a_utility_r1_e_one"])
-def utility_r1_e_one(produce: JpipeProduce) -> bool:
+def utility_r1_r1_base_e_one(produce: JpipeProduce) -> bool:
     """[evidence] The classifier returns one label per input row"""
     if check_one_label():
         produce("a_utility_r1_e_one", True)
@@ -45,21 +45,38 @@ def utility_r1_e_one(produce: JpipeProduce) -> bool:
     return False
 
 
-@jpipe_link("deployable:utility:r1:e_valid")
-@jpipe(produce=["a_utility_r1_e_valid"])
-def utility_r1_e_valid(produce: JpipeProduce) -> bool:
-    """[evidence] Every predicted label is one of the eight Plutchik primaries (R2)"""
+# R1's label-validity evidence is refined by R2: instead of a bare leaf, it is discharged by R2's
+# conclusion (the hook sub-conclusion below), whose own strategy/evidence run check_valid_labels.
+@jpipe_link("deployable:utility:r1:r1_base:s")
+@jpipe(consume=['a_utility_r1_e_one', 'a_utility_r1_hook'], produce=[])
+def utility_r1_r1_base_s(a_utility_r1_e_one, a_utility_r1_hook, produce: JpipeProduce) -> bool:
+    """[strategy] Predictions are well-formed: one label per row, each a Plutchik primary"""
+    return all([a_utility_r1_e_one, a_utility_r1_hook])
+
+
+@jpipe_link("deployable:utility:r1:hook")
+@jpipe(produce=["a_utility_r1_hook"], consume=[])
+def utility_r1_hook(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] Every predicted label is one of the eight Plutchik primaries (R2)"""
+    produce("a_utility_r1_hook", True)
+    return True
+
+
+@jpipe_link("deployable:utility:r1:r2:s")
+@jpipe(consume=['a_utility_r1_r2_e'], produce=[])
+def utility_r1_r2_s(a_utility_r1_r2_e, produce: JpipeProduce) -> bool:
+    """[strategy] The predicted label vocabulary is a subset of the eight primaries"""
+    return all([a_utility_r1_r2_e])
+
+
+@jpipe_link("deployable:utility:r1:r2:e")
+@jpipe(produce=["a_utility_r1_r2_e"])
+def utility_r1_r2_e(produce: JpipeProduce) -> bool:
+    """[evidence] A label-vocabulary check over the predictions passes"""
     if check_valid_labels():
-        produce("a_utility_r1_e_valid", True)
+        produce("a_utility_r1_r2_e", True)
         return True
     return False
-
-
-@jpipe_link("deployable:utility:r1:s")
-@jpipe(consume=['a_utility_r1_e_one', 'a_utility_r1_e_valid'], produce=[])
-def utility_r1_s(a_utility_r1_e_one, a_utility_r1_e_valid, produce: JpipeProduce) -> bool:
-    """[strategy] Predictions are well-formed: one label per row, each a Plutchik primary"""
-    return all([a_utility_r1_e_one, a_utility_r1_e_valid])
 
 
 @jpipe_link("deployable:utility:r35:c")

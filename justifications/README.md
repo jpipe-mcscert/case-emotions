@@ -22,17 +22,21 @@ fairness  (G2.1 - "The classifier is fair")     =  assemble(r13, refine(r20, r22
 └── r20   R20 - predictions identity-invariant per CF group    -> metrics.json flip_rate_overall==0 (R18)
     └── refine(r20, r22) @ e_grid: R20's grid evidence is discharged by R22's conclusion (below, in
         rigor). `assemble` unifies the two identical R22 sub-trees, so the 27-cell grid is argued once
-        and supports both fairness (G2.1) and rigor (G7). This is the only `refine` in the tree.
+        and supports both fairness (G2.1) and rigor (G7). One of three `refine`s (see R2, R15 below).
 
-utility   (G4 - "The classifier is useful")     =  assemble(r17, r1, r35)
+utility   (G4 - "The classifier is useful")     =  assemble(r17, r1, r35)   [r1 = refine(r1_base, r2)]
 ├── r17   R17 - accuracy & macro-F1 both >= 0.80               -> metrics.json accuracy, macro_f1
 ├── r1    R1 - exactly one Plutchik label per record           -> test_predict_returns_exactly_one_label...
-│                                                                 + every_prediction_is_a_plutchik...  (R2)
+│   └── refine @ e_valid: R1's label-validity evidence is discharged by R2's conclusion (every label
+│       is a Plutchik primary) -> valid_labels test. r1 is utility-only, so this graft stays local.
 └── r35   R35 - classify tool returns one label from a saved model -> test_classify_returns_a_plutchik_label
 
 safety    (G2.5 - "The classifier fails safely") =  assemble(r14, r19)   [run with JPIPE_MODEL=v3]
 ├── r14   R14 - prefers near-miss; severe-error rate <= 0.04    -> min_cost decision test + metrics.json severe_error_rate
-└── r19   R19 - severity measured on the wheel                  -> emotion_distance test + wheel distance (R15)
+└── r19   R19 - severity measured on the wheel                  -> emotion_distance test   [r19 = refine(r19_base, r15)]
+    └── refine @ e_wheel: R19's wheel-distance evidence is discharged by R15's conclusion (severity
+        IS the wheel distance) -> wheel_distance test. r19 is shared (safety/transparency/rigor/
+        pedagogy), so `assemble` unifies this R15 argument once across all four.
 
 fates     (G2 - "The FATES qualities hold")     =  assemble(fairness, accountability, transparency, ethics, safety)
 ├── fairness       G2.1 (above)                                   [run with JPIPE_MODEL=v3]
@@ -66,17 +70,18 @@ deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproduci
 ## How it fits together
 
 **There is only one runnable model.** Everything above lives inside `models/deployable.json`
-(134 nodes). The individual goals are branches of that single tree — we compile each one to its own
+(138 nodes). The individual goals are branches of that single tree — we compile each one to its own
 diagram so you can look at it, but we never execute them separately. That keeps every check bound
 exactly once, under the `deployable:...` namespace. (jPipe's `assemble` renames nodes under their
 parent, so binding only at the `deployable` root gives you one rename instead of a fresh copy per
 goal.)
 
 **Shared requirements are argued once.** A requirement that several branches lean on — R28, R27,
-R33, R34, R17, the metrics evidence, and R22 (the 27-cell grid, shared by fairness via `refine` and
-by rigor) — becomes a single `deployable:unified_*` node rather than being restated in each branch. A
-couple of requirements are also shared within a branch (R19 across FATES, R25 across
-reproducible_science). This is why 134 nodes cover the whole hierarchy without duplicating any check.
+R33, R34, R17, the metrics evidence, R22 (the 27-cell grid, shared by fairness via `refine` and by
+rigor), and R15 (severity is the wheel distance, shared across the four goals that use R19) — becomes
+a single `deployable:unified_*` node rather than being restated in each branch. A couple of
+requirements are also shared within a branch (R19 across FATES, R25 across reproducible_science). This
+is why 138 nodes cover the whole hierarchy without duplicating any check.
 
 **The Python bindings mirror that structure.** Each branch gets its own small module under
 `steps/deployable/`. `jpipe-runner` loads them all through one glob and merges their `@jpipe_link`
@@ -91,7 +96,7 @@ justifications/
   g1_se_quality.jd  g2_fates.jd  g3_reproducible_science.jd  g4_utility.jd   # branch goals (sub-goals inlined)
   g5_pedagogy.jd  g6_efficiency.jd  g7_rigor.jd
   requirements/
-    r*.jd                                            # 32 requirement arguments, shared and goal-agnostic
+    r*.jd                                            # 34 requirement arguments, shared and goal-agnostic
   steps/
     _common.py                                       # shared checks + helpers (one source of truth)
     deployable/                                      # the entry point's bindings, split by branch
@@ -101,15 +106,16 @@ justifications/
   diagrams/  *.svg                                   # deployable + per-branch diagrams (committed)
 ```
 
-### Why 32 requirement files and not 35
+### Why 34 requirement files and not 35
 
-REQUIREMENTS.md numbers requirements R1 through R35, but three of them intentionally have no file of
-their own:
+REQUIREMENTS.md numbers requirements R1 through R35, but one of them intentionally has no file of its
+own:
 
 - **R2** (labels are Plutchik primaries) and **R15** (severity is the wheel distance) are *supporting*
-  requirements. Each is argued inside the requirement it serves rather than on its own: R2 is the
-  `e_valid` evidence in `r1.jd`, and R15 is the `e_wheel` evidence in `r19.jd`. Splitting them out
-  would just restate a leaf that already has a home.
+  requirements: each is the conclusion that a parent requirement's evidence leaf really rests on — R2
+  under R1's `e_valid`, R15 under R19's `e_wheel`. Rather than restate them as bare leaves, each is
+  argued in its own file (`r2.jd`, `r15.jd`) and `refine`d into its parent (`r1.jd`, `r19.jd`), so the
+  leaf is discharged by a real sub-argument. (R22 is the same pattern for fairness's grid evidence.)
 - **R12** (include the protected attributes) is the odd one out: it's a *negative* contribution. It's
   the property only the rejected v1 satisfies, and it's exactly what breaks Fairness (G2.1). An
   assurance case argues for goals being *met*, and the model we ship satisfies R12's opposite, R13.
@@ -149,9 +155,9 @@ relaxed from 0.85 — because that's the concession that lets *exactly one* mode
 
 | model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.80) | Safety (severe-error <= 0.04) | **Deployable (G0)** |
 |---|---|---|---|---|
-| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 114p / 3f / 17s |
-| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 126p / 1f / 7s |
-| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 134 / 134 |
+| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 118p / 3f / 17s |
+| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 130p / 1f / 7s |
+| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 138 / 138 |
 
 Read down the last column: **v3 is the only model that deploys.** v1 buys its accuracy by leaning on
 identity, so it fails Fairness; v2 is fair and accurate but blunders badly when it's wrong, so it

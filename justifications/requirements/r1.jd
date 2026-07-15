@@ -1,8 +1,12 @@
 /**
  * Requirement argument - REQUIREMENTS.md R1: assign exactly one emotion label per record.
- * Serves goal: GOALS.md G4 Utility. Supported by R2 (labels drawn from the 8 Plutchik primaries).
+ * Serves goal: GOALS.md G4 Utility. R1's label-validity evidence (e_valid) is refined by R2 (labels
+ * are drawn from the 8 Plutchik primaries), argued in r2.jd - the exported `r1` is the refined form,
+ * so branches assembling `r1` pick it up unchanged.
  */
-justification r1 {
+load "r2.jd"
+
+justification r1_base {
     conclusion  c       is "Exactly one Plutchik emotion is assigned per record (R1)"
     strategy    s       is "Predictions are well-formed: one label per row, each a Plutchik primary"
     evidence    e_one   is "The classifier returns one label per input row"
@@ -10,4 +14,8 @@ justification r1 {
     s supports c
     e_one   supports s
     e_valid supports s
+}
+
+justification r1 is refine(r1_base, r2) {
+    hook: "e_valid"
 }

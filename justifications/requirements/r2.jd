@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R2: every emotion label is drawn from the eight Plutchik
+ * primaries. Serves goal: GOALS.md G4 Utility, refining R1's well-formedness. VALIDATION.md R2 (T).
+ */
+justification r2 {
+    conclusion c is "Every predicted label is one of the eight Plutchik primaries (R2)"
+    strategy   s is "The predicted label vocabulary is a subset of the eight primaries"
+    evidence   e is "A label-vocabulary check over the predictions passes"
+    s supports c
+    e supports s
+}

@@ -51,10 +51,10 @@ def fates_ethics_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:fates:ethics:assembleStrategy")
-@jpipe(consume=['a_unified_36'], produce=[])
-def fates_ethics_assembleStrategy(a_unified_36, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_38'], produce=[])
+def fates_ethics_assembleStrategy(a_unified_38, produce: JpipeProduce) -> bool:
     """[strategy] The injected bias is synthetic and arbitrary, not a real stereotype"""
-    return all([a_unified_36])
+    return all([a_unified_38])
 
 
 @jpipe_link("deployable:fates:fairness:assembleConclusion")

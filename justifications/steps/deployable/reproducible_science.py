@@ -36,10 +36,10 @@ def reproducible_science_open_dataset_assembleConclusion(produce: JpipeProduce) 
 
 
 @jpipe_link("deployable:reproducible_science:open_dataset:assembleStrategy")
-@jpipe(consume=['a_reproducible_science_open_dataset_r3_c', 'a_reproducible_science_open_dataset_r4_c', 'a_reproducible_science_open_dataset_r5_c', 'a_reproducible_science_open_dataset_r6_c', 'a_unified_45', 'a_unified_48'], produce=[])
-def reproducible_science_open_dataset_assembleStrategy(a_reproducible_science_open_dataset_r3_c, a_reproducible_science_open_dataset_r4_c, a_reproducible_science_open_dataset_r5_c, a_reproducible_science_open_dataset_r6_c, a_unified_45, a_unified_48, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_reproducible_science_open_dataset_r3_c', 'a_reproducible_science_open_dataset_r4_c', 'a_reproducible_science_open_dataset_r5_c', 'a_reproducible_science_open_dataset_r6_c', 'a_unified_47', 'a_unified_50'], produce=[])
+def reproducible_science_open_dataset_assembleStrategy(a_reproducible_science_open_dataset_r3_c, a_reproducible_science_open_dataset_r4_c, a_reproducible_science_open_dataset_r5_c, a_reproducible_science_open_dataset_r6_c, a_unified_47, a_unified_50, produce: JpipeProduce) -> bool:
     """[strategy] Fixed schema, complete, in-range, disjoint, and balanced"""
-    return all([a_reproducible_science_open_dataset_r3_c, a_reproducible_science_open_dataset_r4_c, a_reproducible_science_open_dataset_r5_c, a_reproducible_science_open_dataset_r6_c, a_unified_45, a_unified_48])
+    return all([a_reproducible_science_open_dataset_r3_c, a_reproducible_science_open_dataset_r4_c, a_reproducible_science_open_dataset_r5_c, a_reproducible_science_open_dataset_r6_c, a_unified_47, a_unified_50])
 
 
 @jpipe_link("deployable:reproducible_science:open_dataset:r3:c")
@@ -151,10 +151,10 @@ def reproducible_science_provenance_assembleConclusion(produce: JpipeProduce) ->
 
 
 @jpipe_link("deployable:reproducible_science:provenance:assembleStrategy")
-@jpipe(consume=['a_reproducible_science_provenance_r23_c', 'a_unified_39', 'a_unified_19'], produce=[])
-def reproducible_science_provenance_assembleStrategy(a_reproducible_science_provenance_r23_c, a_unified_39, a_unified_19, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_reproducible_science_provenance_r23_c', 'a_unified_41', 'a_unified_19'], produce=[])
+def reproducible_science_provenance_assembleStrategy(a_reproducible_science_provenance_r23_c, a_unified_41, a_unified_19, produce: JpipeProduce) -> bool:
     """[strategy] Committed generator, frozen artifact, self-describing metrics"""
-    return all([a_reproducible_science_provenance_r23_c, a_unified_39, a_unified_19])
+    return all([a_reproducible_science_provenance_r23_c, a_unified_41, a_unified_19])
 
 
 @jpipe_link("deployable:reproducible_science:provenance:r23:c")
@@ -191,10 +191,10 @@ def reproducible_science_reproducibility_assembleConclusion(produce: JpipeProduc
 
 
 @jpipe_link("deployable:reproducible_science:reproducibility:assembleStrategy")
-@jpipe(consume=['a_reproducible_science_reproducibility_r10_c', 'a_reproducible_science_reproducibility_r11_c', 'a_unified_39', 'a_unified_42', 'a_unified_16', 'a_unified_19'], produce=[])
-def reproducible_science_reproducibility_assembleStrategy(a_reproducible_science_reproducibility_r10_c, a_reproducible_science_reproducibility_r11_c, a_unified_39, a_unified_42, a_unified_16, a_unified_19, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_reproducible_science_reproducibility_r10_c', 'a_reproducible_science_reproducibility_r11_c', 'a_unified_41', 'a_unified_44', 'a_unified_16', 'a_unified_19'], produce=[])
+def reproducible_science_reproducibility_assembleStrategy(a_reproducible_science_reproducibility_r10_c, a_reproducible_science_reproducibility_r11_c, a_unified_41, a_unified_44, a_unified_16, a_unified_19, produce: JpipeProduce) -> bool:
     """[strategy] Pinned, frozen, seeded, and persisted"""
-    return all([a_reproducible_science_reproducibility_r10_c, a_reproducible_science_reproducibility_r11_c, a_unified_39, a_unified_42, a_unified_16, a_unified_19])
+    return all([a_reproducible_science_reproducibility_r10_c, a_reproducible_science_reproducibility_r11_c, a_unified_41, a_unified_44, a_unified_16, a_unified_19])
 
 
 @jpipe_link("deployable:reproducible_science:reproducibility:r10:c")

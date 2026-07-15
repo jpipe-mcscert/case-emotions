@@ -23,8 +23,8 @@ def rigor_assembleConclusion(produce: JpipeProduce) -> bool:
 # rigor's own R22 claim with the copy grafted under fairness. Rigor consumes R22's conclusion here as
 # a_unified_10 instead of a branch-local a_rigor_r22_c.
 @jpipe_link("deployable:rigor:assembleStrategy")
-@jpipe(consume=['a_unified_45', 'a_unified_42', 'a_unified_10', 'a_unified_36', 'a_unified_48', 'a_unified_28', 'a_unified_30', 'a_unified_32'], produce=[])
-def rigor_assembleStrategy(a_unified_45, a_unified_42, a_unified_10, a_unified_36, a_unified_48, a_unified_28, a_unified_30, a_unified_32, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_47', 'a_unified_44', 'a_unified_10', 'a_unified_38', 'a_unified_50', 'a_unified_28', 'a_unified_30', 'a_unified_32'], produce=[])
+def rigor_assembleStrategy(a_unified_47, a_unified_44, a_unified_10, a_unified_38, a_unified_50, a_unified_28, a_unified_30, a_unified_32, produce: JpipeProduce) -> bool:
     """[strategy] Disjoint deterministic splits, the 27-cell probe, injected bias, honest metrics"""
-    return all([a_unified_45, a_unified_42, a_unified_10, a_unified_36, a_unified_48, a_unified_28, a_unified_30, a_unified_32])
+    return all([a_unified_47, a_unified_44, a_unified_10, a_unified_38, a_unified_50, a_unified_28, a_unified_30, a_unified_32])
 

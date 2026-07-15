@@ -1,8 +1,12 @@
 /**
  * Requirement argument - REQUIREMENTS.md R19: report the mean emotion distance and severe-error rate.
- * Serves goal: GOALS.md G2.5 Safety. Supported by R15 (error severity is the Plutchik wheel distance).
+ * Serves goal: GOALS.md G2.5 Safety. R19's wheel-distance evidence (e_wheel) is refined by R15 (error
+ * severity IS the wheel distance), argued in r15.jd - the exported `r19` is the refined form, so every
+ * branch assembling `r19` (safety, transparency, rigor, pedagogy) picks it up unchanged.
  */
-justification r19 {
+load "r15.jd"
+
+justification r19_base {
     conclusion  c       is "Error severity is measured soundly on the wheel (R19)"
     strategy    s       is "Mean distance and severe-error rate are computed from wheel distances"
     evidence    e_dist  is "The emotion-distance metric is computed correctly"
@@ -10,4 +14,8 @@ justification r19 {
     s supports c
     e_dist  supports s
     e_wheel supports s
+}
+
+justification r19 is refine(r19_base, r15) {
+    hook: "e_wheel"
 }

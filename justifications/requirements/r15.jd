@@ -1,0 +1,11 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R15: error severity is the Plutchik wheel distance
+ * min(|i-j|, 8-|i-j|). Serves goal: GOALS.md G2.5 Safety, refining R19's soundness. VALIDATION.md R15 (T).
+ */
+justification r15 {
+    conclusion c is "Error severity is the Plutchik wheel distance (R15)"
+    strategy   s is "Misclassification cost is min(|i-j|, 8-|i-j|) over wheel positions"
+    evidence   e is "A wheel-distance check (opposites are distance 4) passes"
+    s supports c
+    e supports s
+}
