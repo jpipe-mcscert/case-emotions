@@ -5,7 +5,6 @@
  */
 load "requirements/r13.jd"
 load "requirements/r20.jd"
-load "requirements/r22.jd"
 load "requirements/r16.jd"
 load "requirements/r33.jd"
 load "requirements/r34.jd"
@@ -19,14 +18,9 @@ load "requirements/r28.jd"
 load "requirements/r24.jd"
 load "requirements/r14.jd"
 
-// R20's grid-completeness evidence (e_grid) is *really* R22's conclusion, so we refine it: R22's
-// rigor sub-argument (the 27-cell probe) discharges that leaf instead of a bare assertion. R22 stays
-// a full member of rigor too (G7) - refine grafts a copy, so the same claim supports both goals.
-justification justified_r20 is refine(r20, r22) {
-    hook: "e_grid"
-}
-
-justification fairness is assemble(r13, justified_r20) {
+// r20 is refined by R22 inside r20.jd (its grid evidence is discharged by rigor's 27-cell argument),
+// so fairness just assembles the refined r20 - identical style to R1<-R2 and R19<-R15.
+justification fairness is assemble(r13, r20) {
     conclusionLabel: "The classifier is fair (G2.1)"
     strategyLabel:   "Identity is removed and predictions are identity-invariant"
 }

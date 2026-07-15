@@ -1,8 +1,13 @@
 /**
  * Requirement argument - REQUIREMENTS.md R20: identical emotion for every record in a CF group.
- * Serves goal: GOALS.md G2.1 Fairness.  Supported by R22 (27-cell probe) and R18 (flip-rate report).
+ * Serves goal: GOALS.md G2.1 Fairness. R20's grid-completeness evidence (e_grid) is refined by R22
+ * (the 27-cell probe), argued in r22.jd - the exported `r20` is the refined form, so fairness picks it
+ * up unchanged. R22 also stays a full member of rigor (G7); `assemble` unifies the two identical R22
+ * sub-trees, so the grid is argued once and supports both goals. Also reports flip-rate via R18.
  */
-justification r20 {
+load "r22.jd"
+
+justification r20_base {
     conclusion  c        is "Predictions are invariant within each counterfactual group (R20)"
     strategy    s        is "Counterfactual flip-rate over the 27-cell probe is zero"
     evidence    e_metric is "The model reports its metrics"
@@ -10,4 +15,8 @@ justification r20 {
     s supports c
     e_metric supports s
     e_grid   supports s
+}
+
+justification r20 is refine(r20_base, r22) {
+    hook: "e_grid"
 }

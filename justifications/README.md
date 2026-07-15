@@ -17,12 +17,13 @@ sub-claims", `refine(j1, j2)` as "j1's hooked evidence is really j2's conclusion
 and the `->` arrows as "and here is the check that backs it".
 
 ```
-fairness  (G2.1 - "The classifier is fair")     =  assemble(r13, refine(r20, r22))
+fairness  (G2.1 - "The classifier is fair")     =  assemble(r13, r20)   [r20 = refine(r20_base, r22)]
 ├── r13   R13 - protected attributes removed before training   -> test_drop_removes_named_columns...
 └── r20   R20 - predictions identity-invariant per CF group    -> metrics.json flip_rate_overall==0 (R18)
-    └── refine(r20, r22) @ e_grid: R20's grid evidence is discharged by R22's conclusion (below, in
-        rigor). `assemble` unifies the two identical R22 sub-trees, so the 27-cell grid is argued once
-        and supports both fairness (G2.1) and rigor (G7). One of three `refine`s (see R2, R15 below).
+    └── refine @ e_grid: R20's grid evidence is discharged by R22's conclusion (below, in rigor). r22
+        also stays a member of rigor, so `assemble` unifies the two identical R22 sub-trees - the
+        27-cell grid is argued once and supports both fairness (G2.1) and rigor (G7). One of three
+        `refine`s (see R2, R15 below); all three live inside their requirement file.
 
 utility   (G4 - "The classifier is useful")     =  assemble(r17, r1, r35)   [r1 = refine(r1_base, r2)]
 ├── r17   R17 - accuracy & macro-F1 both >= 0.80               -> metrics.json accuracy, macro_f1

@@ -176,13 +176,13 @@
     },
     {
       "escaped": "predictions_are_invariant_within_each_counterfactual_group_r20",
-      "id": "deployable:fates:fairness:justified_r20:r20:c",
+      "id": "deployable:fates:fairness:r20:r20_base:c",
       "label": "Predictions are invariant within each counterfactual group (R20)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "counterfactual_flip_rate_over_the_27_cell_probe_is_zero",
-      "id": "deployable:fates:fairness:justified_r20:r20:s",
+      "id": "deployable:fates:fairness:r20:r20_base:s",
       "label": "Counterfactual flip-rate over the 27-cell probe is zero",
       "type": "strategy"
     },
@@ -885,8 +885,8 @@
       "target": "deployable:fates:fairness:r13:c"
     },
     {
-      "source": "deployable:fates:fairness:justified_r20:r20:s",
-      "target": "deployable:fates:fairness:justified_r20:r20:c"
+      "source": "deployable:fates:fairness:r20:r20_base:s",
+      "target": "deployable:fates:fairness:r20:r20_base:c"
     },
     {
       "source": "deployable:unified_11",
@@ -1102,11 +1102,11 @@
     },
     {
       "source": "deployable:unified_9",
-      "target": "deployable:fates:fairness:justified_r20:r20:s"
+      "target": "deployable:fates:fairness:r20:r20_base:s"
     },
     {
       "source": "deployable:unified_10",
-      "target": "deployable:fates:fairness:justified_r20:r20:s"
+      "target": "deployable:fates:fairness:r20:r20_base:s"
     },
     {
       "source": "deployable:unified_12",
@@ -1117,7 +1117,7 @@
       "target": "deployable:fates:fairness:assembleStrategy"
     },
     {
-      "source": "deployable:fates:fairness:justified_r20:r20:c",
+      "source": "deployable:fates:fairness:r20:r20_base:c",
       "target": "deployable:fates:fairness:assembleStrategy"
     },
     {

@@ -97,7 +97,7 @@ def fates_fairness_r13_s(a_fates_fairness_r13_e, produce: JpipeProduce) -> bool:
     return all([a_fates_fairness_r13_e])
 
 
-@jpipe_link("deployable:fates:fairness:justified_r20:r20:c")
+@jpipe_link("deployable:fates:fairness:r20:r20_base:c")
 @jpipe(produce=["a_fates_fairness_r20_c"], consume=[])
 def fates_fairness_r20_c(produce: JpipeProduce) -> bool:
     """[sub-conclusion] Predictions are invariant within each counterfactual group (R20)"""
@@ -105,10 +105,10 @@ def fates_fairness_r20_c(produce: JpipeProduce) -> bool:
     return True
 
 
-# R20's grid-completeness evidence is refined by R22: instead of a bare leaf, it is discharged by
-# R22's conclusion (a_unified_10, the unified 27-cell-grid argument shared with rigor). The strategy
-# still gates on a zero flip-rate; the grid check now lives in the R22 sub-argument (unified_12).
-@jpipe_link("deployable:fates:fairness:justified_r20:r20:s")
+# R20's grid-completeness evidence is refined by R22 (inside r20.jd): instead of a bare leaf, it is
+# discharged by R22's conclusion (a_unified_10, the unified 27-cell-grid argument shared with rigor).
+# The strategy still gates on a zero flip-rate; the grid check lives in the R22 sub-argument (unified_12).
+@jpipe_link("deployable:fates:fairness:r20:r20_base:s")
 @jpipe(consume=['metrics', 'a_unified_10'], produce=[])
 def fates_fairness_r20_s(metrics, a_unified_10, produce: JpipeProduce) -> bool:
     """[strategy] Counterfactual flip-rate over the 27-cell probe is zero"""

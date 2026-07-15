@@ -141,12 +141,12 @@ runs.
   refiner is identical to a sub-tree already present, `assemble` **unifies** them into one shared
   `deployable:unified_*` node (the check runs once, supports both goals) - but note that inserting
   unified nodes **positionally renumbers** every later `unified_N`, cascading through the step
-  bindings, so recompile and re-map ids deliberately. Two styles: bind the refine at the branch
-  (`justified_r20` in `g2_fates.jd`, used by fairness only), or - cleaner for a shared requirement -
-  **store it in the requirement file** by splitting the body into `rNN_base`, `load`ing the refiner,
-  and exporting `justification rNN is refine(rNN_base, refiner) { hook: "<leaf>" }` under the *reused*
-  name, so every branch assembling `rNN` picks up the refined form untouched. Three `refine`s exist:
-  fairness's R20 <- R22 (branch style), R1 <- R2 and R19 <- R15 (in-file style).
+  bindings, so recompile and re-map ids deliberately. **Store every refine in its requirement file**
+  (the uniform convention): split the body into `rNN_base`, `load` the refiner, and export
+  `justification rNN is refine(rNN_base, refiner) { hook: "<leaf>" }` under the *reused* name, so every
+  branch assembling `rNN` picks up the refined form untouched (no branch `.jd` change). Three exist -
+  R20 <- R22, R1 <- R2, R19 <- R15. (jPipe also allows binding a refine at the branch under a new name
+  like `justified_r20`, but we don't - keep it in the requirement file.)
 - **Source every file (argument level).** Open each `.jd` with a `/** ... */` block comment tracing its
   argument to GOALS / REQUIREMENTS / DECISIONS. Keep the `.jd` at *what is claimed*; the concrete *how
   it is checked* belongs in the step code, not the `.jd`.
