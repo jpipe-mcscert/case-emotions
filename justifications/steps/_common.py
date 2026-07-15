@@ -15,10 +15,12 @@ Two environment knobs, shared across all goals so a composed run argues one cons
 
 from __future__ import annotations
 
+import ast
 import functools
 import json
 import os
 import subprocess
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -297,6 +299,38 @@ def check_determinism() -> bool:
     return run_pytest(PERSIST_TEST)
 
 
-def check_cpu_only() -> bool:
-    """R9 - the pipeline runs CPU-only: the declared dependencies are the allowed CPU-only stack."""
-    return run_pytest("tests/test_constraints.py::test_dependencies_are_cpu_only_stack")
+# --- R9 facts (CPU-only, no GPU, no network): raw artifacts the assurance case reads directly ------
+# The evidence leaves surface these facts; the *judgement* (allowlist / forbidden-import) lives in the
+# efficiency strategies. Owned here rather than delegated to a pytest node, so the argument is shaped
+# by the facts it needs, not by the test suite.
+
+#: The only third-party packages the CPU-only stack may declare (SPECS 3.3).
+CPU_ONLY_ALLOWLIST: frozenset[str] = frozenset({"scikit-learn", "pandas", "joblib"})
+
+#: Top-level modules a CPU-only, no-network pipeline must never import (SPECS 3.3).
+GPU_NETWORK_MODULES: frozenset[str] = frozenset(
+    {"torch", "tensorflow", "keras", "jax", "requests", "urllib", "urllib3", "http", "socket", "aiohttp"}
+)
+
+#: The pipeline source files: the ``src/`` package plus the thin entry points (SPECS 6).
+_PIPELINE_SOURCES: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py", "classify.py")
+
+
+def declared_packages() -> set[str]:
+    """R9 fact - the third-party packages the committed Pipfile declares in its ``[packages]`` table."""
+    data = tomllib.loads((REPO_ROOT / "Pipfile").read_text(encoding="utf-8"))
+    return set(data.get("packages", {}))
+
+
+def pipeline_imports() -> set[str]:
+    """R9 fact - the top-level modules imported across the pipeline source (``src/`` + entry points)."""
+    sources = sorted((REPO_ROOT / "src").glob("*.py")) + [REPO_ROOT / name for name in _PIPELINE_SOURCES]
+    modules: set[str] = set()
+    for path in sources:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                modules.update(alias.name.split(".")[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+                modules.add(node.module.split(".")[0])
+    return modules

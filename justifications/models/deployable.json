@@ -787,21 +787,51 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_pipeline_runs_cpu_only_no_gpu_and_no_network_r9",
+      "escaped": "the_pipeline_runs_cpu_only_with_no_gpu_and_no_network_access_r9",
       "id": "deployable:efficiency:r9:c",
-      "label": "The pipeline runs CPU-only, no GPU and no network (R9)",
+      "label": "The pipeline runs CPU-only, with no GPU and no network access (R9)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_declared_dependencies_are_the_cpu_only_stack_no_gpu_or_network_libraries",
+      "escaped": "a_run_reaches_a_gpu_or_the_network_only_through_a_capability_that_is_both_present_in_the_environment_and_invoked_by_the_code_with_neither_present_no_runtime_path_exists_so_execution_stays_cpu_only_and_offline",
       "id": "deployable:efficiency:r9:s",
-      "label": "The declared dependencies are the CPU-only stack; no GPU or network libraries",
+      "label": "A run reaches a GPU or the network only through a capability that is both present in the environment and invoked by the code; with neither present, no runtime path exists, so execution stays CPU-only and offline",
       "type": "strategy"
     },
     {
-      "escaped": "a_dependency_import_hygiene_check_confirms_the_cpu_only_stack",
-      "id": "deployable:efficiency:r9:e",
-      "label": "A dependency/import-hygiene check confirms the CPU-only stack",
+      "escaped": "the_declared_dependency_environment_offers_no_gpu_or_network_capability",
+      "id": "deployable:efficiency:r9:sc_stack",
+      "label": "The declared dependency environment offers no GPU or network capability",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_pipfile_s_declared_packages_with_the_cpu_only_allowlist_specs_3_3_none_lies_outside_it",
+      "id": "deployable:efficiency:r9:s_allow",
+      "label": "Confront the Pipfile's declared packages with the CPU-only allowlist (SPECS 3.3); none lies outside it",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_pipfile_and_its_packages_dependency_table",
+      "id": "deployable:efficiency:r9:e_pipfile",
+      "label": "The committed Pipfile and its [packages] dependency table",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_pipeline_code_invokes_no_gpu_or_network_capability",
+      "id": "deployable:efficiency:r9:sc_imports",
+      "label": "The pipeline code invokes no GPU or network capability",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "scan_the_imports_of_every_pipeline_source_file_for_a_gpu_or_network_module",
+      "id": "deployable:efficiency:r9:s_scan",
+      "label": "Scan the imports of every pipeline source file for a GPU or network module",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_pipeline_source_the_src_package_and_the_run_v_py_classify_py_entry_points",
+      "id": "deployable:efficiency:r9:e_source",
+      "label": "The committed pipeline source: the src/ package and the run_v*.py / classify.py entry points",
       "type": "evidence"
     },
     {
@@ -1039,6 +1069,14 @@
     {
       "source": "deployable:efficiency:r9:s",
       "target": "deployable:efficiency:r9:c"
+    },
+    {
+      "source": "deployable:efficiency:r9:s_allow",
+      "target": "deployable:efficiency:r9:sc_stack"
+    },
+    {
+      "source": "deployable:efficiency:r9:s_scan",
+      "target": "deployable:efficiency:r9:sc_imports"
     },
     {
       "source": "deployable:rigor:assembleStrategy",
@@ -1425,8 +1463,20 @@
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
-      "source": "deployable:efficiency:r9:e",
+      "source": "deployable:efficiency:r9:sc_stack",
       "target": "deployable:efficiency:r9:s"
+    },
+    {
+      "source": "deployable:efficiency:r9:sc_imports",
+      "target": "deployable:efficiency:r9:s"
+    },
+    {
+      "source": "deployable:efficiency:r9:e_pipfile",
+      "target": "deployable:efficiency:r9:s_allow"
+    },
+    {
+      "source": "deployable:efficiency:r9:e_source",
+      "target": "deployable:efficiency:r9:s_scan"
     },
     {
       "source": "deployable:efficiency:r9:c",

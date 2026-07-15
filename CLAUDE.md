@@ -130,9 +130,20 @@ runs.
   own nodes. `jpipe-runner` merges every module's `@jpipe_link` functions (and errors on a duplicate id),
   loaded via `-l 'steps/deployable/*.py'`. Requirement arg files stay goal-agnostic and shared
   (`requirements/r13.jd`); the justification *name* inside a file is semantic (`fairness`).
-- **Conclude at the goal level.** A goal justification (GOALS.md `Gnn`) `assemble`s the requirement
-  arguments that serve it; each requirement (REQUIREMENTS.md `Rnn`) is its own small `.jd` argument
-  (conclusion + strategy + evidence). Never conclude at the requirement level.
+- **Conclude at the goal level; argue evidence at the right altitude.** A goal justification
+  (GOALS.md `Gnn`) `assemble`s the requirement arguments that serve it; never conclude at the
+  requirement level. Inside a requirement `.jd`, keep the layers honest: **evidence leaves are plain
+  facts / artifacts** ("the committed Pipfile and its `[packages]` table", "the pipeline source
+  files") that simply *exist* - no judgement; the **reasoning / check lives in a strategy** ("confront
+  the declared packages with the CPU-only allowlist"); the **verdict is a sub-conclusion** ("the
+  declared stack offers no GPU/network capability"). A requirement is at minimum
+  `conclusion + strategy + evidence`, but **decomposes into `fact → check (strategy) → verdict
+  (sub-conclusion) → … → conclusion` whenever a would-be evidence leaf is really *a check applied to a
+  fact*** - that is the tell it must be split (jPipe has a first-class `sub-conclusion` node;
+  `X supports Y` wires the chain, and the runner sinks a conclusion when any leg fails). R9 is the
+  exemplar: two `fact → check → verdict` legs (Pipfile→allowlist, source→import-scan) combined by a
+  top strategy. Never write evidence like "a check confirms X" - that is a verdict wearing a fact's
+  label.
 - **Refine when an evidence leaf is another argument's conclusion.** When a requirement's evidence
   restates the conclusion of another requirement (flagged in the label with a trailing `(Rnn)`), use
   `refine(base, refiner) { hook: "<leaf_id>" }` instead of a bare leaf - it grafts the refiner's whole
@@ -151,11 +162,18 @@ runs.
   argument to GOALS / REQUIREMENTS / DECISIONS. Keep the `.jd` at *what is claimed*; the concrete *how
   it is checked* belongs in the step code, not the `.jd`.
 - **Evidence is real and executable.** Bind each node with `@jpipe_link("model:qualified:id")` +
-  `@jpipe(consume=[...], produce=[...])`; delegate to the VALIDATION.md checks by running them in the
-  pipenv env (`pipenv run pytest <node>` / reading `model/<v>/metrics.json`). Each step's docstring
-  names the exact check it runs. Shared mechanics live in `steps/_common.py`; two env knobs select what
-  is argued - `JPIPE_MODEL` (default `v2`) and `JPIPE_TIER` (default `rich`, the canonical tier for
-  meaningful accuracy) - so a composed run can point every goal at `v1` to expose the
+  `@jpipe(consume=[...], produce=[...])`. An **evidence** function surfaces its *fact* - `produce`s the
+  raw datum (the declared-package set, the source's import set) or reads a `metrics.json` field - and
+  passes iff the artifact is present; the **strategy** it feeds `consume`s that datum and renders the
+  *check* (the pass/fail judgement). So `produce`/`consume` threads the raw fact from evidence into the
+  judging strategy, and the discriminating logic sits in the strategy, not the leaf. The check may be a
+  **direct inspection the argument owns** (parse the Pipfile, AST-scan `src/` - see
+  `_common.declared_packages` / `pipeline_imports`) or a VALIDATION.md delegation run in the pipenv env
+  (`pipenv run pytest <node>` / reading `model/<v>/metrics.json`) - prefer whichever states the fact
+  most directly; don't contort the argument to reuse an existing test. Each step's docstring names the
+  fact / check / verdict it represents. Shared mechanics live in `steps/_common.py`; two env knobs
+  select what is argued - `JPIPE_MODEL` (default `v2`) and `JPIPE_TIER` (default `rich`, the canonical
+  tier for meaningful accuracy) - so a composed run can point every goal at `v1` to expose the
   accuracy-vs-fairness tension (v1 clears Utility but fails Fairness).
 - **Compile & run.** `jpipe-runner` is a pipenv dev-package (the compiler `jpipe` is the brew CLI):
   `jpipe process -m deployable -i deployable.jd -f json -o models/deployable.json` (and `-f svg`) then

@@ -1,11 +1,30 @@
 /**
  * Requirement argument - REQUIREMENTS.md R9: the system runs on CPU with no GPU and no network.
  * Serves goals: GOALS.md G6 Efficiency / Green AI. Rationale: DECISIONS ADR-003/ADR-004 (light stack).
+ *
+ * A run can reach a GPU or the network only through a capability that is both *present* in the
+ * environment and *invoked* by the code. The argument rules out each independently: one leg reads the
+ * declared dependencies (a fact - the Pipfile), one reads the source (a fact - the pipeline files);
+ * a strategy over each renders the verdict (the sub-conclusions), and a top strategy combines them.
+ * The evidence leaves are artifacts that simply exist; every judgement lives in a strategy.
  */
 justification r9 {
-    conclusion c is "The pipeline runs CPU-only, no GPU and no network (R9)"
-    strategy   s is "The declared dependencies are the CPU-only stack; no GPU or network libraries"
-    evidence   e is "A dependency/import-hygiene check confirms the CPU-only stack"
+    conclusion     c          is "The pipeline runs CPU-only, with no GPU and no network access (R9)"
+    strategy       s          is "A run reaches a GPU or the network only through a capability that is both present in the environment and invoked by the code; with neither present, no runtime path exists, so execution stays CPU-only and offline"
+
+    sub-conclusion sc_stack   is "The declared dependency environment offers no GPU or network capability"
+    strategy       s_allow    is "Confront the Pipfile's declared packages with the CPU-only allowlist (SPECS 3.3); none lies outside it"
+    evidence       e_pipfile  is "The committed Pipfile and its [packages] dependency table"
+
+    sub-conclusion sc_imports is "The pipeline code invokes no GPU or network capability"
+    strategy       s_scan     is "Scan the imports of every pipeline source file for a GPU or network module"
+    evidence       e_source   is "The committed pipeline source: the src/ package and the run_v*.py / classify.py entry points"
+
     s supports c
-    e supports s
+    sc_stack   supports s
+    sc_imports supports s
+    s_allow   supports sc_stack
+    e_pipfile supports s_allow
+    s_scan    supports sc_imports
+    e_source  supports s_scan
 }
