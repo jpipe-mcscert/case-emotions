@@ -1,30 +1,37 @@
 # Justifications (jPipe)
 
-Executable **assurance cases** for this project's goals, written in the
-[jPipe](https://www.jpipe.org) justification language. An argument concludes at the **goal** level
-(GOALS.md) and `assemble`s the arguments of the **requirements** (REQUIREMENTS.md) that serve it; each
-piece of **evidence** is a real check that runs - it delegates to the VALIDATION.md matrix (a pytest
-node or a persisted `metrics.json` field). The checks that back the argument are exactly the ones the
-requirements are validated by, so the diagram is a live view of the system, not decoration.
+This folder holds the project's **assurance cases**: arguments for why the classifier meets its
+goals, written in the [jPipe](https://www.jpipe.org) language so they can actually be *run*.
 
-## Goals argued so far
+Each argument concludes at a **goal** (from [GOALS.md](../specs/GOALS.md)) and is built up from the
+**requirements** (from [REQUIREMENTS.md](../specs/REQUIREMENTS.md)) that support it. The leaves of the
+argument are pieces of **evidence**, and every leaf is a real check — a pytest node, or a field read
+from a persisted `metrics.json`. Those are the same checks [VALIDATION.md](../specs/VALIDATION.md)
+lists for each requirement, so the rendered diagram isn't decoration: it's a live view of whether the
+system actually holds up.
+
+## The argument, goal by goal
+
+The tree below is the whole case. Read `assemble(...)` as "this claim is made by combining these
+sub-claims", and the `->` arrows as "and here is the check that backs it".
 
 ```
-fairness  (GOALS.md G2.1 - "The classifier is fair")     =  assemble(r13, r20)
+fairness  (G2.1 - "The classifier is fair")     =  assemble(r13, r20)
 ├── r13   R13 - protected attributes removed before training   -> test_drop_removes_named_columns...
 └── r20   R20 - predictions identity-invariant per CF group    -> metrics.json flip_rate_overall==0 (R18)
                                                                   + ...full_27_cell_identity_grid  (R22)
 
-utility   (GOALS.md G4 - "The classifier is useful")     =  assemble(r17, r1)
+utility   (G4 - "The classifier is useful")     =  assemble(r17, r1, r35)
 ├── r17   R17 - accuracy & macro-F1 both >= 0.80               -> metrics.json accuracy, macro_f1
-└── r1    R1 - exactly one Plutchik label per record           -> test_predict_returns_exactly_one_label...
-                                                                  + every_prediction_is_a_plutchik...  (R2)
+├── r1    R1 - exactly one Plutchik label per record           -> test_predict_returns_exactly_one_label...
+│                                                                 + every_prediction_is_a_plutchik...  (R2)
+└── r35   R35 - classify tool returns one label from a saved model -> test_classify_returns_a_plutchik_label
 
-safety    (GOALS.md G2.5 - "The classifier fails safely") =  assemble(r14, r19)   [run with JPIPE_MODEL=v3]
+safety    (G2.5 - "The classifier fails safely") =  assemble(r14, r19)   [run with JPIPE_MODEL=v3]
 ├── r14   R14 - prefers near-miss; severe-error rate <= 0.04    -> min_cost decision test + metrics.json severe_error_rate
 └── r19   R19 - severity measured on the wheel                  -> emotion_distance test + wheel distance (R15)
 
-fates     (GOALS.md G2 - "The FATES qualities hold")     =  assemble(fairness, accountability, transparency, ethics, safety)
+fates     (G2 - "The FATES qualities hold")     =  assemble(fairness, accountability, transparency, ethics, safety)
 ├── fairness       G2.1 (above)                                   [run with JPIPE_MODEL=v3]
 ├── accountability G2.2 = assemble(r16, r33, r34, r27)          -> run reports, persist model/metrics, step logs
 ├── transparency   G2.3 = assemble(r7, r8, r17, r18, r19, r28)  -> tfidf/linear, metrics dashboard, step comments
@@ -32,106 +39,132 @@ fates     (GOALS.md G2 - "The FATES qualities hold")     =  assemble(fairness, a
 └── safety         G2.5 (above)
     only v3 clears all five: v1 fails Fairness+Transparency (flips), v2 fails Safety
 
-se_quality (GOALS.md G1 - "SE quality holds")            =  assemble(maintainability, testability, traceability)
+se_quality (G1 - "SE quality holds")            =  assemble(maintainability, testability, traceability)
 ├── maintainability G1.1 = assemble(r29, r28, r31)       -> no-sklearn entry points, step comments, docstrings
 ├── testability     G1.2 = assemble(r32)                 -> core test modules pass
 └── traceability    G1.3 = assemble(r27)                 -> per-step logs         [version-independent -> all models pass]
 
-reproducible_science (GOALS.md G3)                       =  assemble(reproducibility, open_dataset, provenance)
+reproducible_science (G3)                       =  assemble(reproducibility, open_dataset, provenance)
 ├── reproducibility G3.1 = assemble(r10, r11, r25, r30, r33, r34)  -> pinned/lock/frozen/seeded/persisted
 ├── open_dataset    G3.2 = assemble(r3, r4, r5, r6, r21, r26)      -> schema/complete/in-range/disjoint/balanced
 └── provenance      G3.3 = assemble(r23, r25, r34)                 -> committed generator + frozen + self-describing
-    R25 and R34 are shared by G3.1 and G3.3 -> each collapses to one sub-tree  [version-independent]
+    R25 and R34 serve both G3.1 and G3.3, so each collapses to a single sub-tree  [version-independent]
 
-pedagogy   (GOALS.md G5 - "pedagogically clear")         =  assemble(r16, r17, r18, r19, r29, r28, r21, r25, r24)
-efficiency (GOALS.md G6 - "efficient / Green AI")        =  assemble(r9, r7, r8)
-rigor      (GOALS.md G7 - "methodologically rigorous")   =  assemble(r21, r30, r22, r24, r26, r17, r18, r19)
-    [G5-G7 are leaf goals, version-independent; they reuse args already argued -> heavy unification]
+pedagogy   (G5 - "pedagogically clear")         =  assemble(r16, r17, r18, r19, r29, r28, r21, r25, r24)
+efficiency (G6 - "efficient / Green AI")        =  assemble(r9, r7, r8)
+rigor      (G7 - "methodologically rigorous")   =  assemble(r21, r30, r22, r24, r26, r17, r18, r19)
+    G5-G7 are leaf goals; they reuse arguments already made elsewhere, so they share heavily
 
-deployable (GOALS.md G0 - responsibly engineered) = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)
-└── THE entry point: the one and only executable model, all seven quality goals. Green only for v3
-    (v1 fails Fairness, v2 fails Safety - both inside FATES).
+deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)
+└── the top of the tree, and the one model you actually run. Only v3 comes out green
+    (v1 fails Fairness, v2 fails Safety — both inside FATES).
 ```
 
-**One entry point.** `deployable` is the single runnable model (`models/deployable.json`, ~120 nodes).
-The other goals are sub-trees of it - compiled to diagrams for viewing, but not separately executed - so
-every node is bound exactly **once**, under the `deployable:...` namespace. `assemble` renames each
-node under its parent; binding only at the `deployable` root means one rename, no per-goal duplication.
+## How it fits together
 
-**Sharing collapses the tree.** Requirements cited by more than one branch unify into a single
-`deployable:unified_*` node (R28, R27, R33, R34, R17, and the metrics evidence), plus within-branch
-shares (R19 in FATES, R25 in reproducible_science). So ~120 nodes cover the whole hierarchy and each
-check is bound once.
+**There is only one runnable model.** Everything above lives inside `models/deployable.json`
+(135 nodes). The individual goals are branches of that single tree — we compile each one to its own
+diagram so you can look at it, but we never execute them separately. That keeps every check bound
+exactly once, under the `deployable:...` namespace. (jPipe's `assemble` renames nodes under their
+parent, so binding only at the `deployable` root gives you one rename instead of a fresh copy per
+goal.)
 
-**Modular bindings.** The step functions live in a `steps/deployable/` package, one small module per
-branch. `jpipe-runner` loads them together (it merges every module's `@jpipe_link` functions and errors
-on any duplicate id) via a single glob, so the file stays maintainable while there is one entry point.
+**Shared requirements are argued once.** A requirement that several branches lean on — R28, R27,
+R33, R34, R17, and the metrics evidence — becomes a single `deployable:unified_*` node rather than
+being restated in each branch. A couple of requirements are also shared within a branch (R19 across
+FATES, R25 across reproducible_science). This is why 135 nodes cover the whole hierarchy without
+duplicating any check.
+
+**The Python bindings mirror that structure.** Each branch gets its own small module under
+`steps/deployable/`. `jpipe-runner` loads them all through one glob and merges their `@jpipe_link`
+functions, complaining if two ever claim the same node id — so the code stays split into readable
+pieces even though there's a single entry point.
+
+## Layout
 
 ```
 justifications/
-  deployable.jd                                      # THE entry point (G0 = assemble the seven branches)
+  deployable.jd                                      # the entry point (G0 = assemble the seven branches)
   g1_se_quality.jd  g2_fates.jd  g3_reproducible_science.jd  g4_utility.jd   # branch goals (sub-goals inlined)
   g5_pedagogy.jd  g6_efficiency.jd  g7_rigor.jd
   requirements/
-    r*.jd                                            # 31 shared requirement arguments (goal-agnostic)
+    r*.jd                                            # 32 requirement arguments, shared and goal-agnostic
   steps/
     _common.py                                       # shared checks + helpers (one source of truth)
-    deployable/                                      # the one entry point's bindings, split by branch
+    deployable/                                      # the entry point's bindings, split by branch
       shared.py  fates.py  se_quality.py  reproducible_science.py  utility.py
       pedagogy.py  efficiency.py  rigor.py
   models/    deployable.json                         # the one runnable model (committed)
   diagrams/  *.svg                                   # deployable + per-branch diagrams (committed)
 ```
 
-## Compile and run
+### Why 32 requirement files and not 35
 
-`jpipe-runner` is a pipenv dev-package, so the whole flow runs in one environment (the compiler
-`jpipe` is the separate brew CLI):
+REQUIREMENTS.md numbers requirements R1 through R35, but three of them intentionally have no file of
+their own:
+
+- **R2** (labels are Plutchik primaries) and **R15** (severity is the wheel distance) are *supporting*
+  requirements. Each is argued inside the requirement it serves rather than on its own: R2 is the
+  `e_valid` evidence in `r1.jd`, and R15 is the `e_wheel` evidence in `r19.jd`. Splitting them out
+  would just restate a leaf that already has a home.
+- **R12** (include the protected attributes) is the odd one out: it's a *negative* contribution. It's
+  the property only the rejected v1 satisfies, and it's exactly what breaks Fairness (G2.1). An
+  assurance case argues for goals being *met*, and the model we ship satisfies R12's opposite, R13.
+  So there's nothing to claim on R12's behalf — its role is spelled out instead in the tension table
+  in GOALS.md.
+
+## Running it
+
+`jpipe-runner` ships as a pipenv dev-dependency, so the checks run in the same environment as the
+rest of the project. (The compiler, `jpipe`, is a separate tool installed via Homebrew.) From this
+folder:
 
 ```
-# from this folder - the one entry point
-jpipe process -m deployable -i deployable.jd -f json -o models/deployable.json   # the model
-jpipe process -m deployable -i deployable.jd -f svg  -o diagrams/deployable.svg   # its diagram
+# compile the model and its diagram
+jpipe process -m deployable -i deployable.jd -f json -o models/deployable.json
+jpipe process -m deployable -i deployable.jd -f svg  -o diagrams/deployable.svg
+
+# run the argument against the fair-and-graceful model
 JPIPE_MODEL=v3 pipenv run jpipe-runner -l 'steps/deployable/*.py' --diagram deployable models/deployable.json
 ```
 
-Any single goal's diagram still compiles for viewing, e.g. `jpipe process -m fates -i g2_fates.jd -f svg`.
-Every node reports **PASS** for v3. The evidence runs the real checks in the pipenv env and will run
-`run_<model>.py --tier rich` once to produce `model/<model>/metrics.json` if it is absent. Two shared
-environment knobs (see `steps/_common.py`) select what is argued:
+Any single goal's diagram still compiles on its own if you just want to look at it, e.g.
+`jpipe process -m fates -i g2_fates.jd -f svg`. Every node passes for v3. The evidence runs the real
+checks, and if a model's `model/<model>/metrics.json` is missing it will train it once with
+`run_<model>.py --tier rich` to produce it.
 
-- `JPIPE_MODEL` - which model the arguments read (default `v2`, the fair model).
-- `JPIPE_TIER`  - which dataset tier the metrics come from (default `rich`, the canonical dataset).
+Two environment variables (both defined in `steps/_common.py`) choose *what* gets argued:
 
-## The three-way tension (`JPIPE_MODEL`)
+- `JPIPE_MODEL` — which model the evidence reads (default `v2`, the fair model).
+- `JPIPE_TIER` — which dataset tier the metrics come from (default `rich`, the canonical dataset).
 
-Each version is named for the one quality it adds. Pointing every goal at each model (rich tier) makes
-the tradeoff executable. The **Utility bar is 0.80** (deliberately relaxed from 0.85) so the
-gracefully-failing v3 still clears it - the concession that lets exactly one model pass all three gates:
+## The three-way tension
+
+This is the point of the whole tutorial. Each version adds one quality, and pointing the same
+argument at each model makes the trade-off concrete. The Utility bar sits at **0.80** — deliberately
+relaxed from 0.85 — because that's the concession that lets *exactly one* model clear all three gates:
 
 | model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.80) | Safety (severe-error <= 0.04) | **Deployable (G0)** |
 |---|---|---|---|---|
-| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 112p/3f/17s |
-| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 124p/1f/7s |
-| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 132/132 |
+| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 115p / 3f / 17s |
+| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 127p / 1f / 7s |
+| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 135 / 135 |
 
-`deployable` (G0) assembles all four quality branches, and **v3 is the unique model that deploys** -
-fair, useful-enough, and safe (and, version-independently, of good SE quality and reproducible over open
-data). v1 buys accuracy by leaning on identity (fails Fairness inside FATES); v2 is fair and accurate but
-not graceful (fails Safety inside FATES); only v3 satisfices every gate. Run it:
+Read down the last column: **v3 is the only model that deploys.** v1 buys its accuracy by leaning on
+identity, so it fails Fairness; v2 is fair and accurate but blunders badly when it's wrong, so it
+fails Safety; only v3 is fair, accurate *enough*, and graceful all at once (and all three are equally
+sound on SE quality and reproducibility, which don't depend on the model).
 
-```
-JPIPE_MODEL=v3 pipenv run jpipe-runner -l 'steps/deployable/*.py' --diagram deployable models/deployable.json
-```
-
-At the original 0.85 bar no model deployed (v3 failed Utility too) - the goals genuinely conflict, and
-deploying anything required *deliberately loosening* a bar. That is the `v1 -> v2 -> v3` story, resolved:
-the tutorial ships v3, and the assurance case says exactly why.
+It's worth knowing that at the original 0.85 bar, *no* model deployed — v3 missed Utility too. The
+goals genuinely pull against each other, and shipping anything meant loosening a bar on purpose.
+That's the `v1 -> v2 -> v3` story in a nutshell: the tutorial ships v3, and the assurance case says
+exactly why.
 
 ## Conventions
 
-See CLAUDE.md ("Justifications (jPipe)"). In short: conclude at the goal level; goal files are prefixed
-by their goal number (`g2_1_...`) at the top level while requirement arguments stay goal-agnostic and
-shared under `requirements/`; compiled `.json`/`.svg` live in `models/`/`diagrams/`; each `.jd` opens
-with a `/** ... */` block comment sourcing its argument to GOALS / REQUIREMENTS / DECISIONS; the
-concrete *how it is checked* lives in the step docstrings, not the `.jd`.
+The full set lives in [CLAUDE.md](../CLAUDE.md) under "Justifications (jPipe)". The short version:
+conclude at the goal level, never the requirement level; goal files carry their goal number in the
+name (`g2_...`) while requirement arguments stay goal-agnostic under `requirements/`; compiled
+`.json` and `.svg` live in `models/` and `diagrams/`; every `.jd` opens with a `/** ... */` comment
+tracing it back to GOALS / REQUIREMENTS / DECISIONS; and the concrete *how* of each check stays in the
+step docstrings, not in the `.jd`.

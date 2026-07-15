@@ -1,0 +1,12 @@
+/**
+ * Requirement argument - REQUIREMENTS.md R35: a classify tool loads a persisted model and returns
+ * exactly one emotion label for provided free text. Serves goal: GOALS.md G4 Utility. The tool is
+ * usable on any persisted model, including the text-only fair model (v2/v3). Rationale: DECISIONS ADR-011.
+ */
+justification r35 {
+    conclusion c is "A classify tool returns exactly one Plutchik label from a saved model (R35)"
+    strategy   s is "The classify facade loads a persisted model and yields one valid emotion"
+    evidence   e is "classify() returns a single Plutchik label, including for a text-only model"
+    s supports c
+    e supports s
+}

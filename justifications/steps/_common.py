@@ -54,6 +54,7 @@ LINEAR_TEST: str = "tests/test_predictions.py::test_classifier_is_linear_with_a_
 REPORT_TEST: str = "tests/test_end_to_end.py::test_entry_point_trains_and_prints_report[v3]"
 STEP_COMMENT_TEST: str = "tests/test_constraints.py::test_entry_point_marks_numbered_pipeline_steps[run_v3.py]"
 PERSIST_TEST: str = "tests/test_persistence.py::test_save_load_reproduces_predictions"
+CLASSIFY_TEST: str = "tests/test_persistence.py::test_classify_returns_a_plutchik_label"
 METRICS_JSON_TEST: str = "tests/test_persistence.py::test_metrics_json_round_trips"
 DOCSTRING_TEST: str = "tests/test_constraints.py::test_src_modules_classes_and_functions_are_documented"
 SCHEMA_TEST: str = "tests/test_dataset_integrity.py::test_committed_split_loads_with_schema"
@@ -194,6 +195,11 @@ def check_persist_model() -> bool:
 def check_metrics_persisted() -> bool:
     """R34 - the metrics record is written and round-trips as self-describing JSON."""
     return run_pytest(METRICS_JSON_TEST)
+
+
+def check_classify_tool() -> bool:
+    """R35 - the classify facade loads a persisted model and returns one valid Plutchik label."""
+    return run_pytest(CLASSIFY_TEST)
 
 
 def bias_is_predictive() -> bool:

@@ -8,7 +8,7 @@ from typing import Any, Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
 from jpipe_runner.framework.decorators.link_decorator import jpipe_link
-from _common import check_one_label, check_valid_labels
+from _common import check_classify_tool, check_one_label, check_valid_labels
 JpipeProduce = Callable[[str, Any], None]
 
 
@@ -21,10 +21,10 @@ def utility_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:utility:assembleStrategy")
-@jpipe(consume=['a_unified_25', 'a_utility_r1_c'], produce=[])
-def utility_assembleStrategy(a_unified_25, a_utility_r1_c, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_25', 'a_utility_r1_c', 'a_utility_r35_c'], produce=[])
+def utility_assembleStrategy(a_unified_25, a_utility_r1_c, a_utility_r35_c, produce: JpipeProduce) -> bool:
     """[strategy] Accurate and well-formed predictions"""
-    return all([a_unified_25, a_utility_r1_c])
+    return all([a_unified_25, a_utility_r1_c, a_utility_r35_c])
 
 
 @jpipe_link("deployable:utility:r1:c")
@@ -60,4 +60,29 @@ def utility_r1_e_valid(produce: JpipeProduce) -> bool:
 def utility_r1_s(a_utility_r1_e_one, a_utility_r1_e_valid, produce: JpipeProduce) -> bool:
     """[strategy] Predictions are well-formed: one label per row, each a Plutchik primary"""
     return all([a_utility_r1_e_one, a_utility_r1_e_valid])
+
+
+@jpipe_link("deployable:utility:r35:c")
+@jpipe(produce=["a_utility_r35_c"], consume=[])
+def utility_r35_c(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] A classify tool returns exactly one Plutchik label from a saved model (R35)"""
+    produce("a_utility_r35_c", True)
+    return True
+
+
+@jpipe_link("deployable:utility:r35:e")
+@jpipe(produce=["a_utility_r35_e"])
+def utility_r35_e(produce: JpipeProduce) -> bool:
+    """[evidence] classify() returns a single Plutchik label, including for a text-only model"""
+    if check_classify_tool():
+        produce("a_utility_r35_e", True)
+        return True
+    return False
+
+
+@jpipe_link("deployable:utility:r35:s")
+@jpipe(consume=['a_utility_r35_e'], produce=[])
+def utility_r35_s(a_utility_r35_e, produce: JpipeProduce) -> bool:
+    """[strategy] The classify facade loads a persisted model and yields one valid emotion"""
+    return all([a_utility_r35_e])
 

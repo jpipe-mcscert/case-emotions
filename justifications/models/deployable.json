@@ -709,6 +709,24 @@
       "type": "evidence"
     },
     {
+      "escaped": "a_classify_tool_returns_exactly_one_plutchik_label_from_a_saved_model_r35",
+      "id": "deployable:utility:r35:c",
+      "label": "A classify tool returns exactly one Plutchik label from a saved model (R35)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_classify_facade_loads_a_persisted_model_and_yields_one_valid_emotion",
+      "id": "deployable:utility:r35:s",
+      "label": "The classify facade loads a persisted model and yields one valid emotion",
+      "type": "strategy"
+    },
+    {
+      "escaped": "classify_returns_a_single_plutchik_label_including_for_a_text_only_model",
+      "id": "deployable:utility:r35:e",
+      "label": "classify() returns a single Plutchik label, including for a text-only model",
+      "type": "evidence"
+    },
+    {
       "escaped": "accurate_and_well_formed_predictions",
       "id": "deployable:utility:assembleStrategy",
       "label": "Accurate and well-formed predictions",
@@ -975,6 +993,10 @@
     {
       "source": "deployable:utility:r1:s",
       "target": "deployable:utility:r1:c"
+    },
+    {
+      "source": "deployable:utility:r35:s",
+      "target": "deployable:utility:r35:c"
     },
     {
       "source": "deployable:pedagogy:assembleStrategy",
@@ -1313,11 +1335,19 @@
       "target": "deployable:utility:r1:s"
     },
     {
+      "source": "deployable:utility:r35:e",
+      "target": "deployable:utility:r35:s"
+    },
+    {
       "source": "deployable:unified_25",
       "target": "deployable:utility:assembleStrategy"
     },
     {
       "source": "deployable:utility:r1:c",
+      "target": "deployable:utility:assembleStrategy"
+    },
+    {
+      "source": "deployable:utility:r35:c",
       "target": "deployable:utility:assembleStrategy"
     },
     {

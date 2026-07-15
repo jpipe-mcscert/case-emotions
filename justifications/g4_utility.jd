@@ -1,10 +1,12 @@
 /**
  * Goal argument - GOALS.md G4 Utility: assembled from the requirement arguments that serve it.
- * Assembles R17 (accuracy & macro-F1 meet the bar) and R1 (well-formed single-label output, + R2).
+ * Assembles R17 (accuracy & macro-F1 meet the bar), R1 (well-formed single-label output, + R2),
+ * and R35 (a classify tool returns one label from a saved model).
  */
 load "requirements/r17.jd"
 load "requirements/r1.jd"
-justification utility is assemble(r17, r1) {
+load "requirements/r35.jd"
+justification utility is assemble(r17, r1, r35) {
     conclusionLabel: "The classifier is useful (G4)"
     strategyLabel:   "Accurate and well-formed predictions"
 }
