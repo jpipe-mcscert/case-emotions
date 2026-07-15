@@ -115,7 +115,8 @@ Executable **assurance cases** live under `justifications/` (see its README). Th
 runs.
 
 - **One entry point.** `deployable.jd` (GOALS.md G0) is the **only** executable model:
-  `deployable = assemble(se_quality, fates, reproducible_science, utility)`, each branch a `.jd` holding
+  `deployable = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)`,
+  each branch a `.jd` holding
   its sub-goals inline. Other goals are sub-trees, compiled to diagrams for viewing but never run
   separately, so every node is bound **once** under the `deployable:...` namespace (`assemble` renames
   under the parent; binding only at the root means one rename, no per-goal duplication). Only
@@ -132,6 +133,16 @@ runs.
 - **Conclude at the goal level.** A goal justification (GOALS.md `Gnn`) `assemble`s the requirement
   arguments that serve it; each requirement (REQUIREMENTS.md `Rnn`) is its own small `.jd` argument
   (conclusion + strategy + evidence). Never conclude at the requirement level.
+- **Refine when an evidence leaf is another argument's conclusion.** When a requirement's evidence
+  restates the conclusion of another requirement (flagged in the label with a trailing `(Rnn)`), use
+  `refine(base, refiner) { hook: "<leaf_id>" }` instead of a bare leaf - it grafts the refiner's whole
+  argument where that evidence was. jPipe forbids nested operators, so name the result
+  (`justification justified_r20 is refine(r20, r22) { hook: "e_grid" }`) and `assemble` *that*. If the
+  refiner is identical to a sub-tree already present, `assemble` **unifies** them into one shared
+  `deployable:unified_*` node (the check runs once, supports both goals) - but note that inserting
+  unified nodes **positionally renumbers** every later `unified_N`, cascading through the step
+  bindings, so recompile and re-map ids deliberately. Today the only `refine` is fairness's R20,
+  discharged by rigor's R22 (the 27-cell grid).
 - **Source every file (argument level).** Open each `.jd` with a `/** ... */` block comment tracing its
   argument to GOALS / REQUIREMENTS / DECISIONS. Keep the `.jd` at *what is claimed*; the concrete *how
   it is checked* belongs in the step code, not the `.jd`.

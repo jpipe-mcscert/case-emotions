@@ -21,10 +21,10 @@ def efficiency_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:efficiency:assembleStrategy")
-@jpipe(consume=['a_efficiency_r9_c', 'a_unified_19', 'a_unified_22'], produce=[])
-def efficiency_assembleStrategy(a_efficiency_r9_c, a_unified_19, a_unified_22, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_efficiency_r9_c', 'a_unified_22', 'a_unified_25'], produce=[])
+def efficiency_assembleStrategy(a_efficiency_r9_c, a_unified_22, a_unified_25, produce: JpipeProduce) -> bool:
     """[strategy] CPU-only, no GPU or network, over interpretable TF-IDF + linear features"""
-    return all([a_efficiency_r9_c, a_unified_19, a_unified_22])
+    return all([a_efficiency_r9_c, a_unified_22, a_unified_25])
 
 
 @jpipe_link("deployable:efficiency:r9:c")

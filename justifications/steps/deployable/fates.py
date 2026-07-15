@@ -8,7 +8,7 @@ from typing import Any, Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
 from jpipe_runner.framework.decorators.link_decorator import jpipe_link
-from _common import check_drop, check_grid, check_min_cost_decision, flip_rate_is_zero, severe_error_below_bar
+from _common import check_drop, check_min_cost_decision, flip_rate_is_zero, severe_error_below_bar
 JpipeProduce = Callable[[str, Any], None]
 
 
@@ -21,10 +21,10 @@ def fates_accountability_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:fates:accountability:assembleStrategy")
-@jpipe(consume=['a_unified_10', 'a_unified_13', 'a_unified_16', 'a_unified_6'], produce=[])
-def fates_accountability_assembleStrategy(a_unified_10, a_unified_13, a_unified_16, a_unified_6, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_13', 'a_unified_16', 'a_unified_19', 'a_unified_6'], produce=[])
+def fates_accountability_assembleStrategy(a_unified_13, a_unified_16, a_unified_19, a_unified_6, produce: JpipeProduce) -> bool:
     """[strategy] A run trains, prints, persists, and is traceable"""
-    return all([a_unified_10, a_unified_13, a_unified_16, a_unified_6])
+    return all([a_unified_13, a_unified_16, a_unified_19, a_unified_6])
 
 
 @jpipe_link("deployable:fates:assembleConclusion")
@@ -51,10 +51,10 @@ def fates_ethics_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:fates:ethics:assembleStrategy")
-@jpipe(consume=['a_unified_33'], produce=[])
-def fates_ethics_assembleStrategy(a_unified_33, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_36'], produce=[])
+def fates_ethics_assembleStrategy(a_unified_36, produce: JpipeProduce) -> bool:
     """[strategy] The injected bias is synthetic and arbitrary, not a real stereotype"""
-    return all([a_unified_33])
+    return all([a_unified_36])
 
 
 @jpipe_link("deployable:fates:fairness:assembleConclusion")
@@ -97,7 +97,7 @@ def fates_fairness_r13_s(a_fates_fairness_r13_e, produce: JpipeProduce) -> bool:
     return all([a_fates_fairness_r13_e])
 
 
-@jpipe_link("deployable:fates:fairness:r20:c")
+@jpipe_link("deployable:fates:fairness:justified_r20:r20:c")
 @jpipe(produce=["a_fates_fairness_r20_c"], consume=[])
 def fates_fairness_r20_c(produce: JpipeProduce) -> bool:
     """[sub-conclusion] Predictions are invariant within each counterfactual group (R20)"""
@@ -105,21 +105,14 @@ def fates_fairness_r20_c(produce: JpipeProduce) -> bool:
     return True
 
 
-@jpipe_link("deployable:fates:fairness:r20:e_grid")
-@jpipe(produce=["a_fates_fairness_r20_e_grid"])
-def fates_fairness_r20_e_grid(produce: JpipeProduce) -> bool:
-    """[evidence] Each counterfactual group is the full 27-cell identity grid (R22)"""
-    if check_grid():
-        produce("a_fates_fairness_r20_e_grid", True)
-        return True
-    return False
-
-
-@jpipe_link("deployable:fates:fairness:r20:s")
-@jpipe(consume=['metrics', 'a_fates_fairness_r20_e_grid'], produce=[])
-def fates_fairness_r20_s(metrics, a_fates_fairness_r20_e_grid, produce: JpipeProduce) -> bool:
+# R20's grid-completeness evidence is refined by R22: instead of a bare leaf, it is discharged by
+# R22's conclusion (a_unified_10, the unified 27-cell-grid argument shared with rigor). The strategy
+# still gates on a zero flip-rate; the grid check now lives in the R22 sub-argument (unified_12).
+@jpipe_link("deployable:fates:fairness:justified_r20:r20:s")
+@jpipe(consume=['metrics', 'a_unified_10'], produce=[])
+def fates_fairness_r20_s(metrics, a_unified_10, produce: JpipeProduce) -> bool:
     """[strategy] Counterfactual flip-rate over the 27-cell probe is zero"""
-    return all([a_fates_fairness_r20_e_grid]) and flip_rate_is_zero(metrics)
+    return all([a_unified_10]) and flip_rate_is_zero(metrics)
 
 
 @jpipe_link("deployable:fates:safety:assembleConclusion")
@@ -131,10 +124,10 @@ def fates_safety_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:fates:safety:assembleStrategy")
-@jpipe(consume=['a_fates_safety_r14_c', 'a_unified_29'], produce=[])
-def fates_safety_assembleStrategy(a_fates_safety_r14_c, a_unified_29, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_fates_safety_r14_c', 'a_unified_32'], produce=[])
+def fates_safety_assembleStrategy(a_fates_safety_r14_c, a_unified_32, produce: JpipeProduce) -> bool:
     """[strategy] Cost-sensitive decisions keep errors near-miss, and severity is measured soundly"""
-    return all([a_fates_safety_r14_c, a_unified_29])
+    return all([a_fates_safety_r14_c, a_unified_32])
 
 
 @jpipe_link("deployable:fates:safety:r14:c")
@@ -171,8 +164,8 @@ def fates_transparency_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:fates:transparency:assembleStrategy")
-@jpipe(consume=['a_unified_19', 'a_unified_22', 'a_unified_25', 'a_unified_27', 'a_unified_29', 'a_unified_3'], produce=[])
-def fates_transparency_assembleStrategy(a_unified_19, a_unified_22, a_unified_25, a_unified_27, a_unified_29, a_unified_3, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_22', 'a_unified_25', 'a_unified_28', 'a_unified_30', 'a_unified_32', 'a_unified_3'], produce=[])
+def fates_transparency_assembleStrategy(a_unified_22, a_unified_25, a_unified_28, a_unified_30, a_unified_32, a_unified_3, produce: JpipeProduce) -> bool:
     """[strategy] Interpretable by construction, reporting the full metric dashboard"""
-    return all([a_unified_19, a_unified_22, a_unified_25, a_unified_27, a_unified_29, a_unified_3])
+    return all([a_unified_22, a_unified_25, a_unified_28, a_unified_30, a_unified_32, a_unified_3])
 

@@ -21,8 +21,8 @@ def pedagogy_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:pedagogy:assembleStrategy")
-@jpipe(consume=['a_unified_10', 'a_unified_25', 'a_unified_27', 'a_unified_29', 'a_unified_0', 'a_unified_3', 'a_unified_42', 'a_unified_36', 'a_unified_33'], produce=[])
-def pedagogy_assembleStrategy(a_unified_10, a_unified_25, a_unified_27, a_unified_29, a_unified_0, a_unified_3, a_unified_42, a_unified_36, a_unified_33, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_13', 'a_unified_28', 'a_unified_30', 'a_unified_32', 'a_unified_0', 'a_unified_3', 'a_unified_45', 'a_unified_39', 'a_unified_36'], produce=[])
+def pedagogy_assembleStrategy(a_unified_13, a_unified_28, a_unified_30, a_unified_32, a_unified_0, a_unified_3, a_unified_45, a_unified_39, a_unified_36, produce: JpipeProduce) -> bool:
     """[strategy] Every version reports all metrics over the same shared, biased, committed data"""
-    return all([a_unified_10, a_unified_25, a_unified_27, a_unified_29, a_unified_0, a_unified_3, a_unified_42, a_unified_36, a_unified_33])
+    return all([a_unified_13, a_unified_28, a_unified_30, a_unified_32, a_unified_0, a_unified_3, a_unified_45, a_unified_39, a_unified_36])
 

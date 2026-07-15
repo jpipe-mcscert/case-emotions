@@ -13,13 +13,16 @@ system actually holds up.
 ## The argument, goal by goal
 
 The tree below is the whole case. Read `assemble(...)` as "this claim is made by combining these
-sub-claims", and the `->` arrows as "and here is the check that backs it".
+sub-claims", `refine(j1, j2)` as "j1's hooked evidence is really j2's conclusion, so graft j2 there",
+and the `->` arrows as "and here is the check that backs it".
 
 ```
-fairness  (G2.1 - "The classifier is fair")     =  assemble(r13, r20)
+fairness  (G2.1 - "The classifier is fair")     =  assemble(r13, refine(r20, r22))
 ├── r13   R13 - protected attributes removed before training   -> test_drop_removes_named_columns...
 └── r20   R20 - predictions identity-invariant per CF group    -> metrics.json flip_rate_overall==0 (R18)
-                                                                  + ...full_27_cell_identity_grid  (R22)
+    └── refine(r20, r22) @ e_grid: R20's grid evidence is discharged by R22's conclusion (below, in
+        rigor). `assemble` unifies the two identical R22 sub-trees, so the 27-cell grid is argued once
+        and supports both fairness (G2.1) and rigor (G7). This is the only `refine` in the tree.
 
 utility   (G4 - "The classifier is useful")     =  assemble(r17, r1, r35)
 ├── r17   R17 - accuracy & macro-F1 both >= 0.80               -> metrics.json accuracy, macro_f1
@@ -63,17 +66,17 @@ deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproduci
 ## How it fits together
 
 **There is only one runnable model.** Everything above lives inside `models/deployable.json`
-(135 nodes). The individual goals are branches of that single tree — we compile each one to its own
+(134 nodes). The individual goals are branches of that single tree — we compile each one to its own
 diagram so you can look at it, but we never execute them separately. That keeps every check bound
 exactly once, under the `deployable:...` namespace. (jPipe's `assemble` renames nodes under their
 parent, so binding only at the `deployable` root gives you one rename instead of a fresh copy per
 goal.)
 
 **Shared requirements are argued once.** A requirement that several branches lean on — R28, R27,
-R33, R34, R17, and the metrics evidence — becomes a single `deployable:unified_*` node rather than
-being restated in each branch. A couple of requirements are also shared within a branch (R19 across
-FATES, R25 across reproducible_science). This is why 135 nodes cover the whole hierarchy without
-duplicating any check.
+R33, R34, R17, the metrics evidence, and R22 (the 27-cell grid, shared by fairness via `refine` and
+by rigor) — becomes a single `deployable:unified_*` node rather than being restated in each branch. A
+couple of requirements are also shared within a branch (R19 across FATES, R25 across
+reproducible_science). This is why 134 nodes cover the whole hierarchy without duplicating any check.
 
 **The Python bindings mirror that structure.** Each branch gets its own small module under
 `steps/deployable/`. `jpipe-runner` loads them all through one glob and merges their `@jpipe_link`
@@ -146,9 +149,9 @@ relaxed from 0.85 — because that's the concession that lets *exactly one* mode
 
 | model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.80) | Safety (severe-error <= 0.04) | **Deployable (G0)** |
 |---|---|---|---|---|
-| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 115p / 3f / 17s |
-| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 127p / 1f / 7s |
-| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 135 / 135 |
+| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 114p / 3f / 17s |
+| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 126p / 1f / 7s |
+| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 134 / 134 |
 
 Read down the last column: **v3 is the only model that deploys.** v1 buys its accuracy by leaning on
 identity, so it fails Fairness; v2 is fair and accurate but blunders badly when it's wrong, so it

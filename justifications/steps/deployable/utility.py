@@ -21,10 +21,10 @@ def utility_assembleConclusion(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:utility:assembleStrategy")
-@jpipe(consume=['a_unified_25', 'a_utility_r1_c', 'a_utility_r35_c'], produce=[])
-def utility_assembleStrategy(a_unified_25, a_utility_r1_c, a_utility_r35_c, produce: JpipeProduce) -> bool:
+@jpipe(consume=['a_unified_28', 'a_utility_r1_c', 'a_utility_r35_c'], produce=[])
+def utility_assembleStrategy(a_unified_28, a_utility_r1_c, a_utility_r35_c, produce: JpipeProduce) -> bool:
     """[strategy] Accurate and well-formed predictions"""
-    return all([a_unified_25, a_utility_r1_c, a_utility_r35_c])
+    return all([a_unified_28, a_utility_r1_c, a_utility_r35_c])
 
 
 @jpipe_link("deployable:utility:r1:c")
