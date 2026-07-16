@@ -110,6 +110,15 @@ Per-version differences: **v1** keeps the protected attributes; **v2** drops the
 
 ## Justifications (jPipe)
 
+> ⚠️ **Model-first phase (2026-07).** The executable step code under `justifications/steps/` has been
+> **removed** (Operation TABULA RASA, commit `ba97b22` is the last green-executable state). We are
+> refactoring the requirement arguments (`.jd`) to the `fact → check → verdict` altitude and validating
+> them by **compiling + rendering only** (`jpipe process` needs no step code). Execution/bindings are
+> suspended pending the jpipe-runner unification fix, then re-implemented **one requirement at a time**.
+> The binding/execution conventions below apply **when bindings return**; recover the old fact-producers
+> with `git show ba97b22:justifications/steps/_common.py`. Live status + binding spec:
+> `justifications/REFACTOR_PROGRESS.md`.
+
 Executable **assurance cases** live under `justifications/` (see its README). They express, in the
 [jPipe](https://www.jpipe.org) language, an *argument* for why a goal is reached - and the argument
 runs.

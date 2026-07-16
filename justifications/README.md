@@ -1,5 +1,13 @@
 # Justifications (jPipe)
 
+> ⚠️ **Model-first phase (2026-07).** The executable step code under `steps/` has been **removed**
+> (Operation TABULA RASA; the last green-executable state is milestone commit `ba97b22`). We are
+> refactoring the requirement arguments (`.jd`) to the `fact → check → verdict` altitude and validating
+> them by **compiling + rendering only** — `jpipe process` needs no step code. Execution/bindings are
+> **suspended** pending the jpipe-runner unification fix, then re-implemented one requirement at a time.
+> Everything below about `steps/`, `jpipe-runner`, and "Running it" applies **when bindings return**.
+> Live status + binding spec: [REFACTOR_PROGRESS.md](./REFACTOR_PROGRESS.md).
+
 This folder holds the project's **assurance cases**: arguments for why the classifier meets its
 goals, written in the [jPipe](https://www.jpipe.org) language so they can actually be *run*.
 

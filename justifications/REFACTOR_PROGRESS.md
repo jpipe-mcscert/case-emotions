@@ -7,7 +7,7 @@ Working document for raising every requirement argument to the **fact → check 
 > **compiling + rendering only** (`jpipe process` needs no step code). Bindings/execution are suspended
 > pending the jpipe-runner unification fix, then re-implemented **one requirement at a time** using the
 > *Binding spec* below. The last green-executable state is the milestone commit; recover the old
-> fact-producers with `git show <milestone>:justifications/steps/_common.py`.
+> fact-producers with `git show ba97b22:justifications/steps/_common.py`.
 
 ## The pattern (what "properly refactored" means)
 
@@ -60,7 +60,7 @@ Refactored so far: **R7, R9, R13, R20, R22** — 5 of 34 requirement files (**~1
 ### Binding spec (for re-implementation)
 
 When bindings return, re-implement each DONE requirement from this (evidence = fact-producer; strategy
-= check). Fact-producers are in the milestone commit: `git show <milestone>:justifications/steps/_common.py`.
+= check). Fact-producers are in the milestone commit: `git show ba97b22:justifications/steps/_common.py`.
 
 | Req | Evidence (fact-producer) | Strategy (check) |
 |---|---|---|
