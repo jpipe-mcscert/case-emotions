@@ -1,11 +1,14 @@
 /**
  * Requirement argument - REQUIREMENTS.md R13: remove the protected attributes before training.
  * Serves goal: GOALS.md G2.1 Fairness (R13 is a "+" contributor).  Rationale: DECISIONS ADR-013.
+ *
+ * Fact -> check -> verdict: the evidence is the fair pipeline's training feature matrix (an artifact);
+ * the strategy confronts its columns with the protected-attribute set; the conclusion is the verdict.
  */
 justification r13 {
-    conclusion  c is "Protected attributes are removed before training (R13)"
-    strategy    s is "The fair pipeline drops the identity columns from the data"
-    evidence    e is "Dataset.drop removes exactly the protected columns"
+    conclusion c is "Protected attributes are removed before training (R13)"
+    strategy   s is "None of the protected attributes appears among the columns the fair pipeline presents to training"
+    evidence   e is "The fair pipeline's training feature matrix and the columns it presents to the model"
     s supports c
     e supports s
 }

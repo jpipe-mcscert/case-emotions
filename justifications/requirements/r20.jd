@@ -8,13 +8,17 @@
 load "r22.jd"
 
 justification r20_base {
-    conclusion  c        is "Predictions are invariant within each counterfactual group (R20)"
-    strategy    s        is "Counterfactual flip-rate over the 27-cell probe is zero"
-    evidence    e_metric is "The model reports its metrics"
-    evidence    e_grid   is "Each counterfactual group is the full 27-cell identity grid (R22)"
+    conclusion     c         is "Predictions are identity-invariant within each counterfactual group (R20)"
+    strategy       s         is "The probe exhaustively varies protected identity and no prediction flips across it, so predictions do not depend on identity"
+    sub-conclusion sc_noflip is "No prediction flips across the counterfactual probe"
+    strategy       s_flip    is "The reported counterfactual flip-rate over the probe is zero"
+    evidence       e_metric  is "The model reports its metrics"
+    evidence       e_grid    is "Each counterfactual group is the full 27-cell identity grid (R22)"
     s supports c
-    e_metric supports s
-    e_grid   supports s
+    sc_noflip supports s
+    e_grid    supports s
+    s_flip    supports sc_noflip
+    e_metric  supports s_flip
 }
 
 justification r20 is refine(r20_base, r22) {

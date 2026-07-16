@@ -163,27 +163,39 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_fair_pipeline_drops_the_identity_columns_from_the_data",
+      "escaped": "none_of_the_protected_attributes_appears_among_the_columns_the_fair_pipeline_presents_to_training",
       "id": "deployable:fates:fairness:r13:s",
-      "label": "The fair pipeline drops the identity columns from the data",
+      "label": "None of the protected attributes appears among the columns the fair pipeline presents to training",
       "type": "strategy"
     },
     {
-      "escaped": "dataset_drop_removes_exactly_the_protected_columns",
+      "escaped": "the_fair_pipeline_s_training_feature_matrix_and_the_columns_it_presents_to_the_model",
       "id": "deployable:fates:fairness:r13:e",
-      "label": "Dataset.drop removes exactly the protected columns",
+      "label": "The fair pipeline's training feature matrix and the columns it presents to the model",
       "type": "evidence"
     },
     {
-      "escaped": "predictions_are_invariant_within_each_counterfactual_group_r20",
+      "escaped": "predictions_are_identity_invariant_within_each_counterfactual_group_r20",
       "id": "deployable:fates:fairness:r20:r20_base:c",
-      "label": "Predictions are invariant within each counterfactual group (R20)",
+      "label": "Predictions are identity-invariant within each counterfactual group (R20)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "counterfactual_flip_rate_over_the_27_cell_probe_is_zero",
+      "escaped": "the_probe_exhaustively_varies_protected_identity_and_no_prediction_flips_across_it_so_predictions_do_not_depend_on_identity",
       "id": "deployable:fates:fairness:r20:r20_base:s",
-      "label": "Counterfactual flip-rate over the 27-cell probe is zero",
+      "label": "The probe exhaustively varies protected identity and no prediction flips across it, so predictions do not depend on identity",
+      "type": "strategy"
+    },
+    {
+      "escaped": "no_prediction_flips_across_the_counterfactual_probe",
+      "id": "deployable:fates:fairness:r20:r20_base:sc_noflip",
+      "label": "No prediction flips across the counterfactual probe",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_reported_counterfactual_flip_rate_over_the_probe_is_zero",
+      "id": "deployable:fates:fairness:r20:r20_base:s_flip",
+      "label": "The reported counterfactual flip-rate over the probe is zero",
       "type": "strategy"
     },
     {
@@ -199,15 +211,15 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "every_group_id_has_27_rows_covering_the_3x3x3_identity_cross_product",
+      "escaped": "every_group_is_exactly_the_full_3x3x3_identity_cross_product_27_distinct_cells",
       "id": "deployable:unified_11",
-      "label": "Every group_id has 27 rows covering the 3x3x3 identity cross product",
+      "label": "Every group is exactly the full 3x3x3 identity cross product - 27 distinct cells",
       "type": "strategy"
     },
     {
-      "escaped": "a_grid_completeness_check_over_the_counterfactual_split_passes",
+      "escaped": "the_committed_counterfactual_split_and_its_protected_identity_cells_per_group_id",
       "id": "deployable:unified_12",
-      "label": "A grid-completeness check over the counterfactual split passes",
+      "label": "The committed counterfactual split and its protected-identity cells per group_id",
       "type": "evidence"
     },
     {
@@ -295,15 +307,15 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "each_message_is_a_tf_idf_vector_one_readable_weight_per_term",
+      "escaped": "the_pipeline_s_text_step_is_a_tf_idf_vectorizer_with_one_readable_weight_per_term",
       "id": "deployable:unified_23",
-      "label": "Each message is a TF-IDF vector - one readable weight per term",
+      "label": "The pipeline's text step is a TF-IDF vectorizer with one readable weight per term",
       "type": "strategy"
     },
     {
-      "escaped": "the_fitted_text_feature_is_a_tf_idf_vectorizer",
+      "escaped": "the_fitted_pipeline_of_the_model_under_argument_and_its_text_feature_step",
       "id": "deployable:unified_24",
-      "label": "The fitted text feature is a TF-IDF vectorizer",
+      "label": "The fitted pipeline of the model under argument and its text-feature step",
       "type": "evidence"
     },
     {
@@ -919,6 +931,10 @@
       "target": "deployable:fates:fairness:r20:r20_base:c"
     },
     {
+      "source": "deployable:fates:fairness:r20:r20_base:s_flip",
+      "target": "deployable:fates:fairness:r20:r20_base:sc_noflip"
+    },
+    {
       "source": "deployable:unified_11",
       "target": "deployable:unified_10"
     },
@@ -1139,12 +1155,16 @@
       "target": "deployable:fates:fairness:r13:s"
     },
     {
-      "source": "deployable:unified_9",
+      "source": "deployable:fates:fairness:r20:r20_base:sc_noflip",
       "target": "deployable:fates:fairness:r20:r20_base:s"
     },
     {
       "source": "deployable:unified_10",
       "target": "deployable:fates:fairness:r20:r20_base:s"
+    },
+    {
+      "source": "deployable:unified_9",
+      "target": "deployable:fates:fairness:r20:r20_base:s_flip"
     },
     {
       "source": "deployable:unified_12",

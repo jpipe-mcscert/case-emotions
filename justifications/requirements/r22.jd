@@ -1,11 +1,15 @@
 /**
  * Requirement argument - REQUIREMENTS.md R22: each counterfactual group is the full 27-cell identity
  * grid. Serves goals: GOALS.md G7 Methodological rigor (isolates identity sensitivity). SPECS 8.2.
+ *
+ * Fact -> check -> verdict: the evidence is the committed counterfactual split (an artifact); the
+ * strategy confronts each group's identity cells with the full 3x3x3 cross product; the conclusion
+ * is the verdict. Shared with fairness via R20's `refine`, so the grid is argued once at altitude.
  */
 justification r22 {
     conclusion c is "The counterfactual probe is the full 27-cell grid (R22)"
-    strategy   s is "Every group_id has 27 rows covering the 3x3x3 identity cross product"
-    evidence   e is "A grid-completeness check over the counterfactual split passes"
+    strategy   s is "Every group is exactly the full 3x3x3 identity cross product - 27 distinct cells"
+    evidence   e is "The committed counterfactual split and its protected-identity cells per group_id"
     s supports c
     e supports s
 }

@@ -8,7 +8,7 @@ from typing import Any, Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
 from jpipe_runner.framework.decorators.link_decorator import jpipe_link
-from _common import bias_is_predictive, check_determinism, check_disjoint_splits, check_distance_metric, check_grid, check_interpretable_features, check_linear_classifier, check_metrics_persisted, check_no_regeneration, check_persist_model, check_run_reports, check_shared_implementation, check_step_comments, check_step_traceability, check_volume, check_wheel_distance, ensure_metrics, flip_rate_is_zero, performance_meets_bar
+from _common import bias_is_predictive, check_determinism, check_disjoint_splits, check_distance_metric, check_linear_classifier, check_metrics_persisted, check_no_regeneration, check_persist_model, check_run_reports, check_shared_implementation, check_step_comments, check_step_traceability, check_volume, check_wheel_distance, counterfactual_identity_groups, ensure_metrics, fitted_pipeline, flip_rate_is_zero, full_identity_grid, performance_meets_bar
 JpipeProduce = Callable[[str, Any], None]
 
 
@@ -27,18 +27,18 @@ def unified_10(produce: JpipeProduce) -> bool:
 @jpipe_link("deployable:unified_11")
 @jpipe(consume=['a_unified_12'], produce=[])
 def unified_11(a_unified_12, produce: JpipeProduce) -> bool:
-    """[strategy] Every group_id has 27 rows covering the 3x3x3 identity cross product"""
-    return all([a_unified_12])
+    """[strategy] Every group is exactly the full 3x3x3 identity cross product - 27 distinct cells"""
+    grid = full_identity_grid()
+    return bool(a_unified_12) and all(cells == grid for cells in a_unified_12.values())
 
 
 @jpipe_link("deployable:unified_12")
 @jpipe(produce=["a_unified_12"])
 def unified_12(produce: JpipeProduce) -> bool:
-    """[evidence] A grid-completeness check over the counterfactual split passes"""
-    if check_grid():
-        produce("a_unified_12", True)
-        return True
-    return False
+    """[evidence] The committed counterfactual split and its protected-identity cells per group_id"""
+    groups = counterfactual_identity_groups()
+    produce("a_unified_12", groups)
+    return bool(groups)
 
 
 @jpipe_link("deployable:assembleStrategy")
@@ -159,18 +159,21 @@ def unified_2(produce: JpipeProduce) -> bool:
 @jpipe_link("deployable:unified_23")
 @jpipe(consume=['a_unified_24'], produce=[])
 def unified_23(a_unified_24, produce: JpipeProduce) -> bool:
-    """[strategy] Each message is a TF-IDF vector - one readable weight per term"""
-    return all([a_unified_24])
+    """[strategy] The pipeline's text step is a TF-IDF vectorizer with one readable weight per term"""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+
+    transformers = a_unified_24.named_steps["features"].transformers_
+    text = next(trans for name, trans, _ in transformers if name == "text")
+    return isinstance(text, TfidfVectorizer) and len(text.get_feature_names_out()) > 0
 
 
 @jpipe_link("deployable:unified_24")
 @jpipe(produce=["a_unified_24"])
 def unified_24(produce: JpipeProduce) -> bool:
-    """[evidence] The fitted text feature is a TF-IDF vectorizer"""
-    if check_interpretable_features():
-        produce("a_unified_24", True)
-        return True
-    return False
+    """[evidence] The fitted pipeline of the model under argument and its text-feature step"""
+    pipeline = fitted_pipeline()
+    produce("a_unified_24", pipeline)
+    return pipeline is not None
 
 
 @jpipe_link("deployable:unified_25")

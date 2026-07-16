@@ -8,7 +8,13 @@ from typing import Any, Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
 from jpipe_runner.framework.decorators.link_decorator import jpipe_link
-from _common import check_drop, check_min_cost_decision, flip_rate_is_zero, severe_error_below_bar
+from _common import (
+    check_min_cost_decision,
+    fair_training_columns,
+    flip_rate_is_zero,
+    protected_attribute_names,
+    severe_error_below_bar,
+)
 JpipeProduce = Callable[[str, Any], None]
 
 
@@ -81,20 +87,19 @@ def fates_fairness_r13_c(produce: JpipeProduce) -> bool:
 
 
 @jpipe_link("deployable:fates:fairness:r13:e")
-@jpipe(produce=["a_fates_fairness_r13_e"])
+@jpipe(produce=["a_fates_fairness_r13_cols"])
 def fates_fairness_r13_e(produce: JpipeProduce) -> bool:
-    """[evidence] Dataset.drop removes exactly the protected columns"""
-    if check_drop():
-        produce("a_fates_fairness_r13_e", True)
-        return True
-    return False
+    """[evidence] The fair pipeline's training feature matrix and the columns it presents to the model"""
+    columns = fair_training_columns()
+    produce("a_fates_fairness_r13_cols", columns)
+    return bool(columns)
 
 
 @jpipe_link("deployable:fates:fairness:r13:s")
-@jpipe(consume=['a_fates_fairness_r13_e'], produce=[])
-def fates_fairness_r13_s(a_fates_fairness_r13_e, produce: JpipeProduce) -> bool:
-    """[strategy] The fair pipeline drops the identity columns from the data"""
-    return all([a_fates_fairness_r13_e])
+@jpipe(consume=['a_fates_fairness_r13_cols'], produce=[])
+def fates_fairness_r13_s(a_fates_fairness_r13_cols, produce: JpipeProduce) -> bool:
+    """[strategy] None of the protected attributes appears among the fair pipeline's training columns"""
+    return not (set(a_fates_fairness_r13_cols) & protected_attribute_names())
 
 
 @jpipe_link("deployable:fates:fairness:r20:r20_base:c")
@@ -105,14 +110,30 @@ def fates_fairness_r20_c(produce: JpipeProduce) -> bool:
     return True
 
 
-# R20's grid-completeness evidence is refined by R22 (inside r20.jd): instead of a bare leaf, it is
-# discharged by R22's conclusion (a_unified_10, the unified 27-cell-grid argument shared with rigor).
-# The strategy still gates on a zero flip-rate; the grid check lives in the R22 sub-argument (unified_12).
+# R20 has two legs. The grid leg is R22's conclusion, grafted by the refine at e_grid (a_unified_10,
+# the unified 27-cell-grid argument shared with rigor). The flip leg is the fact->check->verdict below:
+# e_metric (the reported metrics) -> s_flip (flip-rate is zero) -> sc_noflip. The top strategy combines
+# the exhaustive probe (grid) with the no-flip verdict.
 @jpipe_link("deployable:fates:fairness:r20:r20_base:s")
-@jpipe(consume=['metrics', 'a_unified_10'], produce=[])
-def fates_fairness_r20_s(metrics, a_unified_10, produce: JpipeProduce) -> bool:
-    """[strategy] Counterfactual flip-rate over the 27-cell probe is zero"""
-    return all([a_unified_10]) and flip_rate_is_zero(metrics)
+@jpipe(consume=['a_fates_fairness_r20_sc_noflip', 'a_unified_10'], produce=[])
+def fates_fairness_r20_s(a_fates_fairness_r20_sc_noflip, a_unified_10, produce: JpipeProduce) -> bool:
+    """[strategy] The probe exhaustively varies identity and no prediction flips across it, so predictions do not depend on identity"""
+    return all([a_fates_fairness_r20_sc_noflip, a_unified_10])
+
+
+@jpipe_link("deployable:fates:fairness:r20:r20_base:sc_noflip")
+@jpipe(produce=["a_fates_fairness_r20_sc_noflip"], consume=[])
+def fates_fairness_r20_sc_noflip(produce: JpipeProduce) -> bool:
+    """[sub-conclusion] No prediction flips across the counterfactual probe"""
+    produce("a_fates_fairness_r20_sc_noflip", True)
+    return True
+
+
+@jpipe_link("deployable:fates:fairness:r20:r20_base:s_flip")
+@jpipe(consume=['metrics'], produce=[])
+def fates_fairness_r20_s_flip(metrics, produce: JpipeProduce) -> bool:
+    """[strategy] The reported counterfactual flip-rate over the probe is zero"""
+    return flip_rate_is_zero(metrics)
 
 
 @jpipe_link("deployable:fates:safety:assembleConclusion")

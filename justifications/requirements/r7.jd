@@ -1,11 +1,15 @@
 /**
  * Requirement argument - REQUIREMENTS.md R7: deterministic, interpretable text features.
  * Serves goals: GOALS.md G2.3 Transparency, G4 Utility, G6 Efficiency. Rationale: DECISIONS ADR-003.
+ *
+ * Fact -> check -> verdict: the evidence is the fitted pipeline (an artifact); the strategy inspects
+ * its text step; the conclusion is the verdict. The text feature is TF-IDF in every version (the v3
+ * cost-sensitive wrapper only affects the classifier), so the model under argument is inspected.
  */
 justification r7 {
     conclusion c is "Text features are deterministic and interpretable (R7)"
-    strategy   s is "Each message is a TF-IDF vector - one readable weight per term"
-    evidence   e is "The fitted text feature is a TF-IDF vectorizer"
+    strategy   s is "The pipeline's text step is a TF-IDF vectorizer with one readable weight per term"
+    evidence   e is "The fitted pipeline of the model under argument and its text-feature step"
     s supports c
     e supports s
 }

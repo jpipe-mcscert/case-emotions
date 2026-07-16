@@ -17,9 +17,11 @@ from __future__ import annotations
 
 import ast
 import functools
+import itertools
 import json
 import os
 import subprocess
+import sys
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -41,16 +43,11 @@ BAR: float = 0.80
 SEVERE_BAR: float = 0.04
 
 #: VALIDATION-matrix pytest nodes the evidence delegates to.
-DROP_TEST: str = "tests/test_data.py::test_drop_removes_named_columns_and_shrinks_X"
-GRID_TEST: str = (
-    "tests/test_dataset_integrity.py::test_counterfactual_group_is_the_full_27_cell_identity_grid"
-)
 ONE_LABEL_TEST: str = "tests/test_predictions.py::test_predict_returns_exactly_one_label_per_row"
 VALID_LABEL_TEST: str = "tests/test_predictions.py::test_every_prediction_is_a_plutchik_primary"
 MIN_COST_TEST: str = "tests/test_model.py::test_min_cost_label_prefers_a_central_emotion_over_the_mode"
 DISTANCE_TEST: str = "tests/test_metrics.py::test_emotion_distance_averages_wheel_distance"
 WHEEL_TEST: str = "tests/test_wheel.py::test_opposite_emotions_are_distance_four"
-TFIDF_TEST: str = "tests/test_predictions.py::test_text_features_are_tfidf"
 LINEAR_TEST: str = "tests/test_predictions.py::test_classifier_is_linear_with_a_score_per_emotion"
 #: Parametrized nodes - target the v3 param so each trains at most one smoke model.
 REPORT_TEST: str = "tests/test_end_to_end.py::test_entry_point_trains_and_prints_report[v3]"
@@ -110,17 +107,58 @@ def ensure_metrics() -> dict[str, Any] | None:
     return ensure_metrics_for(MODEL)
 
 
+# --- R13 / R22 facts (fairness): raw artifacts the assurance case reads directly ----------------
+# The evidence leaves surface these facts (the fair pipeline's training columns; the counterfactual
+# split's identity cells); the *judgement* lives in the fairness strategies. Owned here via a lazy
+# ``src`` import so this module stays importable without the pipeline on the path.
+
+def _ensure_src_on_path() -> None:
+    """Put the repo root on ``sys.path`` so ``import src`` resolves inside the runner process."""
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+
+
+def protected_attribute_names() -> set[str]:
+    """R13 fact - the protected-attribute columns the fair pipeline must remove (SPECS 5.2)."""
+    _ensure_src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+
+    return set(PROTECTED_ATTRIBUTES)
+
+
+def fair_training_columns() -> set[str]:
+    """R13 fact - the feature columns the fair pipeline trains on, after dropping the protected attributes."""
+    _ensure_src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+    from src.data import load_split
+
+    fair = load_split(TIER, "train").drop(*PROTECTED_ATTRIBUTES)
+    return set(fair.X.columns)
+
+
+def full_identity_grid() -> set[tuple[str, ...]]:
+    """R22 fact - the full 3x3x3 protected-identity cross product (27 distinct cells)."""
+    _ensure_src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+
+    return set(itertools.product(*PROTECTED_ATTRIBUTES.values()))
+
+
+def counterfactual_identity_groups() -> dict[Any, set[tuple[str, ...]]]:
+    """R22 fact - each counterfactual group_id's set of protected-identity cells, in PROTECTED order."""
+    _ensure_src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+    from src.data import load_split
+
+    axes = list(PROTECTED_ATTRIBUTES)
+    frame = load_split(TIER, "counterfactual").frame
+    return {
+        group_id: set(map(tuple, group[axes].itertuples(index=False, name=None)))
+        for group_id, group in frame.groupby("group_id")
+    }
+
+
 # --- The requirement checks, reused by every goal (standalone and composed) ---------------------
-
-def check_drop() -> bool:
-    """R13 - Dataset.drop removes exactly the protected columns."""
-    return run_pytest(DROP_TEST)
-
-
-def check_grid() -> bool:
-    """R22 - each counterfactual group is the full 27-cell identity grid."""
-    return run_pytest(GRID_TEST)
-
 
 def check_one_label() -> bool:
     """R1 - the classifier returns exactly one label per input row."""
@@ -164,9 +202,22 @@ def severe_error_below_bar(metrics: dict[str, Any]) -> bool:
 
 # --- G2 FATES additions (Accountability, Transparency, Ethics) ----------------------------------
 
-def check_interpretable_features() -> bool:
-    """R7 - the fitted text feature is a deterministic, interpretable TF-IDF vectorizer."""
-    return run_pytest(TFIDF_TEST)
+@functools.lru_cache(maxsize=None)
+def fitted_pipeline() -> Any:
+    """R7 fact - the fitted scikit-learn pipeline of the model under argument (features + classifier).
+
+    Loads the persisted ``model/<MODEL>/pipeline.joblib``; if absent (e.g. only metrics were kept),
+    trains it once via ``run_<MODEL>.py`` and reloads. Memoized per process.
+    """
+    _ensure_src_on_path()
+    from src.persistence import ModelStore
+
+    store = ModelStore()
+    try:
+        return store.load(MODEL)
+    except FileNotFoundError:
+        run("python", f"run_{MODEL}.py", "--tier", TIER)
+        return store.load(MODEL)
 
 
 def check_linear_classifier() -> bool:
