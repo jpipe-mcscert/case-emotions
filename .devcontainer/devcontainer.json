@@ -1,0 +1,42 @@
+// Plan B for the tutorial: a GitHub Codespace with the whole toolchain preinstalled,
+// for participants whose local install of jpipe / Java / Graphviz / Python fails.
+//
+// Open one at https://codespaces.new/jpipe-mcscert/jpipe-tutorial-2026
+// (a real Codespace is required -- pressing "." for github.dev does not work, the
+// jPipe extension has no web build).
+{
+    "name": "jPipe Tutorial 2026",
+    // Ubuntu 24.04. The jpipe PPA builds for noble, and noble carries
+    // openjdk-25-jre-headless, which the jpipe .deb depends on.
+    "image": "mcr.microsoft.com/devcontainers/base:noble",
+    "features": {
+        "ghcr.io/devcontainers/features/python:1": {
+            "version": "3.13",
+            "installTools": false
+        }
+    },
+    // onCreateCommand, not postCreateCommand, so a prebuild bakes the whole install.
+    "onCreateCommand": "bash .devcontainer/setup.sh",
+    // Keep the virtualenv at .venv/ (gitignored) so the Python extension finds it.
+    "remoteEnv": {
+        "PIPENV_VENV_IN_PROJECT": "1"
+    },
+    // The 2-core default trains the rich tier slowly; 4 cores costs ~12 core-hours
+    // for a 3-hour session, out of the 120 core-hours/month free allowance.
+    "hostRequirements": {
+        "cpus": 4
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "mcscert.jpipe-extension",
+                "ms-python.python"
+            ],
+            // .vscode/ is gitignored, so editor settings have to ship from here.
+            "settings": {
+                "python-envs.defaultEnvManager": "ms-python.python:pipenv",
+                "jpipe.executionMode": "cli"
+            }
+        }
+    }
+}
