@@ -10,9 +10,13 @@
     // openjdk-25-jre-headless, which the jpipe .deb depends on.
     "image": "mcr.microsoft.com/devcontainers/base:noble",
     "features": {
+        // installTools must stay true: it is the step that installs pipx, and
+        // pipenv is installed through it. Narrow the default 12-tool list to
+        // just pipenv -- everything else we need comes from Pipfile.lock.
         "ghcr.io/devcontainers/features/python:1": {
             "version": "3.13",
-            "installTools": false
+            "installTools": true,
+            "toolsToInstall": "pipenv"
         }
     },
     // onCreateCommand, not postCreateCommand, so a prebuild bakes the whole install.

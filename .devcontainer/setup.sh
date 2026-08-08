@@ -39,11 +39,11 @@ if ! install_jpipe_from_ppa; then
 fi
 
 # Step 2 - Python environment, exactly as pinned in the committed Pipfile.lock
-#          (scikit-learn, pandas, pytest, and jpipe-runner).
+#          (scikit-learn, pandas, pytest, and jpipe-runner). pipenv itself comes
+#          from the python feature's toolsToInstall, already on PATH.
 log "installing the Python environment"
-pipx install pipenv
 export PIPENV_VENV_IN_PROJECT=1
-pipenv sync --dev
+pipenv sync --dev --python "$(command -v python3)"
 
 # Step 3 - prove the toolchain in the creation log
 log "verifying"
