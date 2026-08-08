@@ -3,13 +3,7 @@
  * model. Assembles all seven quality-goal branches (G1..G7). Only the gracefully-failing v3 is
  * deployable - v1 fails Fairness, v2 fails Safety (both inside G2 FATES). Run with JPIPE_MODEL=v3.
  */
-load "g1_se_quality.jd"
-load "g2_fates.jd"
-load "g3_reproducible_science.jd"
-load "g4_utility.jd"
-load "g5_pedagogy.jd"
-load "g6_efficiency.jd"
-load "g7_rigor.jd"
+load "g[1-7]_*.jd"
 
 justification deployable is assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor) {
     conclusionLabel: "The classifier is responsibly engineered and deployable (G0)"
