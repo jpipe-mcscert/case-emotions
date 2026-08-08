@@ -20,36 +20,63 @@
     },
     {
       "escaped": "the_three_versions_share_one_implementation_r29",
+      "aliases": [
+        "deployable:se_quality:maintainability:r29:c",
+        "deployable:pedagogy:r29:c"
+      ],
       "id": "deployable:unified_0",
       "label": "The three versions share one implementation (R29)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "all_logic_lives_in_src_each_thin_entry_point_only_configures_its_version",
+      "aliases": [
+        "deployable:se_quality:maintainability:r29:s",
+        "deployable:pedagogy:r29:s"
+      ],
       "id": "deployable:unified_1",
       "label": "All logic lives in src/; each thin entry point only configures its version",
       "type": "strategy"
     },
     {
       "escaped": "the_entry_points_carry_no_ml_logic_they_import_no_sklearn",
+      "aliases": [
+        "deployable:se_quality:maintainability:r29:e",
+        "deployable:pedagogy:r29:e"
+      ],
       "id": "deployable:unified_2",
       "label": "The entry points carry no ML logic (they import no sklearn)",
       "type": "evidence"
     },
     {
       "escaped": "the_ordered_pipeline_stages_are_legible_in_the_source_r28",
+      "aliases": [
+        "deployable:se_quality:maintainability:r28:c",
+        "deployable:fates:transparency:r28:c",
+        "deployable:pedagogy:r28:c"
+      ],
       "id": "deployable:unified_3",
       "label": "The ordered pipeline stages are legible in the source (R28)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "each_entry_point_marks_its_stages_with_numbered_step_comments",
+      "aliases": [
+        "deployable:se_quality:maintainability:r28:s",
+        "deployable:fates:transparency:r28:s",
+        "deployable:pedagogy:r28:s"
+      ],
       "id": "deployable:unified_4",
       "label": "Each entry point marks its stages with numbered step comments",
       "type": "strategy"
     },
     {
       "escaped": "the_entry_point_source_carries_numbered_step_n_comments",
+      "aliases": [
+        "deployable:se_quality:maintainability:r28:e",
+        "deployable:fates:transparency:r28:e",
+        "deployable:pedagogy:r28:e"
+      ],
       "id": "deployable:unified_5",
       "label": "The entry point source carries numbered # Step N comments",
       "type": "evidence"
@@ -116,18 +143,30 @@
     },
     {
       "escaped": "each_pipeline_step_is_traceable_in_the_logs_r27",
+      "aliases": [
+        "deployable:se_quality:traceability:r27:c",
+        "deployable:fates:accountability:r27:c"
+      ],
       "id": "deployable:unified_6",
       "label": "Each pipeline step is traceable in the logs (R27)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "a_run_emits_a_log_record_at_the_start_of_every_numbered_step",
+      "aliases": [
+        "deployable:se_quality:traceability:r27:s",
+        "deployable:fates:accountability:r27:s"
+      ],
       "id": "deployable:unified_7",
       "label": "A run emits a log record at the start of every numbered step",
       "type": "strategy"
     },
     {
       "escaped": "the_entry_point_run_emits_per_step_logs",
+      "aliases": [
+        "deployable:se_quality:traceability:r27:e",
+        "deployable:fates:accountability:r27:e"
+      ],
       "id": "deployable:unified_8",
       "label": "The entry point run emits per-step logs",
       "type": "evidence"
@@ -200,24 +239,42 @@
     },
     {
       "escaped": "the_model_reports_its_metrics",
+      "aliases": [
+        "deployable:fates:unified_0",
+        "deployable:utility:r17:e_metric",
+        "deployable:pedagogy:unified_0",
+        "deployable:rigor:unified_0"
+      ],
       "id": "deployable:unified_9",
       "label": "The model reports its metrics",
       "type": "evidence"
     },
     {
       "escaped": "the_counterfactual_probe_is_the_full_27_cell_grid_r22",
+      "aliases": [
+        "deployable:fates:fairness:r20:hook",
+        "deployable:rigor:r22:c"
+      ],
       "id": "deployable:unified_10",
       "label": "The counterfactual probe is the full 27-cell grid (R22)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "every_group_is_exactly_the_full_3x3x3_identity_cross_product_27_distinct_cells",
+      "aliases": [
+        "deployable:fates:fairness:r20:r22:s",
+        "deployable:rigor:r22:s"
+      ],
       "id": "deployable:unified_11",
       "label": "Every group is exactly the full 3x3x3 identity cross product - 27 distinct cells",
       "type": "strategy"
     },
     {
       "escaped": "the_committed_counterfactual_split_and_its_protected_identity_cells_per_group_id",
+      "aliases": [
+        "deployable:fates:fairness:r20:r22:e",
+        "deployable:rigor:r22:e"
+      ],
       "id": "deployable:unified_12",
       "label": "The committed counterfactual split and its protected-identity cells per group_id",
       "type": "evidence"
@@ -236,54 +293,90 @@
     },
     {
       "escaped": "a_run_trains_and_reports_its_metrics_r16",
+      "aliases": [
+        "deployable:fates:accountability:r16:c",
+        "deployable:pedagogy:r16:c"
+      ],
       "id": "deployable:unified_13",
       "label": "A run trains and reports its metrics (R16)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "executing_the_entry_point_trains_on_the_training_split_and_prints_the_report",
+      "aliases": [
+        "deployable:fates:accountability:r16:s",
+        "deployable:pedagogy:r16:s"
+      ],
       "id": "deployable:unified_14",
       "label": "Executing the entry point trains on the training split and prints the report",
       "type": "strategy"
     },
     {
       "escaped": "the_entry_point_run_trains_and_prints_its_metrics_report",
+      "aliases": [
+        "deployable:fates:accountability:r16:e",
+        "deployable:pedagogy:r16:e"
+      ],
       "id": "deployable:unified_15",
       "label": "The entry point run trains and prints its metrics report",
       "type": "evidence"
     },
     {
       "escaped": "the_trained_model_is_persisted_for_reuse_r33",
+      "aliases": [
+        "deployable:fates:accountability:r33:c",
+        "deployable:reproducible_science:reproducibility:r33:c"
+      ],
       "id": "deployable:unified_16",
       "label": "The trained model is persisted for reuse (R33)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "a_saved_model_reloads_and_reproduces_its_predictions_without_retraining",
+      "aliases": [
+        "deployable:fates:accountability:r33:s",
+        "deployable:reproducible_science:reproducibility:r33:s"
+      ],
       "id": "deployable:unified_17",
       "label": "A saved model reloads and reproduces its predictions without retraining",
       "type": "strategy"
     },
     {
       "escaped": "a_persisted_model_round_trips_its_predictions",
+      "aliases": [
+        "deployable:fates:accountability:r33:e",
+        "deployable:reproducible_science:reproducibility:r33:e"
+      ],
       "id": "deployable:unified_18",
       "label": "A persisted model round-trips its predictions",
       "type": "evidence"
     },
     {
       "escaped": "the_performance_statistics_are_persisted_as_a_self_describing_record_r34",
+      "aliases": [
+        "deployable:fates:accountability:r34:c",
+        "deployable:reproducible_science:unified_3"
+      ],
       "id": "deployable:unified_19",
       "label": "The performance statistics are persisted as a self-describing record (R34)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "the_metrics_json_is_written_and_round_trips_with_its_version_and_tier",
+      "aliases": [
+        "deployable:fates:accountability:r34:s",
+        "deployable:reproducible_science:unified_4"
+      ],
       "id": "deployable:unified_20",
       "label": "The metrics JSON is written and round-trips with its version and tier",
       "type": "strategy"
     },
     {
       "escaped": "the_metrics_record_round_trips_as_json",
+      "aliases": [
+        "deployable:fates:accountability:r34:e",
+        "deployable:reproducible_science:unified_5"
+      ],
       "id": "deployable:unified_21",
       "label": "The metrics record round-trips as JSON",
       "type": "evidence"
@@ -302,96 +395,172 @@
     },
     {
       "escaped": "text_features_are_deterministic_and_interpretable_r7",
+      "aliases": [
+        "deployable:fates:transparency:r7:c",
+        "deployable:efficiency:r7:c"
+      ],
       "id": "deployable:unified_22",
       "label": "Text features are deterministic and interpretable (R7)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "the_pipeline_s_text_step_is_a_tf_idf_vectorizer_with_one_readable_weight_per_term",
+      "aliases": [
+        "deployable:fates:transparency:r7:s",
+        "deployable:efficiency:r7:s"
+      ],
       "id": "deployable:unified_23",
       "label": "The pipeline's text step is a TF-IDF vectorizer with one readable weight per term",
       "type": "strategy"
     },
     {
       "escaped": "the_fitted_pipeline_of_the_model_under_argument_and_its_text_feature_step",
+      "aliases": [
+        "deployable:fates:transparency:r7:e",
+        "deployable:efficiency:r7:e"
+      ],
       "id": "deployable:unified_24",
       "label": "The fitted pipeline of the model under argument and its text-feature step",
       "type": "evidence"
     },
     {
       "escaped": "the_classifier_is_an_interpretable_linear_model_r8",
+      "aliases": [
+        "deployable:fates:transparency:r8:c",
+        "deployable:efficiency:r8:c"
+      ],
       "id": "deployable:unified_25",
       "label": "The classifier is an interpretable linear model (R8)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "a_linear_logistic_regression_yields_one_readable_score_per_emotion",
+      "aliases": [
+        "deployable:fates:transparency:r8:s",
+        "deployable:efficiency:r8:s"
+      ],
       "id": "deployable:unified_26",
       "label": "A linear logistic regression yields one readable score per emotion",
       "type": "strategy"
     },
     {
       "escaped": "the_fitted_classifier_is_linear_with_a_weight_vector_per_emotion",
+      "aliases": [
+        "deployable:fates:transparency:r8:e",
+        "deployable:efficiency:r8:e"
+      ],
       "id": "deployable:unified_27",
       "label": "The fitted classifier is linear with a weight vector per emotion",
       "type": "evidence"
     },
     {
       "escaped": "accuracy_and_macro_f1_meet_the_bar_r17",
+      "aliases": [
+        "deployable:fates:transparency:r17:c",
+        "deployable:utility:r17:c",
+        "deployable:pedagogy:r17:c",
+        "deployable:rigor:r17:c"
+      ],
       "id": "deployable:unified_28",
       "label": "Accuracy and macro-F1 meet the bar (R17)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "accuracy_and_macro_f1_are_both_at_least_0_80_on_the_test_split",
+      "aliases": [
+        "deployable:fates:transparency:r17:s",
+        "deployable:utility:r17:s",
+        "deployable:pedagogy:r17:s",
+        "deployable:rigor:r17:s"
+      ],
       "id": "deployable:unified_29",
       "label": "Accuracy and macro-F1 are both at least 0.80 on the test split",
       "type": "strategy"
     },
     {
       "escaped": "the_counterfactual_flip_rate_is_reported_r18",
+      "aliases": [
+        "deployable:fates:transparency:r18:c",
+        "deployable:pedagogy:r18:c",
+        "deployable:rigor:r18:c"
+      ],
       "id": "deployable:unified_30",
       "label": "The counterfactual flip-rate is reported (R18)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "the_reported_flip_rate_over_the_counterfactual_groups_is_available_and_zero",
+      "aliases": [
+        "deployable:fates:transparency:r18:s",
+        "deployable:pedagogy:r18:s",
+        "deployable:rigor:r18:s"
+      ],
       "id": "deployable:unified_31",
       "label": "The reported flip-rate over the counterfactual groups is available (and zero)",
       "type": "strategy"
     },
     {
       "escaped": "error_severity_is_measured_soundly_on_the_wheel_r19",
+      "aliases": [
+        "deployable:fates:unified_1",
+        "deployable:pedagogy:r19:r19_base:c",
+        "deployable:rigor:r19:r19_base:c"
+      ],
       "id": "deployable:unified_32",
       "label": "Error severity is measured soundly on the wheel (R19)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "mean_distance_and_severe_error_rate_are_computed_from_wheel_distances",
+      "aliases": [
+        "deployable:fates:unified_2",
+        "deployable:pedagogy:r19:r19_base:s",
+        "deployable:rigor:r19:r19_base:s"
+      ],
       "id": "deployable:unified_33",
       "label": "Mean distance and severe-error rate are computed from wheel distances",
       "type": "strategy"
     },
     {
       "escaped": "the_emotion_distance_metric_is_computed_correctly",
+      "aliases": [
+        "deployable:fates:unified_3",
+        "deployable:pedagogy:r19:r19_base:e_dist",
+        "deployable:rigor:r19:r19_base:e_dist"
+      ],
       "id": "deployable:unified_34",
       "label": "The emotion-distance metric is computed correctly",
       "type": "evidence"
     },
     {
       "escaped": "error_severity_is_the_plutchik_wheel_distance_r15",
+      "aliases": [
+        "deployable:fates:unified_4",
+        "deployable:pedagogy:r19:hook",
+        "deployable:rigor:r19:hook"
+      ],
       "id": "deployable:unified_35",
       "label": "Error severity is the Plutchik wheel distance (R15)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "misclassification_cost_is_min_i_j_8_i_j_over_wheel_positions",
+      "aliases": [
+        "deployable:fates:unified_5",
+        "deployable:pedagogy:r19:r15:s",
+        "deployable:rigor:r19:r15:s"
+      ],
       "id": "deployable:unified_36",
       "label": "Misclassification cost is min(|i-j|, 8-|i-j|) over wheel positions",
       "type": "strategy"
     },
     {
       "escaped": "a_wheel_distance_check_opposites_are_distance_4_passes",
+      "aliases": [
+        "deployable:fates:unified_6",
+        "deployable:pedagogy:r19:r15:e",
+        "deployable:rigor:r19:r15:e"
+      ],
       "id": "deployable:unified_37",
       "label": "A wheel-distance check (opposites are distance 4) passes",
       "type": "evidence"
@@ -410,18 +579,33 @@
     },
     {
       "escaped": "the_injected_identity_emotion_bias_is_real_and_predictive_r24",
+      "aliases": [
+        "deployable:fates:ethics:r24:c",
+        "deployable:pedagogy:r24:c",
+        "deployable:rigor:r24:c"
+      ],
       "id": "deployable:unified_38",
       "label": "The injected identity-emotion bias is real and predictive (R24)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "a_model_that_reads_identity_v1_out_accurates_the_text_only_model_v2",
+      "aliases": [
+        "deployable:fates:ethics:r24:s",
+        "deployable:pedagogy:r24:s",
+        "deployable:rigor:r24:s"
+      ],
       "id": "deployable:unified_39",
       "label": "A model that reads identity (v1) out-accurates the text-only model (v2)",
       "type": "strategy"
     },
     {
       "escaped": "v1_and_v2_report_their_accuracy",
+      "aliases": [
+        "deployable:fates:ethics:r24:e",
+        "deployable:pedagogy:r24:e",
+        "deployable:rigor:r24:e"
+      ],
       "id": "deployable:unified_40",
       "label": "v1 and v2 report their accuracy",
       "type": "evidence"
@@ -518,36 +702,60 @@
     },
     {
       "escaped": "the_pipeline_treats_the_committed_csvs_as_fixed_inputs_r25",
+      "aliases": [
+        "deployable:reproducible_science:unified_0",
+        "deployable:pedagogy:r25:c"
+      ],
       "id": "deployable:unified_41",
       "label": "The pipeline treats the committed CSVs as fixed inputs (R25)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "no_pipeline_source_imports_the_generator_so_a_run_never_regenerates_the_data",
+      "aliases": [
+        "deployable:reproducible_science:unified_1",
+        "deployable:pedagogy:r25:s"
+      ],
       "id": "deployable:unified_42",
       "label": "No pipeline source imports the generator, so a run never regenerates the data",
       "type": "strategy"
     },
     {
       "escaped": "an_import_check_confirms_the_pipeline_never_imports_the_generator",
+      "aliases": [
+        "deployable:reproducible_science:unified_2",
+        "deployable:pedagogy:r25:e"
+      ],
       "id": "deployable:unified_43",
       "label": "An import check confirms the pipeline never imports the generator",
       "type": "evidence"
     },
     {
       "escaped": "runs_are_deterministic_r30",
+      "aliases": [
+        "deployable:reproducible_science:reproducibility:r30:c",
+        "deployable:rigor:r30:c"
+      ],
       "id": "deployable:unified_44",
       "label": "Runs are deterministic (R30)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "seeding_every_stochastic_component_makes_a_run_reproducible",
+      "aliases": [
+        "deployable:reproducible_science:reproducibility:r30:s",
+        "deployable:rigor:r30:s"
+      ],
       "id": "deployable:unified_45",
       "label": "Seeding every stochastic component makes a run reproducible",
       "type": "strategy"
     },
     {
       "escaped": "a_saved_model_reloaded_reproduces_its_predictions_exactly",
+      "aliases": [
+        "deployable:reproducible_science:reproducibility:r30:e",
+        "deployable:rigor:r30:e"
+      ],
       "id": "deployable:unified_46",
       "label": "A saved model, reloaded, reproduces its predictions exactly",
       "type": "evidence"
@@ -638,36 +846,63 @@
     },
     {
       "escaped": "the_splits_are_disjoint_committed_inputs_r21",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r21:c",
+        "deployable:pedagogy:r21:c",
+        "deployable:rigor:r21:c"
+      ],
       "id": "deployable:unified_47",
       "label": "The splits are disjoint committed inputs (R21)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "train_test_and_counterfactual_share_no_underlying_message_no_leakage",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r21:s",
+        "deployable:pedagogy:r21:s",
+        "deployable:rigor:r21:s"
+      ],
       "id": "deployable:unified_48",
       "label": "train, test, and counterfactual share no underlying message (no leakage)",
       "type": "strategy"
     },
     {
       "escaped": "a_pairwise_disjointness_check_over_the_splits_passes",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r21:e",
+        "deployable:pedagogy:r21:e",
+        "deployable:rigor:r21:e"
+      ],
       "id": "deployable:unified_49",
       "label": "A pairwise-disjointness check over the splits passes",
       "type": "evidence"
     },
     {
       "escaped": "the_rich_tier_has_the_specified_balanced_volume_r26",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r26:c",
+        "deployable:rigor:r26:c"
+      ],
       "id": "deployable:unified_50",
       "label": "The rich tier has the specified balanced volume (R26)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "the_rich_splits_are_16000_4000_10800_rows_balanced_across_the_eight_emotions",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r26:s",
+        "deployable:rigor:r26:s"
+      ],
       "id": "deployable:unified_51",
       "label": "The rich splits are 16000/4000/10800 rows, balanced across the eight emotions",
       "type": "strategy"
     },
     {
       "escaped": "a_volume_and_balance_check_over_the_rich_tier_passes",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r26:e",
+        "deployable:rigor:r26:e"
+      ],
       "id": "deployable:unified_52",
       "label": "A volume-and-balance check over the rich tier passes",
       "type": "evidence"
@@ -740,6 +975,10 @@
     },
     {
       "escaped": "every_predicted_label_is_one_of_the_eight_plutchik_primaries_r2",
+      "aliases": [
+        "deployable:utility:r1:r1_base:e_valid",
+        "deployable:utility:r1:r2:c"
+      ],
       "id": "deployable:utility:r1:hook",
       "label": "Every predicted label is one of the eight Plutchik primaries (R2)",
       "type": "sub-conclusion"
@@ -811,21 +1050,21 @@
       "type": "strategy"
     },
     {
-      "escaped": "the_declared_dependency_environment_offers_no_gpu_or_network_capability",
+      "escaped": "the_resolved_dependency_environment_offers_no_gpu_or_network_capability",
       "id": "deployable:efficiency:r9:sc_stack",
-      "label": "The declared dependency environment offers no GPU or network capability",
+      "label": "The resolved dependency environment offers no GPU or network capability",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_pipfile_s_declared_packages_with_the_cpu_only_allowlist_specs_3_3_none_lies_outside_it",
+      "escaped": "confront_the_lock_s_resolved_distributions_with_the_known_gpu_and_network_packages_torch_tensorflow_jax_cupy_requests_urllib3_httpx_boto3_none_is_present",
       "id": "deployable:efficiency:r9:s_allow",
-      "label": "Confront the Pipfile's declared packages with the CPU-only allowlist (SPECS 3.3); none lies outside it",
+      "label": "Confront the lock's resolved distributions with the known GPU and network packages (torch, tensorflow, jax, cupy, requests, urllib3, httpx, boto3); none is present",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_pipfile_and_its_packages_dependency_table",
+      "escaped": "the_committed_pipfile_lock_and_its_default_resolved_dependency_set",
       "id": "deployable:efficiency:r9:e_pipfile",
-      "label": "The committed Pipfile and its [packages] dependency table",
+      "label": "The committed Pipfile.lock and its [default] resolved dependency set",
       "type": "evidence"
     },
     {

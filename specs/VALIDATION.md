@@ -66,10 +66,17 @@ the artifact it lives in. Test functions are named so the exact assertion is a c
 - Records why logistic regression is the chosen linear classifier -> ADR-004 in [DECISIONS.md](./DECISIONS.md)
 
 **R9 (T, I) - CPU-only, no GPU, no network.**
-- Asserts the declared dependencies are a subset of the CPU-only stack (scikit-learn, pandas,
+- Asserts the *declared* dependencies are a subset of the CPU-only stack (scikit-learn, pandas,
   joblib) -> `test_dependencies_are_cpu_only_stack` in [tests/test_constraints.py](../tests/test_constraints.py)
+- Asserts no distribution the lock *resolves* - transitive ones included, 9 against the Pipfile's 3 -
+  is GPU- or network-capable (torch, tensorflow, jax, cupy, requests, urllib3, httpx, boto3,
+  `nvidia-*`, ...) -> `test_resolved_dependencies_carry_no_gpu_or_network_capability` in [tests/test_constraints.py](../tests/test_constraints.py)
 - Parses every pipeline source with `ast` and asserts none import a GPU or network module (torch,
   tensorflow, requests, socket, ...) -> `test_pipeline_imports_no_gpu_or_network_libraries` in [tests/test_constraints.py](../tests/test_constraints.py)
+
+The first two bullets close the environment leg from both sides: an allowlist over what is declared,
+a denylist over what is actually installed. The assurance case argues the same pair - see
+`justifications/requirements/r9.jd`, whose `sc_stack` leg reads the lock for this reason.
 
 **R10 (T, I) - dependencies pinned to exact versions.**
 - Parses the `Pipfile` and asserts every `[packages]` entry pins an exact version with `==` -> `test_dependencies_are_pinned_to_exact_versions` in [tests/test_constraints.py](../tests/test_constraints.py)

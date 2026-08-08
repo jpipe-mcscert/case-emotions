@@ -9,6 +9,7 @@ coverage. No training happens here.
 from __future__ import annotations
 
 import ast
+import json
 import tomllib
 from pathlib import Path
 
@@ -17,13 +18,28 @@ import pytest
 #: Repository root - the parent of ``tests/``.
 _REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 
-#: The only third-party dependencies the CPU-only stack is allowed to declare (SPECS section 3.3).
+#: The only third-party dependencies the CPU-only stack is allowed to *declare*: the modelling
+#: library of SPECS section 3.3, plus the data and persistence libraries it implies - pandas for the
+#: CSV schema (SPECS section 2) and joblib for artifact persistence (ADR-011).
 _ALLOWED_PACKAGES: frozenset[str] = frozenset({"scikit-learn", "pandas", "joblib"})
 
 #: Top-level modules a CPU-only, no-network pipeline must never import (R9).
 _FORBIDDEN_IMPORTS: frozenset[str] = frozenset(
     {"torch", "tensorflow", "keras", "jax", "requests", "urllib", "urllib3", "http", "socket", "aiohttp"}
 )
+
+#: PyPI *distribution* names that carry a GPU or network capability (R9). Distinct from
+#: ``_FORBIDDEN_IMPORTS``: that names importable modules, this names installable packages, and the
+#: two differ (the CUDA runtime ships as ``nvidia-cublas-cu12``, which no source imports directly).
+#: Checked against the lock rather than the Pipfile, so a capability arriving *transitively* is in
+#: scope - the Pipfile declares 3 packages, the lock resolves 9.
+_FORBIDDEN_DISTRIBUTIONS: frozenset[str] = frozenset(
+    {"torch", "tensorflow", "keras", "jax", "jaxlib", "cupy", "triton",
+     "requests", "urllib3", "httpx", "aiohttp", "boto3", "botocore"}
+)
+
+#: Distribution-name prefixes that indicate a vendored GPU runtime (R9).
+_FORBIDDEN_DISTRIBUTION_PREFIXES: tuple[str, ...] = ("nvidia-", "cuda-", "rocm-")
 
 #: The thin entry points and facade (SPECS section 6).
 _ENTRY_POINTS: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py", "classify.py")
@@ -52,9 +68,24 @@ def _pipfile_packages() -> dict[str, object]:
     return data.get("packages", {})
 
 
+def _locked_distributions() -> set[str]:
+    """Every runtime distribution the committed ``Pipfile.lock`` resolves, transitive ones included."""
+    lock = json.loads((_REPO_ROOT / "Pipfile.lock").read_text(encoding="utf-8"))
+    return {name.lower() for name in lock.get("default", {})}
+
+
 def test_dependencies_are_cpu_only_stack() -> None:
     """The declared dependencies are the allowed CPU-only stack, nothing heavier (R9)."""
     assert set(_pipfile_packages()) <= _ALLOWED_PACKAGES
+
+
+def test_resolved_dependencies_carry_no_gpu_or_network_capability() -> None:
+    """No distribution the lock resolves - transitive ones included - is GPU- or network-capable (R9)."""
+    resolved = _locked_distributions()
+    offending = (resolved & _FORBIDDEN_DISTRIBUTIONS) | {
+        name for name in resolved if name.startswith(_FORBIDDEN_DISTRIBUTION_PREFIXES)
+    }
+    assert not offending, f"Pipfile.lock resolves GPU/network distribution(s) {sorted(offending)}"
 
 
 def test_pipeline_imports_no_gpu_or_network_libraries() -> None:

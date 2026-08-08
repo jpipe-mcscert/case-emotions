@@ -4,17 +4,24 @@
  *
  * A run can reach a GPU or the network only through a capability that is both *present* in the
  * environment and *invoked* by the code. The argument rules out each independently: one leg reads the
- * declared dependencies (a fact - the Pipfile), one reads the source (a fact - the pipeline files);
- * a strategy over each renders the verdict (the sub-conclusions), and a top strategy combines them.
- * The evidence leaves are artifacts that simply exist; every judgement lives in a strategy.
+ * resolved dependencies (a fact - the Pipfile.lock), one reads the source (a fact - the pipeline
+ * files); a strategy over each renders the verdict (the sub-conclusions), and a top strategy combines
+ * them. The evidence leaves are artifacts that simply exist; every judgement lives in a strategy.
+ *
+ * Backing. Both legs argue by exclusion, against the same denylist of GPU / network capabilities
+ * (torch, tensorflow, jax, cupy; requests, urllib3, httpx, boto3, socket) - the one VALIDATION.md R9
+ * names for the import scan. The environment leg reads the *lock*, not the Pipfile: the lock is the
+ * set that is actually installed, so a capability arriving transitively is in scope (R10/R11 argue
+ * the lock is authoritative). Confronting the Pipfile's three direct packages would leave the six
+ * transitive ones - numpy, scipy, narwhals, six, python-dateutil, threadpoolctl - unexamined.
  */
 justification r9 {
     conclusion     c          is "The pipeline runs CPU-only, with no GPU and no network access (R9)"
     strategy       s          is "A run reaches a GPU or the network only through a capability that is both present in the environment and invoked by the code; with neither present, no runtime path exists, so execution stays CPU-only and offline"
 
-    sub-conclusion sc_stack   is "The declared dependency environment offers no GPU or network capability"
-    strategy       s_allow    is "Confront the Pipfile's declared packages with the CPU-only allowlist (SPECS 3.3); none lies outside it"
-    evidence       e_pipfile  is "The committed Pipfile and its [packages] dependency table"
+    sub-conclusion sc_stack   is "The resolved dependency environment offers no GPU or network capability"
+    strategy       s_allow    is "Confront the lock's resolved distributions with the known GPU and network packages (torch, tensorflow, jax, cupy, requests, urllib3, httpx, boto3); none is present"
+    evidence       e_pipfile  is "The committed Pipfile.lock and its [default] resolved dependency set"
 
     sub-conclusion sc_imports is "The pipeline code invokes no GPU or network capability"
     strategy       s_scan     is "Scan the imports of every pipeline source file for a GPU or network module"
