@@ -21,11 +21,9 @@
         // pipx installs pipenv here; participants need it on PATH in the terminal.
         "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
     },
-    // The 2-core default trains the rich tier slowly; 4 cores costs ~12 core-hours
-    // for a 3-hour session, out of the 120 core-hours/month free allowance.
-    "hostRequirements": {
-        "cpus": 4
-    },
+    // No hostRequirements: the 2-core default is enough, halves what a session
+    // costs against the participant's free quota, and keeps the prebuild on the
+    // machine type participants get by default.
     "customizations": {
         "vscode": {
             "extensions": [
