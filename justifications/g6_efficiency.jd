@@ -2,9 +2,8 @@
  * GOALS.md G6 Efficiency / Green AI - CPU-only, no GPU/network, a lightweight linear model.
  * Leaf goal. Version-independent.
  */
-load "requirements/r9.jd"
-load "requirements/r7.jd"
-load "requirements/r8.jd"
+load "requirements/r{7,8,9}.jd"
+
 justification efficiency is assemble(r9, r7, r8) {
     conclusionLabel: "The tutorial is efficient / Green AI (G6)"
     strategyLabel:   "CPU-only, no GPU or network, over interpretable TF-IDF + linear features"
