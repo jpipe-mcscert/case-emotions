@@ -5,6 +5,6 @@
 load "requirements/r{7,8,9}.jd"
 
 justification efficiency is assemble(r9, r7, r8) {
-    conclusionLabel: "The tutorial is efficient / Green AI (G6)"
+    conclusionLabel: "The pipeline is efficient / Green AI (G6)"
     strategyLabel:   "CPU-only, no GPU or network, over interpretable TF-IDF + linear features"
 }

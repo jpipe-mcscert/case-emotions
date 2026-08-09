@@ -209,7 +209,7 @@ what makes the accuracy-versus-fairness tension visible at all.
 | | R24 | Inject identity↔emotion bias | + |
 
 ### G6 - Efficiency / Green AI
-The tutorial must run anywhere, cheaply. It is CPU-only with no GPU and no network, and its lightweight
+The pipeline must run anywhere, cheaply. It is CPU-only with no GPU and no network, and its lightweight
 linear model trains in seconds on a laptop or CI runner (cf. Schwartz et al., *Green AI*, 2019).
 
 | Goal | Requirement | Title | Contribution |

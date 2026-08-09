@@ -2,14 +2,33 @@
  * Requirement argument - REQUIREMENTS.md R7: deterministic, interpretable text features.
  * Serves goals: GOALS.md G2.3 Transparency, G4 Utility, G6 Efficiency. Rationale: DECISIONS ADR-003.
  *
- * Fact -> check -> verdict: the evidence is the fitted pipeline (an artifact); the strategy inspects
- * its text step; the conclusion is the verdict. The text feature is TF-IDF in every version (the v3
- * cost-sensitive wrapper only affects the classifier), so the model under argument is inspected.
+ * Two legs, one per conjunct of the claim: determinism is argued from the fitted text step's
+ * parameters, interpretability from its vocabulary and feature names. Each leg is fact -> check
+ * (strategy) -> verdict (sub-conclusion); the top strategy states why the two together are what R7
+ * asks for. The text feature is TF-IDF in every version (the v3 cost-sensitive wrapper only affects
+ * the classifier), so the model under argument is inspected.
+ *
+ * Scope. R7 has a third clause - computable on CPU with no external resources. It is argued under R9
+ * (CPU-only, no GPU and no network) and deliberately not restated here, so the property has one place
+ * to be kept in step rather than two. This file argues determinism and interpretability only.
  */
 justification r7 {
-    conclusion c is "Text features are deterministic and interpretable (R7)"
-    strategy   s is "The pipeline's text step is a TF-IDF vectorizer with one readable weight per term"
-    evidence   e is "The fitted pipeline of the model under argument and its text-feature step"
+    conclusion     c        is "Text features are deterministic and interpretable (R7)"
+    strategy       s        is "A transform with no stochastic component reproduces its output, and features that name their terms are readable"
+
+    sub-conclusion sc_det   is "The text step draws on no stochastic component"
+    strategy       s_det    is "Inspect the text step's parameters for a random seed or sampling component; there is none"
+    evidence       e_step   is "The fitted text-feature step of the model under argument"
+
+    sub-conclusion sc_terms is "Each text feature is one readable term"
+    strategy       s_terms  is "Confront the feature names with the vocabulary; each dimension names the term it weights"
+    evidence       e_vocab  is "The fitted vocabulary and feature names of the text-feature step"
+
     s supports c
-    e supports s
+    sc_det   supports s
+    sc_terms supports s
+    s_det  supports sc_det
+    e_step supports s_det
+    s_terms supports sc_terms
+    e_vocab supports s_terms
 }

@@ -3,9 +3,22 @@
  * Serves goals: GOALS.md G2.3 Transparency, G4 Utility, G6 Efficiency. Rationale: DECISIONS ADR-004.
  */
 justification r8 {
-    conclusion c is "The classifier is an interpretable linear model (R8)"
-    strategy   s is "A linear logistic regression yields one readable score per emotion"
-    evidence   e is "The fitted classifier is linear with a weight vector per emotion"
+    conclusion     c              is "The classifier is an interpretable linear model with one score per emotion (R8)"
+    strategy       s              is "A linear model with one weight vector per emotion is readable term by term"
+
+    sub-conclusion sc_linear      is "The trained classifier is linear"
+    strategy       s_family       is "Unwrap the classifier step; its base estimator is a logistic regression"
+    evidence       e_pipeline     is "The pipeline persisted under model/ and its classifier step"
+
+    sub-conclusion sc_per_emotion is "The classifier carries one weight vector per emotion"
+    strategy       s_rows         is "Confront the coefficient matrix's rows with the eight Plutchik emotions; one row each"
+    evidence       e_coefficients is "The base estimator's coefficient matrix and its class labels"
+
     s supports c
-    e supports s
+    sc_linear      supports s
+    sc_per_emotion supports s
+    s_family       supports sc_linear
+    e_pipeline     supports s_family
+    s_rows         supports sc_per_emotion
+    e_coefficients supports s_rows
 }

@@ -45,17 +45,18 @@ the milestone commit's fact-producers, then run v3 (all PASS) + v1 (the tension 
 
 | Req | Goal(s) | Shape | Notes |
 |---|---|---|---|
-| R9  | efficiency (G6) | 8-node, 2 legs (avail + reach) | exemplar; `_common.declared_packages` / `pipeline_imports` |
+| R9  | efficiency (G6) | 8-node, 2 legs (avail + reach) | exemplar; **revised 2026-08** — avail leg now reads the *lock* against a denylist |
 | R13 | fairness (G2.1) | 3-node single-leg | `fair_training_columns()` ∩ `protected_attribute_names()` == ∅ |
 | R20 | fairness (G2.1) | 2 legs + combine; keeps R22 refine | added `sc_noflip` / `s_flip`; grid leg = R22 |
 | R22 | rigor (G7) + fairness via R20 refine | 3-node single-leg | `counterfactual_identity_groups()` == `full_identity_grid()` (27) |
-| R7  | efficiency (G6) + transparency (G2.3) + utility (G4) | 3-node single-leg | `fitted_pipeline()` → text step isinstance `TfidfVectorizer`; version-independent (passes v1/v2/v3) |
+| R7  | efficiency (G6) + transparency (G2.3) + utility (G4) | 8-node, 2 legs (det + terms) | one leg per conjunct; version-independent (TF-IDF in v1/v2/v3). R7's third clause (CPU, no external resources) is left to R9 on purpose |
+| R8  | efficiency (G6) + transparency (G2.3) | 8-node, 2 legs (family + rows) | **completes G6**; resolves the fitted-pipeline fork as (b) — unwrap the classifier step, so v3's wrapper is transparent |
 
 Last executed state (**historical snapshot** — the milestone commit, before step code was removed):
 **v3 = 145/145 PASS**; v1 fails Fairness via `r20:s_flip`, Transparency via `unified_31`, Safety via
 `r14:s` (unchanged tension). Execution resumes after re-binding.
 
-Refactored so far: **R7, R9, R13, R20, R22** — 5 of 34 requirement files (**~15%**).
+Refactored so far: **R7, R8, R9, R13, R20, R22** — 6 of 34 requirement files (**~18%**).
 
 ### Binding spec (for re-implementation)
 
@@ -64,15 +65,30 @@ When bindings return, re-implement each DONE requirement from this (evidence = f
 
 | Req | Evidence (fact-producer) | Strategy (check) |
 |---|---|---|
-| R9 e_pipfile | `declared_packages()` (parse Pipfile `[packages]`) | `pkgs ⊆ CPU_ONLY_ALLOWLIST` |
+| R9 e_pipfile | **`locked_distributions()`** (parse `Pipfile.lock` `[default]`) — *write fresh, do not recover from `ba97b22`* | `dists ∩ GPU_NETWORK_DISTRIBUTIONS == ∅`, plus the `nvidia-`/`cuda-`/`rocm-` prefixes |
 | R9 e_source | `pipeline_imports()` (AST-scan `src/` + entry points) | `imports ∩ GPU_NETWORK_MODULES == ∅` |
 | R13 e | `fair_training_columns()` (`load_split(TIER,"train").drop(*PROTECTED_ATTRIBUTES).X.columns`) | `cols ∩ protected_attribute_names() == ∅` |
 | R20 s_flip | shared `metrics` (`ensure_metrics()`) | `flip_rate_is_zero(metrics)` → `sc_noflip`; top strategy `all([sc_noflip, R22-grid])` |
 | R22 e | `counterfactual_identity_groups()` (group CF split by `group_id`) | every group `== full_identity_grid()` (27 cells) |
-| R7 e | `fitted_pipeline()` (`ModelStore().load(MODEL)`, rebuild via `run_<MODEL>.py` if absent) | `named_steps["features"]` text transformer `isinstance TfidfVectorizer` and `len(get_feature_names_out())>0` |
+| R7 e_step | `fitted_pipeline()` (`ModelStore().load(MODEL)`, rebuild via `run_<MODEL>.py` if absent) → the text transformer | no `random_state` / sampling parameter on the step → `sc_det` |
+| R7 e_vocab | that step's `vocabulary_` and `get_feature_names_out()` | names cover the vocabulary, one term per dimension → `sc_terms` |
+| R8 e_pipeline | `fitted_pipeline()` → `named_steps["classifier"]` | unwrap to the base estimator; `isinstance LogisticRegression*` → `sc_linear` |
+| R8 e_coefficients | the base estimator's `coef_` and `classes_` | `coef_.shape[0] == 8` and `classes_` == the Plutchik eight → `sc_per_emotion` |
 
-R20 keeps the R22 `refine` at `e_grid`; R22 is shared with rigor. R7/R13/R22 stayed 3-node single-leg;
-R9 is 8-node (two legs); R20 gained `sc_noflip`/`s_flip`.
+R20 keeps the R22 `refine` at `e_grid`; R22 is shared with rigor. R13/R22 stayed 3-node single-leg;
+R7/R8/R9 are 8-node (two legs); R20 gained `sc_noflip`/`s_flip`.
+
+**R9 revision (2026-08).** The availability leg used to confront the Pipfile's `[packages]` with a
+CPU-only *allowlist* cited as SPECS §3.3 — but §3.3 names scikit-learn, Python and pipenv, not pandas
+or joblib, so the check failed on two of three declared packages. It also read the wrong artifact: the
+Pipfile declares 3 packages, the lock resolves 9, leaving every transitive dependency (numpy, scipy,
+narwhals, six, python-dateutil, threadpoolctl) outside the argument — precisely the "pulled in
+transitively" rebuttal R9 never addressed. The leg now reads `Pipfile.lock` `[default]` and argues by
+exclusion, so **both legs argue the same way** and adding a benign package no longer means editing an
+allowlist. `_common.declared_packages` from `ba97b22` no longer matches this leg; write the lock
+reader fresh. VALIDATION.md R9 and `tests/test_constraints.py` were brought in step, so the binding
+may delegate to `test_resolved_dependencies_carry_no_gpu_or_network_capability` instead of owning the
+parse.
 
 ## Goal coverage
 
@@ -85,10 +101,10 @@ A goal is **complete** only when *all* its requirements are at altitude.
 | — G1.1 maintainability | r29, r28, r31 | 0 / 3 |
 | — G1.2 testability | r32 | 0 / 1 |
 | — G1.3 traceability | r27 | 0 / 1 |
-| **G2 FATES** | r13✓ r20✓ r7✓ · r16 r33 r34 r27 r8 r17 r18 r19 r28 r24 r14 | 3 / 14 |
+| **G2 FATES** | r13✓ r20✓ r7✓ r8✓ · r16 r33 r34 r27 r17 r18 r19 r28 r24 r14 | 4 / 14 |
 | — G2.1 fairness | r13✓, r20✓ | **2 / 2 ✅ COMPLETE** |
 | — G2.2 accountability | r16, r33, r34, r27 | 0 / 4 |
-| — G2.3 transparency | r7✓, r8, r17, r18, r19, r28 | 1 / 6 |
+| — G2.3 transparency | r7✓, r8✓, r17, r18, r19, r28 | 2 / 6 |
 | — G2.4 ethics | r24 | 0 / 1 |
 | — G2.5 safety | r14, r19 | 0 / 2 |
 | **G3 reproducible_science** | r10 r11 r25 r30 r33 r34 r3 r4 r5 r6 r21 r26 r23 | 0 / 13 |
@@ -97,10 +113,11 @@ A goal is **complete** only when *all* its requirements are at altitude.
 | — G3.3 provenance | r23, r25, r34 | 0 / 3 |
 | **G4 utility** | r17, r1, r35 | 0 / 3 |
 | **G5 pedagogy** | r16, r17, r18, r19, r29, r28, r21, r25, r24 | 0 / 9 |
-| **G6 efficiency** | r9✓, r7✓, r8 | **2 / 3** (R8 left) |
+| **G6 efficiency** | r9✓, r7✓, r8✓ | **3 / 3 ✅ COMPLETE** |
 | **G7 rigor** | r22✓, r21, r30, r24, r26, r17, r18, r19 | 1 / 8 |
 
-**Complete goals:** G2.1 fairness only. **Closest to done:** G6 efficiency (R8 remains).
+**Complete goals:** G2.1 fairness, **G6 efficiency** (the first whole top-level goal; a `jpipe-survey`
+over `g6_efficiency.jd` + r7/r8/r9 came back CLEAN). **Closest to done:** G3.2 open_dataset.
 Shared-node leverage: refactoring **R17/R18** (the "reports its metrics" fact, likely 🟢 no-op) would
 touch transparency, utility, pedagogy, and rigor at once; **R19** touches four goals; **R28** three.
 
@@ -161,8 +178,7 @@ keep the sufficiency check (identical / one-label / round-trips) in the strategy
 
 ## Recommended order (next steps)
 
-1. **Finish efficiency (G6):** R7 ✅ done. **R8 remains** — see the fork below. `fitted_pipeline()`
-   (in `_common.py`) is already available for it.
+1. **Efficiency (G6): ✅ done** — R7, R8, R9 all at altitude, survey CLEAN.
 2. **open_dataset (G3.2):** R3, R4, R5, R6 (+ shared R21, R26) — a clean cluster of dataset facts,
    mostly branch-local; several share the "committed split" artifact.
 3. **safety (G2.5):** R14 (multi-leg) + R19 (multi-leg, R15 refine) — the other headline FATES goal.
@@ -171,11 +187,12 @@ keep the sufficiency check (identical / one-label / round-trips) in the strategy
 6. Verify the 🟢 group needs no change; handle R32 last.
 
 ## Open questions
-- **R8 (finishes G6) — which fitted pipeline is the fact?** efficiency is version-independent, but v3
-  wraps its classifier `CostMinimizingClassifier(CalibratedClassifierCV(LogisticRegressionCV))`, so
-  `named_steps["classifier"]` is not a bare linear model. Options: (a) fixed linear reference (v2);
-  (b) model-under-argument + unwrap v3; (c) build a fresh pipeline. R7 sidestepped this (text step is
-  TF-IDF in all versions); R8 cannot. Decide before implementing R8.
+- ~~**R8 — which fitted pipeline is the fact?**~~ **Resolved as (b)**: model-under-argument, and
+  `s_family` unwraps the classifier step to its base estimator, so v3's
+  `CostMinimizingClassifier(CalibratedClassifierCV(LogisticRegressionCV))` reduces to the linear model
+  the claim is about. Remaining nit, not blocking: r7's leaf says *"the model under argument"* while
+  r8's says *"the pipeline persisted under `model/`"* — same object, two wordings, and r8's does not
+  name a version. Worth aligning if R8 is ever re-touched.
 - R32: refactor or leave (evidence legitimately = "the tests pass")?
 - How behavioral to make facts that require building/reloading a model (R30/R33/R34) vs reusing the
   persisted `metrics.json` — prefer the most direct statement of the fact.

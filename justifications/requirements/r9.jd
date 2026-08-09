@@ -17,15 +17,15 @@
  */
 justification r9 {
     conclusion     c          is "The pipeline runs CPU-only, with no GPU and no network access (R9)"
-    strategy       s          is "A run reaches a GPU or the network only through a capability that is both present in the environment and invoked by the code; with neither present, no runtime path exists, so execution stays CPU-only and offline"
+    strategy       s          is "A run reaches a GPU or the network only through a capability both present in the environment and invoked by the code"
 
-    sub-conclusion sc_stack   is "The resolved dependency environment offers no GPU or network capability"
-    strategy       s_allow    is "Confront the lock's resolved distributions with the known GPU and network packages (torch, tensorflow, jax, cupy, requests, urllib3, httpx, boto3); none is present"
-    evidence       e_pipfile  is "The committed Pipfile.lock and its [default] resolved dependency set"
+    sub-conclusion sc_stack   is "The resolved environment offers no GPU or network capability"
+    strategy       s_allow    is "Confront the lock's resolved distributions with the GPU/network denylist; none is present"
+    evidence       e_pipfile  is "The committed Pipfile.lock and its [default] resolved set"
 
     sub-conclusion sc_imports is "The pipeline code invokes no GPU or network capability"
-    strategy       s_scan     is "Scan the imports of every pipeline source file for a GPU or network module"
-    evidence       e_source   is "The committed pipeline source: the src/ package and the run_v*.py / classify.py entry points"
+    strategy       s_scan     is "Scan every pipeline source file's imports for a GPU or network module"
+    evidence       e_source   is "The committed pipeline source: src/ and the run_v*.py / classify.py entry points"
 
     s supports c
     sc_stack   supports s

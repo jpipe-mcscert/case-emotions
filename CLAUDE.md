@@ -142,17 +142,27 @@ runs.
 - **Conclude at the goal level; argue evidence at the right altitude.** A goal justification
   (GOALS.md `Gnn`) `assemble`s the requirement arguments that serve it; never conclude at the
   requirement level. Inside a requirement `.jd`, keep the layers honest: **evidence leaves are plain
-  facts / artifacts** ("the committed Pipfile and its `[packages]` table", "the pipeline source
-  files") that simply *exist* - no judgement; the **reasoning / check lives in a strategy** ("confront
-  the declared packages with the CPU-only allowlist"); the **verdict is a sub-conclusion** ("the
-  declared stack offers no GPU/network capability"). A requirement is at minimum
+  facts / artifacts** ("the committed Pipfile.lock and its `[default]` resolved set", "the pipeline
+  source files") that simply *exist* - no judgement; the **reasoning / check lives in a strategy**
+  ("confront the lock's resolved distributions with the GPU/network denylist"); the **verdict is a
+  sub-conclusion** ("the resolved environment offers no GPU or network capability"). A requirement is at minimum
   `conclusion + strategy + evidence`, but **decomposes into `fact → check (strategy) → verdict
   (sub-conclusion) → … → conclusion` whenever a would-be evidence leaf is really *a check applied to a
   fact*** - that is the tell it must be split (jPipe has a first-class `sub-conclusion` node;
   `X supports Y` wires the chain, and the runner sinks a conclusion when any leg fails). R9 is the
-  exemplar: two `fact → check → verdict` legs (Pipfile→allowlist, source→import-scan) combined by a
+  exemplar: two `fact → check → verdict` legs (lock→denylist, source→import-scan) combined by a
   top strategy. Never write evidence like "a check confirms X" - that is a verdict wearing a fact's
   label.
+- **Labels are terse - they are diagram nodes.** A label states its rung and stops: a leaf *names* the
+  artifact, a strategy names what is confronted with what, a sub-conclusion states the verdict. Aim for
+  one line, roughly a dozen words. Cut whatever does not change the pass/fail - contrapositive
+  restatements ("with neither present, no runtime path exists, so execution stays CPU-only"),
+  enumerations that belong in the backing (spelling out the whole GPU/network denylist), qualifiers the
+  reader supplies anyway ("the *fitted* pipeline persisted under `model/`" → "the pipeline persisted
+  under `model/`"). The rationale, the backing and the full lists go in the file's `/** */` header,
+  which has no size limit; the nodes are read in a rendered SVG, which does. Terse labels also unify
+  more readily across arguments (`assemble` matches on the label), which is the point - but see the
+  renumbering hazard below.
 - **Refine when an evidence leaf is another argument's conclusion.** When a requirement's evidence
   restates the conclusion of another requirement (flagged in the label with a trailing `(Rnn)`), use
   `refine(base, refiner) { hook: "<leaf_id>" }` instead of a bare leaf - it grafts the refiner's whole
