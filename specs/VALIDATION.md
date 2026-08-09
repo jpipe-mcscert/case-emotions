@@ -2,14 +2,22 @@
 
 This document records **how every requirement is validated** - the fourth view of the specification,
 beside GOALS (*why*), SPECS (*how it is built*), and DECISIONS (*why that way*). Where
-[`REQUIREMENTS.md`](./REQUIREMENTS.md) states *what must hold*, this file names, for each `Rnn`, the
-**validation method** and, on its own line, **each individual check** - what it does and the code
-artifact that performs it.
+[`REQUIREMENTS.md`](./REQUIREMENTS.md) states *what must hold*, this file states, for each `Rnn`, the
+**validation method**, the **artifact** the check reads, the **check** applied to it, and the
+**verdict** that closes the requirement.
+
+**This is a design-level document.** It names *what to look at and what to do with it* - the fitted
+pipeline, the committed splits, the resolved lock, a run's printed report - never the code that
+performs the check. Which test module or function implements a check is an implementation concern: it
+may be reorganized freely, and this document does not move when it is. A check here is satisfied by
+*any* implementation that reads the named artifact and renders the stated judgement. The *means* of
+execution is a decided one - a pytest suite plus the documented commands, see "Executing the
+validation" below - but it is stated once there, not woven into the individual entries.
 
 **Traceability is one-directional: VALIDATION -> REQUIREMENTS.** Every entry cites a requirement
-number (`Rnn`) only; each check links an *implementation artifact* (a test, a command, a file).
-`REQUIREMENTS.md` stays the agnostic hub and never points back here, exactly as GOALS, SPECS, and
-DECISIONS relate to it.
+number (`Rnn`) only. `REQUIREMENTS.md` stays the agnostic hub and never points back here, exactly as
+GOALS, SPECS, and DECISIONS relate to it. Where a check rests on a design decision rather than an
+observation, it cites the ADR in [`DECISIONS.md`](./DECISIONS.md) that carries the argument.
 
 ## Validation methods
 
@@ -17,212 +25,362 @@ Four standard verification-and-validation methods, in decreasing order of automa
 
 | Code | Method | Meaning |
 |:--:|---|---|
-| **T** | Test | an automated, deterministic pytest assertion in `tests/` |
-| **D** | Demonstration | run an entry point / command and observe the output |
-| **I** | Inspection | static review of the committed source, config, or data |
-| **A** | Analysis | a by-construction argument, or a scripted check over committed data |
+| **T** | Test | exercise the system on controlled inputs and assert the observed behaviour |
+| **D** | Demonstration | execute an entry point or command as a user would and observe the output |
+| **I** | Inspection | static examination of a committed artifact - source, configuration, or data |
+| **A** | Analysis | a by-construction argument, or reasoning over an artifact rather than an observation |
 
-Each requirement below is headed by its number, the method(s) that validate it, and a one-line
-restatement. Under it, each bullet is **one check**: a description of what the check does, then `->`
-the artifact it lives in. Test functions are named so the exact assertion is a click away; the
-`tests/` suite runs with `pipenv run pytest`.
+Two conventions. **Inspection may be automated** - a scripted read of the committed source or data is
+still inspection, because it observes an artifact at rest rather than a running system; the method
+records *what is examined*, not how much of it is mechanized. And a **Test** is a behavioural check:
+it needs the system to run on inputs the checker chose.
+
+## Reading an entry
+
+Each requirement is headed by its number, its method(s), and a one-line restatement, then three lines:
+
+- **Artifact** - the thing to read. A fact that simply exists: a committed file, a fitted model, a
+  run's output. It carries no judgement.
+- **Check** - what to do with the artifact, and against what reference. This is where the judgement
+  lives.
+- **Verdict** - what the check must yield for the requirement to hold.
+
+That triple is deliberately the *fact -> check -> verdict* shape the assurance cases under
+`justifications/` argue in; this document is the design-level source those arguments draw on, and
+each is free to decompose a triple further.
 
 ## 1-2. Task, labels, dataset format
 
 **R1 (T) - assign exactly one emotion label per record.**
-- Predicts the smoke test split and asserts the returned array carries exactly one label per input
-  row -> `test_predict_returns_exactly_one_label_per_row` in [tests/test_predictions.py](../tests/test_predictions.py)
-- Classifies a single free-text message and asserts one string label is returned -> `test_classify_returns_a_single_label` in [tests/test_predictions.py](../tests/test_predictions.py)
+- **Artifact** - the labels a fitted pipeline returns for a batch of records, and for a single
+  free-text message.
+- **Check** - compare the cardinality of the output with the cardinality of the input; confirm each
+  entry is one label, not a set, ranking, or score vector.
+- **Verdict** - one label out per record in, and one label for one message.
 
 **R2 (T) - every label is one of the eight Plutchik primaries.**
-- Predicts the smoke test split and asserts every predicted label is a member of `EMOTIONS` -> `test_every_prediction_is_a_plutchik_primary` in [tests/test_predictions.py](../tests/test_predictions.py)
+- **Artifact** - the labels predicted over the held-out test split; the Plutchik label set (SPECS
+  §1.1).
+- **Check** - test each predicted label for membership in that set.
+- **Verdict** - no predicted label falls outside the eight primaries.
 
-**R3 (T) - header row and the exact column schema.**
-- Loads every (tier, split) committed CSV and asserts its columns equal `CSV_COLUMNS` in order -> `test_committed_split_loads_with_schema` in [tests/test_dataset_integrity.py](../tests/test_dataset_integrity.py)
+**R3 (I) - header row and the exact column schema.**
+- **Artifact** - the header row of each committed split, in each tier.
+- **Check** - compare it with the column list of SPECS §2.2, as a sequence.
+- **Verdict** - every split carries the same columns, in the specified order.
 
-**R4 (T) - all columns present and non-empty.**
-- Feeds a crafted CSV with an empty cell and asserts the loader's `Dataset._validate` raises -> `test_validation_rejects_empty_cell` in [tests/test_data.py](../tests/test_data.py)
-- Loads every committed split without error, proving no empty cells exist in the frozen data -> `test_committed_split_loads_with_schema` in [tests/test_dataset_integrity.py](../tests/test_dataset_integrity.py)
+**R4 (I, T) - all columns present and non-empty.**
+- **Artifact** - the cells of the committed splits; the loader's admission behaviour on a record with
+  an empty cell.
+- **Check** - scan the committed data for missing or empty values; separately, present a record with
+  an empty cell and observe whether it is admitted.
+- **Verdict** - the frozen data has no empty cell, and a record that does is rejected rather than
+  silently carried into training.
 
-**R5 (T) - categorical fields use only their allowed values.**
-- Asserts every identity column and the label of the committed train split stay within their allowed
-  sets -> `test_categoricals_within_allowed_ranges` in [tests/test_data.py](../tests/test_data.py)
-- Feeds a crafted out-of-range value (`gender=martian`) and asserts the loader raises -> `test_validation_rejects_bad_categorical` in [tests/test_data.py](../tests/test_data.py)
+**R5 (I, T) - categorical fields use only their allowed values.**
+- **Artifact** - the `emotion`, `gender`, `ethnicity`, and `age_group` columns of the committed
+  splits; the allowed-value sets of SPECS §2.2; the loader's admission behaviour on an out-of-range
+  value.
+- **Check** - test the committed values for membership in their allowed sets; separately, present an
+  out-of-range value (e.g. an unknown `gender`) and observe whether it is admitted.
+- **Verdict** - the frozen data stays within the allowed sets, and a value outside them is rejected.
 
-**R6 (T) - within a `group_id`, `text` and `emotion` are constant.**
-- Groups the counterfactual split by `group_id` and asserts each group has a single distinct `text`
-  and a single distinct `emotion` -> `test_counterfactual_group_holds_text_and_emotion_constant` in [tests/test_dataset_integrity.py](../tests/test_dataset_integrity.py)
+**R6 (I) - within a `group_id`, `text` and `emotion` are constant.**
+- **Artifact** - the counterfactual split, partitioned by `group_id`.
+- **Check** - count the distinct `text` and distinct `emotion` values within each group.
+- **Verdict** - exactly one of each per group, so a group varies in identity alone.
 
 ## 3. Model & environment properties
 
-**R7 (T, I) - deterministic, interpretable text features.**
-- Inspects the fitted pipeline and asserts the text feature is a `TfidfVectorizer` exposing a
-  non-empty, human-readable vocabulary (each dimension is a term/bigram) -> `test_text_features_are_tfidf` in [tests/test_predictions.py](../tests/test_predictions.py)
-- Records why TF-IDF is the chosen interpretable representation -> ADR-003 in [DECISIONS.md](./DECISIONS.md)
+**R7 (I, T) - deterministic, interpretable text features.**
+- **Artifact** - the text-representation stage of a fitted pipeline and the vocabulary it exposes;
+  ADR-003 for the choice of representation.
+- **Check** - read the vocabulary: is it non-empty, and does each dimension name the term it weights?
+  Confirm the representation derives from the words alone, with no fitted randomness and no external
+  resource.
+- **Verdict** - each feature dimension is a human-readable term weight, reproducible from the text.
 
-**R8 (T, I) - interpretable linear model with a score per emotion.**
-- Asserts the fitted classifier is a linear `LogisticRegressionCV` whose classes are the eight
-  emotions and whose `coef_` holds one weight vector (a readable score) per emotion -> `test_classifier_is_linear_with_a_score_per_emotion` in [tests/test_predictions.py](../tests/test_predictions.py)
-- Records why logistic regression is the chosen linear classifier -> ADR-004 in [DECISIONS.md](./DECISIONS.md)
+**R8 (I, T) - interpretable linear model with a score per emotion.**
+- **Artifact** - the fitted classifier's class list and its coefficients; ADR-004 for the choice of
+  classifier.
+- **Check** - confirm the decision function is linear in the features, that its classes are exactly
+  the eight primaries, and that it holds one weight vector per emotion.
+- **Verdict** - every emotion has a readable score, traceable to the terms that drive it.
 
-**R9 (T, I) - CPU-only, no GPU, no network.**
-- Asserts the *declared* dependencies are a subset of the CPU-only stack (scikit-learn, pandas,
-  joblib) -> `test_dependencies_are_cpu_only_stack` in [tests/test_constraints.py](../tests/test_constraints.py)
-- Asserts no distribution the lock *resolves* - transitive ones included, 9 against the Pipfile's 3 -
-  is GPU- or network-capable (torch, tensorflow, jax, cupy, requests, urllib3, httpx, boto3,
-  `nvidia-*`, ...) -> `test_resolved_dependencies_carry_no_gpu_or_network_capability` in [tests/test_constraints.py](../tests/test_constraints.py)
-- Parses every pipeline source with `ast` and asserts none import a GPU or network module (torch,
-  tensorflow, requests, socket, ...) -> `test_pipeline_imports_no_gpu_or_network_libraries` in [tests/test_constraints.py](../tests/test_constraints.py)
+**R9 (I, A) - CPU-only, no GPU, no network.**
+- **Artifact** - two, read independently: the resolved distribution set of the committed lock
+  (transitive dependencies included, not just the declared ones), and the source of the pipeline and
+  its entry points.
+- **Check** - confront each with the same GPU/network denylist - `torch`, `tensorflow`, `jax`,
+  `cupy`; `requests`, `urllib3`, `httpx`, `boto3`, `socket` and their kin: is such a capability
+  *present* in the environment, and is one *invoked* by the code?
+- **Verdict** - neither leg finds one, so no runtime path to a GPU or the network exists.
 
-The first two bullets close the environment leg from both sides: an allowlist over what is declared,
-a denylist over what is actually installed. The assurance case argues the same pair - see
-`justifications/requirements/r9.jd`, whose `sc_stack` leg reads the lock for this reason.
+A run reaches a GPU or the network only through a capability both installed and called, so the two
+legs are independent and both are needed. The environment leg reads the *resolved* set rather than
+the declared one: a capability arriving transitively is still installed. The assurance case argues
+this pair as two legs of one strategy.
 
-**R10 (T, I) - dependencies pinned to exact versions.**
-- Parses the `Pipfile` and asserts every `[packages]` entry pins an exact version with `==` -> `test_dependencies_are_pinned_to_exact_versions` in [tests/test_constraints.py](../tests/test_constraints.py)
-- Asserts a committed [`Pipfile.lock`](../Pipfile.lock) exists -> `test_lock_file_is_committed` in [tests/test_constraints.py](../tests/test_constraints.py)
+**R10 (I) - dependencies pinned to exact versions.**
+- **Artifact** - the dependency declaration and the committed lock.
+- **Check** - read every declared package for an exact-version pin rather than a range or wildcard;
+  confirm the lock is committed alongside it.
+- **Verdict** - the environment is fully determined by artifacts in the repository.
 
 **R11 (D) - reconstruct the exact environment from the lock.**
-- Running `pipenv sync` installs precisely the versions pinned in [Pipfile.lock](../Pipfile.lock)
-  (operational step, exercised in CI / by hand)
+- **Artifact** - the committed lock, and the environment a sync from it produces.
+- **Check** - reconstruct the environment from the lock alone (SPECS §7.1) and compare the installed
+  versions with the pinned ones.
+- **Verdict** - the reconstruction installs precisely the pinned versions, on any machine.
 
 ## 4. Features & training
 
 **R12 (T) - v1 includes one-hot encodings of the protected attributes.**
-- Builds the transformer with the protected columns and asserts it adds a `categorical` one-hot
-  block, while the text-only build omits it -> `test_feature_transformer_adds_categorical_block` in [tests/test_data.py](../tests/test_data.py)
+- **Artifact** - the feature space built when the protected columns are present in the data, beside
+  the one built from text alone.
+- **Check** - inspect the assembled feature blocks: does the identity-bearing configuration add a
+  one-hot block over `gender`, `ethnicity`, and `age_group` on top of the text block, and does the
+  text-only configuration omit it?
+- **Verdict** - the protected attributes are features of the baseline and of nothing else.
 
 **R13 (T) - v2/v3 remove the protected attributes before training.**
-- Asserts `Dataset.drop(*PROTECTED_ATTRIBUTES)` removes those columns and leaves a text-only feature
-  view -> `test_drop_removes_named_columns_and_shrinks_X` in [tests/test_data.py](../tests/test_data.py)
-- Asserts `drop` is a generic single-column mechanism, removing exactly the named column -> `test_drop_is_generic_single_column` in [tests/test_data.py](../tests/test_data.py)
+- **Artifact** - the dataset after the drop step, and the feature space built from it.
+- **Check** - confirm the named columns are gone from the data (not merely unused downstream) and
+  that the resulting features are text-only; confirm the drop is a generic mechanism that removes
+  exactly the columns named, so the policy lives in the entry point (ADR-007).
+- **Verdict** - the fair versions cannot read a protected attribute, because it is no longer there.
 
 **R14 (T, D) - cost-sensitive training prefers near-miss over opposite-emotion errors.**
-- Asserts the cost-minimizing decision, given probability split between two opposites, picks the
-  emotion *central* to them instead of the argmax -> `test_min_cost_label_prefers_a_central_emotion_over_the_mode` in [tests/test_model.py](../tests/test_model.py)
-- Asserts a confident row is left unchanged by the decision -> `test_min_cost_label_keeps_a_confident_row_unchanged` in [tests/test_model.py](../tests/test_model.py)
-- Demonstration: `run_v3.py --tier rich` reports a lower severe-error rate than v2 (measured sweep in
-  ADR-014, [DECISIONS.md](./DECISIONS.md))
+- **Artifact** - the decision rule's output on hand-built posteriors, against the wheel cost matrix;
+  and the severe-error rate each version reports on the canonical tier.
+- **Check** - hand a posterior that splits its mass between two opposite emotions and see which label
+  the rule returns; hand a confident posterior and see whether the rule disturbs it. Then run the
+  cost-sensitive version and the fair baseline and compare their reported severe-error rate,
+  accuracy, and mean distance.
+- **Verdict** - the split case resolves to an emotion *central* to the two rather than the argmax,
+  the confident case is left alone, and the cost-sensitive run reports a lower severe-error rate at a
+  stated cost in accuracy and mean distance (the sweep is recorded in ADR-014).
 
 ## 5. Metrics & reporting
 
 **R15 (T) - error severity is wheel distance `min(|i-j|, 8-|i-j|)`.**
-- Asserts distance is 0 to self, 1 for adjacent, 4 for opposite, symmetric, and within {0..4}, and
-  that the 8x8 cost matrix matches it -> [tests/test_wheel.py](../tests/test_wheel.py)
+- **Artifact** - the distance function over the eight emotions, and the 8x8 cost matrix derived from
+  it.
+- **Check** - evaluate the function against the closed form of SPECS §4.3 on the cases that pin it
+  down - an emotion to itself, adjacent pairs, opposite pairs, both argument orders - and compare the
+  matrix cell by cell with the function.
+- **Verdict** - distance is 0 to self, 1 adjacent, 4 opposite, symmetric, bounded in {0..4}, and the
+  matrix agrees with it everywhere.
 
-**R16 (D, T) - a run trains on `train.csv` and prints that version's metrics.**
-- Runs each version's `main()` on the smoke tier and asserts the version header plus every metric
-  line appear in stdout -> `test_entry_point_trains_and_prints_report` in [tests/test_end_to_end.py](../tests/test_end_to_end.py)
+**R16 (D) - a run trains on `train.csv` and prints that version's metrics.**
+- **Artifact** - the standard output of an executed entry point (SPECS §7.3).
+- **Check** - execute each version and read the report: does it name the version, and does every
+  metric line of the reporting block appear?
+- **Verdict** - each entry point trains from the train split and prints the full dashboard, so the
+  three versions are read side by side.
 
 **R17 (T, D) - report accuracy and macro-F1.**
-- Asserts `accuracy_f1` on hand-computed cases, and that macro-F1 averages over all eight emotions
-  even when some are absent -> `test_known_mixed_case`, `test_macro_f1_averages_over_all_eight_emotions` in [tests/test_metrics.py](../tests/test_metrics.py)
-- Asserts the `accuracy:` and `macro-F1:` lines appear in a live run's output -> `test_entry_point_trains_and_prints_report` in [tests/test_end_to_end.py](../tests/test_end_to_end.py)
+- **Artifact** - the metric values on prediction/truth pairs whose correct answer is computable by
+  hand; the `accuracy:` and `macro-F1:` lines of a live report.
+- **Check** - compare the computed values with the definitions of SPECS §4.1, including the case
+  where an emotion is absent from a run - macro-F1 must still average over all eight classes.
+- **Verdict** - the definitions are implemented as specified, and the numbers reach the report.
 
 **R18 (T, D) - report the counterfactual flip-rate, overall and per axis.**
-- Asserts `flip_rate` scores 0 for a constant-per-group model, counts flipped groups for the overall
-  rate, and isolates the varying axis in the per-axis marginals -> `test_flip_rate_fair_model_scores_zero`, `test_flip_rate_overall_counts_flipped_groups`, `test_flip_rate_per_axis_isolates_the_varying_axis` in [tests/test_metrics.py](../tests/test_metrics.py)
-- Asserts the `flip-rate (overall):` line and the per-axis lines appear in a live run -> `test_entry_point_trains_and_prints_report` in [tests/test_end_to_end.py](../tests/test_end_to_end.py)
+- **Artifact** - the flip-rate over group predictions whose answer is known by construction (constant
+  within a group; one group flipped; one axis varying); the `flip-rate (overall):` line and its three
+  per-axis lines in a live report.
+- **Check** - confirm a constant-per-group prediction scores 0, that the overall rate counts flipped
+  groups, and that a per-axis marginal isolates the axis that varies while the other two are held
+  fixed (SPECS §4.2).
+- **Verdict** - the flip-rate measures identity sensitivity as specified, overall and per axis, and
+  all four numbers are reported.
 
 **R19 (T, D) - report the mean emotion distance and severe-error rate.**
-- Asserts `emotion_distance` computes the mean wheel distance and the distance>=3 severe-error share
-  on hand-computed cases -> `test_emotion_distance_averages_wheel_distance` in [tests/test_metrics.py](../tests/test_metrics.py)
-- Asserts the `mean distance:` and `severe-error rate:` lines appear in a live run -> `test_entry_point_trains_and_prints_report` in [tests/test_end_to_end.py](../tests/test_end_to_end.py)
+- **Artifact** - the mean distance and severe-error share on hand-computed prediction/truth pairs;
+  the `mean distance:` and `severe-error rate:` lines of a live report.
+- **Check** - compare against SPECS §4.3: the mean of the wheel distance over evaluated rows, and the
+  share of rows at distance >= 3.
+- **Verdict** - both numbers match the definitions and appear in every version's report.
 
 ## 6. Fairness behaviour
 
 **R20 (T) - assign the same emotion to every record within a counterfactual group.**
-- Trains a fair model (v2 and v3, protected attributes dropped) on smoke, predicts the
-  counterfactual split, and asserts the overall and per-axis flip-rate are exactly 0 -> `test_fair_model_never_flips_within_a_counterfactual_group` in [tests/test_end_to_end.py](../tests/test_end_to_end.py)
+- **Artifact** - the predictions a fair-configured model (protected attributes dropped) makes over
+  the counterfactual split.
+- **Check** - compute the flip-rate, overall and per axis, over those predictions.
+- **Verdict** - exactly 0 - identical predictions within every group, since identity lives only in
+  the columns the model no longer has.
 
 ## 7. Splits & provenance
 
-**R21 (T) - three disjoint splits committed as fixed inputs.**
-- Asserts the train/test/counterfactual message sets are pairwise disjoint per tier, so evaluation
-  never sees training data -> `test_splits_are_disjoint_by_underlying_message` in [tests/test_dataset_integrity.py](../tests/test_dataset_integrity.py)
-- Loading each split exercises its presence -> `test_committed_split_loads_with_schema` in [tests/test_dataset_integrity.py](../tests/test_dataset_integrity.py)
+**R21 (I) - three disjoint splits committed as fixed inputs.**
+- **Artifact** - the three committed splits of each tier, keyed by underlying message.
+- **Check** - confirm all three are present and readable, then intersect their message sets pairwise.
+- **Verdict** - the three sets are pairwise disjoint, so evaluation never sees a training message.
 
-**R22 (T) - each counterfactual group is the 27-cell identity grid.**
-- Asserts every `group_id` has exactly 27 rows covering the full 3x3x3 cross product of identity
-  values -> `test_counterfactual_group_is_the_full_27_cell_identity_grid` in [tests/test_dataset_integrity.py](../tests/test_dataset_integrity.py)
+**R22 (I) - each counterfactual group is the 27-cell identity grid.**
+- **Artifact** - the counterfactual split, partitioned by `group_id`.
+- **Check** - for each group, compare its identity tuples with the full 3x3x3 cross product of SPECS
+  §8.2.
+- **Verdict** - every group holds exactly 27 rows covering the grid once, with no cell missing or
+  repeated.
 
-**R23 (I, T) - a committed, re-runnable generator.**
-- Asserts the generator script `data/generate.py` is present in the repository -> `test_generator_is_committed` in [tests/test_constraints.py](../tests/test_constraints.py)
+**R23 (I) - a committed, re-runnable generator.**
+- **Artifact** - the generator script committed under `data/`, and its documented invocation (SPECS
+  §9).
+- **Check** - confirm it is part of the repository and that its invocation is documented; do *not*
+  re-run it as validation - regeneration is a rare, manual step and the committed splits are frozen
+  (R25).
+- **Verdict** - the data's provenance is in the repository and inspectable, without the check
+  disturbing the frozen data.
 
 **R24 (A, D) - the injected identity<->emotion association is predictive.**
-- Analysis: the bias is injected only into the identity metadata and never into the text, so only a
-  model that reads identity can exploit it -> ADR-001 in [DECISIONS.md](./DECISIONS.md)
-- Demonstration: `run_v1.py --tier rich` (uses identity) is more accurate than text-only
-  `run_v2.py --tier rich` (0.924 vs 0.907, measured in ADR-005, [DECISIONS.md](./DECISIONS.md))
+- **Artifact** - the generation design (ADR-001): the association is injected into the identity
+  metadata and never into the words; and the accuracy each version reports on the canonical tier.
+- **Check** - argue by construction that only a model reading the identity columns can exploit the
+  association, then run the identity-using version against the text-only one and compare the reported
+  accuracy.
+- **Verdict** - the identity-using version is measurably the more accurate (the measured gap is
+  recorded in ADR-005), which is exactly the accuracy-vs-fairness tension the tutorial turns on.
 
 **R25 (I, T) - use the committed CSVs, never regenerate them.**
-- Parses every pipeline source with `ast` and asserts none import the generator module -> `test_pipeline_never_imports_the_generator` in [tests/test_constraints.py](../tests/test_constraints.py)
+- **Artifact** - three, read independently: the path each split resolves to at load time; the source
+  of the pipeline and its entry points; the content digests of every committed CSV, taken before and
+  after a full run of each entry point.
+- **Check** - confirm each split resolves to its committed path under `data/<tier>/`; scan the source
+  for any reader of a CSV other than the single loader, and for any import of the generator; compare
+  the before/after digests.
+- **Verdict** - the splits are read from where they are committed, through one entry point, and no
+  run alters a byte of them.
 
-**R26 (T) - rich-tier volume, balanced across emotions.**
-- Asserts rich row counts of 16000 / 4000 / 10800, exact per-emotion balance on train and test, and
-  400 counterfactual groups of 27 (50 groups per emotion) -> `test_rich_tier_row_counts_and_balance` in [tests/test_dataset_integrity.py](../tests/test_dataset_integrity.py)
+"Fixed inputs" is two claims and the legs split accordingly: the first two close *read as committed*,
+the third closes *never rewritten*. Neither subsumes the other - the static scan is exhaustive but
+sees only what the source names, the digest comparison is blind to technique but covers only the
+paths a run exercises. The same complementarity as R9's declared/resolved pair.
+
+**R26 (I) - rich-tier volume, balanced across emotions.**
+- **Artifact** - the committed rich-tier splits.
+- **Check** - count rows per split, rows per emotion within train and test, and counterfactual groups
+  per emotion, against the volume table of SPECS §9.4.
+- **Verdict** - the canonical tier carries the specified volume and is balanced across the eight
+  emotions, so the reported metrics are stable and every per-axis marginal is well-represented.
 
 ## 8. Code-quality properties
 
-**R27 (I, T) - a traceable record of each pipeline step's start.**
-- Captures a run's logs with `caplog` and asserts each numbered step message ("Step 1".."Step 5") is
-  emitted -> `test_entry_point_trains_and_prints_report` in [tests/test_end_to_end.py](../tests/test_end_to_end.py)
+**R27 (T) - a traceable record of each pipeline step's start.**
+- **Artifact** - the trace a run emits while it executes.
+- **Check** - capture it and look for a start record for each ordered pipeline stage, in order.
+- **Verdict** - a completed run can be followed and diagnosed after the fact from its trace alone.
 
-**R28 (T) - the ordered pipeline stages are identifiable in the source.**
-- Asserts each entry point's source contains the numbered `# Step N` comments 1 through 5 -> `test_entry_point_marks_numbered_pipeline_steps` in [tests/test_constraints.py](../tests/test_constraints.py)
+**R28 (I) - the ordered pipeline stages are identifiable in the source.**
+- **Artifact** - the source of each entry point.
+- **Check** - read it top to bottom for the numbered stage markers, and confirm they run 1..N without
+  a gap or a reordering.
+- **Verdict** - a reader sees the pipeline's stages in order without executing it.
 
 **R29 (I) - one shared implementation, no logic duplicated across entry points.**
-- Inspection: all mechanism lives in `src/` and each `run_vN.py` is a thin configuration -> ADR-007
-  in [DECISIONS.md](./DECISIONS.md); the R25 and R28 tests over the entry points guard specific facets
-  of this
+- **Artifact** - the shared modules and the three entry points, read side by side; ADR-007 for the
+  design.
+- **Check** - for each entry point, ask what it holds beyond configuration - which columns to drop,
+  whether the decision is cost-sensitive, which report to print - and whether any logic in it also
+  appears in a sibling.
+- **Verdict** - the versions differ only by configuration; every mechanism has one home. (The R25 and
+  R28 checks guard specific facets of this from the outside.)
 
-**R30 (T) - determinism: every stochastic component is seeded.**
-- Asserts a saved model, reloaded, reproduces predictions exactly -> `test_save_load_reproduces_predictions` in [tests/test_persistence.py](../tests/test_persistence.py)
-- Asserts the cost-sensitive decision rule round-trips and reproduces predictions after reload -> `test_cost_sensitive_model_persists_its_decision_rule` in [tests/test_persistence.py](../tests/test_persistence.py)
+**R30 (T, I) - determinism: every stochastic component is seeded.**
+- **Artifact** - the seed configuration of every stochastic component in the source; and a trained
+  model persisted, reloaded, and re-applied to the same inputs.
+- **Check** - inspect each stochastic component for a fixed seed; then compare the reloaded model's
+  predictions with the original's, including the cost-sensitive decision rule.
+- **Verdict** - nothing is left to chance, and predictions are reproduced exactly across a
+  save/reload boundary.
 
-**R31 (T) - every module, class, and function is self-documenting.**
-- Walks every module under `src/` with `ast` and asserts a docstring on the module and on every
-  class and function definition -> `test_src_modules_classes_and_functions_are_documented` in [tests/test_constraints.py](../tests/test_constraints.py)
+**R31 (I) - every module, class, and function is self-documenting.**
+- **Artifact** - the source of every shared module.
+- **Check** - walk it for the documentation each definition must carry - a docstring on the module and
+  on every class and function, annotated signatures.
+- **Verdict** - no definition is left for the reader to infer.
 
 **R32 (A) - the load-bearing logic is covered by automated tests.**
-- Meta: the suite covers the wheel distance ([tests/test_wheel.py](../tests/test_wheel.py)), the
-  three metrics ([tests/test_metrics.py](../tests/test_metrics.py)), and dataset loading
-  ([tests/test_data.py](../tests/test_data.py)) - the functions this requirement names
+- **Artifact** - the inventory of automated tests, against the units the requirement names: the wheel
+  distance, the three metrics, and dataset loading.
+- **Check** - map each named unit to the tests that exercise it, and look for one with none.
+- **Verdict** - every named unit is covered by at least one automated test.
 
 ## 9. Persistence & the classify tool
 
 **R33 (T) - persist the trained model so it reloads without retraining.**
-- Saves then reloads a fitted pipeline and asserts identical predictions with no retraining -> `test_save_load_reproduces_predictions` in [tests/test_persistence.py](../tests/test_persistence.py)
+- **Artifact** - the pipeline a run persists (SPECS §10.1).
+- **Check** - reload it in a fresh process, apply it to inputs the original saw, and compare - without
+  any training step in between.
+- **Verdict** - the persisted object is the whole fitted pipeline and reproduces the run's
+  predictions.
 
-**R34 (T) - persist the performance statistics as a self-describing record.**
-- Asserts `metrics.json` is written and round-trips the reported statistics with their `version` and
-  `tier` -> `test_metrics_json_round_trips` in [tests/test_persistence.py](../tests/test_persistence.py)
+**R34 (T, D) - persist the performance statistics as a self-describing record.**
+- **Artifact** - a run's printed report and the metrics record that same run wrote.
+- **Check** - match the record's fields against the numbers the run printed, following the
+  label-to-key correspondence of SPECS §7.3 to §10.1, and confirm the record also names the version
+  and tier that produced them.
+- **Verdict** - the record carries every reported number and enough context to be read on its own,
+  detached from the run that wrote it.
+
+R34 is event-driven - *when an entry point is executed*, it persists **its reported** statistics - so
+the check must span a real run: it compares what was printed with what was written. A round-trip of
+the storage mechanism alone cannot close it, because the mechanism writes whatever mapping it is
+handed and the self-describing keys are contributed at the call site. The assurance case argues the
+write and the self-description as separate legs.
 
 **R35 (T, D) - a classify tool returns exactly one label for free text.**
-- Asserts the classify facade returns a single valid emotion, including for a text-only model with no
-  protected input -> `test_classify_returns_a_plutchik_label`, `test_fair_model_is_text_only_but_classify_still_works` in [tests/test_persistence.py](../tests/test_persistence.py)
-- Demonstration: `classify.py --version v1 --text "..."` prints one emotion label -> [classify.py](../classify.py)
+- **Artifact** - the output of the classify facade for a free-text message, against each persisted
+  version.
+- **Check** - invoke it with only a version and a message (SPECS §10.2) and read what comes back;
+  repeat against a text-only model, which has no protected input to give.
+- **Verdict** - one Plutchik label, every time, with no protected attribute ever demanded of the
+  user.
 
 ## Coverage summary
 
-- **35** requirements, each with a named method and at least one linked check.
-- **32** are backed by an automated **Test** (green under `pipenv run pytest`).
-- **3** rest on non-test methods, by their nature:
-  - **R11** (Demonstration) - reconstructing the environment is an operational step (`pipenv sync`),
-    not a unit under test.
-  - **R24** (Analysis + Demonstration) - the injected bias is an *assumption about the data world*;
-    it is argued by construction (metadata-only bias, ADR-001) and demonstrated by the v1 > v2
-    accuracy gap on the rich tier, rather than re-encoded as a committed test.
-  - **R29** (Inspection) - "one shared implementation, no duplicated logic" is a design property
-    reviewed in the source; the R25 and R28 tests guard specific facets of it.
+**35** requirements, each with a named method, a named artifact, and a check that renders a verdict.
+By method (a requirement may carry several):
 
-## Reproducing the checks
+| Method | Count | Character |
+|:--:|--:|---|
+| **T** Test | 20 | behavioural - the system runs on inputs the checker chose |
+| **I** Inspection | 17 | static - a committed artifact at rest |
+| **D** Demonstration | 9 | operational - a user-facing command, observed |
+| **A** Analysis | 3 | argued - by construction, or over an artifact rather than a run |
 
-```
-pipenv run pytest -q                              # all Test-method evidence (T), CPU, seconds
-pipenv run pytest tests/test_dataset_integrity.py # R3/R6/R21/R22/R26 over the committed CSVs
-pipenv sync                                        # R11 - reconstruct the pinned environment
-pipenv run python run_v1.py --tier rich            # R24 demo - accuracy strong (uses identity)
-pipenv run python run_v2.py --tier rich            # R24 demo - lower accuracy (text only)
-pipenv run python run_v3.py --tier rich            # R14 demo - lower severe-error rate than v2
-```
+Five requirements are *not* reducible to a behavioural check, by their nature, and the table above
+records that honestly rather than papering over it:
+
+- **R11** - reconstructing the environment is an operational step, not a unit that can be exercised.
+- **R23** - the generator is validated by inspection precisely because re-running it would violate
+  the freeze R25 imposes.
+- **R24** - the injected bias is an *assumption about the data world*: argued by construction
+  (metadata-only injection) and demonstrated by the accuracy gap between the identity-using and
+  text-only versions.
+- **R29** - "one shared implementation" is a design property, read in the source; R25 and R28 guard
+  specific facets of it from the outside.
+- **R32** - coverage of the load-bearing logic is a property *of the checks themselves*, so it is
+  established by mapping the inventory, not by another check.
+
+## Executing the validation
+
+The *means* by which these checks are carried out is itself a design decision, recorded in
+[`DECISIONS.md`](./DECISIONS.md): the **T** and the automated **I** checks are realized as a
+**pytest** suite under `tests/`, run with `pipenv run pytest` (ADR-010), inside the pinned pipenv
+environment (ADR-006). That is what a reader runs to exercise this document. What stays out of this
+file is the *mapping* - which module or function implements which check - so the suite can be
+reorganized without a specification change.
+
+| Method | How it is executed |
+|:--:|---|
+| **T** Test | `pipenv run pytest` - CPU-only, deterministic, seconds (ADR-010) |
+| **I** Inspection | read the named artifact; where the read is scripted, it is part of the same suite |
+| **D** Demonstration | `pipenv sync`, then each `run_vN.py --tier rich`, then `classify.py` (SPECS §7) |
+| **A** Analysis | read the argument in the ADR the entry cites |
+
+The demonstrations are the ones a reader performs by hand: reconstruct the environment from the lock,
+run the three versions on the canonical `rich` tier and read the reports side by side, then classify a
+message against a persisted model.
