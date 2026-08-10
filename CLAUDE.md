@@ -116,8 +116,7 @@ Per-version differences: **v1** keeps the protected attributes; **v2** drops the
 > them by **compiling + rendering only** (`jpipe process` needs no step code). Execution/bindings are
 > suspended pending the jpipe-runner unification fix, then re-implemented **one requirement at a time**.
 > The binding/execution conventions below apply **when bindings return**; recover the old fact-producers
-> with `git show ba97b22:justifications/steps/_common.py`. Live status + binding spec:
-> `justifications/REFACTOR_PROGRESS.md`.
+> with `git show ba97b22:justifications/steps/_common.py`.
 
 Executable **assurance cases** live under `justifications/` (see its README). They express, in the
 [jPipe](https://www.jpipe.org) language, an *argument* for why a goal is reached - and the argument
