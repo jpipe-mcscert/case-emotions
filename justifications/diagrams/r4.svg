@@ -19,9 +19,9 @@
 <!-- r4:s -->
 <g id="r4:s" class="node">
 <title>r4:s</title>
-<polygon fill="#f0c27f" stroke="black" points="570.75,-309.93 472.67,-343.41 276.51,-343.41 178.43,-309.93 276.51,-276.45 472.67,-276.45 570.75,-309.93"/>
-<text xml:space="preserve" text-anchor="middle" x="374.59" y="-313.13" font-family="Times,serif" font-size="14.00">Every record is either already committed</text>
-<text xml:space="preserve" text-anchor="middle" x="374.59" y="-296.63" font-family="Times,serif" font-size="14.00">or admitted by the loader</text>
+<polygon fill="#f0c27f" stroke="black" points="559.73,-309.93 467.16,-343.41 282.02,-343.41 189.45,-309.93 282.02,-276.45 467.16,-276.45 559.73,-309.93"/>
+<text xml:space="preserve" text-anchor="middle" x="374.59" y="-313.13" font-family="Times,serif" font-size="14.00">An empty cell reaches training only as</text>
+<text xml:space="preserve" text-anchor="middle" x="374.59" y="-296.63" font-family="Times,serif" font-size="14.00">committed data or through the loader</text>
 </g>
 <!-- r4:s&#45;&gt;r4:c -->
 <g id="edge1" class="edge">

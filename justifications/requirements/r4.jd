@@ -16,7 +16,7 @@
  */
 justification r4 {
     conclusion     c         is "Every record is complete (R4)"
-    strategy       s         is "Every record is either already committed or admitted by the loader"
+    strategy       s         is "An empty cell reaches training only as committed data or through the loader"
 
     sub-conclusion sc_data   is "No committed split contains an empty cell"
     strategy       s_scan    is "Scan every cell of the committed splits for a missing or empty value"

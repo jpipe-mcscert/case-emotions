@@ -17,7 +17,7 @@
  */
 justification r5 {
     conclusion     c         is "Categorical fields stay within their allowed values (R5)"
-    strategy       s         is "Every value is either already committed or admitted by the loader"
+    strategy       s         is "The committed data and the loader are the only routes an out-of-range value takes"
 
     sub-conclusion sc_data   is "No committed value falls outside its allowed set"
     strategy       s_member  is "Test each categorical column's values for membership in its SPECS 2.2 set"

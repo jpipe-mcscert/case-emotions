@@ -1627,9 +1627,9 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "every_record_is_either_already_committed_or_admitted_by_the_loader",
+      "escaped": "an_empty_cell_reaches_training_only_as_committed_data_or_through_the_loader",
       "id": "deployable:reproducible_science:open_dataset:well_formed:r4:s",
-      "label": "Every record is either already committed or admitted by the loader",
+      "label": "An empty cell reaches training only as committed data or through the loader",
       "type": "strategy"
     },
     {
@@ -1663,9 +1663,9 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "every_value_is_either_already_committed_or_admitted_by_the_loader",
+      "escaped": "the_committed_data_and_the_loader_are_the_only_routes_an_out_of_range_value_takes",
       "id": "deployable:reproducible_science:open_dataset:well_formed:r5:s",
-      "label": "Every value is either already committed or admitted by the loader",
+      "label": "The committed data and the loader are the only routes an out-of-range value takes",
       "type": "strategy"
     },
     {
