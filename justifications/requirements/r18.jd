@@ -1,12 +1,37 @@
 /**
- * Requirement argument - REQUIREMENTS.md R18: report the counterfactual flip-rate.
- * Serves goals: GOALS.md G2.1 Fairness, G2.3 Transparency, G5 Pedagogy, G7 Rigor. Metric: SPECS 4.2.
- * The evidence label matches the other metric readers, so assemble unifies them into one node.
+ * Requirement argument - REQUIREMENTS.md R18: report the counterfactual flip-rate, overall and per
+ * identity axis. Serves goals: GOALS.md G2.1 Fairness, G2.3 Transparency, G5 Pedagogy, G7 Rigor.
+ * Metric: SPECS section 4.2.
+ *
+ * VALIDATION.md R18 is (T, D) with a two-part verdict, so the argument runs a leg each:
+ *   - correct: the flip-rate scores 0 on a constant-per-group prediction, counts flipped groups in
+ *     the overall rate, and isolates the varying axis in a per-axis marginal - inputs whose answer is
+ *     known by construction.
+ *   - reported: the `flip-rate (overall):` line and its three per-axis lines appear in a live report
+ *     (SPECS section 7.3).
+ *
+ * R18 says nothing about the *value*. All three versions report the flip-rate; only v2/v3 drive it to
+ * zero (REQUIREMENTS section 10, SPECS section 6.1 - v1's is high by design, and is the reason the
+ * tutorial exists). That the rate is zero for a fair version is R20's claim, and folding it in here
+ * would make a v1 run redden Transparency, Pedagogy and Rigor for something v1 does correctly.
  */
 justification r18 {
-    conclusion c is "The counterfactual flip-rate is reported (R18)"
-    strategy   s is "The reported flip-rate over the counterfactual groups is available (and zero)"
-    evidence   e is "The model reports its metrics"
+    conclusion     c          is "The counterfactual flip-rate is reported (R18)"
+    strategy       s          is "A reported number is only informative if the metric behind it is correct"
+
+    sub-conclusion sc_correct is "The flip-rate measures identity sensitivity as specified"
+    strategy       s_known    is "Confront the flip-rate on known-answer group predictions with the expected scores"
+    evidence       e_fixture  is "Hand-built group predictions whose flip-rate is known"
+
+    sub-conclusion sc_printed is "All four flip-rate numbers appear in the report"
+    strategy       s_lines    is "Check the report for the overall line and its three per-axis lines"
+    evidence       e_report   is "The metrics report a run prints"
+
     s supports c
-    e supports s
+    sc_correct supports s
+    sc_printed supports s
+    s_known   supports sc_correct
+    e_fixture supports s_known
+    s_lines   supports sc_printed
+    e_report  supports s_lines
 }

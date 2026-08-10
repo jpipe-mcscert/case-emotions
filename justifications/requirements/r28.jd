@@ -2,19 +2,47 @@
  * Requirement argument - REQUIREMENTS.md R28: the ordered pipeline stages are legible in the source.
  * Serves goals: GOALS.md G1.1 Maintainability, G2.3 Transparency, G5 Pedagogy. Rationale: ADR-009.
  *
- * VALIDATION.md R28 is one read of one artifact: go down each entry point picking up the `# Step N`
- * markers, and confront the sequence they appear in with 1..N - a gap or a reordering fails it just as
- * a missing marker does. "Ordered" is the load-bearing word: markers that are merely *present* leave
- * the pipeline no more legible than no markers at all.
+ * Two legs over one artifact, because "ordered stages are identifiable" can fail two ways and the
+ * top strategy states why both must hold:
+ *   - ordered: the `# Step N` markers read down the file as a gapless ascending run from 1, so a gap
+ *     (1,2,4), a reordering (1,3,2) or a duplicate fails it.
+ *   - covered: every stage that announces itself at runtime also announces itself to a reader. Each
+ *     stage carries two things on separate lines - the `# Step N` comment and the matching
+ *     `logger.info("Step N ...")` call (ADR-008, R27) - so confronting the two catches a stage whose
+ *     marker was dropped.
+ *
+ * Why the second leg exists. The first one confronts the markers with a run derived from the markers
+ * themselves, so it cannot see an *omission*: delete the last `# Step N` and the remaining markers
+ * still read 1..N-1 without a gap. The degeneracy is visible at the boundary too - with no markers at
+ * all, the comparison is [] == [], which is why the check must also assert the list is non-empty. The
+ * log calls are the independent reference that closes it, the same move R27 makes when it confronts a
+ * run's trace with these markers rather than with itself.
+ *
+ * What stays uncovered. A stage carrying *neither* a comment nor a log call is invisible to both legs.
+ * Nothing static can catch it without a machine-readable definition of "a stage", which is why
+ * VALIDATION.md marks R28 (I): the human reader is the final check. These legs are stronger than
+ * marker-vs-self, not complete.
  *
  * Artifact. The entry points, not `src/`: REQUIREMENTS says "the pipeline source", and VALIDATION
  * narrows it to each entry point, because a run_vN.py is read top to bottom as a sequence of stages
  * while the `src/` modules are the mechanisms those stages call (R29, ADR-007).
  */
 justification r28 {
-    conclusion c is "The ordered pipeline stages are legible in the source (R28)"
-    strategy   s is "Confront each entry point's stage markers with the sequence 1..N"
-    evidence   e is "The run_v*.py entry points"
+    conclusion     c          is "The ordered pipeline stages are legible in the source (R28)"
+    strategy       s          is "Stages are legible when every stage is marked and the markers read in order"
+    evidence       e          is "The run_v*.py entry points"
+
+    sub-conclusion sc_order   is "The stage markers read as a gapless run from 1"
+    strategy       s_seq      is "Confront each entry point's stage markers with a gapless ascending run"
+
+    sub-conclusion sc_covered is "Every announced stage carries a reader-visible marker"
+    strategy       s_pair     is "Confront each entry point's stage markers with its logged step calls"
+
     s supports c
-    e supports s
+    sc_order   supports s
+    sc_covered supports s
+    s_seq  supports sc_order
+    e      supports s_seq
+    s_pair supports sc_covered
+    e      supports s_pair
 }

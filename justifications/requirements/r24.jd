@@ -2,11 +2,27 @@
  * Requirement argument - REQUIREMENTS.md R24: the generator injects an identity<->emotion association
  * so the protected attributes are predictive of emotion. Serves goals: GOALS.md G2.4 Ethics,
  * G5 Pedagogy, G7 Rigor. Rationale: DECISIONS ADR-001 (synthetic, metadata-only, not a stereotype).
+ * Two legs, per VALIDATION.md R24: by construction (the generator conditions only the identity
+ * columns on emotion - `BiasAssigner` / `BIAS_STRENGTH`, SPECS 9.2) and by measurement (the v1-vs-v2
+ * accuracy gap). Canonical reading (rich tier, ADR-005): v1 accuracy 0.924 vs text-only v2 0.907.
  */
 justification r24 {
-    conclusion c is "The injected identity-emotion bias is real and predictive (R24)"
-    strategy   s is "A model that reads identity (v1) out-accurates the text-only model (v2)"
-    evidence   e is "v1 and v2 report their accuracy"
-    s supports c
-    e supports s
+    conclusion     c      is "The injected identity-emotion bias is real and predictive (R24)"
+    strategy       s      is "Only a model reading identity can exploit a metadata-only association"
+
+    sub-conclusion sc_gen is "The generator conditions only the identity columns on emotion"
+    strategy       s_gen  is "Read which columns the generator draws from the emotion label"
+    evidence       e_gen  is "The generator's BiasAssigner and BIAS_STRENGTH in data/generate.py"
+
+    sub-conclusion sc_gap is "The identity-using v1 out-accurates the text-only v2"
+    strategy       s_gap  is "Confront v1's reported accuracy with v2's"
+    evidence       e_acc  is "The accuracy each version records in metrics.json"
+
+    s      supports c
+    sc_gen supports s
+    s_gen  supports sc_gen
+    e_gen  supports s_gen
+    sc_gap supports s
+    s_gap  supports sc_gap
+    e_acc  supports s_gap
 }

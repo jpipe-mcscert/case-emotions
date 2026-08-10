@@ -100,15 +100,25 @@ def test_entry_point_trains_and_prints_report(module, header, tmp_path, monkeypa
     for line in _REPORT_LINES:
         assert line in out
 
-    # R27: the pipeline steps are traceable in the logs, and in the order they ran. Ordering is the
-    # claim - records that merely appear somewhere in the trace diagnose nothing.
+    # R27: every stage the entry point marks in its source announced itself in the trace, in the same
+    # order. The source markers are the reference, not the records themselves: comparing the trace
+    # against itself would pass a run that logged "Step 1" and then went quiet, which is precisely the
+    # run nobody can follow. That the marker set is complete and ordered is R28's claim.
+    marked_steps = [
+        int(n)
+        for n in re.findall(
+            r"^\s*# Step (\d+)",
+            (_REPO_ROOT / f"{module.__name__}.py").read_text(encoding="utf-8"),
+            flags=re.MULTILINE,
+        )
+    ]
     logged_steps = [
         int(match.group(1))
         for record in caplog.records
         if (match := re.match(r"Step (\d+)", record.getMessage()))
     ]
-    assert logged_steps == list(range(1, len(logged_steps) + 1)), (
-        f"{module.__name__} logged steps {logged_steps}"
+    assert logged_steps == marked_steps, (
+        f"{module.__name__} marks steps {marked_steps} but logged {logged_steps}"
     )
 
     # R34: the persisted record holds every reported statistic, and names the run behind it.

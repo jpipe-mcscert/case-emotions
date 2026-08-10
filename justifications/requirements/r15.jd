@@ -1,11 +1,38 @@
 /**
  * Requirement argument - REQUIREMENTS.md R15: error severity is the Plutchik wheel distance
- * min(|i-j|, 8-|i-j|). Serves goal: GOALS.md G2.5 Safety, refining R19's soundness. VALIDATION.md R15 (T).
+ * min(|i-j|, 8-|i-j|) between the predicted and the true emotion. Serves goal: GOALS.md G2.5 Safety.
+ * Closed form and wheel order: SPECS 4.3. VALIDATION.md R15 (T).
+ *
+ * Two legs, because severity reaches the system by two paths and the top strategy says why both must
+ * hold: `distance()` is what the reported metrics average (R19), and `COST_MATRIX` - derived from it
+ * by `cost_matrix_for` - is what v3's cost-minimizing decision consumes (R14, ADR-014). A matrix that
+ * drifted from the function would leave the reported numbers right and v3's decisions wrong, so
+ * checking the function alone is not enough.
+ *   - function: evaluated against the closed form on the cases that pin it down - an emotion to
+ *     itself (0), adjacent pairs (1), opposite pairs (4), and both argument orders for symmetry.
+ *   - matrix: compared with the function cell by cell over the eight emotions.
+ *
+ * Consumed by R19. This argument is grafted into r19.jd at its `e_wheel` leaf, grounding R19's
+ * correctness leg: a mean of "distance" means nothing until distance is pinned down. The conclusion
+ * label below is that graft's merge target and must stay byte-identical to r19.jd's `e_wheel`.
  */
 justification r15 {
-    conclusion c is "Error severity is the Plutchik wheel distance (R15)"
-    strategy   s is "Misclassification cost is min(|i-j|, 8-|i-j|) over wheel positions"
-    evidence   e is "A wheel-distance check (opposites are distance 4) passes"
+    conclusion     c         is "Error severity is the Plutchik wheel distance (R15)"
+    strategy       s         is "Severity is read through both the function and the matrix, so both must agree"
+
+    sub-conclusion sc_fn     is "distance() matches SPECS 4.3's closed form"
+    strategy       s_cases   is "Confront distance() with the closed form on self, adjacent and opposite pairs"
+    evidence       e_fn      is "The distance function over the eight emotions"
+
+    sub-conclusion sc_matrix is "The cost matrix agrees with the distance function everywhere"
+    strategy       s_cells   is "Compare each cost-matrix cell with the distance function's value"
+    evidence       e_matrix  is "The 8x8 cost matrix derived from the distance function"
+
     s supports c
-    e supports s
+    sc_fn     supports s
+    sc_matrix supports s
+    s_cases  supports sc_fn
+    e_fn     supports s_cases
+    s_cells  supports sc_matrix
+    e_matrix supports s_cells
 }

@@ -1,18 +1,40 @@
 /**
  * Requirement argument - REQUIREMENTS.md R8: interpretable linear classifier with a per-emotion score.
  * Serves goals: GOALS.md G2.3 Transparency, G4 Utility, G6 Efficiency. Rationale: DECISIONS ADR-004.
+ *
+ * Two legs, one per conjunct of the claim: the scoring model is linear, and it carries one weight
+ * vector per emotion. Both read the *same* fact - the persisted pipeline's classifier step - so it is
+ * named once and each check says which part of it it reads; splitting it in two would show two grounds
+ * where one object can only be present or absent. The bridge the top strategy asserts is ADR-004's:
+ * a linear model's per-class weights are directly readable, so eight weight vectors over TF-IDF terms
+ * make a prediction inspectable term by term.
+ *
+ * Scope - the *scorer*, not the decision rule. R8 and ADR-004 bind the model that produces the
+ * per-emotion scores, and ADR-004 already anticipates v3 building on it ("calibrate-able posteriors
+ * that v3's cost-sensitive decision builds on"); ADR-014 prices the *decision* only and alters no
+ * training labels. So v3 satisfies R8 while deciding by minimum expected cost - argmin_i Sum_j
+ * P(j|x)*d(i,j)^1.5 over calibrated posteriors - which is not linear in the features. Whether that
+ * decision is sound is R14's claim, not this one.
+ *
+ * Nesting. The classifier step differs by version, so both checks reach the *innermost* estimator:
+ *   v1/v2  LogisticRegressionCV                            - coef_ (8, |vocab|) on the step itself
+ *   v3     CostMinimizingClassifier
+ *            -> .estimator_ = CalibratedClassifierCV        - exposes classes_, but no coef_
+ *                 -> .calibrated_classifiers_[0..4].estimator = LogisticRegressionCV
+ * Under v3 there are CV_FOLDS = 5 coefficient matrices, one per calibration fold, each (8, |vocab|) -
+ * hence "each coefficient matrix" rather than "the". The same nesting is why the base estimator's C_
+ * does not surface under v3, which src/model.py's train() trace handles explicitly.
  */
 justification r8 {
-    conclusion     c              is "The classifier is an interpretable linear model with one score per emotion (R8)"
+    conclusion     c              is "The classifier scores with an interpretable linear model, one score per emotion (R8)"
     strategy       s              is "A linear model with one weight vector per emotion is readable term by term"
-
-    sub-conclusion sc_linear      is "The trained classifier is linear"
-    strategy       s_family       is "Unwrap the classifier step; its base estimator is a logistic regression"
     evidence       e_pipeline     is "The pipeline persisted under model/ and its classifier step"
 
+    sub-conclusion sc_linear      is "The classifier scores with a linear model"
+    strategy       s_family       is "Confront the innermost estimator of the classifier step with the linear family"
+
     sub-conclusion sc_per_emotion is "The classifier carries one weight vector per emotion"
-    strategy       s_rows         is "Confront the coefficient matrix's rows with the eight Plutchik emotions; one row each"
-    evidence       e_coefficients is "The base estimator's coefficient matrix and its class labels"
+    strategy       s_rows         is "Confront each coefficient matrix's rows with the eight Plutchik emotions"
 
     s supports c
     sc_linear      supports s
@@ -20,5 +42,5 @@ justification r8 {
     s_family       supports sc_linear
     e_pipeline     supports s_family
     s_rows         supports sc_per_emotion
-    e_coefficients supports s_rows
+    e_pipeline     supports s_rows
 }

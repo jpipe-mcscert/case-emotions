@@ -3,10 +3,16 @@
  * Serves goals: GOALS.md G2.3 Transparency, G4 Utility, G6 Efficiency. Rationale: DECISIONS ADR-003.
  *
  * Two legs, one per conjunct of the claim: determinism is argued from the fitted text step's
- * parameters, interpretability from its vocabulary and feature names. Each leg is fact -> check
- * (strategy) -> verdict (sub-conclusion); the top strategy states why the two together are what R7
- * asks for. The text feature is TF-IDF in every version (the v3 cost-sensitive wrapper only affects
- * the classifier), so the model under argument is inspected.
+ * parameters, interpretability from its vocabulary and feature names. Both read the *same* fact -
+ * the fitted text step - so it is named once and the two checks say which part of it they read;
+ * splitting it in two would show two grounds where one object can only be present or absent. Each
+ * leg is then check (strategy) -> verdict (sub-conclusion); the top strategy bridges each verdict to
+ * the conclusion's vocabulary ("no stochastic component" -> deterministic, "named terms" ->
+ * interpretable), R7's two clauses being independent conjuncts rather than a joint inference.
+ *
+ * The text feature is TF-IDF in every version (the v3 cost-sensitive wrapper only affects the
+ * classifier), so the model under argument is inspected: `named_steps["features"].transformers_`,
+ * its parameters for the first leg, its `vocabulary_` / `get_feature_names_out()` for the second.
  *
  * Scope. R7 has a third clause - computable on CPU with no external resources. It is argued under R9
  * (CPU-only, no GPU and no network) and deliberately not restated here, so the property has one place
@@ -14,15 +20,14 @@
  */
 justification r7 {
     conclusion     c        is "Text features are deterministic and interpretable (R7)"
-    strategy       s        is "A transform with no stochastic component reproduces its output, and features that name their terms are readable"
+    strategy       s        is "Determinism follows from no stochastic component, interpretability from named terms"
+    evidence       e_step   is "The fitted text-feature step of the pipeline under model/"
 
     sub-conclusion sc_det   is "The text step draws on no stochastic component"
-    strategy       s_det    is "Inspect the text step's parameters for a random seed or sampling component; there is none"
-    evidence       e_step   is "The fitted text-feature step of the model under argument"
+    strategy       s_det    is "Inspect the text step's parameters for a random seed or sampling component"
 
     sub-conclusion sc_terms is "Each text feature is one readable term"
-    strategy       s_terms  is "Confront the feature names with the vocabulary; each dimension names the term it weights"
-    evidence       e_vocab  is "The fitted vocabulary and feature names of the text-feature step"
+    strategy       s_terms  is "Confront the feature names with the fitted vocabulary"
 
     s supports c
     sc_det   supports s
@@ -30,5 +35,5 @@ justification r7 {
     s_det  supports sc_det
     e_step supports s_det
     s_terms supports sc_terms
-    e_vocab supports s_terms
+    e_step  supports s_terms
 }

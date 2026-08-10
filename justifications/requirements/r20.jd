@@ -4,21 +4,29 @@
  * (the 27-cell probe), argued in r22.jd - the exported `r20` is the refined form, so fairness picks it
  * up unchanged. R22 also stays a full member of rigor (G7); `assemble` unifies the two identical R22
  * sub-trees, so the grid is argued once and supports both goals. Also reports flip-rate via R18.
+ *
+ * The flip-rate leg reads the *predictions* a fair model makes over the probe, not the flip-rate a run
+ * reported (VALIDATION.md R20). The reported number is itself a computed verdict, and resting on it
+ * would make R20 depend on the record being faithful, which is R34's claim rather than this one. The
+ * check is per axis as well as overall, so a failure localises to gender, ethnicity or age_group.
+ *
+ * The top strategy carries the one real inference: a zero flip-rate only means identity-invariance if
+ * the probe varied every identity, which is why `e_grid` feeds it alongside the no-flip verdict.
  */
 load "r22.jd"
 
 justification r20_base {
     conclusion     c         is "Predictions are identity-invariant within each counterfactual group (R20)"
-    strategy       s         is "The probe exhaustively varies protected identity and no prediction flips across it, so predictions do not depend on identity"
+    strategy       s         is "A no-flip result covers every identity only if the probe is exhaustive"
     sub-conclusion sc_noflip is "No prediction flips across the counterfactual probe"
-    strategy       s_flip    is "The reported counterfactual flip-rate over the probe is zero"
-    evidence       e_metric  is "The model reports its metrics"
+    strategy       s_flip    is "Confront the probe's flip-rate, overall and per axis, with zero"
+    evidence       e_preds   is "The predictions a fair model makes over the probe"
     evidence       e_grid    is "Each counterfactual group is the full 27-cell identity grid (R22)"
     s supports c
     sc_noflip supports s
     e_grid    supports s
     s_flip    supports sc_noflip
-    e_metric  supports s_flip
+    e_preds   supports s_flip
 }
 
 justification r20 is refine(r20_base, r22) {

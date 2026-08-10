@@ -2,27 +2,24 @@
  * GOALS.md G2 FATES - Fairness, Accountability, Transparency, Ethics, Safety.
  * The five sub-goals and their composite are defined together here (one file per branch).
  * Only the gracefully-failing v3 clears all five - v1 fails Fairness, v2 fails Safety.
+ *
+ * One load per sub-goal, in the order they are assembled below, each line adding the requirements its
+ * sub-goal introduces. Two are shared and so appear only on the line that first brings them in: R18
+ * arrives with fairness and is reused by transparency, R19 arrives with transparency and is reused by
+ * safety. R22 and R15 are not listed at all - they arrive through the files that refine against them,
+ * r20.jd and r19.jd respectively.
  */
-load "requirements/r13.jd"
-load "requirements/r20.jd"
-load "requirements/r16.jd"
-load "requirements/r33.jd"
-load "requirements/r34.jd"
-load "requirements/r27.jd"
-load "requirements/r7.jd"
-load "requirements/r8.jd"
-load "requirements/r17.jd"
-load "requirements/r18.jd"
-load "requirements/r19.jd"
-load "requirements/r28.jd"
+load "requirements/r{13,18,20}.jd"
+load "requirements/r{16,27,33,34}.jd"
+load "requirements/r{7,8,17,19,28}.jd"
 load "requirements/r24.jd"
 load "requirements/r14.jd"
 
-// r20 is refined by R22 inside r20.jd (its grid evidence is discharged by rigor's 27-cell argument),
-// so fairness just assembles the refined r20 - identical style to R1<-R2 and R19<-R15.
-justification fairness is assemble(r13, r20) {
+// R12 contributes negatively (it is what v1 does) and has no argument by design - jPipe has no
+// "hurts" link, so a conflict lives in GOALS.md rather than in a model.
+justification fairness is assemble(r13, r20, r18) {
     conclusionLabel: "The classifier is fair (G2.1)"
-    strategyLabel:   "Identity is removed and predictions are identity-invariant"
+    strategyLabel:   "Identity is removed, predictions are identity-invariant, and sensitivity is measured"
 }
 
 justification accountability is assemble(r16, r33, r34, r27) {

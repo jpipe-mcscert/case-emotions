@@ -2,13 +2,29 @@
  * Requirement argument - REQUIREMENTS.md R14: when wrong, prefer near-miss over opposite-emotion
  * errors, lowering the severe-error rate. Serves goal: GOALS.md G2.5 Safety. Rationale: DECISIONS
  * ADR-014 (calibrated convex cost-minimizing decision, p=1.5).
+ * Two legs, per VALIDATION.md R14: by construction (the rule returns a central emotion on a split
+ * posterior - `_min_cost_labels`, `COST_POWER`) and by measurement (v3's severe-error rate against the
+ * cost-neutral v2's). R14's bar is *relative*, not absolute. Canonical reading (rich tier, ADR-014):
+ * severe-error rate 0.030 (v3) vs 0.051 (v2), bought at accuracy 0.818 vs 0.907 and mean distance
+ * 0.289 vs 0.232 - the price G4 Utility pays. `CALIBRATION_METHOD = "sigmoid"` contributes 0.033 -> 0.030.
  */
 justification r14 {
-    conclusion  c          is "When wrong, the model prefers near-miss over opposite-emotion errors (R14)"
-    strategy    s          is "The cost-sensitive decision keeps the severe-error rate below the bar"
-    evidence    e_decision is "The cost-minimizing decision prefers a central emotion over a risky mode"
-    evidence    e_severe   is "The model reports its metrics"
-    s supports c
-    e_decision supports s
-    e_severe   supports s
+    conclusion     c        is "When wrong, the model prefers near-miss over opposite-emotion errors (R14)"
+    strategy       s        is "A rule that avoids opposite emotions makes fewer severe errors"
+
+    sub-conclusion sc_rule  is "The rule picks a central emotion, not the most likely one"
+    strategy       s_rule   is "Run the rule on a probability split between two opposite emotions"
+    evidence       e_rule   is "The cost rule _min_cost_labels in src/model.py (COST_POWER 1.5)"
+
+    sub-conclusion sc_rate  is "v3 makes fewer severe errors than the cost-neutral v2"
+    strategy       s_rate   is "Compare v3's severe-error rate with v2's"
+    evidence       e_severe is "The severe-error rate v2 and v3 each record in metrics.json"
+
+    s        supports c
+    sc_rule  supports s
+    s_rule   supports sc_rule
+    e_rule   supports s_rule
+    sc_rate  supports s
+    s_rate   supports sc_rate
+    e_severe supports s_rate
 }

@@ -22,7 +22,7 @@
 <title>r27:s</title>
 <polygon fill="#f0c27f" stroke="black" points="360.48,-129.98 270.36,-163.45 90.12,-163.45 0,-129.98 90.12,-96.5 270.36,-96.5 360.48,-129.98"/>
 <text xml:space="preserve" text-anchor="middle" x="180.24" y="-133.18" font-family="Times,serif" font-size="14.00">Confront a run&#39;s step records with the</text>
-<text xml:space="preserve" text-anchor="middle" x="180.24" y="-116.68" font-family="Times,serif" font-size="14.00">ordered stages 1..N</text>
+<text xml:space="preserve" text-anchor="middle" x="180.24" y="-116.68" font-family="Times,serif" font-size="14.00">entry point&#39;s stage markers</text>
 </g>
 <!-- r27:s&#45;&gt;r27:c -->
 <g id="edge1" class="edge">
@@ -30,19 +30,33 @@
 <path fill="none" stroke="black" d="M180.24,-163.74C180.24,-171.65 180.24,-180.09 180.24,-187.92"/>
 <polygon fill="black" stroke="black" points="176.74,-187.69 180.24,-197.69 183.74,-187.69 176.74,-187.69"/>
 </g>
-<!-- r27:e -->
-<g id="r27:e" class="node">
-<title>r27:e</title>
-<polygon fill="#9ecae1" stroke="black" points="250.87,-60.5 103.62,-60.5 103.62,-24.5 256.87,-24.5 256.87,-54.5 250.87,-60.5"/>
-<polyline fill="none" stroke="black" points="250.87,-60.5 250.87,-54.5"/>
-<polyline fill="none" stroke="black" points="256.87,-54.5 250.87,-54.5"/>
-<text xml:space="preserve" text-anchor="middle" x="180.24" y="-37.45" font-family="Times,serif" font-size="14.00">The log trace a run emits</text>
+<!-- r27:e_trace -->
+<g id="r27:e_trace" class="node">
+<title>r27:e_trace</title>
+<polygon fill="#9ecae1" stroke="black" points="162.87,-60.5 15.62,-60.5 15.62,-24.5 168.87,-24.5 168.87,-54.5 162.87,-60.5"/>
+<polyline fill="none" stroke="black" points="162.87,-60.5 162.87,-54.5"/>
+<polyline fill="none" stroke="black" points="168.87,-54.5 162.87,-54.5"/>
+<text xml:space="preserve" text-anchor="middle" x="92.24" y="-37.45" font-family="Times,serif" font-size="14.00">The log trace a run emits</text>
 </g>
-<!-- r27:e&#45;&gt;r27:s -->
+<!-- r27:e_trace&#45;&gt;r27:s -->
 <g id="edge2" class="edge">
-<title>r27:e&#45;&gt;r27:s</title>
-<path fill="none" stroke="black" d="M180.24,-60.8C180.24,-67.77 180.24,-76.17 180.24,-84.65"/>
-<polygon fill="black" stroke="black" points="176.74,-84.63 180.24,-94.63 183.74,-84.63 176.74,-84.63"/>
+<title>r27:e_trace&#45;&gt;r27:s</title>
+<path fill="none" stroke="black" d="M110.05,-60.8C118.21,-68.72 128.26,-78.49 138.18,-88.12"/>
+<polygon fill="black" stroke="black" points="135.74,-90.63 145.35,-95.09 140.62,-85.61 135.74,-90.63"/>
+</g>
+<!-- r27:e_entry -->
+<g id="r27:e_entry" class="node">
+<title>r27:e_entry</title>
+<polygon fill="#9ecae1" stroke="black" points="345.49,-60.5 186.99,-60.5 186.99,-24.5 351.49,-24.5 351.49,-54.5 345.49,-60.5"/>
+<polyline fill="none" stroke="black" points="345.49,-60.5 345.49,-54.5"/>
+<polyline fill="none" stroke="black" points="351.49,-54.5 345.49,-54.5"/>
+<text xml:space="preserve" text-anchor="middle" x="269.24" y="-37.45" font-family="Times,serif" font-size="14.00">The run_v*.py entry points</text>
+</g>
+<!-- r27:e_entry&#45;&gt;r27:s -->
+<g id="edge3" class="edge">
+<title>r27:e_entry&#45;&gt;r27:s</title>
+<path fill="none" stroke="black" d="M251.23,-60.8C242.89,-68.8 232.61,-78.68 222.48,-88.41"/>
+<polygon fill="black" stroke="black" points="220.31,-85.64 215.52,-95.09 225.16,-90.69 220.31,-85.64"/>
 </g>
 </g>
 </svg>

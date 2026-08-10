@@ -101,10 +101,12 @@ each is free to decompose a triple further.
 - **Verdict** - each feature dimension is a human-readable term weight, reproducible from the text.
 
 **R8 (I, T) - interpretable linear model with a score per emotion.**
-- **Artifact** - the fitted classifier's class list and its coefficients; ADR-004 for the choice of
-  classifier.
-- **Check** - confirm the decision function is linear in the features, that its classes are exactly
-  the eight primaries, and that it holds one weight vector per emotion.
+- **Artifact** - the fitted classifier's class list and its coefficients, reached through any decision
+  wrapper to the innermost estimator; ADR-004 for the choice of classifier.
+- **Check** - confirm the *scoring* function is linear in the features, that its classes are exactly
+  the eight primaries, and that it holds one weight vector per emotion. R8 binds the scorer, not the
+  decision rule: v3 wraps the same linear scorer in calibration and a cost-minimizing decision
+  (ADR-014), which is not linear in the features and is R14's claim rather than this one.
 - **Verdict** - every emotion has a readable score, traceable to the terms that drive it.
 
 **R9 (I, A) - CPU-only, no GPU, no network.**

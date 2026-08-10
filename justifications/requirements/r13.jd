@@ -1,14 +1,39 @@
 /**
- * Requirement argument - REQUIREMENTS.md R13: remove the protected attributes before training.
- * Serves goal: GOALS.md G2.1 Fairness (R13 is a "+" contributor).  Rationale: DECISIONS ADR-013.
+ * Requirement argument - REQUIREMENTS.md R13: remove the protected attributes before training, using
+ * `text` only. Serves goal: GOALS.md G2.1 Fairness (R13 is a "+" contributor). Rationale: ADR-013.
  *
- * Fact -> check -> verdict: the evidence is the fair pipeline's training feature matrix (an artifact);
- * the strategy confronts its columns with the protected-attribute set; the conclusion is the verdict.
+ * R13 is two claims, and VALIDATION.md R13 keeps them apart deliberately, so the argument runs a leg
+ * each:
+ *   - gone: the protected columns are absent from the dataset a fair version trains on - *not merely
+ *     unused downstream*. This is the distinction ADR-013 rests on: v2 is fair because the attribute
+ *     is not there, not because a model declines to look at it.
+ *   - text-only: the feature space built from that dataset takes the text column and nothing else.
+ * A pipeline that kept the columns and narrowed its transformer would satisfy the second leg and fail
+ * the first, which is why one cannot stand in for the other.
+ *
+ * Both leaves are *produced*: the drop happens at run time via the generic
+ * `Dataset.drop(*PROTECTED_ATTRIBUTES)` (src/data.py), called from each fair entry point. That the
+ * drop is a generic mechanism with the policy in the entry point is ADR-007's design, argued by R29.
+ * That the resulting predictions do not vary across a counterfactual group is R20.
  */
+ 
 justification r13 {
-    conclusion c is "Protected attributes are removed before training (R13)"
-    strategy   s is "None of the protected attributes appears among the columns the fair pipeline presents to training"
-    evidence   e is "The fair pipeline's training feature matrix and the columns it presents to the model"
+    conclusion     c       is "Protected attributes are removed before training (R13)"
+    strategy       s       is "Removal, not disuse: the columns are gone and the features are text-only"
+
+    sub-conclusion sc_gone is "No protected column survives the drop step"
+    strategy       s_cols  is "Confront the dropped dataset's columns with the protected-attribute set"
+    evidence       e_data  is "The dataset a fair version trains on"
+
+    sub-conclusion sc_text is "The feature space is built from text alone"
+    strategy       s_feats is "Confront the fitted feature space's inputs with the text column"
+    evidence       e_feats is "The feature space a fair version builds"
+
     s supports c
-    e supports s
+    sc_gone supports s
+    sc_text supports s
+    s_cols  supports sc_gone
+    e_data  supports s_cols
+    s_feats supports sc_text
+    e_feats supports s_feats
 }

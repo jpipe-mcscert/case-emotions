@@ -1,19 +1,48 @@
 /**
- * Requirement argument - REQUIREMENTS.md R19: report the mean emotion distance and severe-error rate.
- * Serves goal: GOALS.md G2.5 Safety. R19's wheel-distance evidence (e_wheel) is refined by R15 (error
- * severity IS the wheel distance), argued in r15.jd - the exported `r19` is the refined form, so every
- * branch assembling `r19` (safety, transparency, rigor, pedagogy) picks it up unchanged.
+ * Requirement argument - REQUIREMENTS.md R19: report the mean emotion distance and the severe-error
+ * rate (distance >= 3) on the test split. Serves goals: GOALS.md G2.3 Transparency, G2.5 Safety,
+ * G5 Pedagogical clarity, G7 Methodological rigor - R19 is a "+" contributor to all four. Metric
+ * definitions: SPECS 4.3.
+ *
+ * VALIDATION.md R19 is (T, D) with a two-part verdict, so the argument runs a leg each:
+ *   - correct: the mean of the wheel distance over evaluated rows, and the share of rows at distance
+ *     >= 3, scored on prediction/truth pairs whose answer is computable by hand.
+ *   - reported: the `mean distance:` and `severe-error rate:` lines appear in a live report
+ *     (SPECS 7.3). Every version prints them, which is what makes v1/v2/v3 comparable (SPECS 5).
+ *
+ * R19 says nothing about the *values*. All three versions report both numbers; that v3's severe-error
+ * rate is the lower one is R14's claim, and folding it in here would make a v1 run redden four goals
+ * for something v1 does correctly.
+ *
+ * Refine. The correctness leg needs to know what "distance" *is* before a mean of it means anything,
+ * and that is R15's claim (error severity IS the wheel distance), argued in r15.jd. So `e_wheel` is
+ * refined by r15 and the exported `r19` is the refined form - every branch assembling `r19` (safety,
+ * transparency, rigor, pedagogy) picks it up unchanged. The hook label and r15's conclusion must stay
+ * byte-identical: the two merge into one node, and a mismatch silently drops one of them.
  */
 load "r15.jd"
 
 justification r19_base {
-    conclusion  c       is "Error severity is measured soundly on the wheel (R19)"
-    strategy    s       is "Mean distance and severe-error rate are computed from wheel distances"
-    evidence    e_dist  is "The emotion-distance metric is computed correctly"
-    evidence    e_wheel is "Error severity is the Plutchik wheel distance (R15)"
+    conclusion     c          is "Mean distance and severe-error rate are reported on the test split (R19)"
+    strategy       s          is "Mean distance and severe-error rate are only informative if wheel distance is correct"
+
+    sub-conclusion sc_correct is "Mean distance and severe-error rate follow their SPECS 4.3 definitions"
+    strategy       s_known    is "Confront distance and severe-error rate on known-answer pairs with expected scores"
+    evidence       e_fixture  is "Hand-built prediction/truth pairs whose distances are known"
+    evidence       e_wheel    is "Error severity is the Plutchik wheel distance (R15)"
+
+    sub-conclusion sc_printed is "The mean distance and severe-error rate lines appear in the report"
+    strategy       s_lines    is "Check the report for the mean distance and severe-error rate lines"
+    evidence       e_report   is "The metrics report a run prints"
+
     s supports c
-    e_dist  supports s
-    e_wheel supports s
+    sc_correct supports s
+    sc_printed supports s
+    s_known   supports sc_correct
+    e_fixture supports s_known
+    e_wheel   supports s_known
+    s_lines   supports sc_printed
+    e_report  supports s_lines
 }
 
 justification r19 is refine(r19_base, r15) {

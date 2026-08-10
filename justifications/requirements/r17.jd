@@ -1,11 +1,46 @@
 /**
- * Requirement argument - REQUIREMENTS.md R17: report accuracy and macro-F1.
- * Serves goal: GOALS.md G4 Utility (R17 is a "+" contributor). Metric definition: SPECS 4.1.
+ * Requirement argument - REQUIREMENTS.md R17: report accuracy and macro-F1 on the test split.
+ * Serves goals: GOALS.md G2.3 Transparency, G4 Utility, G5 Pedagogical clarity, G7 Methodological
+ * rigor - R17 is a "+" contributor to all four. Metric definitions: SPECS 4.1.
+ *
+ * Two legs, and the top strategy states why both are needed. Clearing 0.80 on its own shows nothing:
+ * a macro-F1 that averaged only over the classes present in a run would score *higher* and clear the
+ * bar while meaning less. So the threshold is worth exactly what the metric under it is worth, and
+ * the correctness leg is what makes the bar leg mean something.
+ *   - correct: accuracy and macro-F1 score as SPECS 4.1 defines them on prediction/truth pairs whose
+ *     answer is computable by hand. This includes the case VALIDATION.md calls out - when an emotion
+ *     is absent from a run, macro-F1 must still average over all eight classes, which src/metrics.py
+ *     pins with `labels=list(EMOTIONS)` and `zero_division=0`. That guarantee is the subtle thing
+ *     worth localising, which is why it gets its own leg rather than hiding inside the bar check.
+ *   - meets the bar: both reported numbers are at least 0.80 on the test split (SPECS 7.3 report).
+ *
+ * The bar. R17's own text sets no threshold - it requires the numbers to be *reported*. The 0.80
+ * floor is a project expectation carried by this argument on top of R17: a tutorial whose model is
+ * poor teaches the wrong lesson. It is deliberate and accepted, with two consequences to keep in
+ * view. First, the margin is thin where it matters: on the canonical rich tier v1 scores 0.9245 /
+ * 0.9246 and v2 0.9075 / 0.9078, but v3 - the version whose whole design trades accuracy for
+ * graceful failure (ADR-014) - scores 0.8175 / 0.8165, under two points of headroom, and ADR-014's
+ * own sweep records a variant at 0.807. Retuning COST_POWER or regenerating the dataset can red this
+ * leg, and R17 feeds four goals. Second, the bar is only meaningful at JPIPE_TIER=rich; a smoke-tier
+ * run trains on far too little data to clear it, so the bar leg is not to be read at that tier.
  */
 justification r17 {
-    conclusion  c        is "Accuracy and macro-F1 meet the bar (R17)"
-    strategy    s        is "Accuracy and macro-F1 are both at least 0.80 on the test split"
-    evidence    e_metric is "The model reports its metrics"
+    conclusion     c          is "Accuracy and macro-F1 meet the bar (R17)"
+    strategy       s          is "A threshold is only as trustworthy as the metric it is applied to"
+
+    sub-conclusion sc_correct is "Accuracy and macro-F1 follow their SPECS 4.1 definitions"
+    strategy       s_known    is "Confront both metrics on known-answer predictions with the expected scores"
+    evidence       e_fixture  is "Hand-built prediction/truth pairs whose scores are known"
+
+    sub-conclusion sc_bar     is "Both reported numbers are at least 0.80 on the test split"
+    strategy       s_bar      is "Confront the reported accuracy and macro-F1 with the 0.80 bar"
+    evidence       e_report   is "The metrics report a run prints"
+
     s supports c
-    e_metric supports s
+    sc_correct supports s
+    sc_bar     supports s
+    s_known   supports sc_correct
+    e_fixture supports s_known
+    s_bar     supports sc_bar
+    e_report  supports s_bar
 }

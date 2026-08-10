@@ -5,10 +5,13 @@
  * Fact -> check -> verdict: the evidence is the committed counterfactual split (an artifact); the
  * strategy confronts each group's identity cells with the full 3x3x3 cross product; the conclusion
  * is the verdict. Shared with fairness via R20's `refine`, so the grid is argued once at altitude.
+ *
+ * The conclusion is worded to match r20's `e_grid` leaf exactly. `refine` merges the hooked element
+ * and this conclusion into one node, so a mismatch would silently drop one of the two sentences.
  */
 justification r22 {
-    conclusion c is "The counterfactual probe is the full 27-cell grid (R22)"
-    strategy   s is "Every group is exactly the full 3x3x3 identity cross product - 27 distinct cells"
+    conclusion c is "Each counterfactual group is the full 27-cell identity grid (R22)"
+    strategy   s is "Confront each group's identity cells with the 3x3x3 cross product"
     evidence   e is "The committed counterfactual split and its protected-identity cells per group_id"
     s supports c
     e supports s

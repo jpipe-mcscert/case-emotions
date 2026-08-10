@@ -149,15 +149,32 @@ def test_only_the_loader_reads_a_csv() -> None:
 def test_entry_point_marks_numbered_pipeline_steps(entry_point: str) -> None:
     """Each entry point marks its ordered stages with numbered ``# Step N`` comments (R28).
 
-    *Ordered* is the claim, not merely *present*: the markers must read ``1..N`` down the file with no
-    gap and no reordering, so a reader sees the pipeline's stages in sequence without executing it
-    (VALIDATION R28). N is whatever the entry point has; R28 does not fix a stage count.
+    Two things, because "ordered stages are identifiable" fails two ways. *Ordered*: the markers must
+    read as a gapless ascending run from 1, so a gap, a reordering or a duplicate fails it. *Covered*:
+    every stage that announces itself at runtime must also announce itself to a reader.
+
+    The second check is not redundant. The first compares the markers with a run derived from the
+    markers themselves, so it cannot see an omission - delete the last ``# Step N`` and the rest still
+    read 1..N-1 without a gap. (Same degeneracy at zero markers, where the comparison is ``[] == []``,
+    hence the non-empty assertion.) Each stage carries a ``# Step N`` comment *and* a matching
+    ``logger.info("Step N ...")`` call on a separate line, so the log calls are the independent
+    reference that closes it - the move R27 makes in the other direction, confronting a run's trace
+    with these markers. A stage carrying neither is invisible to both; VALIDATION marks R28 (I)
+    because the human reader is the final check.
     """
     source = (_REPO_ROOT / entry_point).read_text(encoding="utf-8")
     markers = [int(n) for n in re.findall(r"^\s*# Step (\d+)", source, flags=re.MULTILINE)]
     assert markers, f"{entry_point} carries no '# Step N' marker"
+
+    # Ordered: the markers read as a gapless ascending run from 1.
     expected = list(range(1, len(markers) + 1))
     assert markers == expected, f"{entry_point} stage markers read {markers}, not {expected}"
+
+    # Covered: every logged stage has a reader-visible marker, and vice versa.
+    logged = [int(n) for n in re.findall(r"""logger\.info\(\s*["']Step (\d+)""", source)]
+    assert markers == logged, (
+        f"{entry_point} marks steps {markers} but logs {logged}: "
+        f"unmarked {sorted(set(logged) - set(markers))}, unlogged {sorted(set(markers) - set(logged))}")
 
 
 def test_src_modules_classes_and_functions_are_documented() -> None:

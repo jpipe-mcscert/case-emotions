@@ -1,11 +1,37 @@
 /**
- * Requirement argument - REQUIREMENTS.md R16: a run trains on train.csv and prints its metrics.
- * Serves goals: GOALS.md G2.2 Accountability, G5 Pedagogical clarity.
+ * Requirement argument - REQUIREMENTS.md R16: when a version's entry point is executed, it trains on
+ * train.csv and prints that version's metrics. Serves goals: GOALS.md G2.2 Accountability,
+ * G5 Pedagogical clarity.
+ *
+ * R16 binds two things to one execution, and only one of them is visible in the output, so the
+ * argument runs a leg each:
+ *   - trains on train: each entry point resolves its splits and hands the *training* split to
+ *     `EmotionClassifier.train` (SPECS section 8.1). Read from committed source, since a report cannot
+ *     show what produced it - a run that trained on the test split prints the same shape, with better
+ *     numbers.
+ *   - prints the dashboard: the report names the version and carries every metric line of SPECS
+ *     section 7.3 - accuracy, macro-F1, flip-rate (overall), mean distance, severe-error rate.
+ *
+ * Note. VALIDATION.md R16 checks the report only, while its verdict also claims the run trains from
+ * the train split; the first leg here is what makes that half of the verdict checkable.
  */
 justification r16 {
-    conclusion c is "A run trains and reports its metrics (R16)"
-    strategy   s is "Executing the entry point trains on the training split and prints the report"
-    evidence   e is "The entry point run trains and prints its metrics report"
+    conclusion     c         is "A run trains and reports its metrics (R16)"
+    strategy       s         is "An execution is answerable only if it trains on train and prints the dashboard"
+
+    sub-conclusion sc_train  is "Training is fed the training split"
+    strategy       s_split   is "Confront the split each entry point hands to training with train.csv"
+    evidence       e_entry   is "The run_v*.py entry points"
+
+    sub-conclusion sc_report is "The report names the version and carries every metric line"
+    strategy       s_lines   is "Check a run's report for the version header and each metric line"
+    evidence       e_report  is "The metrics report a run prints"
+
     s supports c
-    e supports s
+    sc_train  supports s
+    sc_report supports s
+    s_split  supports sc_train
+    e_entry  supports s_split
+    s_lines  supports sc_report
+    e_report supports s_lines
 }

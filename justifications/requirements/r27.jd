@@ -6,18 +6,24 @@
  * confront the step records with the ordered stages - one per stage, in the order they run. Ordering
  * is what "followed" means; records that merely appear somewhere in the trace diagnose nothing.
  *
- * Artifact. The trace, not the source. R27 and R28 are the dynamic and static halves of one idea: R28
- * reads the `# Step N` markers in the committed entry points, R27 reads the `logger.info("Step N ...")`
- * records a run actually emits (ADR-008: stdlib logging at a configurable level, with `print` reserved
- * for the metrics report). A marker with no matching record is R27's failure and not R28's.
+ * Artifact. Two of them, and the second is the reference. R27 and R28 are the dynamic and static
+ * halves of one idea: R28 reads the `# Step N` markers in the committed entry points, R27 reads the
+ * `logger.info("Step N ...")` records a run actually emits (ADR-008: stdlib logging at a configurable
+ * level, with `print` reserved for the metrics report). So the check is a *correspondence* - every
+ * marker has a matching record, in the same order - rather than the records being consecutive among
+ * themselves, which a run that emitted one record and stopped would also satisfy. A marker with no
+ * matching record is R27's failure and not R28's; that the marker set is itself complete and ordered
+ * is R28's claim, which is why this argument can take it as the reference.
  *
- * The leaf is *produced*, so this leg is evaluated where a run has happened - the run of this model
+ * The trace is *produced*, so this leg is evaluated where a run has happened - the run of this model
  * itself. Absence of a trace means "not yet run", not a violation.
  */
 justification r27 {
-    conclusion c is "Each pipeline step is traceable in the logs (R27)"
-    strategy   s is "Confront a run's step records with the ordered stages 1..N"
-    evidence   e is "The log trace a run emits"
+    conclusion c       is "Each pipeline step is traceable in the logs (R27)"
+    strategy   s       is "Confront a run's step records with the entry point's stage markers"
+    evidence   e_trace is "The log trace a run emits"
+    evidence   e_entry is "The run_v*.py entry points"
     s supports c
-    e supports s
+    e_trace supports s
+    e_entry supports s
 }
