@@ -2,14 +2,15 @@
 
 These requirements are properties of the *source and environment* rather than of a run, so they are
 validated by inspecting the committed files: the dependency set and its pins, the absence of
-GPU/network or generator imports in the pipeline, the numbered pipeline steps, and docstring
-coverage. No training happens here.
+GPU/network or generator imports in the pipeline, the ordered pipeline stage markers, and docstring
+and annotation coverage. No training happens here.
 """
 
 from __future__ import annotations
 
 import ast
 import json
+import re
 import tomllib
 from pathlib import Path
 
@@ -146,10 +147,17 @@ def test_only_the_loader_reads_a_csv() -> None:
 
 @pytest.mark.parametrize("entry_point", ("run_v1.py", "run_v2.py", "run_v3.py"))
 def test_entry_point_marks_numbered_pipeline_steps(entry_point: str) -> None:
-    """Each entry point marks its ordered stages with numbered ``# Step N`` comments (R28)."""
+    """Each entry point marks its ordered stages with numbered ``# Step N`` comments (R28).
+
+    *Ordered* is the claim, not merely *present*: the markers must read ``1..N`` down the file with no
+    gap and no reordering, so a reader sees the pipeline's stages in sequence without executing it
+    (VALIDATION R28). N is whatever the entry point has; R28 does not fix a stage count.
+    """
     source = (_REPO_ROOT / entry_point).read_text(encoding="utf-8")
-    for step in range(1, 6):
-        assert f"# Step {step}" in source, f"{entry_point} is missing '# Step {step}'"
+    markers = [int(n) for n in re.findall(r"^\s*# Step (\d+)", source, flags=re.MULTILINE)]
+    assert markers, f"{entry_point} carries no '# Step N' marker"
+    expected = list(range(1, len(markers) + 1))
+    assert markers == expected, f"{entry_point} stage markers read {markers}, not {expected}"
 
 
 def test_src_modules_classes_and_functions_are_documented() -> None:
@@ -164,3 +172,27 @@ def test_src_modules_classes_and_functions_are_documented() -> None:
                 if ast.get_docstring(node) is None:
                     missing.append(f"{path.name}:{node.lineno} {node.name}")
     assert not missing, "undocumented definitions: " + "; ".join(missing)
+
+
+def test_src_function_signatures_are_annotated() -> None:
+    """Every function under ``src/`` annotates its parameters and its return (R31).
+
+    The other half of self-documenting: a docstring says what a definition does, an annotation says
+    what may be handed to it and what comes back (VALIDATION R31). ``self`` and ``cls`` are exempt by
+    convention.
+    """
+    missing: list[str] = []
+    for path in sorted((_REPO_ROOT / "src").glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            spec = node.args
+            parameters = [*spec.posonlyargs, *spec.args, *spec.kwonlyargs]
+            parameters += [a for a in (spec.vararg, spec.kwarg) if a is not None]
+            for parameter in parameters:
+                if parameter.arg not in ("self", "cls") and parameter.annotation is None:
+                    missing.append(f"{path.name}:{node.lineno} {node.name}({parameter.arg})")
+            if node.returns is None:
+                missing.append(f"{path.name}:{node.lineno} {node.name} -> no return annotation")
+    assert not missing, "unannotated signatures: " + "; ".join(missing)
