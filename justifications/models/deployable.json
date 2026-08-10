@@ -400,13 +400,14 @@
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_counterfactual_split_and_its_protected_identity_cells_per_group_id",
+      "escaped": "the_committed_counterfactual_splits_and_their_identity_cells_per_group_id",
       "aliases": [
         "deployable:fates:fairness:r20:r22:e",
+        "deployable:reproducible_science:open_dataset:r6:e",
         "deployable:rigor:r22:e"
       ],
       "id": "deployable:unified_19",
-      "label": "The committed counterfactual split and its protected-identity cells per group_id",
+      "label": "The committed counterfactual splits and their identity cells per group_id",
       "type": "evidence"
     },
     {
@@ -1591,14 +1592,20 @@
       "type": "sub-conclusion"
     },
     {
+      "escaped": "every_committed_record_conforms_to_the_schema",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:assembleConclusion",
+      "label": "Every committed record conforms to the schema",
+      "type": "sub-conclusion"
+    },
+    {
       "escaped": "every_split_has_the_exact_column_schema_r3",
-      "id": "deployable:reproducible_science:open_dataset:r3:c",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r3:c",
       "label": "Every split has the exact column schema (R3)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "confront_each_split_s_header_with_the_specs_2_2_column_sequence",
-      "id": "deployable:reproducible_science:open_dataset:r3:s",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r3:s",
       "label": "Confront each split's header with the SPECS 2.2 column sequence",
       "type": "strategy"
     },
@@ -1615,74 +1622,80 @@
     },
     {
       "escaped": "every_record_is_complete_r4",
-      "id": "deployable:reproducible_science:open_dataset:r4:c",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r4:c",
       "label": "Every record is complete (R4)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "every_record_is_either_already_committed_or_admitted_by_the_loader",
-      "id": "deployable:reproducible_science:open_dataset:r4:s",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r4:s",
       "label": "Every record is either already committed or admitted by the loader",
       "type": "strategy"
     },
     {
       "escaped": "no_committed_split_contains_an_empty_cell",
-      "id": "deployable:reproducible_science:open_dataset:r4:sc_data",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r4:sc_data",
       "label": "No committed split contains an empty cell",
       "type": "sub-conclusion"
     },
     {
       "escaped": "scan_every_cell_of_the_committed_splits_for_a_missing_or_empty_value",
-      "id": "deployable:reproducible_science:open_dataset:r4:s_scan",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r4:s_scan",
       "label": "Scan every cell of the committed splits for a missing or empty value",
       "type": "strategy"
     },
     {
       "escaped": "a_record_with_an_empty_cell_is_not_admitted",
-      "id": "deployable:reproducible_science:open_dataset:r4:sc_reject",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r4:sc_reject",
       "label": "A record with an empty cell is not admitted",
       "type": "sub-conclusion"
     },
     {
       "escaped": "present_the_loader_a_record_with_an_empty_cell_and_observe_admission",
-      "id": "deployable:reproducible_science:open_dataset:r4:s_admit",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r4:s_admit",
       "label": "Present the loader a record with an empty cell and observe admission",
       "type": "strategy"
     },
     {
       "escaped": "categorical_fields_stay_within_their_allowed_values_r5",
-      "id": "deployable:reproducible_science:open_dataset:r5:c",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r5:c",
       "label": "Categorical fields stay within their allowed values (R5)",
       "type": "sub-conclusion"
     },
     {
       "escaped": "every_value_is_either_already_committed_or_admitted_by_the_loader",
-      "id": "deployable:reproducible_science:open_dataset:r5:s",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r5:s",
       "label": "Every value is either already committed or admitted by the loader",
       "type": "strategy"
     },
     {
       "escaped": "no_committed_value_falls_outside_its_allowed_set",
-      "id": "deployable:reproducible_science:open_dataset:r5:sc_data",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r5:sc_data",
       "label": "No committed value falls outside its allowed set",
       "type": "sub-conclusion"
     },
     {
       "escaped": "test_each_categorical_column_s_values_for_membership_in_its_specs_2_2_set",
-      "id": "deployable:reproducible_science:open_dataset:r5:s_member",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r5:s_member",
       "label": "Test each categorical column's values for membership in its SPECS 2.2 set",
       "type": "strategy"
     },
     {
       "escaped": "an_out_of_range_value_is_not_admitted",
-      "id": "deployable:reproducible_science:open_dataset:r5:sc_reject",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r5:sc_reject",
       "label": "An out-of-range value is not admitted",
       "type": "sub-conclusion"
     },
     {
       "escaped": "present_the_loader_an_out_of_range_categorical_value_and_observe_admission",
-      "id": "deployable:reproducible_science:open_dataset:r5:s_admit",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:r5:s_admit",
       "label": "Present the loader an out-of-range categorical value and observe admission",
+      "type": "strategy"
+    },
+    {
+      "escaped": "conformance_fails_by_header_by_empty_cell_or_by_out_of_range_value",
+      "id": "deployable:reproducible_science:open_dataset:well_formed:assembleStrategy",
+      "label": "Conformance fails by header, by empty cell, or by out-of-range value",
       "type": "strategy"
     },
     {
@@ -1696,12 +1709,6 @@
       "id": "deployable:reproducible_science:open_dataset:r6:s",
       "label": "Count the distinct text and emotion values within each group_id",
       "type": "strategy"
-    },
-    {
-      "escaped": "the_committed_counterfactual_splits",
-      "id": "deployable:reproducible_science:open_dataset:r6:e",
-      "label": "The committed counterfactual splits",
-      "type": "evidence"
     },
     {
       "escaped": "the_splits_are_disjoint_committed_inputs_r21",
@@ -2376,32 +2383,36 @@
       "target": "deployable:reproducible_science:open_dataset:assembleConclusion"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r3:s",
-      "target": "deployable:reproducible_science:open_dataset:r3:c"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:assembleStrategy",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:assembleConclusion"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r4:s",
-      "target": "deployable:reproducible_science:open_dataset:r4:c"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r3:s",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r3:c"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r4:s_scan",
-      "target": "deployable:reproducible_science:open_dataset:r4:sc_data"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r4:s",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r4:c"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r4:s_admit",
-      "target": "deployable:reproducible_science:open_dataset:r4:sc_reject"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r4:s_scan",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r4:sc_data"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r5:s",
-      "target": "deployable:reproducible_science:open_dataset:r5:c"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r4:s_admit",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r4:sc_reject"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r5:s_member",
-      "target": "deployable:reproducible_science:open_dataset:r5:sc_data"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r5:s",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r5:c"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r5:s_admit",
-      "target": "deployable:reproducible_science:open_dataset:r5:sc_reject"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r5:s_member",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r5:sc_data"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r5:s_admit",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r5:sc_reject"
     },
     {
       "source": "deployable:reproducible_science:open_dataset:r6:s",
@@ -2997,42 +3008,54 @@
     },
     {
       "source": "deployable:unified_110",
-      "target": "deployable:reproducible_science:open_dataset:r3:s"
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r3:s"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r4:sc_data",
-      "target": "deployable:reproducible_science:open_dataset:r4:s"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r4:sc_data",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r4:s"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r4:sc_reject",
-      "target": "deployable:reproducible_science:open_dataset:r4:s"
-    },
-    {
-      "source": "deployable:unified_110",
-      "target": "deployable:reproducible_science:open_dataset:r4:s_scan"
-    },
-    {
-      "source": "deployable:unified_97",
-      "target": "deployable:reproducible_science:open_dataset:r4:s_admit"
-    },
-    {
-      "source": "deployable:reproducible_science:open_dataset:r5:sc_data",
-      "target": "deployable:reproducible_science:open_dataset:r5:s"
-    },
-    {
-      "source": "deployable:reproducible_science:open_dataset:r5:sc_reject",
-      "target": "deployable:reproducible_science:open_dataset:r5:s"
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r4:sc_reject",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r4:s"
     },
     {
       "source": "deployable:unified_110",
-      "target": "deployable:reproducible_science:open_dataset:r5:s_member"
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r4:s_scan"
     },
     {
       "source": "deployable:unified_97",
-      "target": "deployable:reproducible_science:open_dataset:r5:s_admit"
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r4:s_admit"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r6:e",
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r5:sc_data",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r5:s"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r5:sc_reject",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r5:s"
+    },
+    {
+      "source": "deployable:unified_110",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r5:s_member"
+    },
+    {
+      "source": "deployable:unified_97",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:r5:s_admit"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r3:c",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r4:c",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:assembleStrategy"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:well_formed:r5:c",
+      "target": "deployable:reproducible_science:open_dataset:well_formed:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_19",
       "target": "deployable:reproducible_science:open_dataset:r6:s"
     },
     {
@@ -3056,15 +3079,7 @@
       "target": "deployable:unified_118"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r3:c",
-      "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
-    },
-    {
-      "source": "deployable:reproducible_science:open_dataset:r4:c",
-      "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
-    },
-    {
-      "source": "deployable:reproducible_science:open_dataset:r5:c",
+      "source": "deployable:reproducible_science:open_dataset:well_formed:assembleConclusion",
       "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
     },
     {

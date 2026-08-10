@@ -162,6 +162,21 @@ runs.
   which has no size limit; the nodes are read in a rendered SVG, which does. Terse labels also unify
   more readily across arguments (`assemble` matches on the label), which is the point - but see the
   renumbering hazard below.
+- **Group with an intermediate when several requirements are one claim's failure modes.** Between a goal
+  and a requirement there is room for a **reusable unit**: an `assemble` over the requirements that are
+  the several ways *one* property can fail, named for that property and concluding at its own altitude.
+  It is **not a GOALS.md goal** - it carries no `Gnn` tag, appears nowhere in the goal model, and is
+  never a root - and it is not a requirement either, so it gets no `Rnn` tag and no file under
+  `requirements/`. `well_formed = assemble(r3, r4, r5)` in `g3_reproducible_science.jd` is the exemplar:
+  R3 (header), R4 (empty cell) and R5 (out-of-range value) are the three ways a committed record fails
+  SPECS §2.2, and all three read the same committed splits, so G3.2 assembles one conformance claim
+  beside its three relational ones instead of six flat sources. Use it when the grouped requirements
+  share both a claim and their evidence; do **not** invent one merely to shorten an `assemble` list.
+  **Where it lives follows its consumers:** host it in the branch file while one goal uses it (the
+  goal-agnostic `requirements/` is for requirement arguments, and it is not one); the moment a second
+  goal needs it, move it to its own top-level `.jd`, because a goal file must never be `load`ed by
+  another goal. Say both facts in the host file's header - that it is an intermediate rather than a goal,
+  and why these requirements group - since neither is visible in the rendered diagram.
 - **Refine when an evidence leaf is another argument's conclusion.** When a requirement's evidence
   restates the conclusion of another requirement (flagged in the label with a trailing `(Rnn)`), use
   `refine(base, refiner) { hook: "<leaf_id>" }` instead of a bare leaf - it grafts the refiner's whole

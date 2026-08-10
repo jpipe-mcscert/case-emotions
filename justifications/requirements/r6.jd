@@ -17,7 +17,7 @@
 justification r6 {
     conclusion c is "Within a counterfactual group, text and emotion are constant (R6)"
     strategy   s is "Count the distinct text and emotion values within each group_id"
-    evidence   e is "The committed counterfactual splits"
+    evidence   e is "The committed counterfactual splits and their identity cells per group_id"
     s supports c
     e supports s
 }

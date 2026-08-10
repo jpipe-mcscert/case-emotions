@@ -91,6 +91,16 @@ a single `deployable:unified_*` node rather than being restated in each branch. 
 requirements are also shared within a branch (R19 across FATES, R25 across reproducible_science). This
 is why 138 nodes cover the whole hierarchy without duplicating any check.
 
+**Not every node in the tree is a goal or a requirement.** There is a third kind, and `well_formed` in
+`g3_reproducible_science.jd` is the one we have: an `assemble` over R3, R4 and R5 — the three ways a
+committed record can fail the SPECS §2.2 schema (wrong header, empty cell, out-of-range categorical
+value), all three reading the same committed splits. It is a **reusable unit**, not a goal: it has no
+`Gnn` tag, it appears nowhere in GOALS.md, and nothing runs it on its own. It exists because those three
+requirements are one claim's failure modes, so G3.2 assembles a single conformance claim beside its three
+relational ones (R6 within a group, R21 across splits, R26 in volume) rather than six flat sources. It
+lives *inside* the branch file because G3.2 is its only consumer; if a second goal ever needs it, it
+moves to its own top-level `.jd` — a goal file must never be loaded by another goal.
+
 **The Python bindings mirror that structure.** Each branch gets its own small module under
 `steps/deployable/`. `jpipe-runner` loads them all through one glob and merges their `@jpipe_link`
 functions, complaining if two ever claim the same node id — so the code stays split into readable
@@ -180,7 +190,9 @@ exactly why.
 ## Conventions
 
 The full set lives in [CLAUDE.md](../CLAUDE.md) under "Justifications (jPipe)". The short version:
-conclude at the goal level, never the requirement level; goal files carry their goal number in the
+conclude at the goal level, never the requirement level; a **reusable unit** like `well_formed` may sit
+between the two, but it is neither a goal nor a requirement and lives in its consumer's file until a
+second goal wants it; goal files carry their goal number in the
 name (`g2_...`) while requirement arguments stay goal-agnostic under `requirements/`; compiled
 `.json` and `.svg` live in `models/` and `diagrams/`; every `.jd` opens with a `/** ... */` comment
 tracing it back to GOALS / REQUIREMENTS / DECISIONS; and the concrete *how* of each check stays in the

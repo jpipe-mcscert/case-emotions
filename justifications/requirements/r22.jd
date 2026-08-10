@@ -12,7 +12,7 @@
 justification r22 {
     conclusion c is "Each counterfactual group is the full 27-cell identity grid (R22)"
     strategy   s is "Confront each group's identity cells with the 3x3x3 cross product"
-    evidence   e is "The committed counterfactual split and its protected-identity cells per group_id"
+    evidence   e is "The committed counterfactual splits and their identity cells per group_id"
     s supports c
     e supports s
 }

@@ -4,6 +4,18 @@
  *
  * One load per sub-goal, in the order they are assembled below. Provenance adds only R23: it shares
  * R25 and R34 with reproducibility, which the first line already brings in.
+ *
+ * `well_formed` is a REUSABLE UNIT, not a goal. It carries no Gnn tag, appears nowhere in GOALS.md and
+ * is never run on its own; it is not a requirement either, so it has no Rnn tag and no file under
+ * requirements/. What it groups: R3, R4 and R5 are the three ways a committed record can fail SPECS 2.2
+ * - wrong header, empty cell, out-of-range categorical value - and all three read the same committed
+ * splits, so they are one claim's failure modes rather than three separate claims. Saying that once lets
+ * G3.2 assemble a single schema-conformance claim beside its three relational ones (R6 within a group,
+ * R21 across splits, R26 in volume) instead of six flat sources.
+ *
+ * It is hosted in this branch file because G3.2 is its only consumer, and requirements/ is for
+ * requirement arguments. The moment a second goal needs it, it moves to its own top-level .jd: a goal
+ * file must never be loaded by another goal. Convention: CLAUDE.md, "Justifications (jPipe)".
  */
 load "requirements/r{10,11,25,30,33,34}.jd"
 load "requirements/r{3,4,5,6,21,26}.jd"
@@ -14,7 +26,12 @@ justification reproducibility is assemble(r10, r11, r25, r30, r33, r34) {
     strategyLabel:   "Pinned, frozen, seeded, and persisted"
 }
 
-justification open_dataset is assemble(r3, r4, r5, r6, r21, r26) {
+justification well_formed is assemble(r3, r4, r5) {
+    conclusionLabel: "Every committed record conforms to the schema"
+    strategyLabel:   "Conformance fails by header, by empty cell, or by out-of-range value"
+}
+
+justification open_dataset is assemble(well_formed, r6, r21, r26) {
     conclusionLabel: "The dataset is open and well-formed (G3.2)"
     strategyLabel:   "Fixed schema, complete, in-range, disjoint, and balanced"
 }
