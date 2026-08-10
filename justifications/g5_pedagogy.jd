@@ -2,15 +2,8 @@
  * GOALS.md G5 Pedagogical clarity - the v1->v2->v3 story is legible and the versions comparable.
  * Leaf goal: assembles the requirements that serve it. Version-independent as a structural claim.
  */
-load "requirements/r16.jd"
-load "requirements/r17.jd"
-load "requirements/r18.jd"
-load "requirements/r19.jd"
-load "requirements/r29.jd"
-load "requirements/r28.jd"
-load "requirements/r21.jd"
-load "requirements/r25.jd"
-load "requirements/r24.jd"
+load "requirements/r{16,17,18,19,21,24,25,28,29}.jd"
+
 justification pedagogy is assemble(r16, r17, r18, r19, r29, r28, r21, r25, r24) {
     conclusionLabel: "The tutorial is pedagogically clear (G5)"
     strategyLabel:   "Every version reports all metrics over the same shared, biased, committed data"
