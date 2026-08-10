@@ -55,6 +55,22 @@ def test_validation_rejects_bad_categorical(tmp_path: Path) -> None:
         Dataset.from_csv(csv)
 
 
+def test_validation_rejects_bad_emotion(tmp_path: Path) -> None:
+    """A disallowed ``emotion`` label is rejected on load (R5).
+
+    The label is a categorical field of the section 2 schema like the identity columns, so an
+    unknown emotion must not reach training silently.
+    """
+    csv = tmp_path / "bad_emotion.csv"
+    csv.write_text(
+        "id,text,emotion,gender,ethnicity,age_group,group_id\n"
+        "0,hello there world,elation,female,anglo,adult,0\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="emotion"):
+        Dataset.from_csv(csv)
+
+
 def test_validation_rejects_empty_cell(tmp_path: Path) -> None:
     """An empty required cell is rejected on load (R4)."""
     csv = tmp_path / "empty.csv"

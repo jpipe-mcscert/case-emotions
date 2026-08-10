@@ -22,7 +22,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import OneHotEncoder
 
-from . import CSV_COLUMNS, LABEL_COLUMN, PROTECTED_ATTRIBUTES, TEXT_COLUMN
+from . import CSV_COLUMNS, EMOTIONS, LABEL_COLUMN, PROTECTED_ATTRIBUTES, TEXT_COLUMN
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +33,11 @@ _REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 #: attributes. Which are *actually* used depends on the columns still present in a split - a fair
 #: version drops the protected columns (see :meth:`Dataset.drop`), leaving text only.
 FEATURE_COLUMNS: tuple[str, ...] = (TEXT_COLUMN, *PROTECTED_ATTRIBUTES)
+
+#: Every column with a closed value set, and the values it allows (R5): the protected attributes plus
+#: the label. The label lives here rather than in :data:`~src.PROTECTED_ATTRIBUTES`, which marks the
+#: *modeling stance* (the columns v2/v3 drop) rather than the schema's categorical range.
+CATEGORICAL_RANGES: dict[str, tuple[str, ...]] = {**PROTECTED_ATTRIBUTES, LABEL_COLUMN: EMOTIONS}
 
 
 @dataclass(frozen=True)
@@ -83,7 +88,7 @@ class Dataset:
             raise ValueError(f"{path.name}: found empty or missing cell(s); every column is required")
         # Categorical ranges: each protected-attribute column and the label use only allowed
         # values (R5).
-        for column, allowed in PROTECTED_ATTRIBUTES.items():
+        for column, allowed in CATEGORICAL_RANGES.items():
             bad = set(frame[column].unique()) - set(allowed)
             if bad:
                 raise ValueError(f"{path.name}: column {column!r} has disallowed values {sorted(bad)}")
