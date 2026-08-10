@@ -1164,15 +1164,20 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "each_committed_split_loads_with_the_header_and_the_seven_schema_columns",
+      "escaped": "confront_each_split_s_header_with_the_specs_2_2_column_sequence",
       "id": "deployable:reproducible_science:open_dataset:r3:s",
-      "label": "Each committed split loads with the header and the seven schema columns",
+      "label": "Confront each split's header with the SPECS 2.2 column sequence",
       "type": "strategy"
     },
     {
-      "escaped": "a_schema_check_over_every_committed_split_passes",
-      "id": "deployable:reproducible_science:open_dataset:r3:e",
-      "label": "A schema check over every committed split passes",
+      "escaped": "the_committed_splits_under_data",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:unified_0",
+        "deployable:pedagogy:r21:e",
+        "deployable:rigor:r21:e"
+      ],
+      "id": "deployable:unified_80",
+      "label": "The committed splits under data/",
       "type": "evidence"
     },
     {
@@ -1182,16 +1187,34 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_loader_rejects_any_empty_or_missing_required_cell",
+      "escaped": "every_record_is_either_already_committed_or_admitted_by_the_loader",
       "id": "deployable:reproducible_science:open_dataset:r4:s",
-      "label": "The loader rejects any empty or missing required cell",
+      "label": "Every record is either already committed or admitted by the loader",
       "type": "strategy"
     },
     {
-      "escaped": "a_blank_required_cell_is_rejected_on_load",
-      "id": "deployable:reproducible_science:open_dataset:r4:e",
-      "label": "A blank required cell is rejected on load",
-      "type": "evidence"
+      "escaped": "no_committed_split_contains_an_empty_cell",
+      "id": "deployable:reproducible_science:open_dataset:r4:sc_data",
+      "label": "No committed split contains an empty cell",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "scan_every_cell_of_the_committed_splits_for_a_missing_or_empty_value",
+      "id": "deployable:reproducible_science:open_dataset:r4:s_scan",
+      "label": "Scan every cell of the committed splits for a missing or empty value",
+      "type": "strategy"
+    },
+    {
+      "escaped": "a_record_with_an_empty_cell_is_not_admitted",
+      "id": "deployable:reproducible_science:open_dataset:r4:sc_reject",
+      "label": "A record with an empty cell is not admitted",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "present_the_loader_a_record_with_an_empty_cell_and_observe_admission",
+      "id": "deployable:reproducible_science:open_dataset:r4:s_admit",
+      "label": "Present the loader a record with an empty cell and observe admission",
+      "type": "strategy"
     },
     {
       "escaped": "categorical_fields_stay_within_their_allowed_values_r5",
@@ -1200,16 +1223,34 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "emotion_and_the_identity_columns_use_only_their_permitted_values",
+      "escaped": "every_value_is_either_already_committed_or_admitted_by_the_loader",
       "id": "deployable:reproducible_science:open_dataset:r5:s",
-      "label": "Emotion and the identity columns use only their permitted values",
+      "label": "Every value is either already committed or admitted by the loader",
       "type": "strategy"
     },
     {
-      "escaped": "a_categorical_range_check_over_the_committed_data_passes",
-      "id": "deployable:reproducible_science:open_dataset:r5:e",
-      "label": "A categorical-range check over the committed data passes",
-      "type": "evidence"
+      "escaped": "no_committed_value_falls_outside_its_allowed_set",
+      "id": "deployable:reproducible_science:open_dataset:r5:sc_data",
+      "label": "No committed value falls outside its allowed set",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "test_each_categorical_column_s_values_for_membership_in_its_specs_2_2_set",
+      "id": "deployable:reproducible_science:open_dataset:r5:s_member",
+      "label": "Test each categorical column's values for membership in its SPECS 2.2 set",
+      "type": "strategy"
+    },
+    {
+      "escaped": "an_out_of_range_value_is_not_admitted",
+      "id": "deployable:reproducible_science:open_dataset:r5:sc_reject",
+      "label": "An out-of-range value is not admitted",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "present_the_loader_an_out_of_range_categorical_value_and_observe_admission",
+      "id": "deployable:reproducible_science:open_dataset:r5:s_admit",
+      "label": "Present the loader an out-of-range categorical value and observe admission",
+      "type": "strategy"
     },
     {
       "escaped": "within_a_counterfactual_group_text_and_emotion_are_constant_r6",
@@ -1218,15 +1259,15 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "each_group_id_holds_one_distinct_text_and_one_distinct_emotion",
+      "escaped": "count_the_distinct_text_and_emotion_values_within_each_group_id",
       "id": "deployable:reproducible_science:open_dataset:r6:s",
-      "label": "Each group_id holds one distinct text and one distinct emotion",
+      "label": "Count the distinct text and emotion values within each group_id",
       "type": "strategy"
     },
     {
-      "escaped": "a_per_group_invariance_check_over_the_counterfactual_split_passes",
+      "escaped": "the_committed_counterfactual_splits",
       "id": "deployable:reproducible_science:open_dataset:r6:e",
-      "label": "A per-group invariance check over the counterfactual split passes",
+      "label": "The committed counterfactual splits",
       "type": "evidence"
     },
     {
@@ -1236,31 +1277,20 @@
         "deployable:pedagogy:r21:c",
         "deployable:rigor:r21:c"
       ],
-      "id": "deployable:unified_80",
+      "id": "deployable:unified_81",
       "label": "The splits are disjoint committed inputs (R21)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "train_test_and_counterfactual_share_no_underlying_message_no_leakage",
+      "escaped": "intersect_the_three_splits_message_sets_pairwise_in_each_tier",
       "aliases": [
         "deployable:reproducible_science:open_dataset:r21:s",
         "deployable:pedagogy:r21:s",
         "deployable:rigor:r21:s"
       ],
-      "id": "deployable:unified_81",
-      "label": "train, test, and counterfactual share no underlying message (no leakage)",
-      "type": "strategy"
-    },
-    {
-      "escaped": "a_pairwise_disjointness_check_over_the_splits_passes",
-      "aliases": [
-        "deployable:reproducible_science:open_dataset:r21:e",
-        "deployable:pedagogy:r21:e",
-        "deployable:rigor:r21:e"
-      ],
       "id": "deployable:unified_82",
-      "label": "A pairwise-disjointness check over the splits passes",
-      "type": "evidence"
+      "label": "Intersect the three splits' message sets pairwise, in each tier",
+      "type": "strategy"
     },
     {
       "escaped": "the_rich_tier_has_the_specified_balanced_volume_r26",
@@ -1273,23 +1303,63 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_rich_splits_are_16000_4000_10800_rows_balanced_across_the_eight_emotions",
+      "escaped": "the_specified_volume_and_an_even_label_spread_can_fail_independently",
       "aliases": [
         "deployable:reproducible_science:open_dataset:r26:s",
         "deployable:rigor:r26:s"
       ],
       "id": "deployable:unified_84",
-      "label": "The rich splits are 16000/4000/10800 rows, balanced across the eight emotions",
+      "label": "The specified volume and an even label spread can fail independently",
       "type": "strategy"
     },
     {
-      "escaped": "a_volume_and_balance_check_over_the_rich_tier_passes",
+      "escaped": "each_rich_split_has_the_row_count_specs_9_4_specifies",
       "aliases": [
-        "deployable:reproducible_science:open_dataset:r26:e",
-        "deployable:rigor:r26:e"
+        "deployable:reproducible_science:open_dataset:r26:sc_volume",
+        "deployable:rigor:r26:sc_volume"
       ],
       "id": "deployable:unified_85",
-      "label": "A volume-and-balance check over the rich tier passes",
+      "label": "Each rich split has the row count SPECS 9.4 specifies",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "count_rows_per_rich_split_against_the_specs_9_4_volume_table",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r26:s_rows",
+        "deployable:rigor:r26:s_rows"
+      ],
+      "id": "deployable:unified_86",
+      "label": "Count rows per rich split against the SPECS 9.4 volume table",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_eight_emotions_are_evenly_represented_in_each_rich_split",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r26:sc_balance",
+        "deployable:rigor:r26:sc_balance"
+      ],
+      "id": "deployable:unified_87",
+      "label": "The eight emotions are evenly represented in each rich split",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "count_rows_per_emotion_in_train_and_test_groups_per_emotion_in_counterfactual",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r26:s_spread",
+        "deployable:rigor:r26:s_spread"
+      ],
+      "id": "deployable:unified_88",
+      "label": "Count rows per emotion in train and test, groups per emotion in counterfactual",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_rich_tier_splits",
+      "aliases": [
+        "deployable:reproducible_science:open_dataset:r26:e_rich",
+        "deployable:rigor:r26:e_rich"
+      ],
+      "id": "deployable:unified_89",
+      "label": "The committed rich-tier splits",
       "type": "evidence"
     },
     {
@@ -1751,20 +1821,44 @@
       "target": "deployable:reproducible_science:open_dataset:r4:c"
     },
     {
+      "source": "deployable:reproducible_science:open_dataset:r4:s_scan",
+      "target": "deployable:reproducible_science:open_dataset:r4:sc_data"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r4:s_admit",
+      "target": "deployable:reproducible_science:open_dataset:r4:sc_reject"
+    },
+    {
       "source": "deployable:reproducible_science:open_dataset:r5:s",
       "target": "deployable:reproducible_science:open_dataset:r5:c"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r5:s_member",
+      "target": "deployable:reproducible_science:open_dataset:r5:sc_data"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r5:s_admit",
+      "target": "deployable:reproducible_science:open_dataset:r5:sc_reject"
     },
     {
       "source": "deployable:reproducible_science:open_dataset:r6:s",
       "target": "deployable:reproducible_science:open_dataset:r6:c"
     },
     {
-      "source": "deployable:unified_81",
-      "target": "deployable:unified_80"
+      "source": "deployable:unified_82",
+      "target": "deployable:unified_81"
     },
     {
       "source": "deployable:unified_84",
       "target": "deployable:unified_83"
+    },
+    {
+      "source": "deployable:unified_86",
+      "target": "deployable:unified_85"
+    },
+    {
+      "source": "deployable:unified_88",
+      "target": "deployable:unified_87"
     },
     {
       "source": "deployable:reproducible_science:provenance:assembleStrategy",
@@ -2187,28 +2281,64 @@
       "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r3:e",
+      "source": "deployable:unified_80",
       "target": "deployable:reproducible_science:open_dataset:r3:s"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r4:e",
+      "source": "deployable:reproducible_science:open_dataset:r4:sc_data",
       "target": "deployable:reproducible_science:open_dataset:r4:s"
     },
     {
-      "source": "deployable:reproducible_science:open_dataset:r5:e",
+      "source": "deployable:reproducible_science:open_dataset:r4:sc_reject",
+      "target": "deployable:reproducible_science:open_dataset:r4:s"
+    },
+    {
+      "source": "deployable:unified_80",
+      "target": "deployable:reproducible_science:open_dataset:r4:s_scan"
+    },
+    {
+      "source": "deployable:unified_66",
+      "target": "deployable:reproducible_science:open_dataset:r4:s_admit"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r5:sc_data",
       "target": "deployable:reproducible_science:open_dataset:r5:s"
+    },
+    {
+      "source": "deployable:reproducible_science:open_dataset:r5:sc_reject",
+      "target": "deployable:reproducible_science:open_dataset:r5:s"
+    },
+    {
+      "source": "deployable:unified_80",
+      "target": "deployable:reproducible_science:open_dataset:r5:s_member"
+    },
+    {
+      "source": "deployable:unified_66",
+      "target": "deployable:reproducible_science:open_dataset:r5:s_admit"
     },
     {
       "source": "deployable:reproducible_science:open_dataset:r6:e",
       "target": "deployable:reproducible_science:open_dataset:r6:s"
     },
     {
-      "source": "deployable:unified_82",
-      "target": "deployable:unified_81"
+      "source": "deployable:unified_80",
+      "target": "deployable:unified_82"
     },
     {
       "source": "deployable:unified_85",
       "target": "deployable:unified_84"
+    },
+    {
+      "source": "deployable:unified_87",
+      "target": "deployable:unified_84"
+    },
+    {
+      "source": "deployable:unified_89",
+      "target": "deployable:unified_86"
+    },
+    {
+      "source": "deployable:unified_89",
+      "target": "deployable:unified_88"
     },
     {
       "source": "deployable:reproducible_science:open_dataset:r3:c",
@@ -2227,7 +2357,7 @@
       "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
     },
     {
-      "source": "deployable:unified_80",
+      "source": "deployable:unified_81",
       "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
     },
     {
@@ -2327,7 +2457,7 @@
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
-      "source": "deployable:unified_80",
+      "source": "deployable:unified_81",
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
@@ -2367,7 +2497,7 @@
       "target": "deployable:efficiency:assembleStrategy"
     },
     {
-      "source": "deployable:unified_80",
+      "source": "deployable:unified_81",
       "target": "deployable:rigor:assembleStrategy"
     },
     {

@@ -1,11 +1,20 @@
 /**
- * Requirement argument - REQUIREMENTS.md R3: each dataset file carries the header and the exact columns.
- * Serves goals: GOALS.md G3.2 Open dataset. Rationale: DECISIONS ADR-011.
+ * Requirement argument - REQUIREMENTS.md R3: each dataset file carries the header and the exact
+ * columns. Serves goals: GOALS.md G3.2 Open dataset. Rationale: DECISIONS ADR-011.
+ *
+ * VALIDATION.md R3 is an inspection over one artifact, so the argument is a single leg: read the
+ * first line of each committed split and compare it with the SPECS section 2.2 column list *as a
+ * sequence* - `id, text, emotion, gender, ethnicity, age_group, group_id`. Order is part of the
+ * claim, so membership is not enough; the loader's own check (src/data.py `_validate`) tests only
+ * that the columns are present, and R3 asks for more than that.
+ *
+ * Scope. All six committed splits, both tiers: data/{smoke,rich}/{train,test,counterfactual}.csv.
+ * That the cells are complete is R4, that their values are in range is R5.
  */
 justification r3 {
     conclusion c is "Every split has the exact column schema (R3)"
-    strategy   s is "Each committed split loads with the header and the seven schema columns"
-    evidence   e is "A schema check over every committed split passes"
+    strategy   s is "Confront each split's header with the SPECS 2.2 column sequence"
+    evidence   e is "The committed splits under data/"
     s supports c
     e supports s
 }

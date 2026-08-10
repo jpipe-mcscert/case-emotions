@@ -1,11 +1,37 @@
 /**
  * Requirement argument - REQUIREMENTS.md R5: categorical fields use only their allowed values.
  * Serves goals: GOALS.md G3.2 Open dataset.
+ *
+ * VALIDATION.md R5 is (I, T) over two checks covering different values, so one leg each:
+ *   - the values that exist: every `emotion`, `gender`, `ethnicity` and `age_group` cell of the six
+ *     committed splits is tested for membership in its SPECS section 2.2 set.
+ *   - the values that could arrive: the loader is handed an out-of-range value and refuses it
+ *     (src/data.py `_validate` over `CATEGORICAL_RANGES`), so a bad value cannot be carried silently
+ *     into training.
+ * Both legs cover all four categorical columns. The label's range is checked alongside the identity
+ * columns, which is why `CATEGORICAL_RANGES` exists separately from `PROTECTED_ATTRIBUTES`: the
+ * latter marks the modeling stance - the columns v2/v3 drop - rather than the schema's value sets.
+ *
+ * Scope. All six committed splits, both tiers. That the columns exist is R3, that no cell is empty
+ * is R4.
  */
 justification r5 {
-    conclusion c is "Categorical fields stay within their allowed values (R5)"
-    strategy   s is "Emotion and the identity columns use only their permitted values"
-    evidence   e is "A categorical-range check over the committed data passes"
+    conclusion     c         is "Categorical fields stay within their allowed values (R5)"
+    strategy       s         is "Every value is either already committed or admitted by the loader"
+
+    sub-conclusion sc_data   is "No committed value falls outside its allowed set"
+    strategy       s_member  is "Test each categorical column's values for membership in its SPECS 2.2 set"
+    evidence       e_splits  is "The committed splits under data/"
+
+    sub-conclusion sc_reject is "An out-of-range value is not admitted"
+    strategy       s_admit   is "Present the loader an out-of-range categorical value and observe admission"
+    evidence       e_loader  is "The dataset loader in src/data.py"
+
     s supports c
-    e supports s
+    sc_data   supports s
+    sc_reject supports s
+    s_member supports sc_data
+    e_splits supports s_member
+    s_admit  supports sc_reject
+    e_loader supports s_admit
 }

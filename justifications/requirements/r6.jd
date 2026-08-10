@@ -1,11 +1,23 @@
 /**
- * Requirement argument - REQUIREMENTS.md R6: records sharing a group_id have identical text and emotion.
- * Serves goals: GOALS.md G3.2 Open dataset.
+ * Requirement argument - REQUIREMENTS.md R6: records sharing a group_id have identical text and
+ * emotion. Serves goals: GOALS.md G3.2 Open dataset.
+ *
+ * VALIDATION.md R6 is one inspection over one artifact - the counterfactual split partitioned by
+ * `group_id` - so the argument is a single leg: count the distinct `text` and `emotion` values in
+ * each group; exactly one of each is the verdict.
+ *
+ * This invariant is what makes the flip-rate metric mean anything: if `text` varied inside a group, a
+ * "flip" would be the model reacting to a different sentence rather than to identity, and the
+ * fairness result would measure nothing (R20).
+ *
+ * Scope. The counterfactual split of both tiers - 40 groups in smoke, 400 in rich. Only the constancy
+ * half of R6 is argued here; that a group *varies* across the full 3x3x3 identity grid is R22, and
+ * `id` varies within a group too, so "differ only in identity" is R22's claim rather than this one.
  */
 justification r6 {
     conclusion c is "Within a counterfactual group, text and emotion are constant (R6)"
-    strategy   s is "Each group_id holds one distinct text and one distinct emotion"
-    evidence   e is "A per-group invariance check over the counterfactual split passes"
+    strategy   s is "Count the distinct text and emotion values within each group_id"
+    evidence   e is "The committed counterfactual splits"
     s supports c
     e supports s
 }

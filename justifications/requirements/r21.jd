@@ -1,11 +1,23 @@
 /**
  * Requirement argument - REQUIREMENTS.md R21: three disjoint splits committed as fixed inputs.
  * Serves goals: GOALS.md G3.2 Open dataset, G5 Pedagogy, G7 Rigor.
+ *
+ * VALIDATION.md R21 is one inspection in two steps - read all three splits, then intersect their
+ * message sets pairwise - so the argument is a single leg rather than two: sets that cannot be read
+ * cannot be intersected, so presence is established by the read itself.
+ *
+ * The key is the *underlying message*, the `text` column, not the row: the counterfactual split
+ * repeats one message across the 27 cells of a group (R22), so row-level comparison would say
+ * nothing. Disjointness is what stops evaluation seeing a training message and reporting an accuracy
+ * that is really memorisation.
+ *
+ * Scope. Both tiers, three splits each. That the pipeline never rewrites them is R25; that each
+ * counterfactual group is the full identity grid is R22.
  */
 justification r21 {
     conclusion c is "The splits are disjoint committed inputs (R21)"
-    strategy   s is "train, test, and counterfactual share no underlying message (no leakage)"
-    evidence   e is "A pairwise-disjointness check over the splits passes"
+    strategy   s is "Intersect the three splits' message sets pairwise, in each tier"
+    evidence   e is "The committed splits under data/"
     s supports c
     e supports s
 }

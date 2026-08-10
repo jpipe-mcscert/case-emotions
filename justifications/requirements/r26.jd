@@ -1,11 +1,37 @@
 /**
  * Requirement argument - REQUIREMENTS.md R26: the rich tier has the specified volume, balanced.
  * Serves goals: GOALS.md G3.2 Open dataset, G7 Rigor.
+ *
+ * VALIDATION.md R26 counts three things against the SPECS section 9.4 volume table, and they group
+ * into two claims that fail independently, so the argument runs a leg each over one artifact:
+ *   - volume: 16,000 train / 4,000 test / 10,800 counterfactual rows.
+ *   - balance: 2,000 and 500 rows per emotion in train and test, and 50 of the 400 counterfactual
+ *     groups per emotion. Counterfactual balance is counted in *groups*, not rows: each group is one
+ *     message expanded into 27 identity cells, so row balance follows from group balance.
+ * A skewed tier of the right size and an even tier of the wrong size are different failures with
+ * different causes, which is why one count cannot serve both.
+ *
+ * Tier. Rich only - it is the canonical tier the reported metrics come from; smoke exists to exercise
+ * the machinery (SPECS section 9.4). That the splits are disjoint is R21, that each counterfactual
+ * group is the full identity grid is R22.
  */
 justification r26 {
-    conclusion c is "The rich tier has the specified balanced volume (R26)"
-    strategy   s is "The rich splits are 16000/4000/10800 rows, balanced across the eight emotions"
-    evidence   e is "A volume-and-balance check over the rich tier passes"
+    conclusion     c          is "The rich tier has the specified balanced volume (R26)"
+    strategy       s          is "The specified volume and an even label spread can fail independently"
+
+    sub-conclusion sc_volume  is "Each rich split has the row count SPECS 9.4 specifies"
+    strategy       s_rows     is "Count rows per rich split against the SPECS 9.4 volume table"
+
+    sub-conclusion sc_balance is "The eight emotions are evenly represented in each rich split"
+    strategy       s_spread   is "Count rows per emotion in train and test, groups per emotion in counterfactual"
+
+    evidence       e_rich     is "The committed rich-tier splits"
+
     s supports c
-    e supports s
+    sc_volume  supports s
+    sc_balance supports s
+    s_rows   supports sc_volume
+    s_spread supports sc_balance
+    e_rich   supports s_rows
+    e_rich   supports s_spread
 }
