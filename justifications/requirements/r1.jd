@@ -7,12 +7,19 @@
 load "r2.jd"
 
 justification r1_base {
-    conclusion  c       is "Exactly one Plutchik emotion is assigned per record (R1)"
-    strategy    s       is "Predictions are well-formed: one label per row, each a Plutchik primary"
-    evidence    e_one   is "The classifier returns one label per input row"
-    evidence    e_valid is "Every predicted label is one of the eight Plutchik primaries (R2)"
+    conclusion     c       is "Exactly one Plutchik emotion is assigned per record (R1)"
+    strategy       s       is "Well-formedness is cardinality and membership, and they fail independently"
+
+    sub-conclusion sc_one  is "One label comes out per record in"
+    strategy       s_one   is "Compare the prediction count with the input row count"
+    evidence       e_one   is "The labels a fitted pipeline returns for a batch of records"
+
+    evidence       e_valid is "Every predicted label is one of the eight Plutchik primaries (R2)"
+
     s supports c
-    e_one   supports s
+    sc_one  supports s
+    s_one   supports sc_one
+    e_one   supports s_one
     e_valid supports s
 }
 

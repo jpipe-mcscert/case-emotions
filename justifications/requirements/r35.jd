@@ -1,12 +1,30 @@
 /**
  * Requirement argument - REQUIREMENTS.md R35: a classify tool loads a persisted model and returns
  * exactly one emotion label for provided free text. Serves goal: GOALS.md G4 Utility. The tool is
- * usable on any persisted model, including the text-only fair model (v2/v3). Rationale: DECISIONS ADR-011.
+ * usable on any persisted model, including the text-only fair model (v2/v3). Rationale: DECISIONS
+ * ADR-012 - `handle_unknown="ignore"` is load-bearing here, so a v1 model predicts from text alone
+ * and no protected attribute is ever demanded of the user.
+ *
+ * Two legs, per VALIDATION.md R35: the input surface is read in the source (the tool loads and asks
+ * for nothing identifying), the single label in what comes back, over each persisted version.
  */
 justification r35 {
-    conclusion c is "A classify tool returns exactly one Plutchik label from a saved model (R35)"
-    strategy   s is "The classify facade loads a persisted model and yields one valid emotion"
-    evidence   e is "classify() returns a single Plutchik label, including for a text-only model"
+    conclusion     c        is "A classify tool returns exactly one Plutchik label from a saved model (R35)"
+    strategy       s        is "Loading is read in the source, the single label in what comes back"
+
+    sub-conclusion sc_load  is "The tool loads a persisted model and demands no protected attribute"
+    strategy       s_load   is "Scan classify.py for the load call and the inputs it accepts"
+    evidence       e_tool   is "The classify.py facade"
+
+    sub-conclusion sc_label is "One Plutchik label comes back for a free-text message"
+    strategy       s_label  is "Confront what classify() returns with a single label from the eight primaries"
+    evidence       e_out    is "The label classify() returns, per persisted version"
+
     s supports c
-    e supports s
+    sc_load  supports s
+    s_load   supports sc_load
+    e_tool   supports s_load
+    sc_label supports s
+    s_label  supports sc_label
+    e_out    supports s_label
 }

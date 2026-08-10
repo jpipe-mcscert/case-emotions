@@ -4,8 +4,8 @@
  */
 justification r2 {
     conclusion c is "Every predicted label is one of the eight Plutchik primaries (R2)"
-    strategy   s is "The predicted label vocabulary is a subset of the eight primaries"
-    evidence   e is "A label-vocabulary check over the predictions passes"
+    strategy   s is "Confront the predicted label set with the eight Plutchik primaries"
+    evidence   e is "The predicted test-split labels and the Plutchik label set"
     s supports c
     e supports s
 }

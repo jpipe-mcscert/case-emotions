@@ -1,12 +1,18 @@
 /**
  * Goal argument - GOALS.md G4 Utility: assembled from the requirement arguments that serve it.
- * Assembles R17 (accuracy & macro-F1 meet the bar), R1 (well-formed single-label output, + R2),
- * and R35 (a classify tool returns one label from a saved model).
+ * Assembles R1 (well-formed single-label output, refined by R2 inside r1.jd), R7 (deterministic,
+ * interpretable text features), R8 (interpretable linear scorer, one score per emotion), R17
+ * (accuracy & macro-F1 meet the bar) and R35 (a classify tool returns one label from a saved model) -
+ * the six positive contributions GOALS.md records, R2 arriving refined rather than assembled.
+ *
+ * R13 and R14 contribute negatively - fairness (drop the protected attributes) and safety (prefer
+ * near-miss errors) each cost accuracy, which is the tradeoff the three versions resolve differently.
+ * jPipe has no "hurts" link, so those conflicts live in GOALS.md rather than in a model, and this
+ * argument is about what utility is *built from*, never about what it concedes.
  */
-load "requirements/r17.jd"
-load "requirements/r1.jd"
-load "requirements/r35.jd"
-justification utility is assemble(r17, r1, r35) {
+load "requirements/r{1,7,8,17,35}.jd"
+
+justification utility is assemble(r1, r7, r8, r17, r35) {
     conclusionLabel: "The classifier is useful (G4)"
-    strategyLabel:   "Accurate and well-formed predictions"
+    strategyLabel:   "A linear scorer over text features, predicting one valid label accurately"
 }

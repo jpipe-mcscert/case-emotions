@@ -727,6 +727,7 @@
       "escaped": "text_features_are_deterministic_and_interpretable_r7",
       "aliases": [
         "deployable:fates:transparency:r7:c",
+        "deployable:utility:r7:c",
         "deployable:efficiency:r7:c"
       ],
       "id": "deployable:unified_48",
@@ -737,6 +738,7 @@
       "escaped": "determinism_follows_from_no_stochastic_component_interpretability_from_named_terms",
       "aliases": [
         "deployable:fates:transparency:r7:s",
+        "deployable:utility:r7:s",
         "deployable:efficiency:r7:s"
       ],
       "id": "deployable:unified_49",
@@ -747,6 +749,7 @@
       "escaped": "the_fitted_text_feature_step_of_the_pipeline_under_model",
       "aliases": [
         "deployable:fates:transparency:r7:e_step",
+        "deployable:utility:r7:e_step",
         "deployable:efficiency:r7:e_step"
       ],
       "id": "deployable:unified_50",
@@ -757,6 +760,7 @@
       "escaped": "the_text_step_draws_on_no_stochastic_component",
       "aliases": [
         "deployable:fates:transparency:r7:sc_det",
+        "deployable:utility:r7:sc_det",
         "deployable:efficiency:r7:sc_det"
       ],
       "id": "deployable:unified_51",
@@ -767,6 +771,7 @@
       "escaped": "inspect_the_text_step_s_parameters_for_a_random_seed_or_sampling_component",
       "aliases": [
         "deployable:fates:transparency:r7:s_det",
+        "deployable:utility:r7:s_det",
         "deployable:efficiency:r7:s_det"
       ],
       "id": "deployable:unified_52",
@@ -777,6 +782,7 @@
       "escaped": "each_text_feature_is_one_readable_term",
       "aliases": [
         "deployable:fates:transparency:r7:sc_terms",
+        "deployable:utility:r7:sc_terms",
         "deployable:efficiency:r7:sc_terms"
       ],
       "id": "deployable:unified_53",
@@ -787,6 +793,7 @@
       "escaped": "confront_the_feature_names_with_the_fitted_vocabulary",
       "aliases": [
         "deployable:fates:transparency:r7:s_terms",
+        "deployable:utility:r7:s_terms",
         "deployable:efficiency:r7:s_terms"
       ],
       "id": "deployable:unified_54",
@@ -797,6 +804,7 @@
       "escaped": "the_classifier_scores_with_an_interpretable_linear_model_one_score_per_emotion_r8",
       "aliases": [
         "deployable:fates:transparency:r8:c",
+        "deployable:utility:r8:c",
         "deployable:efficiency:r8:c"
       ],
       "id": "deployable:unified_55",
@@ -807,6 +815,7 @@
       "escaped": "a_linear_model_with_one_weight_vector_per_emotion_is_readable_term_by_term",
       "aliases": [
         "deployable:fates:transparency:r8:s",
+        "deployable:utility:r8:s",
         "deployable:efficiency:r8:s"
       ],
       "id": "deployable:unified_56",
@@ -817,6 +826,7 @@
       "escaped": "the_pipeline_persisted_under_model_and_its_classifier_step",
       "aliases": [
         "deployable:fates:transparency:r8:e_pipeline",
+        "deployable:utility:r8:e_pipeline",
         "deployable:efficiency:r8:e_pipeline"
       ],
       "id": "deployable:unified_57",
@@ -827,6 +837,7 @@
       "escaped": "the_classifier_scores_with_a_linear_model",
       "aliases": [
         "deployable:fates:transparency:r8:sc_linear",
+        "deployable:utility:r8:sc_linear",
         "deployable:efficiency:r8:sc_linear"
       ],
       "id": "deployable:unified_58",
@@ -837,6 +848,7 @@
       "escaped": "confront_the_innermost_estimator_of_the_classifier_step_with_the_linear_family",
       "aliases": [
         "deployable:fates:transparency:r8:s_family",
+        "deployable:utility:r8:s_family",
         "deployable:efficiency:r8:s_family"
       ],
       "id": "deployable:unified_59",
@@ -847,6 +859,7 @@
       "escaped": "the_classifier_carries_one_weight_vector_per_emotion",
       "aliases": [
         "deployable:fates:transparency:r8:sc_per_emotion",
+        "deployable:utility:r8:sc_per_emotion",
         "deployable:efficiency:r8:sc_per_emotion"
       ],
       "id": "deployable:unified_60",
@@ -857,6 +870,7 @@
       "escaped": "confront_each_coefficient_matrix_s_rows_with_the_eight_plutchik_emotions",
       "aliases": [
         "deployable:fates:transparency:r8:s_rows",
+        "deployable:utility:r8:s_rows",
         "deployable:efficiency:r8:s_rows"
       ],
       "id": "deployable:unified_61",
@@ -1866,15 +1880,27 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "predictions_are_well_formed_one_label_per_row_each_a_plutchik_primary",
+      "escaped": "well_formedness_is_cardinality_and_membership_and_they_fail_independently",
       "id": "deployable:utility:r1:r1_base:s",
-      "label": "Predictions are well-formed: one label per row, each a Plutchik primary",
+      "label": "Well-formedness is cardinality and membership, and they fail independently",
       "type": "strategy"
     },
     {
-      "escaped": "the_classifier_returns_one_label_per_input_row",
+      "escaped": "one_label_comes_out_per_record_in",
+      "id": "deployable:utility:r1:r1_base:sc_one",
+      "label": "One label comes out per record in",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "compare_the_prediction_count_with_the_input_row_count",
+      "id": "deployable:utility:r1:r1_base:s_one",
+      "label": "Compare the prediction count with the input row count",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_labels_a_fitted_pipeline_returns_for_a_batch_of_records",
       "id": "deployable:utility:r1:r1_base:e_one",
-      "label": "The classifier returns one label per input row",
+      "label": "The labels a fitted pipeline returns for a batch of records",
       "type": "evidence"
     },
     {
@@ -1888,15 +1914,15 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_predicted_label_vocabulary_is_a_subset_of_the_eight_primaries",
+      "escaped": "confront_the_predicted_label_set_with_the_eight_plutchik_primaries",
       "id": "deployable:utility:r1:r2:s",
-      "label": "The predicted label vocabulary is a subset of the eight primaries",
+      "label": "Confront the predicted label set with the eight Plutchik primaries",
       "type": "strategy"
     },
     {
-      "escaped": "a_label_vocabulary_check_over_the_predictions_passes",
+      "escaped": "the_predicted_test_split_labels_and_the_plutchik_label_set",
       "id": "deployable:utility:r1:r2:e",
-      "label": "A label-vocabulary check over the predictions passes",
+      "label": "The predicted test-split labels and the Plutchik label set",
       "type": "evidence"
     },
     {
@@ -1906,21 +1932,51 @@
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_classify_facade_loads_a_persisted_model_and_yields_one_valid_emotion",
+      "escaped": "loading_is_read_in_the_source_the_single_label_in_what_comes_back",
       "id": "deployable:utility:r35:s",
-      "label": "The classify facade loads a persisted model and yields one valid emotion",
+      "label": "Loading is read in the source, the single label in what comes back",
       "type": "strategy"
     },
     {
-      "escaped": "classify_returns_a_single_plutchik_label_including_for_a_text_only_model",
-      "id": "deployable:utility:r35:e",
-      "label": "classify() returns a single Plutchik label, including for a text-only model",
+      "escaped": "the_tool_loads_a_persisted_model_and_demands_no_protected_attribute",
+      "id": "deployable:utility:r35:sc_load",
+      "label": "The tool loads a persisted model and demands no protected attribute",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "scan_classify_py_for_the_load_call_and_the_inputs_it_accepts",
+      "id": "deployable:utility:r35:s_load",
+      "label": "Scan classify.py for the load call and the inputs it accepts",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_classify_py_facade",
+      "id": "deployable:utility:r35:e_tool",
+      "label": "The classify.py facade",
       "type": "evidence"
     },
     {
-      "escaped": "accurate_and_well_formed_predictions",
+      "escaped": "one_plutchik_label_comes_back_for_a_free_text_message",
+      "id": "deployable:utility:r35:sc_label",
+      "label": "One Plutchik label comes back for a free-text message",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_what_classify_returns_with_a_single_label_from_the_eight_primaries",
+      "id": "deployable:utility:r35:s_label",
+      "label": "Confront what classify() returns with a single label from the eight primaries",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_label_classify_returns_per_persisted_version",
+      "id": "deployable:utility:r35:e_out",
+      "label": "The label classify() returns, per persisted version",
+      "type": "evidence"
+    },
+    {
+      "escaped": "a_linear_scorer_over_text_features_predicting_one_valid_label_accurately",
       "id": "deployable:utility:assembleStrategy",
-      "label": "Accurate and well-formed predictions",
+      "label": "A linear scorer over text features, predicting one valid label accurately",
       "type": "strategy"
     },
     {
@@ -2392,12 +2448,24 @@
       "target": "deployable:utility:r1:r1_base:c"
     },
     {
+      "source": "deployable:utility:r1:r1_base:s_one",
+      "target": "deployable:utility:r1:r1_base:sc_one"
+    },
+    {
       "source": "deployable:utility:r1:r2:s",
       "target": "deployable:utility:r1:hook"
     },
     {
       "source": "deployable:utility:r35:s",
       "target": "deployable:utility:r35:c"
+    },
+    {
+      "source": "deployable:utility:r35:s_load",
+      "target": "deployable:utility:r35:sc_load"
+    },
+    {
+      "source": "deployable:utility:r35:s_label",
+      "target": "deployable:utility:r35:sc_label"
     },
     {
       "source": "deployable:pedagogy:assembleStrategy",
@@ -3052,7 +3120,7 @@
       "target": "deployable:reproducible_science:assembleStrategy"
     },
     {
-      "source": "deployable:utility:r1:r1_base:e_one",
+      "source": "deployable:utility:r1:r1_base:sc_one",
       "target": "deployable:utility:r1:r1_base:s"
     },
     {
@@ -3060,19 +3128,43 @@
       "target": "deployable:utility:r1:r1_base:s"
     },
     {
+      "source": "deployable:utility:r1:r1_base:e_one",
+      "target": "deployable:utility:r1:r1_base:s_one"
+    },
+    {
       "source": "deployable:utility:r1:r2:e",
       "target": "deployable:utility:r1:r2:s"
     },
     {
-      "source": "deployable:utility:r35:e",
+      "source": "deployable:utility:r35:sc_load",
       "target": "deployable:utility:r35:s"
     },
     {
-      "source": "deployable:unified_62",
-      "target": "deployable:utility:assembleStrategy"
+      "source": "deployable:utility:r35:sc_label",
+      "target": "deployable:utility:r35:s"
+    },
+    {
+      "source": "deployable:utility:r35:e_tool",
+      "target": "deployable:utility:r35:s_load"
+    },
+    {
+      "source": "deployable:utility:r35:e_out",
+      "target": "deployable:utility:r35:s_label"
     },
     {
       "source": "deployable:utility:r1:r1_base:c",
+      "target": "deployable:utility:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_48",
+      "target": "deployable:utility:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_55",
+      "target": "deployable:utility:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_62",
       "target": "deployable:utility:assembleStrategy"
     },
     {
