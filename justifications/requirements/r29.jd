@@ -1,11 +1,39 @@
 /**
  * Requirement argument - REQUIREMENTS.md R29: the three versions share one implementation, differing
- * only by per-version configuration. Serves goals: GOALS.md G1.1 Maintainability, G5 Pedagogy. ADR-007.
+ * only by per-version configuration, with no logic duplicated across entry points.
+ * Serves goals: GOALS.md G1.1 Maintainability, G5 Pedagogy. Rationale: DECISIONS ADR-007.
+ *
+ * R29 fails in two ways, so the argument runs a leg each (VALIDATION.md R29 asks both questions):
+ *   - an entry point holds something beyond configuration: read each `run_vN.py` against the
+ *     mechanisms `src/` exposes, asking what is left over - which columns to drop, whether the
+ *     decision is cost-sensitive, which report to print, and nothing else. Operationally the tell is
+ *     an import: the entry points import only `argparse`, `logging` and `src.*`, never scikit-learn,
+ *     because every ML mechanism has its home in `src/` (ADR-007).
+ *   - a mechanism appears twice: compare the three entry points with each other. Copy-paste between
+ *     siblings is a different failure from a layering mistake and has a different cause.
+ *
+ * Both legs read committed source, so both hold in a clean checkout. R25 and R28 guard specific facets
+ * of the same design from the outside: that no entry point invokes the generator, and that each marks
+ * its stages.
  */
 justification r29 {
-    conclusion c is "The three versions share one implementation (R29)"
-    strategy   s is "All logic lives in src/; each thin entry point only configures its version"
-    evidence   e is "The entry points carry no ML logic (they import no sklearn)"
+    conclusion     c          is "The three versions share one implementation (R29)"
+    strategy       s          is "An entry point breaks this by adding logic or by repeating a sibling"
+
+    sub-conclusion sc_config  is "Each entry point holds only its version's configuration"
+    strategy       s_read     is "Confront each entry point's content with the mechanisms src/ provides"
+    evidence       e_src      is "The pipeline source under src/"
+    evidence       e_entry    is "The run_v*.py entry points"
+
+    sub-conclusion sc_once    is "No mechanism appears in more than one entry point"
+    strategy       s_siblings is "Compare the three entry points with each other for repeated logic"
+
     s supports c
-    e supports s
+    sc_config supports s
+    sc_once   supports s
+    s_read     supports sc_config
+    e_src      supports s_read
+    e_entry    supports s_read
+    s_siblings supports sc_once
+    e_entry    supports s_siblings
 }

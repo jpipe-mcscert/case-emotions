@@ -1,11 +1,20 @@
 /**
  * Requirement argument - REQUIREMENTS.md R28: the ordered pipeline stages are legible in the source.
  * Serves goals: GOALS.md G1.1 Maintainability, G2.3 Transparency, G5 Pedagogy. Rationale: ADR-009.
+ *
+ * VALIDATION.md R28 is one read of one artifact: go down each entry point picking up the `# Step N`
+ * markers, and confront the sequence they appear in with 1..N - a gap or a reordering fails it just as
+ * a missing marker does. "Ordered" is the load-bearing word: markers that are merely *present* leave
+ * the pipeline no more legible than no markers at all.
+ *
+ * Artifact. The entry points, not `src/`: REQUIREMENTS says "the pipeline source", and VALIDATION
+ * narrows it to each entry point, because a run_vN.py is read top to bottom as a sequence of stages
+ * while the `src/` modules are the mechanisms those stages call (R29, ADR-007).
  */
 justification r28 {
     conclusion c is "The ordered pipeline stages are legible in the source (R28)"
-    strategy   s is "Each entry point marks its stages with numbered step comments"
-    evidence   e is "The entry point source carries numbered # Step N comments"
+    strategy   s is "Confront each entry point's stage markers with the sequence 1..N"
+    evidence   e is "The run_v*.py entry points"
     s supports c
     e supports s
 }

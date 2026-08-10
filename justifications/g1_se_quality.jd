@@ -1,10 +1,11 @@
 /**
  * GOALS.md G1 Software-engineering quality - Maintainability, Testability, Traceability.
  * Sub-goals and composite defined together here. Version-independent: holds for every version.
+ *
+ * One load per sub-goal, in the order they are assembled below. Unlike G3, no requirement here serves
+ * two of these sub-goals, so each line feeds exactly one assemble.
  */
-load "requirements/r29.jd"
-load "requirements/r28.jd"
-load "requirements/r31.jd"
+load "requirements/r{28,29,31}.jd"
 load "requirements/r32.jd"
 load "requirements/r27.jd"
 

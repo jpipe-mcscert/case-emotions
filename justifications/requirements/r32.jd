@@ -1,11 +1,23 @@
 /**
  * Requirement argument - REQUIREMENTS.md R32: the load-bearing logic is covered by automated tests.
  * Serves goals: GOALS.md G1.2 Testability. Rationale: DECISIONS ADR-010.
+ *
+ * VALIDATION.md R32 is (A): the artifact is the inventory of automated tests and the check maps the
+ * units R32 names - `wheel.distance`, the three metrics (`accuracy_f1`, `flip_rate`,
+ * `emotion_distance`), and dataset loading - to the tests exercising each, looking for one with none.
+ *
+ * Coverage, not results. R32 asks whether each unit *has* a test, not whether it passes: a suite with
+ * `tests/test_wheel.py` deleted still goes green, and R32 is violated. The point of the suite
+ * (ADR-010) is that a regression is caught mechanically, so a *failing* test is R32 working - which is
+ * why the suite being green is the wrong thing to rest this argument on.
+ *
+ * Scope. The named units only. Whether the pipeline as a whole behaves is R1/R16-R19; whether the
+ * committed data is well-formed is R3-R6.
  */
 justification r32 {
     conclusion c is "The load-bearing logic is covered by tests (R32)"
-    strategy   s is "The wheel distance, the three metrics, and dataset loading have passing unit tests"
-    evidence   e is "The core test modules (wheel, metrics, data) pass"
+    strategy   s is "Map each unit R32 names to the tests that exercise it"
+    evidence   e is "The committed tests under tests/"
     s supports c
     e supports s
 }

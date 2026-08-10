@@ -1,11 +1,35 @@
 /**
  * Requirement argument - REQUIREMENTS.md R31: every module, class, and function is self-documenting.
  * Serves goals: GOALS.md G1.1 Maintainability. Rationale: DECISIONS ADR-009.
+ *
+ * VALIDATION.md R31 walks the source for two kinds of documentation, and they fail independently, so
+ * the argument runs a leg each over one artifact:
+ *   - prose: a docstring on the module and on every class and function.
+ *   - types: an annotated signature on every function - parameters and return.
+ * A docstring says what a definition does; an annotation says what may be handed to it. A reader
+ * infers nothing only when both are there, which is why one walk cannot serve as the other's evidence.
+ *
+ * Artifact. The shared modules under `src/` only. REQUIREMENTS words R31 without a location, but
+ * VALIDATION scopes it to "every shared module", and the entry points are covered by R28 (their stages
+ * are legible) and R29 (they hold no logic to document).
  */
 justification r31 {
-    conclusion c is "The source is self-documenting (R31)"
-    strategy   s is "Every module, class, and function under src/ carries a docstring"
-    evidence   e is "A docstring-coverage check over src/ passes"
-    s supports c
-    e supports s
+    conclusion     c        is "The source is self-documenting (R31)"
+    strategy       s        is "A definition is self-documenting only with both a docstring and annotations"
+
+    sub-conclusion sc_doc   is "Every module, class and function under src/ has a docstring"
+    strategy       s_doc    is "Walk src/ for a docstring on each module, class and function"
+
+    sub-conclusion sc_types is "Every function signature under src/ is annotated"
+    strategy       s_types  is "Walk src/ for annotations on each function's parameters and return"
+
+    evidence       e_src    is "The pipeline source under src/"
+
+    s supports c 
+    sc_doc   supports s
+    sc_types supports s
+    s_doc   supports sc_doc
+    s_types supports sc_types
+    e_src   supports s_doc
+    e_src   supports s_types
 }

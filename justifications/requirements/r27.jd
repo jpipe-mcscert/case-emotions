@@ -1,11 +1,23 @@
 /**
  * Requirement argument - REQUIREMENTS.md R27: a traceable record of each pipeline step's start.
  * Serves goals: GOALS.md G1.3 Traceability, G2.2 Accountability. Rationale: DECISIONS ADR-008.
+ *
+ * VALIDATION.md R27 is (T) over a produced artifact: run an entry point, capture what it logs, and
+ * confront the step records with the ordered stages - one per stage, in the order they run. Ordering
+ * is what "followed" means; records that merely appear somewhere in the trace diagnose nothing.
+ *
+ * Artifact. The trace, not the source. R27 and R28 are the dynamic and static halves of one idea: R28
+ * reads the `# Step N` markers in the committed entry points, R27 reads the `logger.info("Step N ...")`
+ * records a run actually emits (ADR-008: stdlib logging at a configurable level, with `print` reserved
+ * for the metrics report). A marker with no matching record is R27's failure and not R28's.
+ *
+ * The leaf is *produced*, so this leg is evaluated where a run has happened - the run of this model
+ * itself. Absence of a trace means "not yet run", not a violation.
  */
 justification r27 {
     conclusion c is "Each pipeline step is traceable in the logs (R27)"
-    strategy   s is "A run emits a log record at the start of every numbered step"
-    evidence   e is "The entry point run emits per-step logs"
+    strategy   s is "Confront a run's step records with the ordered stages 1..N"
+    evidence   e is "The log trace a run emits"
     s supports c
     e supports s
 }
