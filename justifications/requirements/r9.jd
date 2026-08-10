@@ -21,7 +21,7 @@ justification r9 {
 
     sub-conclusion sc_stack   is "The resolved environment offers no GPU or network capability"
     strategy       s_allow    is "Confront the lock's resolved distributions with the GPU/network denylist; none is present"
-    evidence       e_pipfile  is "The committed Pipfile.lock and its [default] resolved set"
+    evidence       e_pipfile  is "The committed Pipfile.lock"
 
     sub-conclusion sc_imports is "The pipeline code invokes no GPU or network capability"
     strategy       s_scan     is "Scan every pipeline source file's imports for a GPU or network module"

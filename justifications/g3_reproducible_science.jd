@@ -31,7 +31,9 @@ justification provenance is assemble(r23, r25, r34) {
     strategyLabel:   "Committed generator, frozen artifact, self-describing metrics"
 }
 
-justification reproducible_science is assemble(reproducibility, open_dataset, provenance) {
+justification reproducible_science is assemble(reproducibility, 
+                                               open_dataset, 
+                                               provenance) {
     conclusionLabel: "The science is reproducible over open data (G3)"
     strategyLabel:   "Reproducible, open, and provenanced"
 }

@@ -1,11 +1,37 @@
 /**
  * Requirement argument - REQUIREMENTS.md R23: a committed, re-runnable generator produces the dataset.
  * Serves goals: GOALS.md G3.3 Provenance. Rationale: DECISIONS ADR-001.
+ *
+ * Two legs: the committed run record ties the splits to a generator run, and the committed generator
+ * puts the recipe on the record. Each is fact -> check (strategy) -> verdict (sub-conclusion); the top
+ * strategy states why the two together put the origin on the record.
+ *
+ * Reading of "re-runnable". It is argued as *the recipe is on the record*, not as reproducibility: the
+ * message generator calls an LLM and is non-deterministic (generate.py, RANDOM_SEED note), so a re-run
+ * yields a *different* dataset - the artifact is frozen by committing it, not by seeding (section 9.3).
+ * Regeneration is a rare manual step the pipeline never performs (R25), so the leg is argued from the
+ * committed script, never by running it.
+ *
+ * Tier. The canonical dataset is the rich tier; smoke exists to validate the machinery, so the claim
+ * is about the dataset under argument, singular.
  */
 justification r23 {
-    conclusion c is "A committed generator produced the dataset (R23)"
-    strategy   s is "The dataset generator ships with the repository as a committed script"
-    evidence   e is "data/generate.py is present in the repository"
+    conclusion     c           is "A committed generator produced the dataset, and its recipe is on the record (R23)"
+    strategy       s           is "A dataset's origin is on the record when its producing script is committed and its run is logged"
+
+    sub-conclusion sc_run      is "The committed splits are the output of a recorded generator run"
+    strategy       s_log       is "Confront the log's tier and model with the splits committed beside it; they describe the same run"
+    evidence       e_log       is "The generation log and statistics committed beside the dataset"
+
+    sub-conclusion sc_recipe   is "The procedure that produced the dataset is on the record"
+    strategy       s_recipe    is "Inspect the generator for the volumes, prompts and seed it uses and the splits it writes"
+    evidence       e_generator is "The committed data/generate.py and its documented invocation"
+
     s supports c
-    e supports s
+    sc_run    supports s
+    sc_recipe supports s
+    s_log       supports sc_run
+    e_log       supports s_log
+    s_recipe    supports sc_recipe
+    e_generator supports s_recipe
 }

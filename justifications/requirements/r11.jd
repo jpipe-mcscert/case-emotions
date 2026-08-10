@@ -1,11 +1,38 @@
 /**
- * Requirement argument - REQUIREMENTS.md R11: the environment reconstructs from the committed lock.
- * Serves goals: GOALS.md G3.1 Reproducibility. Rationale: DECISIONS ADR-006.
+ * Requirement argument - REQUIREMENTS.md R11: reconstructing the environment from the committed lock
+ * installs exactly the pinned versions. Serves goals: GOALS.md G3.1 Reproducibility. ADR-006.
+ *
+ * R11 is event-driven ("when the environment is reconstructed ..."), so the argument reaches the sync
+ * rather than the lock alone. VALIDATION.md R11 is a demonstration: sync from the lock, compare what
+ * lands with what is pinned. Two legs, one per half:
+ *   - authoritative: the lock's recorded Pipfile hash still matches the committed Pipfile, so the
+ *     pinned set is the resolution of the current declarations and not a stale one.
+ *   - installed: `pipenv sync` (SPECS section 7.1) from that lock, and the installed distributions
+ *     confronted with the lock's `[default]` versions.
+ * The second leaf is a *produced* artifact - an environment, not a committed file - so this leg is
+ * evaluated where a sync has happened, which is the run of this model itself. Absence of an
+ * environment means "not yet reconstructed", not a violation of R11.
+ * That the lock's versions are exact at all is R10's claim, not this one.
  */
 justification r11 {
-    conclusion c is "The environment reconstructs from the committed lock (R11)"
-    strategy   s is "The committed Pipfile.lock is consistent with the Pipfile"
-    evidence   e is "pipenv verify confirms the lock is up to date"
+    conclusion     c            is "A sync from the committed lock installs exactly the pinned versions (R11)"
+    strategy       s            is "An exact reconstruction needs an authoritative lock and a sync that matches it"
+
+    sub-conclusion sc_current   is "The committed lock is up to date with the Pipfile"
+    strategy       s_hash       is "Confront the lock's recorded Pipfile hash with the committed Pipfile"
+    evidence       e_lock       is "The committed Pipfile.lock"
+    evidence       e_pipfile    is "The committed Pipfile"
+
+    sub-conclusion sc_installed is "A sync installs the versions the lock pins"
+    strategy       s_compare    is "Confront the versions a sync installs with the lock's pinned set"
+    evidence       e_env        is "The environment a pipenv sync from the lock produces"
+
     s supports c
-    e supports s
+    sc_current   supports s
+    sc_installed supports s
+    s_hash    supports sc_current
+    e_lock    supports s_hash
+    e_pipfile supports s_hash
+    s_compare supports sc_installed
+    e_env     supports s_compare
 }

@@ -1,11 +1,36 @@
 /**
  * Requirement argument - REQUIREMENTS.md R34: persist the performance statistics as a self-describing
  * record. Serves goals: GOALS.md G2.2 Accountability, G3.1 Reproducibility, G3.3 Provenance. ADR-011.
+ *
+ * R34 is event-driven ("when a version's entry point is executed, ... its reported statistics"), so the
+ * argument reaches the run rather than the storage helper: `ModelStore.save` writes whatever mapping it
+ * is handed (src/persistence.py), and the `version`/`tier` keys are contributed by each `run_vN.py` at
+ * the call site, so a round-trip of the store alone cannot show either half. One leg per half:
+ *   - persisted: confront the numbers a run prints (SPECS section 7.3) with the ones in the
+ *     `model/<version>/metrics.json` that same run writes (SPECS section 10.1).
+ *   - self-describing: the record carries the `version` and `tier` keys naming the run behind it.
+ * Both leaves are *produced* artifacts, not committed ones - `model/` is git-ignored - so these legs
+ * are evaluated where a run has happened, i.e. in CI after `run_vN.py`. Absence of a record therefore
+ * has two meanings, no run versus a run that persisted nothing, and only the second violates R34.
  */
 justification r34 {
-    conclusion c is "The performance statistics are persisted as a self-describing record (R34)"
-    strategy   s is "The metrics JSON is written and round-trips with its version and tier"
-    evidence   e is "The metrics record round-trips as JSON"
-    s supports c
-    e supports s
+    conclusion     c          is "The performance statistics are persisted as a self-describing record (R34)"
+    strategy       s          is "A record is self-describing if it carries the run's statistics and names their origin"
+
+    sub-conclusion sc_written is "A run persists the statistics it reported"
+    strategy       s_match    is "Confront the record's statistics with the reported ones"
+    evidence       e_report   is "The metrics report a run prints"
+    evidence       e_record   is "The metrics.json a run writes"
+
+    sub-conclusion sc_named   is "The record names the version and tier that produced it"
+    strategy       s_keys     is "Check the record for the version and tier keys"
+
+    s          supports c
+    sc_written supports s
+    sc_named   supports s
+    s_match    supports sc_written
+    e_report   supports s_match
+    e_record   supports s_match
+    s_keys     supports sc_named
+    e_record   supports s_keys
 }

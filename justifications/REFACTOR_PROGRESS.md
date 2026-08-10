@@ -33,8 +33,10 @@ intended fact/check per requirement in the **Binding spec** below.
 
 Per requirement, no bindings and no run:
 1. Refactor the `requirements/rNN.jd` argument to `fact → check → verdict` altitude.
-2. Compile + render: `jpipe process -m deployable -i deployable.jd -f json -o models/deployable.json`
-   and `-f svg -o diagrams/deployable.svg` (optionally the goal's own diagram, e.g. `-m fates`).
+2. Compile + render with the Makefile — `make -C justifications check` runs the compile gate over
+   every `.jd`, `make all` re-renders only what the edit actually affects (a requirement rebuilds its
+   own diagram, the seven branches and `deployable`, not all 42). Every `rNN.jd` now has its own
+   `diagrams/rNN.svg`, so a single requirement can be reviewed without opening the composed model.
 3. Review the diagram + altitude; **record the intended fact-producer + check** in the Binding spec.
 4. Freed from `unified_*`: there are no bindings to keep in sync, so recompile is the only gate.
 

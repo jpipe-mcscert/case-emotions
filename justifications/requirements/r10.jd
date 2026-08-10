@@ -1,11 +1,37 @@
 /**
  * Requirement argument - REQUIREMENTS.md R10: dependencies are pinned to exact versions.
  * Serves goals: GOALS.md G3.1 Reproducibility. Rationale: DECISIONS ADR-006.
+ *
+ * VALIDATION.md R10 reads the requirement as two halves - every declared package pins an exact
+ * version, and the resolution of those declarations is committed beside them - so the argument runs
+ * one leg each:
+ *   - declared: the Pipfile's `[packages]` table, each specifier confronted with the `==` form.
+ *   - resolved: the Pipfile.lock's `[default]` set, each entry an exact version carrying hashes.
+ * Neither leg subsumes the other: an exact declaration says nothing about the transitive set (3
+ * declared, 9 resolved), and a lock without exact declarations records a resolution nobody chose.
+ *
+ * Scope. Runtime dependencies only: `[dev-packages]` and the lock's `[develop]` set are out, since
+ * R10 is about the environment the pipeline runs in. The interpreter (`[requires]`,
+ * python_version = "3.13") is not pinned exactly and is not argued here. Reconstructing an
+ * environment *from* the lock is R11's claim, not this one.
  */
 justification r10 {
-    conclusion c is "Dependencies are pinned to exact versions (R10)"
-    strategy   s is "Every declared dependency pins an exact == version"
-    evidence   e is "A pinning check over the Pipfile passes"
+    conclusion     c           is "The dependency environment is pinned by committed artifacts (R10)"
+    strategy       s           is "An environment is pinned when its declarations are exact and its resolution is committed"
+
+    sub-conclusion sc_declared is "Every declared runtime dependency pins an exact version"
+    strategy       s_specs     is "Confront each declared package's version specifier with the exact == form"
+    evidence       e_pipfile   is "The committed Pipfile"
+
+    sub-conclusion sc_resolved is "The resolved dependency set is pinned in the repository"
+    strategy       s_lock      is "Confront the lock's resolved entries with the exact-version and hash form"
+    evidence       e_lock      is "The committed Pipfile.lock"
+
     s supports c
-    e supports s
+    sc_declared supports s
+    sc_resolved supports s
+    s_specs   supports sc_declared
+    e_pipfile supports s_specs
+    s_lock    supports sc_resolved
+    e_lock    supports s_lock
 }

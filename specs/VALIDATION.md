@@ -289,12 +289,14 @@ paths a run exercises. The same complementarity as R9's declared/resolved pair.
   R28 checks guard specific facets of this from the outside.)
 
 **R30 (T, I) - determinism: every stochastic component is seeded.**
-- **Artifact** - the seed configuration of every stochastic component in the source; and a trained
-  model persisted, reloaded, and re-applied to the same inputs.
-- **Check** - inspect each stochastic component for a fixed seed; then compare the reloaded model's
-  predictions with the original's, including the cost-sensitive decision rule.
-- **Verdict** - nothing is left to chance, and predictions are reproduced exactly across a
-  save/reload boundary.
+- **Artifact** - the seed configuration of every stochastic component in the source; and two models
+  trained from that seed on the same split.
+- **Check** - inspect each stochastic component for a fixed seed; then train twice on the `smoke`
+  split and compare the two models' predictions, including the cost-sensitive decision rule.
+- **Verdict** - nothing is left to chance, and a repeated run reproduces its predictions exactly.
+  (The second check trains, because reloading never refits and so cannot see a missing seed - that
+  boundary is R33's. Determinism is a property of the seeded code path rather than of data volume, so
+  the cheap tier keeps the test within the seconds the table above promises.)
 
 **R31 (I) - every module, class, and function is self-documenting.**
 - **Artifact** - the source of every shared module.

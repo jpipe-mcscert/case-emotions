@@ -1,11 +1,42 @@
 /**
- * Requirement argument - REQUIREMENTS.md R33: persist the trained model so it reloads without retraining.
- * Serves goals: GOALS.md G2.2 Accountability, G3.1 Reproducibility. Rationale: DECISIONS ADR-011.
+ * Requirement argument - REQUIREMENTS.md R33: when a version's entry point runs, it persists its
+ * trained model so it reloads without retraining. Serves goals: GOALS.md G2.2 Accountability,
+ * G3.1 Reproducibility. Rationale: DECISIONS ADR-011.
+ *
+ * R33 is event-driven, so the argument reaches the run and not just the storage helper: `ModelStore`
+ * serializes whatever it is handed (src/persistence.py), and whether a run hands it anything is
+ * decided at the call site in each `run_vN.py`. One leg per half:
+ *   - written: each entry point calls the store on the pipeline it just fitted (SPECS section 10.1).
+ *     Argued from committed source, so it holds in a clean checkout.
+ *   - reusable: the persisted `pipeline.joblib` reloads in a fresh process and predicts identically
+ *     on inputs the original saw, with no training step between (ADR-011).
+ * Neither leg subsumes the other: a faithful round-trip says nothing about whether a run saved, and a
+ * save says nothing about whether what landed is the whole fitted pipeline.
+ *
+ * No model is committed - `model/` is git-ignored - so the reload leg has nothing to compare against
+ * in a clean checkout. Its fact is the pipeline a run produces, and the comparison is against that
+ * same run's predictions, so the leg is evaluated where a run has happened: the run of this model
+ * itself. Absence of a persisted pipeline means "not yet run", not a violation of R33.
+ * That the run's numbers reproduce at all is R30; that its statistics are persisted beside the model
+ * is R34.
  */
 justification r33 {
-    conclusion c is "The trained model is persisted for reuse (R33)"
-    strategy   s is "A saved model reloads and reproduces its predictions without retraining"
-    evidence   e is "A persisted model round-trips its predictions"
+    conclusion     c          is "A run persists its trained model for reuse (R33)"
+    strategy       s          is "A model is reusable when a run writes it and it reloads without retraining"
+
+    sub-conclusion sc_written is "Each entry point persists the model it trained"
+    strategy       s_call     is "Scan each entry point for the call that writes the fitted pipeline"
+    evidence       e_entry    is "The run_v*.py entry points"
+
+    sub-conclusion sc_reloads is "A persisted model reproduces its predictions without retraining"
+    strategy       s_compare  is "Compare a reloaded model's predictions with the original run's"
+    evidence       e_pipeline is "The pipeline a run persists under model/"
+
     s supports c
-    e supports s
+    sc_written supports s
+    sc_reloads supports s
+    s_call     supports sc_written
+    e_entry    supports s_call
+    s_compare  supports sc_reloads
+    e_pipeline supports s_compare
 }

@@ -44,6 +44,10 @@ _FORBIDDEN_DISTRIBUTION_PREFIXES: tuple[str, ...] = ("nvidia-", "cuda-", "rocm-"
 #: The thin entry points and facade (SPECS section 6).
 _ENTRY_POINTS: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py", "classify.py")
 
+#: The one pipeline module allowed to read a CSV - the loader of SPECS section 6. Every other source
+#: reaches the data through it, so the committed splits have a single point of entry (R25).
+_CSV_READER: str = "data.py"
+
 
 def _pipeline_sources() -> list[Path]:
     """All first-party pipeline source files: the ``src/`` package plus the entry points."""
@@ -60,6 +64,16 @@ def _imported_top_level_modules(path: Path) -> set[str]:
         elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
             modules.add(node.module.split(".")[0])
     return modules
+
+
+def _called_attributes(path: Path) -> set[str]:
+    """The set of attribute names invoked as ``x.name(...)`` in a source file."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    return {
+        node.func.attr
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+    }
 
 
 def _pipfile_packages() -> dict[str, object]:
@@ -116,6 +130,18 @@ def test_pipeline_never_imports_the_generator() -> None:
     """No pipeline source imports the generator: runs use the committed CSVs, never regenerate (R25)."""
     for path in _pipeline_sources():
         assert "generate" not in _imported_top_level_modules(path), f"{path.name} imports the generator"
+
+
+def test_only_the_loader_reads_a_csv() -> None:
+    """``read_csv`` occurs only in the loader, so the splits have one point of entry (R25).
+
+    Every other source reaches the data through ``load_split``, whose resolved paths are checked in
+    ``test_dataset_integrity.py``. A second reader elsewhere would be a route around that check.
+    """
+    for path in _pipeline_sources():
+        if path.name == _CSV_READER:
+            continue
+        assert "read_csv" not in _called_attributes(path), f"{path.name} reads a CSV outside the loader"
 
 
 @pytest.mark.parametrize("entry_point", ("run_v1.py", "run_v2.py", "run_v3.py"))

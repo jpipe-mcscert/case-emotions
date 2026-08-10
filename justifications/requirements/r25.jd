@@ -1,11 +1,45 @@
 /**
  * Requirement argument - REQUIREMENTS.md R25: the pipeline uses the committed CSVs and never regenerates.
  * Serves goals: GOALS.md G3.1 Reproducibility, G3.3 Provenance, G5 Pedagogy.
+ *
+ * "Fixed inputs" is two claims - read as committed, and never rewritten - so the argument runs one
+ * leg per check, mirrored by VALIDATION.md R25:
+ *   - read as committed: `Dataset.from_csv` is the pipeline's only CSV reader, and `load_split`
+ *     resolves `data/<tier>/<split>.csv` under the repository root. A second reader elsewhere would
+ *     be a route around that, so the check covers both.
+ *   - never rewritten, statically: the generator is the committed `data/generate.py`; every pipeline
+ *     source is parsed and searched for an import of it. Holds over all sources, but sees imports only.
+ *   - never rewritten, dynamically: the committed CSVs are digested before and after a full run of
+ *     each entry point. Sees any write route, in-process or not, but only on the paths a run exercises.
+ * The last two are complementary in the same way R9's declared/resolved dependency pair is: an
+ * exhaustive static check and a technique-blind dynamic one, neither subsuming the other.
  */
 justification r25 {
-    conclusion c is "The pipeline treats the committed CSVs as fixed inputs (R25)"
-    strategy   s is "No pipeline source imports the generator, so a run never regenerates the data"
-    evidence   e is "An import check confirms the pipeline never imports the generator"
-    s supports c
-    e supports s
+    conclusion     c         is "The pipeline treats the committed CSVs as fixed inputs (R25)"
+    strategy       s         is "Inputs are fixed if they are read as committed and never rewritten"
+
+    sub-conclusion sc_read   is "The pipeline reads only the committed splits"
+    strategy       s_paths   is "Confront the loader's read paths with the committed data/ splits"
+    evidence       e_loader  is "The dataset loader in src/data.py"
+
+    sub-conclusion sc_gen    is "No pipeline source invokes the generator"
+    strategy       s_scan    is "Scan pipeline source imports for the data generator module"
+    evidence       e_src     is "The pipeline source under src/"
+    evidence       e_entry   is "The run_v*.py entry points"
+
+    sub-conclusion sc_frozen is "No run rewrites the committed CSVs"
+    strategy       s_digest  is "Compare the committed CSV digests across a run of each entry point"
+    evidence       e_digests is "The committed CSV digests before and after a run"
+
+    s         supports c
+    sc_read   supports s
+    sc_gen    supports s
+    sc_frozen supports s
+    s_paths   supports sc_read
+    e_loader  supports s_paths
+    s_scan    supports sc_gen
+    e_src     supports s_scan
+    e_entry   supports s_scan
+    s_digest  supports sc_frozen
+    e_digests supports s_digest
 }

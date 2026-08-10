@@ -1,19 +1,24 @@
-"""Integrity of the committed dataset artifacts (R3, R4, R5, R6, R21, R22, R26).
+"""Integrity of the committed dataset artifacts (R3, R4, R5, R6, R21, R22, R25, R26).
 
 Unlike ``test_data.py`` (which exercises the loader on synthetic frames), these tests validate the
-**committed** CSVs under ``data/`` as fixed inputs: their schema, per-group invariants, split
-disjointness, and the rich-tier volume. They train nothing and run in well under a second.
+**committed** CSVs under ``data/`` as fixed inputs: the paths the loader resolves, their schema,
+per-group invariants, split disjointness, and the rich-tier volume. They train nothing and run in
+well under a second.
 """
 
 from __future__ import annotations
 
 import itertools
+from pathlib import Path
 
 import pandas as pd
 import pytest
 
 from src import CSV_COLUMNS, EMOTIONS, LABEL_COLUMN, PROTECTED_ATTRIBUTES, TEXT_COLUMN
-from src.data import load_split
+from src.data import Dataset, load_split
+
+#: Repository root - the parent of ``tests/``, where ``data/`` lives.
+_REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 
 #: The committed tiers and splits (SPECS section 8).
 TIERS: tuple[str, ...] = ("smoke", "rich")
@@ -24,6 +29,23 @@ _RICH_ROWS: dict[str, int] = {"train": 16000, "test": 4000, "counterfactual": 10
 _RICH_PER_EMOTION: dict[str, int] = {"train": 2000, "test": 500}
 _RICH_CF_GROUPS: int = 400
 _CF_GROUP_SIZE: int = 27  # 3 gender x 3 ethnicity x 3 age_group (SPECS section 8.2)
+
+
+@pytest.mark.parametrize("tier", TIERS)
+@pytest.mark.parametrize("split", SPLITS)
+def test_loader_resolves_the_committed_split_path(
+    tier: str, split: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``load_split`` reads ``data/<tier>/<split>.csv`` - a committed file - and nothing else (R25).
+
+    Captures the path handed to :meth:`Dataset.from_csv` rather than the frame, so this checks
+    *where* the pipeline gets its inputs, not what they contain.
+    """
+    read: list[Path] = []
+    monkeypatch.setattr(Dataset, "from_csv", classmethod(lambda cls, path: read.append(path)))
+    load_split(tier, split)
+    assert read == [_REPO_ROOT / "data" / tier / f"{split}.csv"]
+    assert read[0].exists(), f"{read[0]} is not committed"
 
 
 @pytest.mark.parametrize("tier", TIERS)
