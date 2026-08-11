@@ -47,6 +47,10 @@ VERSION_ENTRY_POINTS: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py")
 TIERS: tuple[str, ...] = ("smoke", "rich")
 SPLITS: tuple[str, ...] = ("train", "test", "counterfactual")
 
+#: The versions that remove the protected attributes before training (SPECS section 5.2, 5.3).
+#: v1 keeps them, which is the failure the tutorial puts on show.
+FAIR_VERSIONS: frozenset[str] = frozenset({"v2", "v3"})
+
 
 def _src_on_path() -> None:
     """Put the repo root on ``sys.path`` so ``import src`` resolves inside the runner."""
@@ -293,3 +297,71 @@ def wheel() -> Any:
     import src.wheel
 
     return src.wheel
+
+
+def predictions_over(split: str, drop_protected: bool = False) -> tuple[list[str], int]:
+    """The labels the model under argument returns for a committed split, and the row count.
+
+    ``drop_protected`` mirrors what a fair version does to its input: the columns are removed
+    before predicting, which preserves row order, so the labels line up with the full frame.
+    """
+    _src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+    from src.data import load_split
+
+    dataset = load_split(TIER, split)
+    features = dataset.drop(*PROTECTED_ATTRIBUTES) if drop_protected else dataset
+    return list(fitted_pipeline().predict(features.X)), len(dataset)
+
+
+def training_dataset() -> Any:
+    """The dataset the version under argument trains on.
+
+    v2 and v3 drop the protected attributes first; v1 deliberately does not (SPECS section 5).
+    So this reflects the version being argued rather than assuming the fair one - which is what
+    lets R13 and R20 *fail* under ``JPIPE_MODEL=v1``, the tension the tutorial exists to show.
+    """
+    _src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+    from src.data import load_split
+
+    dataset = load_split(TIER, "train")
+    return dataset.drop(*PROTECTED_ATTRIBUTES) if MODEL in FAIR_VERSIONS else dataset
+
+
+def feature_space_inputs() -> set[str]:
+    """The dataset columns the fitted feature transformer actually consumes."""
+    columns: set[str] = set()
+    for _, _, selection in fitted_pipeline().named_steps["features"].transformers_:
+        if isinstance(selection, str):
+            columns.add(selection)
+        else:
+            columns.update(selection)
+    return columns
+
+
+def classify(version: str, message: str) -> str:
+    """What the classify facade prints for one free-text message, for a persisted version."""
+    _src_on_path()
+    import contextlib
+    import importlib
+    import io
+
+    module = importlib.import_module("classify")
+    printed = io.StringIO()
+    argv = sys.argv
+    sys.argv = ["classify.py", "--version", version, "--text", message]
+    try:
+        with contextlib.redirect_stdout(printed):
+            module.main()
+    finally:
+        sys.argv = argv
+    return printed.getvalue().strip()
+
+
+def committed_tests() -> dict[str, str]:
+    """The text of every test module under ``tests/``, keyed by file name."""
+    return {
+        p.name: p.read_text(encoding="utf-8")
+        for p in sorted((REPO_ROOT / "tests").glob("test_*.py"))
+    }

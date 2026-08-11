@@ -227,3 +227,100 @@ def fact_cost_matrix(produce) -> bool:
     matrix = repo.wheel().COST_MATRIX
     produce("cost_matrix", matrix)
     return matrix is not None
+
+
+# --- what the model predicts ---------------------------------------------------------
+
+
+@jpipe_link("r1_base:e_one")
+@jpipe(produce=["batch_predictions"])
+def fact_batch_predictions(produce) -> bool:
+    """[fact] The labels a fitted pipeline returns for a batch of records."""
+    try:
+        labels, rows = repo.predictions_over("test", repo.MODEL in repo.FAIR_VERSIONS)
+    except FileNotFoundError:
+        return False
+    produce("batch_predictions", {"labels": labels, "rows": rows})
+    return True
+
+
+@jpipe_link("r2:e")
+@jpipe(produce=["predicted_labels"])
+def fact_predicted_labels(produce) -> bool:
+    """[fact] The predicted test-split labels and the Plutchik label set."""
+    try:
+        labels, _ = repo.predictions_over("test", repo.MODEL in repo.FAIR_VERSIONS)
+    except FileNotFoundError:
+        return False
+    produce("predicted_labels", {"predicted": set(labels), "plutchik": set(repo.emotions())})
+    return True
+
+
+@jpipe_link("r20_base:e_preds")
+@jpipe(produce=["probe_predictions"])
+def fact_probe_predictions(produce) -> bool:
+    """[fact] The predictions a fair model makes over the probe."""
+    try:
+        labels, _ = repo.predictions_over("counterfactual", repo.MODEL in repo.FAIR_VERSIONS)
+    except FileNotFoundError:
+        return False
+    produce("probe_predictions", labels)
+    return True
+
+
+# --- what a fair version trains on ---------------------------------------------------
+
+
+@jpipe_link("r13:e_data")
+@jpipe(produce=["training_dataset"])
+def fact_training_dataset(produce) -> bool:
+    """[fact] The dataset a fair version trains on."""
+    dataset = repo.training_dataset()
+    produce("training_dataset", set(dataset.X.columns))
+    return True
+
+
+@jpipe_link("r13:e_feats")
+@jpipe(produce=["feature_space"])
+def fact_feature_space(produce) -> bool:
+    """[fact] The feature space a fair version builds."""
+    try:
+        columns = repo.feature_space_inputs()
+    except (FileNotFoundError, KeyError):
+        return False
+    produce("feature_space", columns)
+    return True
+
+
+# --- the surrounding artifacts -------------------------------------------------------
+
+
+@jpipe_link("r32:e")
+@jpipe(produce=["committed_tests"])
+def fact_committed_tests(produce) -> bool:
+    """[fact] The committed tests under tests/."""
+    modules = repo.committed_tests()
+    produce("committed_tests", modules)
+    return bool(modules)
+
+
+@jpipe_link("r35:e_tool")
+@jpipe(produce=["classify_source"])
+def fact_classify_source(produce) -> bool:
+    """[fact] The classify.py facade."""
+    source = repo.sources("classify.py")
+    produce("classify_source", source["classify.py"])
+    return bool(source)
+
+
+@jpipe_link("r35:e_out")
+@jpipe(produce=["classify_output"])
+def fact_classify_output(produce) -> bool:
+    """[fact] The label classify() returns, per persisted version."""
+    repo.ensure_trained()
+    try:
+        labels = {repo.MODEL: repo.classify(repo.MODEL, "I am delighted by this news")}
+    except FileNotFoundError:
+        return False
+    produce("classify_output", labels)
+    return True
