@@ -110,33 +110,27 @@ Per-version differences: **v1** keeps the protected attributes; **v2** drops the
 
 ## Justifications (jPipe)
 
-> ⚠️ **Model-first phase (2026-07).** The executable step code under `justifications/steps/` has been
-> **removed** (Operation TABULA RASA, commit `ba97b22` is the last green-executable state). We are
-> refactoring the requirement arguments (`.jd`) to the `fact → check → verdict` altitude and validating
-> them by **compiling + rendering only** (`jpipe process` needs no step code). Execution/bindings are
-> suspended pending the jpipe-runner unification fix, then re-implemented **one requirement at a time**.
-> The binding/execution conventions below apply **when bindings return**; recover the old fact-producers
-> with `git show ba97b22:justifications/steps/_common.py`.
-
 Executable **assurance cases** live under `justifications/` (see its README). They express, in the
 [jPipe](https://www.jpipe.org) language, an *argument* for why a goal is reached - and the argument
 runs.
 
-- **One entry point.** `deployable.jd` (GOALS.md G0) is the **only** executable model:
-  `deployable = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)`,
-  each branch a `.jd` holding
-  its sub-goals inline. Other goals are sub-trees, compiled to diagrams for viewing but never run
-  separately, so every node is bound **once** under the `deployable:...` namespace (`assemble` renames
-  under the parent; binding only at the root means one rename, no per-goal duplication). Only
-  `models/deployable.json` is runnable.
+- **Every justification is runnable; `deployable` is the complete one.** Each `.jd` compiles to its own
+  `models/*.json` - 34 requirements, 7 goals, and the root
+  `deployable = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)` -
+  so a single requirement or a whole goal executes on its own (`make run-r13`, `make run-g6_efficiency`).
+  Work one requirement at a time and keep its model green; `make run` is the composed argument.
 - **Where.** `justifications/` holds `deployable.jd` + the branch `.jd` at the top level, `requirements/`
-  the shared requirement arguments, `steps/deployable/*.py` the executable evidence (split by branch),
-  `steps/_common.py` the shared checks, `models/deployable.json` the one model, `diagrams/` the rendered
-  `.svg`. The `.json`/`.svg` are committed; `model/` (the `metrics.json` evidence reads) stays git-ignored.
-- **Modular bindings, shared once.** Requirements cited by several branches unify into single
-  `deployable:unified_*` nodes (bound in `steps/deployable/shared.py`); each branch module binds only its
-  own nodes. `jpipe-runner` merges every module's `@jpipe_link` functions (and errors on a duplicate id),
-  loaded via `-l 'steps/deployable/*.py'`. Requirement arg files stay goal-agnostic and shared
+  the shared requirement arguments, `steps/bindings/*.py` the executable evidence (loaded by the runner),
+  `steps/lib/*.py` the helpers it imports (never loaded), `models/` and `diagrams/` the compiled output.
+  The `.json`/`.svg` are committed; `model/` (what the run-produced facts read) stays git-ignored. Keep
+  `lib/` outside the runner's glob: a module both imported and file-loaded becomes two module objects and
+  registers its variables twice.
+- **Facts are shared, checks are not.** Eight artifacts are cited by several requirements; no strategy
+  label ever is. So `bindings/facts.py` holds *every* fact, one function per artifact, and `bindings/rNN.py`
+  holds only that requirement's checks. A shared fact carries **one `@jpipe_link` per citing requirement**
+  (`@jpipe_link("r16:e_entry")` … `@jpipe_link("r33:e_entry")`) - that is what keeps each model runnable
+  alone, since `make run-r16` executes a model whose node is literally `r16:e_entry`. Extra keys that name
+  no node in the model being run are ignored. Requirement arg files stay goal-agnostic and shared
   (`requirements/r13.jd`); the justification *name* inside a file is semantic (`fairness`).
 - **Conclude at the goal level; argue evidence at the right altitude.** A goal justification
   (GOALS.md `Gnn`) `assemble`s the requirement arguments that serve it; never conclude at the
@@ -194,26 +188,39 @@ runs.
 - **Source every file (argument level).** Open each `.jd` with a `/** ... */` block comment tracing its
   argument to GOALS / REQUIREMENTS / DECISIONS. Keep the `.jd` at *what is claimed*; the concrete *how
   it is checked* belongs in the step code, not the `.jd`.
-- **Evidence is real and executable.** Bind each node with `@jpipe_link("model:qualified:id")` +
-  `@jpipe(consume=[...], produce=[...])`. An **evidence** function surfaces its *fact* - `produce`s the
-  raw datum (the declared-package set, the source's import set) or reads a `metrics.json` field - and
-  passes iff the artifact is present; the **strategy** it feeds `consume`s that datum and renders the
-  *check* (the pass/fail judgement). So `produce`/`consume` threads the raw fact from evidence into the
-  judging strategy, and the discriminating logic sits in the strategy, not the leaf. The check may be a
-  **direct inspection the argument owns** (parse the Pipfile, AST-scan `src/` - see
-  `_common.declared_packages` / `pipeline_imports`) or a VALIDATION.md delegation run in the pipenv env
-  (`pipenv run pytest <node>` / reading `model/<v>/metrics.json`) - prefer whichever states the fact
-  most directly; don't contort the argument to reuse an existing test. Each step's docstring names the
-  fact / check / verdict it represents. Shared mechanics live in `steps/_common.py`; two env knobs
-  select what is argued - `JPIPE_MODEL` (default `v2`) and `JPIPE_TIER` (default `rich`, the canonical
-  tier for meaningful accuracy) - so a composed run can point every goal at `v1` to expose the
-  accuracy-vs-fairness tension (v1 clears Utility but fails Fairness).
-- **Compile & run.** `jpipe-runner` is a pipenv dev-package (the compiler `jpipe` is the brew CLI):
-  `jpipe process -m deployable -i deployable.jd -f json -o models/deployable.json` (and `-f svg`) then
-  `JPIPE_MODEL=v3 pipenv run jpipe-runner -l 'steps/deployable/*.py' --diagram deployable
-  models/deployable.json` - every node PASS for v3 (v1/v2 fail inside FATES). Adding a goal: inline it
-  in (or add) a branch `.jd`, extend the `deployable` assemble, recompile, add its bindings under a
-  `steps/deployable/` module.
+- **Evidence is real and executable.** Bind each node with `@jpipe_link("<justification>:<local id>")` +
+  `@jpipe(consume=[...], produce=[...])` - the name the `.jd` uses, never a positional `unified_N`; the
+  runner matches it as a trailing suffix of the node's id or any alias. (The three `refine` files declare
+  `rNN_base`, so their keys read `r19_base:e_report`.) An **evidence** function surfaces its *fact* -
+  `produce`s the raw artifact (the parsed lock, the source text, the fitted step, the report a run
+  prints) - and passes iff the artifact is there; the **strategy** it feeds `consume`s that datum and
+  renders the *check*. The discriminating logic sits in the strategy, never the leaf. Checks are
+  **in-process and owned by the argument** - parse the Pipfile, AST-scan `src/`, run an entry point with
+  stdout captured; never shell out to `pytest`, so the case stands on artifacts rather than on the test
+  suite's verdicts. Restate the reference a check confronts an artifact with (the schema, a denylist, a
+  metric's hand-derived expectation) in `steps/lib/`; importing it from `src/` would let a change to the
+  code redefine what the code is held to. Each step's docstring opens with `[fact]` / `[check]`. Two env
+  knobs select what is argued - `JPIPE_MODEL` (default `v2`) and `JPIPE_TIER` (default `rich`) - so
+  pointing a run at `v1` exposes the accuracy-vs-fairness tension (v1 clears Utility, fails Fairness).
+- **What the runner will reject.** Function names *and* produced-variable names are one flat global
+  namespace, so prefix both. Every produced variable must be consumed by something - an unconsumed one is
+  a warning, and a warning aborts the run - so a fact only lands together with a check that reads it. A
+  strategy directly above evidence must consume **all** of that evidence's variables. `consume=[...]`
+  names are injected as kwargs by name and AST-checked to appear in the body. And an unbound evidence or
+  strategy aborts the whole model, which is why per-requirement models matter: a finished requirement
+  runs green long before the composed one can.
+- **Sub-conclusions stay unbound; combining strategies are structural.** An unbound sub-conclusion
+  defaults to PASS and SKIPs when a leg below it fails, which is the wanted behaviour. A strategy standing
+  over sub-conclusions rather than evidence (a requirement's top `s`, and every `assemble`) carries no
+  check of its own and its code is unreachable on failure, so `bindings/structural.py` binds them all in
+  one loop over the model named by `JPIPE_TARGET`.
+- **Compile & run.** Everything goes through `justifications/Makefile` (the repo's only one, run from
+  `justifications/`): `make models` / `make diagrams` compile, `make run-<model>` runs one, `make run`
+  runs the complete argument, `make audit` reports unbound nodes and unresolved keys, `make check` is the
+  compile gate. `jpipe-runner` is a pipenv dev-package pinned `>= 3.5.0` for its alias/suffix binding; the
+  compiler `jpipe` is the brew/apt CLI and is always called `--headless`, or its banner corrupts a piped
+  `.json`. Adding a goal: inline it in (or add) a branch `.jd`, extend the `deployable` assemble,
+  recompile, add its bindings.
 
 ## Guardrails
 

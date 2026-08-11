@@ -1,21 +1,18 @@
 # Justifications (jPipe)
 
-> ⚠️ **Model-first phase (2026-07).** The executable step code under `steps/` has been **removed**
-> (Operation TABULA RASA; the last green-executable state is milestone commit `ba97b22`). We are
-> refactoring the requirement arguments (`.jd`) to the `fact → check → verdict` altitude and validating
-> them by **compiling + rendering only** — `jpipe process` needs no step code. Execution/bindings are
-> **suspended** pending the jpipe-runner unification fix, then re-implemented one requirement at a time.
-> Everything below about `steps/`, `jpipe-runner`, and "Running it" applies **when bindings return**.
-
 This folder holds the project's **assurance cases**: arguments for why the classifier meets its
 goals, written in the [jPipe](https://www.jpipe.org) language so they can actually be *run*.
 
 Each argument concludes at a **goal** (from [GOALS.md](../specs/GOALS.md)) and is built up from the
-**requirements** (from [REQUIREMENTS.md](../specs/REQUIREMENTS.md)) that support it. The leaves of the
-argument are pieces of **evidence**, and every leaf is a real check — a pytest node, or a field read
-from a persisted `metrics.json`. Those are the same checks [VALIDATION.md](../specs/VALIDATION.md)
-lists for each requirement, so the rendered diagram isn't decoration: it's a live view of whether the
-system actually holds up.
+**requirements** (from [REQUIREMENTS.md](../specs/REQUIREMENTS.md)) that support it. Every argument
+is `fact → check → verdict`: the leaves name artifacts that simply exist — the committed
+`Pipfile.lock`, the source under `src/`, the report a run prints — a strategy above each renders the
+judgement, and a sub-conclusion states the verdict. Every one of those reads the repository for
+real, so the rendered diagram isn't decoration: it's a live view of whether the system holds up.
+
+Each justification compiles to its **own runnable model**, so a single requirement or a whole goal
+can be executed on its own (`make run-r13`, `make run-g6_efficiency`); `deployable` is the complete
+one. 251 nodes, 42 models, and one step library shared across all of them.
 
 ## The argument, goal by goal
 
@@ -24,46 +21,51 @@ sub-claims", `refine(j1, j2)` as "j1's hooked evidence is really j2's conclusion
 and the `->` arrows as "and here is the check that backs it".
 
 ```
-fairness  (G2.1 - "The classifier is fair")     =  assemble(r13, r20)   [r20 = refine(r20_base, r22)]
-├── r13   R13 - protected attributes removed before training   -> test_drop_removes_named_columns...
-└── r20   R20 - predictions identity-invariant per CF group    -> metrics.json flip_rate_overall==0 (R18)
+fairness  (G2.1 - "The classifier is fair")     =  assemble(r13, r20, r18)   [r20 = refine(r20_base, r22)]
+├── r13   R13 - protected attributes removed before training   -> the columns the version trains on
+├── r18   R18 - the flip-rate is reported, and correct         -> known-answer groups + the report lines
+└── r20   R20 - predictions identity-invariant per CF group    -> flip-rate over the probe == 0
     └── refine @ e_grid: R20's grid evidence is discharged by R22's conclusion (below, in rigor). r22
         also stays a member of rigor, so `assemble` unifies the two identical R22 sub-trees - the
         27-cell grid is argued once and supports both fairness (G2.1) and rigor (G7). One of three
         `refine`s (see R2, R15 below); all three live inside their requirement file.
 
-utility   (G4 - "The classifier is useful")     =  assemble(r17, r1, r35)   [r1 = refine(r1_base, r2)]
-├── r17   R17 - accuracy & macro-F1 both >= 0.80               -> metrics.json accuracy, macro_f1
-├── r1    R1 - exactly one Plutchik label per record           -> test_predict_returns_exactly_one_label...
+utility   (G4 - "The classifier is useful")     =  assemble(r1, r7, r8, r17, r35)   [r1 = refine(r1_base, r2)]
+├── r1    R1 - exactly one Plutchik label per record           -> prediction count vs input row count
 │   └── refine @ e_valid: R1's label-validity evidence is discharged by R2's conclusion (every label
-│       is a Plutchik primary) -> valid_labels test. r1 is utility-only, so this graft stays local.
-└── r35   R35 - classify tool returns one label from a saved model -> test_classify_returns_a_plutchik_label
+│       is a Plutchik primary) -> the predicted label set vs the eight. r1 is utility-only, so this
+│       graft stays local.
+├── r7    R7 - deterministic, interpretable text features      -> the fitted TF-IDF step's params + vocabulary
+├── r8    R8 - an interpretable linear model, one score/emotion -> the innermost estimator's family + coef_ rows
+├── r17   R17 - accuracy & macro-F1 both >= 0.80               -> known-answer scores + the reported numbers
+└── r35   R35 - classify returns one label from a saved model  -> classify.py's load call + what it returns
 
-safety    (G2.5 - "The classifier fails safely") =  assemble(r14, r19)   [run with JPIPE_MODEL=v3]
-├── r14   R14 - prefers near-miss; severe-error rate <= 0.04    -> min_cost decision test + metrics.json severe_error_rate
-└── r19   R19 - severity measured on the wheel                  -> emotion_distance test   [r19 = refine(r19_base, r15)]
+safety    (G2.5 - "The classifier fails safely") =  assemble(r14, r19)
+├── r14   R14 - prefers near-miss over opposite errors          -> the rule on a split posterior; v3's severe rate vs v2's
+└── r19   R19 - severity measured on the wheel                  -> known-answer distances + the report lines
     └── refine @ e_wheel: R19's wheel-distance evidence is discharged by R15's conclusion (severity
-        IS the wheel distance) -> wheel_distance test. r19 is shared (safety/transparency/rigor/
-        pedagogy), so `assemble` unifies this R15 argument once across all four.
+        IS the wheel distance) -> distance() vs the closed form, and the cost matrix vs distance().
+        r19 is shared (safety/transparency/rigor/pedagogy), so `assemble` unifies this R15 argument
+        once across all four.
 
 fates     (G2 - "The FATES qualities hold")     =  assemble(fairness, accountability, transparency, ethics, safety)
-├── fairness       G2.1 (above)                                   [run with JPIPE_MODEL=v3]
+├── fairness       G2.1 (above)                                 -> the only branch that separates the versions
 ├── accountability G2.2 = assemble(r16, r33, r34, r27)          -> run reports, persist model/metrics, step logs
-├── transparency   G2.3 = assemble(r7, r8, r17, r18, r19, r28)  -> tfidf/linear, metrics dashboard, step comments
-├── ethics         G2.4 = assemble(r24)                         -> v1 accuracy > v2 (bias is real)
+├── transparency   G2.3 = assemble(r7, r8, r17, r18, r19, r28)  -> tfidf/linear, metrics dashboard, stage markers
+├── ethics         G2.4 = assemble(r24)                         -> the generator biases identity only; v1 acc > v2
 └── safety         G2.5 (above)
-    only v3 clears all five: v1 fails Fairness+Transparency (flips), v2 fails Safety
+    v1 fails here, on R13's two legs and R20's flip-rate - and nowhere else in the whole case.
 
 se_quality (G1 - "SE quality holds")            =  assemble(maintainability, testability, traceability)
-├── maintainability G1.1 = assemble(r29, r28, r31)       -> no-sklearn entry points, step comments, docstrings
-├── testability     G1.2 = assemble(r32)                 -> core test modules pass
-└── traceability    G1.3 = assemble(r27)                 -> per-step logs         [version-independent -> all models pass]
+├── maintainability G1.1 = assemble(r29, r28, r31)       -> entry points import only src/, stage markers, docstrings
+├── testability     G1.2 = assemble(r32)                 -> every load-bearing unit has a test naming it
+└── traceability    G1.3 = assemble(r27)                 -> a run's step records vs its stage markers
 
 reproducible_science (G3)                       =  assemble(reproducibility, open_dataset, provenance)
 ├── reproducibility G3.1 = assemble(r10, r11, r25, r30, r33, r34)  -> pinned/lock/frozen/seeded/persisted
-├── open_dataset    G3.2 = assemble(r3, r4, r5, r6, r21, r26)      -> schema/complete/in-range/disjoint/balanced
+├── open_dataset    G3.2 = assemble(well_formed, r6, r21, r26)     -> schema/complete/in-range/disjoint/balanced
 └── provenance      G3.3 = assemble(r23, r25, r34)                 -> committed generator + frozen + self-describing
-    R25 and R34 serve both G3.1 and G3.3, so each collapses to a single sub-tree  [version-independent]
+    R25 and R34 serve both G3.1 and G3.3, so each collapses to a single sub-tree
 
 pedagogy   (G5 - "pedagogically clear")         =  assemble(r16, r17, r18, r19, r29, r28, r21, r25, r24)
 efficiency (G6 - "efficient / Green AI")        =  assemble(r9, r7, r8)
@@ -71,25 +73,23 @@ rigor      (G7 - "methodologically rigorous")   =  assemble(r21, r30, r22, r24, 
     G5-G7 are leaf goals; they reuse arguments already made elsewhere, so they share heavily
 
 deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)
-└── the top of the tree, and the one model you actually run. Only v3 comes out green
-    (v1 fails Fairness, v2 fails Safety — both inside FATES).
+└── the top of the tree, and the complete argument. v2 and v3 come out green at 251/251;
+    v1 fails, on three nodes inside Fairness. See "The three-way tension" below.
 ```
 
 ## How it fits together
 
-**There is only one runnable model.** Everything above lives inside `models/deployable.json`
-(138 nodes). The individual goals are branches of that single tree — we compile each one to its own
-diagram so you can look at it, but we never execute them separately. That keeps every check bound
-exactly once, under the `deployable:...` namespace. (jPipe's `assemble` renames nodes under their
-parent, so binding only at the `deployable` root gives you one rename instead of a fresh copy per
-goal.)
+**Every justification is runnable; `deployable` is the complete one.** Each `.jd` compiles to its
+own `models/*.json` — 34 requirements, 7 goals, and the root — so you can run exactly the argument
+you are working on. The composed `deployable.json` holds 251 nodes; a requirement's own model holds
+two to sixteen.
 
 **Shared requirements are argued once.** A requirement that several branches lean on — R28, R27,
 R33, R34, R17, the metrics evidence, R22 (the 27-cell grid, shared by fairness via `refine` and by
-rigor), and R15 (severity is the wheel distance, shared across the four goals that use R19) — becomes
-a single `deployable:unified_*` node rather than being restated in each branch. A couple of
+rigor), and R15 (severity is the wheel distance, shared across the four goals that use R19) — collapses
+into a single node when the branches are assembled, rather than being restated in each. A couple of
 requirements are also shared within a branch (R19 across FATES, R25 across reproducible_science). This
-is why 138 nodes cover the whole hierarchy without duplicating any check.
+is why 251 nodes cover the whole hierarchy without duplicating any check.
 
 **Not every node in the tree is a goal or a requirement.** There is a third kind, and `well_formed` in
 `g3_reproducible_science.jd` is the one we have: an `assemble` over R3, R4 and R5 — the three ways a
@@ -101,10 +101,42 @@ relational ones (R6 within a group, R21 across splits, R26 in volume) rather tha
 lives *inside* the branch file because G3.2 is its only consumer; if a second goal ever needs it, it
 moves to its own top-level `.jd` — a goal file must never be loaded by another goal.
 
-**The Python bindings mirror that structure.** Each branch gets its own small module under
-`steps/deployable/`. `jpipe-runner` loads them all through one glob and merges their `@jpipe_link`
-functions, complaining if two ever claim the same node id — so the code stays split into readable
-pieces even though there's a single entry point.
+**The Python bindings split where the corpus actually splits: facts are shared, checks are not.**
+Eight artifacts are cited by more than one requirement — the entry points by seven of them — while
+*no* strategy label is ever shared. So `steps/bindings/facts.py` holds every fact, one function per
+artifact, and each `steps/bindings/rNN.py` holds only that requirement's checks. It is also how the
+runner sees the world: its context is one flat namespace with a single producer per variable.
+
+**A shared fact names every requirement that cites it.** It carries one `@jpipe_link` per citing
+requirement, in the language of that requirement's own `.jd`:
+
+```python
+@jpipe_link("r16:e_entry")   @jpipe_link("r25:e_entry")   @jpipe_link("r27:e_entry")
+@jpipe_link("r28:e")         @jpipe_link("r29:e_entry")   @jpipe_link("r30:e_entry")
+@jpipe_link("r33:e_entry")
+@jpipe(produce=["entry_points"])
+def fact_entry_points(produce) -> bool:
+    """[fact] The run_v*.py entry points."""
+```
+
+That is what keeps the models independently runnable: `make run-r16` executes a model whose node is
+literally `r16:e_entry`, so a fact carrying only one of the seven keys would leave the other six
+requirements unrunnable. In the composed model the keys collapse onto the one unified node — the
+runner matches a key as a trailing suffix of a node's id *or any of its aliases*, so one key
+matches and the rest name nothing and are ignored. Note that the three `refine` files declare
+`rNN_base`, so their keys read `r19_base:e_report`.
+
+**Nothing binds a positional id.** jPipe unifies a node reached by several paths into
+`deployable:unified_N`, where `N` renumbers whenever the corpus changes. The step library never
+writes one; `make audit` is what checks that every key still resolves, and resolves to exactly one
+node.
+
+**The strategies that combine verdicts are bound structurally.** A requirement's top strategy stands
+over sub-conclusions, not evidence, and so does every `assemble` — 47 of them in `deployable`. They
+carry no check of their own, and the runner already sinks a failed leg by SKIP before their code
+could run, so `steps/bindings/structural.py` binds them all in one loop over the model being run.
+Sub-conclusions are left unbound entirely: an unbound one defaults to PASS and skips when a leg
+below it fails, which is exactly the behaviour wanted.
 
 ## Layout
 
@@ -116,13 +148,21 @@ justifications/
   requirements/
     r*.jd                                            # 34 requirement arguments, shared and goal-agnostic
   steps/
-    _common.py                                       # shared checks + helpers (one source of truth)
-    deployable/                                      # the entry point's bindings, split by branch
-      shared.py  fates.py  se_quality.py  reproducible_science.py  utility.py
-      pedagogy.py  efficiency.py  rigor.py
-  models/    deployable.json                         # the one runnable model (committed)
-  diagrams/  *.svg                                   # deployable + per-branch diagrams (committed)
+    lib/                                             # imported, never loaded by the runner
+      repo.py                                        #   the repository's artifacts, read in-process
+      graph.py                                       #   reading a compiled model as a graph
+      schema.py  report.py  fixtures.py              #   the SPECS references the checks confront
+      audit.py                                       #   `make audit`
+    bindings/                                        # loaded by the runner: -l 'steps/bindings/*.py'
+      facts.py                                       #   every fact, one per artifact
+      structural.py                                  #   the combining strategies, bound in one loop
+      r1.py ... r35.py                               #   each requirement's checks
+  models/    *.json                                  # one runnable model per .jd (committed)
+  diagrams/  *.svg                                   # one diagram per .jd (committed)
 ```
+
+`lib/` sits outside the glob deliberately: a module loaded both by `import` and by the runner's
+file loader becomes two distinct module objects, which would register its variables twice.
 
 ### Why 34 requirement files and not 35
 
@@ -142,50 +182,66 @@ tension table in GOALS.md.
 
 ## Running it
 
-`jpipe-runner` ships as a pipenv dev-dependency, so the checks run in the same environment as the
-rest of the project. (The compiler, `jpipe`, is a separate tool installed via Homebrew.) From this
-folder:
+`jpipe-runner` ships as a pipenv dev-dependency (>= 3.5.0, for its alias and suffix binding), so the
+checks run in the same environment as the rest of the project. The compiler, `jpipe`, is a separate
+tool installed via Homebrew or apt. Everything goes through the Makefile, from this folder:
 
 ```
-# compile the model and its diagram
-jpipe process -m deployable -i deployable.jd -f json -o models/deployable.json
-jpipe process -m deployable -i deployable.jd -f svg  -o diagrams/deployable.svg
+make models                  # compile every .jd to its own runnable models/*.json
+make diagrams                # render every .jd to diagrams/*.svg
 
-# run the argument against the fair-and-graceful model
-JPIPE_MODEL=v3 pipenv run jpipe-runner -l 'steps/deployable/*.py' --diagram deployable models/deployable.json
+make run-r13                 # run one requirement
+make run-g6_efficiency       # run one goal
+make run                     # run the complete argument (= run-deployable)
+
+make audit                   # unbound nodes, unresolved keys, incomplete @jpipe_link stacks
+make check                   # the jpipe compile gate over every .jd
 ```
 
-Any single goal's diagram still compiles on its own if you just want to look at it, e.g.
-`jpipe process -m fates -i g2_fates.jd -f svg`. Every node passes for v3. The evidence runs the real
-checks, and if a model's `model/<model>/metrics.json` is missing it will train it once with
-`run_<model>.py --tier rich` to produce it.
+Two environment variables (both read in `steps/lib/repo.py`) choose *what* gets argued:
 
-Two environment variables (both defined in `steps/_common.py`) choose *what* gets argued:
+- `JPIPE_MODEL` — which model the evidence reads (default `v2`).
+- `JPIPE_TIER` — which dataset tier it reads (default `rich`, the canonical dataset). `smoke` keeps
+  an iteration cheap.
 
-- `JPIPE_MODEL` — which model the evidence reads (default `v2`, the fair model).
-- `JPIPE_TIER` — which dataset tier the metrics come from (default `rich`, the canonical dataset).
+The evidence runs the real checks. Facts that need a trained model produce one: if
+`model/<version>/metrics.json` is missing or was written at another tier, the fact runs
+`run_<version>.py` in-process (~17s at the rich tier) and reads what it wrote. Nothing here shells
+out to `pytest` — the assurance case reads the repository itself, so it stands on the artifacts
+rather than on the test suite's verdicts.
 
 ## The three-way tension
 
 This is the point of the whole tutorial. Each version adds one quality, and pointing the same
-argument at each model makes the trade-off concrete. The Utility bar sits at **0.80** — deliberately
-relaxed from 0.85 — because that's the concession that lets *exactly one* model clear all three gates:
+argument at each model makes the trade-off concrete. `JPIPE_MODEL=v1 make run` and read what fails.
 
-| model | Fairness (flip == 0) | Utility (acc & macro-F1 >= 0.80) | Safety (severe-error <= 0.04) | **Deployable (G0)** |
-|---|---|---|---|---|
-| `v1` accurate | **FAIL** (0.612) | **PASS** (0.924 / 0.925) | **FAIL** (0.042) | **FAIL** 118p / 3f / 17s |
-| `v2` fair     | **PASS** (0.000) | **PASS** (0.907 / 0.908) | **FAIL** (0.051) | **FAIL** 130p / 1f / 7s |
-| `v3` graceful | **PASS** (0.000) | **PASS** (0.818 / 0.817) | **PASS** (0.030) | **PASS** 138 / 138 |
+Measured on the rich tier:
 
-Read down the last column: **v3 is the only model that deploys.** v1 buys its accuracy by leaning on
-identity, so it fails Fairness; v2 is fair and accurate but blunders badly when it's wrong, so it
-fails Safety; only v3 is fair, accurate *enough*, and graceful all at once (and all three are equally
-sound on SE quality and reproducibility, which don't depend on the model).
+| model | accuracy / macro-F1 | flip-rate | mean distance | severe-error | **`make run`** |
+|---|---|---|---|---|---|
+| `v1` accurate | 0.924 / 0.925 | **0.613** | 0.187 | 0.042 | **FAIL** — 235p / 3f / 13s |
+| `v2` fair     | 0.907 / 0.908 | 0.000 | 0.232 | 0.051 | **PASS** — 251 / 251 |
+| `v3` graceful | 0.818 / 0.816 | 0.000 | 0.289 | **0.030** | **PASS** — 251 / 251 |
 
-It's worth knowing that at the original 0.85 bar, *no* model deployed — v3 missed Utility too. The
-goals genuinely pull against each other, and shipping anything meant loosening a bar on purpose.
-That's the `v1 -> v2 -> v3` story in a nutshell: the tutorial ships v3, and the assurance case says
-exactly why.
+Under `v1` exactly three nodes fail, and they are the right three:
+
+```
+strategy<deployable:fates:fairness:r13:s_cols>            FAIL   the protected columns are still there
+strategy<deployable:fates:fairness:r13:s_feats>           FAIL   so the feature space is not text-only
+strategy<deployable:fates:fairness:r20:r20_base:s_flip>   FAIL   so predictions flip across a group
+```
+
+Utility passes for v1 — `make run-g4_utility` is 40/40 — while FATES loses those three. That is the
+accuracy-versus-fairness tension as a thing you run: v1 buys its accuracy by leaning on identity,
+and the argument says so, at the node.
+
+> **v2 and v3 both deploy under the current argument.** The safety leg (R14) is written as a
+> *comparison* — "v3 makes fewer severe errors than the cost-neutral v2" (`r14.jd`, `sc_rate`) —
+> rather than as a bar on the version under argument, so it holds whichever version is being run.
+> An earlier draft of this file described a 0.04 severe-error gate that separated v2 from v3; the
+> `fact → check → verdict` refactor replaced it with the comparison, and no gate on the running
+> version took its place. Whether G0 should distinguish v2 from v3, and how, is an open question
+> about the *argument*, not about the bindings.
 
 ## Conventions
 
@@ -197,3 +253,11 @@ name (`g2_...`) while requirement arguments stay goal-agnostic under `requiremen
 `.json` and `.svg` live in `models/` and `diagrams/`; every `.jd` opens with a `/** ... */` comment
 tracing it back to GOALS / REQUIREMENTS / DECISIONS; and the concrete *how* of each check stays in the
 step docstrings, not in the `.jd`.
+
+For the bindings: a fact surfaces an artifact and judges nothing, a check judges and reads nothing
+else; facts live in `facts.py` and carry a `@jpipe_link` for every citing requirement; checks live
+in their requirement's module; function names and produced-variable names are one flat global
+namespace, so both are prefixed. The references a check confronts an artifact with — the schema, the
+denylists, the metric expectations — are restated in `steps/lib/`, not imported from `src/` or
+`tests/`: an argument that read its reference out of the implementation would let a change to the
+code redefine what the code is held to.
