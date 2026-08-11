@@ -14,6 +14,8 @@ from __future__ import annotations
 from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
 from jpipe_runner.framework.decorators.link_decorator import jpipe_link
 
+from steps.lib import repo
+
 #: PyPI *distribution* names carrying a GPU or network capability (SPECS section 3.3).
 GPU_NETWORK_DISTRIBUTIONS: frozenset[str] = frozenset(
     {"torch", "tensorflow", "keras", "jax", "jaxlib", "cupy", "triton",
@@ -33,11 +35,12 @@ GPU_NETWORK_MODULES: frozenset[str] = frozenset(
 
 
 @jpipe_link("r9:s_allow")
-@jpipe(consume=["locked_distributions"])
-def r9_s_allow(locked_distributions) -> bool:
+@jpipe(consume=["pipfile_lock"])
+def r9_s_allow(pipfile_lock) -> bool:
     """[check] Confront the lock's resolved distributions with the GPU/network denylist."""
-    offending = (locked_distributions & GPU_NETWORK_DISTRIBUTIONS) | {
-        name for name in locked_distributions if name.startswith(GPU_DISTRIBUTION_PREFIXES)
+    resolved = repo.resolved_distributions(pipfile_lock)
+    offending = (resolved & GPU_NETWORK_DISTRIBUTIONS) | {
+        name for name in resolved if name.startswith(GPU_DISTRIBUTION_PREFIXES)
     }
     return not offending
 

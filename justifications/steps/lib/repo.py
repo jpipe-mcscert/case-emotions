@@ -40,6 +40,13 @@ TIER: str = os.environ.get("JPIPE_TIER", "rich")
 #: The thin entry points and the classify facade (SPECS section 6).
 ENTRY_POINTS: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py", "classify.py")
 
+#: The three version entry points alone - what "the run_v*.py entry points" names.
+VERSION_ENTRY_POINTS: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py")
+
+#: The committed dataset tiers and the splits each holds (SPECS section 9).
+TIERS: tuple[str, ...] = ("smoke", "rich")
+SPLITS: tuple[str, ...] = ("train", "test", "counterfactual")
+
 
 def _src_on_path() -> None:
     """Put the repo root on ``sys.path`` so ``import src`` resolves inside the runner."""
@@ -74,39 +81,175 @@ def pipeline_imports() -> dict[str, set[str]]:
     return {path.name: imported_modules(path) for path in pipeline_sources()}
 
 
+def sources(*names: str) -> dict[str, str]:
+    """The text of the named files at the repository root, keyed by file name."""
+    return {name: (REPO_ROOT / name).read_text(encoding="utf-8") for name in names}
+
+
+def package_sources() -> dict[str, str]:
+    """The text of every module under ``src/``, keyed by file name."""
+    return {p.name: p.read_text(encoding="utf-8") for p in sorted((REPO_ROOT / "src").glob("*.py"))}
+
+
+def dataset_loader() -> Any:
+    """The dataset loader itself - the ``src.data`` module, so a check can exercise it."""
+    _src_on_path()
+    import src.data
+
+    return src.data
+
+
+def loader_admits(loader: Any, record: dict[str, str]) -> bool:
+    """Whether the loader accepts a one-record split built from ``record``.
+
+    Goes through ``Dataset.from_csv``, the route a run uses, rather than the validator behind
+    it: what R4 and R5 claim is that a bad record does not get *in*, not that some private
+    method rejects it.
+    """
+    import csv
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "probe.csv"
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(record))
+            writer.writeheader()
+            writer.writerow(record)
+        try:
+            loader.Dataset.from_csv(path)
+        except ValueError:
+            return False
+    return True
+
+
 # --- environment artifacts -----------------------------------------------------------
 
 
-def declared_packages() -> dict[str, Any]:
-    """The ``[packages]`` table of the committed Pipfile: what the project asks for."""
-    data = tomllib.loads((REPO_ROOT / "Pipfile").read_text(encoding="utf-8"))
-    return dict(data.get("packages", {}))
+def pipfile() -> dict[str, Any]:
+    """The committed Pipfile, parsed - what the project declares it wants."""
+    return tomllib.loads((REPO_ROOT / "Pipfile").read_text(encoding="utf-8"))
 
 
-def locked_distributions() -> set[str]:
-    """Every runtime distribution the committed Pipfile.lock resolves, transitive ones included.
+def pipfile_lock() -> dict[str, Any]:
+    """The committed Pipfile.lock, parsed - what a sync actually installs.
 
-    The lock rather than the Pipfile, because the lock is the set that actually gets
-    installed - a capability arriving transitively is in scope.
+    The whole document, because its readers want different parts of it: the resolved
+    distribution names, each entry's version and hashes, and the ``_meta`` hash that ties
+    the lock to a Pipfile.
     """
-    lock = json.loads((REPO_ROOT / "Pipfile.lock").read_text(encoding="utf-8"))
+    return json.loads((REPO_ROOT / "Pipfile.lock").read_text(encoding="utf-8"))
+
+
+def resolved_distributions(lock: dict[str, Any]) -> set[str]:
+    """The runtime distributions a lock resolves, transitive ones included."""
     return {name.lower() for name in lock.get("default", {})}
+
+
+# --- the committed data --------------------------------------------------------------
+
+
+def split_path(tier: str, split: str) -> Path:
+    """Where a committed split lives."""
+    return REPO_ROOT / "data" / tier / f"{split}.csv"
+
+
+def committed_splits() -> dict[tuple[str, str], Any]:
+    """Every committed split, read raw, keyed by ``(tier, split)``.
+
+    Read with pandas directly rather than through ``src.data.load_split``: the loader
+    validates, and a schema argument that read its data through the validator would be
+    assuming what it sets out to show. R4 and R5 confront the committed file and the
+    loader as two separate routes for exactly this reason.
+    """
+    _src_on_path()
+    import pandas as pd
+
+    return {
+        (tier, split): pd.read_csv(split_path(tier, split), dtype=str, keep_default_na=False)
+        for tier in TIERS
+        for split in SPLITS
+    }
+
+
+def counterfactual_groups() -> dict[str, dict[Any, dict[str, set]]]:
+    """Each tier's counterfactual split as its groups: the identity cells, texts and emotions of each.
+
+    The identity cell is a tuple in ``PROTECTED_ATTRIBUTES`` order, so a check can confront a
+    group with the 3x3x3 cross product without re-deriving the axis order.
+    """
+    _src_on_path()
+    import pandas as pd
+
+    from src import PROTECTED_ATTRIBUTES
+
+    axes = list(PROTECTED_ATTRIBUTES)
+    grouped: dict[str, dict[Any, dict[str, set]]] = {}
+    for tier in TIERS:
+        frame = pd.read_csv(split_path(tier, "counterfactual"), dtype=str, keep_default_na=False)
+        grouped[tier] = {
+            group_id: {
+                "identities": set(map(tuple, group[axes].itertuples(index=False, name=None))),
+                "texts": set(group["text"]),
+                "emotions": set(group["emotion"]),
+            }
+            for group_id, group in frame.groupby("group_id")
+        }
+    return grouped
 
 
 # --- run-produced artifacts ----------------------------------------------------------
 
 
 @functools.lru_cache(maxsize=None)
-def fitted_pipeline() -> Any:
-    """The fitted scikit-learn pipeline persisted under ``model/<MODEL>/``.
+def run_entry_point(version: str, tier: str) -> str:
+    """Execute a version's entry point in-process and return what it printed.
 
-    Raises ``FileNotFoundError`` when the version has not been trained; the evidence node
-    that surfaces this artifact reports that as a failed fact, which is the honest verdict -
-    an argument about a model cannot be made where no model exists.
+    In-process, so the argument observes the pipeline rather than a subprocess's exit code;
+    memoized, so the five requirements that read a run's report share one run. Running is
+    also what refreshes ``model/<version>/`` - which is the point of R33/R34's claims.
     """
+    _src_on_path()
+    import contextlib
+    import importlib
+    import io
+
+    module = importlib.import_module(f"run_{version}")
+    printed = io.StringIO()
+    argv = sys.argv
+    sys.argv = [f"run_{version}.py", "--tier", tier]
+    try:
+        with contextlib.redirect_stdout(printed):
+            module.main()
+    finally:
+        sys.argv = argv
+    return printed.getvalue()
+
+
+def persisted_metrics(version: str) -> dict[str, Any] | None:
+    """The ``metrics.json`` a run of that version wrote, or ``None`` if it never has."""
+    path = REPO_ROOT / "model" / version / "metrics.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def ensure_trained() -> None:
+    """Make ``model/<MODEL>/`` agree with the version and tier under argument.
+
+    A persisted model from a different tier answers a different question, so it is retrained
+    rather than trusted. Costs one run (~17s at the rich tier) and only when the artifact is
+    missing or stale.
+    """
+    record = persisted_metrics(MODEL)
+    if record is None or record.get("tier") != TIER:
+        run_entry_point(MODEL, TIER)
+
+
+@functools.lru_cache(maxsize=None)
+def fitted_pipeline() -> Any:
+    """The fitted scikit-learn pipeline persisted under ``model/<MODEL>/``."""
     _src_on_path()
     from src.persistence import ModelStore
 
+    ensure_trained()
     return ModelStore().load(MODEL)
 
 
@@ -142,3 +285,11 @@ def emotions() -> tuple[str, ...]:
     from src import EMOTIONS
 
     return EMOTIONS
+
+
+def wheel() -> Any:
+    """The wheel itself - ``src.wheel``, holding the distance function and the cost matrix."""
+    _src_on_path()
+    import src.wheel
+
+    return src.wheel
