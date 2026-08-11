@@ -1,0 +1,39 @@
+"""R8 - the classifier scores with an interpretable linear model, one score per emotion.
+
+Both legs read the same fact, the persisted pipeline's classifier step, and each reaches the
+*innermost* estimator, because the nesting differs by version: v1/v2 score with the step
+itself, while v3 wraps a calibrated classifier holding one fitted linear model per fold. That
+is why the second leg speaks of *each* coefficient matrix.
+
+Scope is the scorer, not the decision rule. v3 decides by minimum expected cost, which is not
+linear in the features; whether that decision is sound is R14's claim, not this one.
+"""
+
+from __future__ import annotations
+
+from sklearn.linear_model._base import LinearClassifierMixin
+
+from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
+from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+
+from steps.lib import repo
+
+
+@jpipe_link("r8:s_family")
+@jpipe(consume=["classifier_step"])
+def r8_s_family(classifier_step) -> bool:
+    """[check] Confront the innermost estimator of the classifier step with the linear family."""
+    scorers = repo.linear_scorers(classifier_step)
+    return bool(scorers) and all(isinstance(s, LinearClassifierMixin) for s in scorers)
+
+
+@jpipe_link("r8:s_rows")
+@jpipe(consume=["classifier_step"])
+def r8_s_rows(classifier_step) -> bool:
+    """[check] Confront each coefficient matrix's rows with the eight Plutchik emotions."""
+    emotions = repo.emotions()
+    scorers = repo.linear_scorers(classifier_step)
+    return bool(scorers) and all(
+        scorer.coef_.shape[0] == len(emotions) and set(scorer.classes_) == set(emotions)
+        for scorer in scorers
+    )

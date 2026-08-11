@@ -1,0 +1,78 @@
+{
+  "elements": [
+    {
+      "escaped": "text_features_are_deterministic_and_interpretable_r7",
+      "id": "r7:c",
+      "label": "Text features are deterministic and interpretable (R7)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "determinism_follows_from_no_stochastic_component_interpretability_from_named_terms",
+      "id": "r7:s",
+      "label": "Determinism follows from no stochastic component, interpretability from named terms",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_fitted_text_feature_step_of_the_pipeline_under_model",
+      "id": "r7:e_step",
+      "label": "The fitted text-feature step of the pipeline under model/",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_text_step_draws_on_no_stochastic_component",
+      "id": "r7:sc_det",
+      "label": "The text step draws on no stochastic component",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "inspect_the_text_step_s_parameters_for_a_random_seed_or_sampling_component",
+      "id": "r7:s_det",
+      "label": "Inspect the text step's parameters for a random seed or sampling component",
+      "type": "strategy"
+    },
+    {
+      "escaped": "each_text_feature_is_one_readable_term",
+      "id": "r7:sc_terms",
+      "label": "Each text feature is one readable term",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_feature_names_with_the_fitted_vocabulary",
+      "id": "r7:s_terms",
+      "label": "Confront the feature names with the fitted vocabulary",
+      "type": "strategy"
+    }
+  ],
+  "name": "r7",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r7:s",
+      "target": "r7:c"
+    },
+    {
+      "source": "r7:s_det",
+      "target": "r7:sc_det"
+    },
+    {
+      "source": "r7:s_terms",
+      "target": "r7:sc_terms"
+    },
+    {
+      "source": "r7:sc_det",
+      "target": "r7:s"
+    },
+    {
+      "source": "r7:sc_terms",
+      "target": "r7:s"
+    },
+    {
+      "source": "r7:e_step",
+      "target": "r7:s_det"
+    },
+    {
+      "source": "r7:e_step",
+      "target": "r7:s_terms"
+    }
+  ]
+}

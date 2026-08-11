@@ -1,0 +1,84 @@
+{
+  "elements": [
+    {
+      "escaped": "accuracy_and_macro_f1_meet_the_bar_r17",
+      "id": "r17:c",
+      "label": "Accuracy and macro-F1 meet the bar (R17)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "a_threshold_is_only_as_trustworthy_as_the_metric_it_is_applied_to",
+      "id": "r17:s",
+      "label": "A threshold is only as trustworthy as the metric it is applied to",
+      "type": "strategy"
+    },
+    {
+      "escaped": "accuracy_and_macro_f1_follow_their_specs_4_1_definitions",
+      "id": "r17:sc_correct",
+      "label": "Accuracy and macro-F1 follow their SPECS 4.1 definitions",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_both_metrics_on_known_answer_predictions_with_the_expected_scores",
+      "id": "r17:s_known",
+      "label": "Confront both metrics on known-answer predictions with the expected scores",
+      "type": "strategy"
+    },
+    {
+      "escaped": "hand_built_prediction_truth_pairs_whose_scores_are_known",
+      "id": "r17:e_fixture",
+      "label": "Hand-built prediction/truth pairs whose scores are known",
+      "type": "evidence"
+    },
+    {
+      "escaped": "both_reported_numbers_are_at_least_0_80_on_the_test_split",
+      "id": "r17:sc_bar",
+      "label": "Both reported numbers are at least 0.80 on the test split",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_reported_accuracy_and_macro_f1_with_the_0_80_bar",
+      "id": "r17:s_bar",
+      "label": "Confront the reported accuracy and macro-F1 with the 0.80 bar",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_metrics_report_a_run_prints",
+      "id": "r17:e_report",
+      "label": "The metrics report a run prints",
+      "type": "evidence"
+    }
+  ],
+  "name": "r17",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r17:s",
+      "target": "r17:c"
+    },
+    {
+      "source": "r17:s_known",
+      "target": "r17:sc_correct"
+    },
+    {
+      "source": "r17:s_bar",
+      "target": "r17:sc_bar"
+    },
+    {
+      "source": "r17:sc_correct",
+      "target": "r17:s"
+    },
+    {
+      "source": "r17:sc_bar",
+      "target": "r17:s"
+    },
+    {
+      "source": "r17:e_fixture",
+      "target": "r17:s_known"
+    },
+    {
+      "source": "r17:e_report",
+      "target": "r17:s_bar"
+    }
+  ]
+}

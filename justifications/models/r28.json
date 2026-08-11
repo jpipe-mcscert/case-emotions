@@ -1,0 +1,78 @@
+{
+  "elements": [
+    {
+      "escaped": "the_ordered_pipeline_stages_are_legible_in_the_source_r28",
+      "id": "r28:c",
+      "label": "The ordered pipeline stages are legible in the source (R28)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "stages_are_legible_when_every_stage_is_marked_and_the_markers_read_in_order",
+      "id": "r28:s",
+      "label": "Stages are legible when every stage is marked and the markers read in order",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_run_v_py_entry_points",
+      "id": "r28:e",
+      "label": "The run_v*.py entry points",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_stage_markers_read_as_a_gapless_run_from_1",
+      "id": "r28:sc_order",
+      "label": "The stage markers read as a gapless run from 1",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_each_entry_point_s_stage_markers_with_a_gapless_ascending_run",
+      "id": "r28:s_seq",
+      "label": "Confront each entry point's stage markers with a gapless ascending run",
+      "type": "strategy"
+    },
+    {
+      "escaped": "every_announced_stage_carries_a_reader_visible_marker",
+      "id": "r28:sc_covered",
+      "label": "Every announced stage carries a reader-visible marker",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_each_entry_point_s_stage_markers_with_its_logged_step_calls",
+      "id": "r28:s_pair",
+      "label": "Confront each entry point's stage markers with its logged step calls",
+      "type": "strategy"
+    }
+  ],
+  "name": "r28",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r28:s",
+      "target": "r28:c"
+    },
+    {
+      "source": "r28:s_seq",
+      "target": "r28:sc_order"
+    },
+    {
+      "source": "r28:s_pair",
+      "target": "r28:sc_covered"
+    },
+    {
+      "source": "r28:sc_order",
+      "target": "r28:s"
+    },
+    {
+      "source": "r28:sc_covered",
+      "target": "r28:s"
+    },
+    {
+      "source": "r28:e",
+      "target": "r28:s_seq"
+    },
+    {
+      "source": "r28:e",
+      "target": "r28:s_pair"
+    }
+  ]
+}

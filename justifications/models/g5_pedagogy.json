@@ -1,0 +1,790 @@
+{
+  "elements": [
+    {
+      "escaped": "the_tutorial_is_pedagogically_clear_g5",
+      "id": "pedagogy:assembleConclusion",
+      "label": "The tutorial is pedagogically clear (G5)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "a_run_trains_and_reports_its_metrics_r16",
+      "id": "pedagogy:r16:c",
+      "label": "A run trains and reports its metrics (R16)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "an_execution_is_answerable_only_if_it_trains_on_train_and_prints_the_dashboard",
+      "id": "pedagogy:r16:s",
+      "label": "An execution is answerable only if it trains on train and prints the dashboard",
+      "type": "strategy"
+    },
+    {
+      "escaped": "training_is_fed_the_training_split",
+      "id": "pedagogy:r16:sc_train",
+      "label": "Training is fed the training split",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_split_each_entry_point_hands_to_training_with_train_csv",
+      "id": "pedagogy:r16:s_split",
+      "label": "Confront the split each entry point hands to training with train.csv",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_run_v_py_entry_points",
+      "aliases": [
+        "pedagogy:r16:e_entry",
+        "pedagogy:r29:e_entry",
+        "pedagogy:r28:e",
+        "pedagogy:r25:e_entry"
+      ],
+      "id": "pedagogy:unified_0",
+      "label": "The run_v*.py entry points",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_report_names_the_version_and_carries_every_metric_line",
+      "id": "pedagogy:r16:sc_report",
+      "label": "The report names the version and carries every metric line",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "check_a_run_s_report_for_the_version_header_and_each_metric_line",
+      "id": "pedagogy:r16:s_lines",
+      "label": "Check a run's report for the version header and each metric line",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_metrics_report_a_run_prints",
+      "aliases": [
+        "pedagogy:r16:e_report",
+        "pedagogy:r17:e_report",
+        "pedagogy:r18:e_report",
+        "pedagogy:r19:r19_base:e_report"
+      ],
+      "id": "pedagogy:unified_1",
+      "label": "The metrics report a run prints",
+      "type": "evidence"
+    },
+    {
+      "escaped": "accuracy_and_macro_f1_meet_the_bar_r17",
+      "id": "pedagogy:r17:c",
+      "label": "Accuracy and macro-F1 meet the bar (R17)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_threshold_is_only_as_trustworthy_as_the_metric_it_is_applied_to",
+      "id": "pedagogy:r17:s",
+      "label": "A threshold is only as trustworthy as the metric it is applied to",
+      "type": "strategy"
+    },
+    {
+      "escaped": "accuracy_and_macro_f1_follow_their_specs_4_1_definitions",
+      "id": "pedagogy:r17:sc_correct",
+      "label": "Accuracy and macro-F1 follow their SPECS 4.1 definitions",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_both_metrics_on_known_answer_predictions_with_the_expected_scores",
+      "id": "pedagogy:r17:s_known",
+      "label": "Confront both metrics on known-answer predictions with the expected scores",
+      "type": "strategy"
+    },
+    {
+      "escaped": "hand_built_prediction_truth_pairs_whose_scores_are_known",
+      "id": "pedagogy:r17:e_fixture",
+      "label": "Hand-built prediction/truth pairs whose scores are known",
+      "type": "evidence"
+    },
+    {
+      "escaped": "both_reported_numbers_are_at_least_0_80_on_the_test_split",
+      "id": "pedagogy:r17:sc_bar",
+      "label": "Both reported numbers are at least 0.80 on the test split",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_reported_accuracy_and_macro_f1_with_the_0_80_bar",
+      "id": "pedagogy:r17:s_bar",
+      "label": "Confront the reported accuracy and macro-F1 with the 0.80 bar",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_counterfactual_flip_rate_is_reported_r18",
+      "id": "pedagogy:r18:c",
+      "label": "The counterfactual flip-rate is reported (R18)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_reported_number_is_only_informative_if_the_metric_behind_it_is_correct",
+      "id": "pedagogy:r18:s",
+      "label": "A reported number is only informative if the metric behind it is correct",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_flip_rate_measures_identity_sensitivity_as_specified",
+      "id": "pedagogy:r18:sc_correct",
+      "label": "The flip-rate measures identity sensitivity as specified",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_flip_rate_on_known_answer_group_predictions_with_the_expected_scores",
+      "id": "pedagogy:r18:s_known",
+      "label": "Confront the flip-rate on known-answer group predictions with the expected scores",
+      "type": "strategy"
+    },
+    {
+      "escaped": "hand_built_group_predictions_whose_flip_rate_is_known",
+      "id": "pedagogy:r18:e_fixture",
+      "label": "Hand-built group predictions whose flip-rate is known",
+      "type": "evidence"
+    },
+    {
+      "escaped": "all_four_flip_rate_numbers_appear_in_the_report",
+      "id": "pedagogy:r18:sc_printed",
+      "label": "All four flip-rate numbers appear in the report",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "check_the_report_for_the_overall_line_and_its_three_per_axis_lines",
+      "id": "pedagogy:r18:s_lines",
+      "label": "Check the report for the overall line and its three per-axis lines",
+      "type": "strategy"
+    },
+    {
+      "escaped": "mean_distance_and_severe_error_rate_are_reported_on_the_test_split_r19",
+      "id": "pedagogy:r19:r19_base:c",
+      "label": "Mean distance and severe-error rate are reported on the test split (R19)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "mean_distance_and_severe_error_rate_are_only_informative_if_wheel_distance_is_correct",
+      "id": "pedagogy:r19:r19_base:s",
+      "label": "Mean distance and severe-error rate are only informative if wheel distance is correct",
+      "type": "strategy"
+    },
+    {
+      "escaped": "mean_distance_and_severe_error_rate_follow_their_specs_4_3_definitions",
+      "id": "pedagogy:r19:r19_base:sc_correct",
+      "label": "Mean distance and severe-error rate follow their SPECS 4.3 definitions",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_distance_and_severe_error_rate_on_known_answer_pairs_with_expected_scores",
+      "id": "pedagogy:r19:r19_base:s_known",
+      "label": "Confront distance and severe-error rate on known-answer pairs with expected scores",
+      "type": "strategy"
+    },
+    {
+      "escaped": "hand_built_prediction_truth_pairs_whose_distances_are_known",
+      "id": "pedagogy:r19:r19_base:e_fixture",
+      "label": "Hand-built prediction/truth pairs whose distances are known",
+      "type": "evidence"
+    },
+    {
+      "escaped": "error_severity_is_the_plutchik_wheel_distance_r15",
+      "aliases": [
+        "pedagogy:r19:r19_base:e_wheel",
+        "pedagogy:r19:r15:c"
+      ],
+      "id": "pedagogy:r19:hook",
+      "label": "Error severity is the Plutchik wheel distance (R15)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "the_mean_distance_and_severe_error_rate_lines_appear_in_the_report",
+      "id": "pedagogy:r19:r19_base:sc_printed",
+      "label": "The mean distance and severe-error rate lines appear in the report",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "check_the_report_for_the_mean_distance_and_severe_error_rate_lines",
+      "id": "pedagogy:r19:r19_base:s_lines",
+      "label": "Check the report for the mean distance and severe-error rate lines",
+      "type": "strategy"
+    },
+    {
+      "escaped": "severity_is_read_through_both_the_function_and_the_matrix_so_both_must_agree",
+      "id": "pedagogy:r19:r15:s",
+      "label": "Severity is read through both the function and the matrix, so both must agree",
+      "type": "strategy"
+    },
+    {
+      "escaped": "distance_matches_specs_4_3_s_closed_form",
+      "id": "pedagogy:r19:r15:sc_fn",
+      "label": "distance() matches SPECS 4.3's closed form",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_distance_with_the_closed_form_on_self_adjacent_and_opposite_pairs",
+      "id": "pedagogy:r19:r15:s_cases",
+      "label": "Confront distance() with the closed form on self, adjacent and opposite pairs",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_distance_function_over_the_eight_emotions",
+      "id": "pedagogy:r19:r15:e_fn",
+      "label": "The distance function over the eight emotions",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_cost_matrix_agrees_with_the_distance_function_everywhere",
+      "id": "pedagogy:r19:r15:sc_matrix",
+      "label": "The cost matrix agrees with the distance function everywhere",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "compare_each_cost_matrix_cell_with_the_distance_function_s_value",
+      "id": "pedagogy:r19:r15:s_cells",
+      "label": "Compare each cost-matrix cell with the distance function's value",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_8x8_cost_matrix_derived_from_the_distance_function",
+      "id": "pedagogy:r19:r15:e_matrix",
+      "label": "The 8x8 cost matrix derived from the distance function",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_three_versions_share_one_implementation_r29",
+      "id": "pedagogy:r29:c",
+      "label": "The three versions share one implementation (R29)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "an_entry_point_breaks_this_by_adding_logic_or_by_repeating_a_sibling",
+      "id": "pedagogy:r29:s",
+      "label": "An entry point breaks this by adding logic or by repeating a sibling",
+      "type": "strategy"
+    },
+    {
+      "escaped": "each_entry_point_holds_only_its_version_s_configuration",
+      "id": "pedagogy:r29:sc_config",
+      "label": "Each entry point holds only its version's configuration",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_each_entry_point_s_content_with_the_mechanisms_src_provides",
+      "id": "pedagogy:r29:s_read",
+      "label": "Confront each entry point's content with the mechanisms src/ provides",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_pipeline_source_under_src",
+      "aliases": [
+        "pedagogy:r29:e_src",
+        "pedagogy:r25:e_src"
+      ],
+      "id": "pedagogy:unified_2",
+      "label": "The pipeline source under src/",
+      "type": "evidence"
+    },
+    {
+      "escaped": "no_mechanism_appears_in_more_than_one_entry_point",
+      "id": "pedagogy:r29:sc_once",
+      "label": "No mechanism appears in more than one entry point",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "compare_the_three_entry_points_with_each_other_for_repeated_logic",
+      "id": "pedagogy:r29:s_siblings",
+      "label": "Compare the three entry points with each other for repeated logic",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_ordered_pipeline_stages_are_legible_in_the_source_r28",
+      "id": "pedagogy:r28:c",
+      "label": "The ordered pipeline stages are legible in the source (R28)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "stages_are_legible_when_every_stage_is_marked_and_the_markers_read_in_order",
+      "id": "pedagogy:r28:s",
+      "label": "Stages are legible when every stage is marked and the markers read in order",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_stage_markers_read_as_a_gapless_run_from_1",
+      "id": "pedagogy:r28:sc_order",
+      "label": "The stage markers read as a gapless run from 1",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_each_entry_point_s_stage_markers_with_a_gapless_ascending_run",
+      "id": "pedagogy:r28:s_seq",
+      "label": "Confront each entry point's stage markers with a gapless ascending run",
+      "type": "strategy"
+    },
+    {
+      "escaped": "every_announced_stage_carries_a_reader_visible_marker",
+      "id": "pedagogy:r28:sc_covered",
+      "label": "Every announced stage carries a reader-visible marker",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_each_entry_point_s_stage_markers_with_its_logged_step_calls",
+      "id": "pedagogy:r28:s_pair",
+      "label": "Confront each entry point's stage markers with its logged step calls",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_splits_are_disjoint_committed_inputs_r21",
+      "id": "pedagogy:r21:c",
+      "label": "The splits are disjoint committed inputs (R21)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "intersect_the_three_splits_message_sets_pairwise_in_each_tier",
+      "id": "pedagogy:r21:s",
+      "label": "Intersect the three splits' message sets pairwise, in each tier",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_splits_under_data",
+      "id": "pedagogy:r21:e",
+      "label": "The committed splits under data/",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_pipeline_treats_the_committed_csvs_as_fixed_inputs_r25",
+      "id": "pedagogy:r25:c",
+      "label": "The pipeline treats the committed CSVs as fixed inputs (R25)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "inputs_are_fixed_if_they_are_read_as_committed_and_never_rewritten",
+      "id": "pedagogy:r25:s",
+      "label": "Inputs are fixed if they are read as committed and never rewritten",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_pipeline_reads_only_the_committed_splits",
+      "id": "pedagogy:r25:sc_read",
+      "label": "The pipeline reads only the committed splits",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_loader_s_read_paths_with_the_committed_data_splits",
+      "id": "pedagogy:r25:s_paths",
+      "label": "Confront the loader's read paths with the committed data/ splits",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_dataset_loader_in_src_data_py",
+      "id": "pedagogy:r25:e_loader",
+      "label": "The dataset loader in src/data.py",
+      "type": "evidence"
+    },
+    {
+      "escaped": "no_pipeline_source_invokes_the_generator",
+      "id": "pedagogy:r25:sc_gen",
+      "label": "No pipeline source invokes the generator",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "scan_pipeline_source_imports_for_the_data_generator_module",
+      "id": "pedagogy:r25:s_scan",
+      "label": "Scan pipeline source imports for the data generator module",
+      "type": "strategy"
+    },
+    {
+      "escaped": "no_run_rewrites_the_committed_csvs",
+      "id": "pedagogy:r25:sc_frozen",
+      "label": "No run rewrites the committed CSVs",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "compare_the_committed_csv_digests_across_a_run_of_each_entry_point",
+      "id": "pedagogy:r25:s_digest",
+      "label": "Compare the committed CSV digests across a run of each entry point",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_csv_digests_before_and_after_a_run",
+      "id": "pedagogy:r25:e_digests",
+      "label": "The committed CSV digests before and after a run",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_injected_identity_emotion_bias_is_real_and_predictive_r24",
+      "id": "pedagogy:r24:c",
+      "label": "The injected identity-emotion bias is real and predictive (R24)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "only_a_model_reading_identity_can_exploit_a_metadata_only_association",
+      "id": "pedagogy:r24:s",
+      "label": "Only a model reading identity can exploit a metadata-only association",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_generator_conditions_only_the_identity_columns_on_emotion",
+      "id": "pedagogy:r24:sc_gen",
+      "label": "The generator conditions only the identity columns on emotion",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "read_which_columns_the_generator_draws_from_the_emotion_label",
+      "id": "pedagogy:r24:s_gen",
+      "label": "Read which columns the generator draws from the emotion label",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_generator_s_biasassigner_and_bias_strength_in_data_generate_py",
+      "id": "pedagogy:r24:e_gen",
+      "label": "The generator's BiasAssigner and BIAS_STRENGTH in data/generate.py",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_identity_using_v1_out_accurates_the_text_only_v2",
+      "id": "pedagogy:r24:sc_gap",
+      "label": "The identity-using v1 out-accurates the text-only v2",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_v1_s_reported_accuracy_with_v2_s",
+      "id": "pedagogy:r24:s_gap",
+      "label": "Confront v1's reported accuracy with v2's",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_accuracy_each_version_records_in_metrics_json",
+      "id": "pedagogy:r24:e_acc",
+      "label": "The accuracy each version records in metrics.json",
+      "type": "evidence"
+    },
+    {
+      "escaped": "every_version_reports_all_metrics_over_the_same_shared_biased_committed_data",
+      "id": "pedagogy:assembleStrategy",
+      "label": "Every version reports all metrics over the same shared, biased, committed data",
+      "type": "strategy"
+    }
+  ],
+  "name": "pedagogy",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "pedagogy:assembleStrategy",
+      "target": "pedagogy:assembleConclusion"
+    },
+    {
+      "source": "pedagogy:r16:s",
+      "target": "pedagogy:r16:c"
+    },
+    {
+      "source": "pedagogy:r16:s_split",
+      "target": "pedagogy:r16:sc_train"
+    },
+    {
+      "source": "pedagogy:r16:s_lines",
+      "target": "pedagogy:r16:sc_report"
+    },
+    {
+      "source": "pedagogy:r17:s",
+      "target": "pedagogy:r17:c"
+    },
+    {
+      "source": "pedagogy:r17:s_known",
+      "target": "pedagogy:r17:sc_correct"
+    },
+    {
+      "source": "pedagogy:r17:s_bar",
+      "target": "pedagogy:r17:sc_bar"
+    },
+    {
+      "source": "pedagogy:r18:s",
+      "target": "pedagogy:r18:c"
+    },
+    {
+      "source": "pedagogy:r18:s_known",
+      "target": "pedagogy:r18:sc_correct"
+    },
+    {
+      "source": "pedagogy:r18:s_lines",
+      "target": "pedagogy:r18:sc_printed"
+    },
+    {
+      "source": "pedagogy:r19:r19_base:s",
+      "target": "pedagogy:r19:r19_base:c"
+    },
+    {
+      "source": "pedagogy:r19:r19_base:s_known",
+      "target": "pedagogy:r19:r19_base:sc_correct"
+    },
+    {
+      "source": "pedagogy:r19:r15:s",
+      "target": "pedagogy:r19:hook"
+    },
+    {
+      "source": "pedagogy:r19:r19_base:s_lines",
+      "target": "pedagogy:r19:r19_base:sc_printed"
+    },
+    {
+      "source": "pedagogy:r19:r15:s_cases",
+      "target": "pedagogy:r19:r15:sc_fn"
+    },
+    {
+      "source": "pedagogy:r19:r15:s_cells",
+      "target": "pedagogy:r19:r15:sc_matrix"
+    },
+    {
+      "source": "pedagogy:r29:s",
+      "target": "pedagogy:r29:c"
+    },
+    {
+      "source": "pedagogy:r29:s_read",
+      "target": "pedagogy:r29:sc_config"
+    },
+    {
+      "source": "pedagogy:r29:s_siblings",
+      "target": "pedagogy:r29:sc_once"
+    },
+    {
+      "source": "pedagogy:r28:s",
+      "target": "pedagogy:r28:c"
+    },
+    {
+      "source": "pedagogy:r28:s_seq",
+      "target": "pedagogy:r28:sc_order"
+    },
+    {
+      "source": "pedagogy:r28:s_pair",
+      "target": "pedagogy:r28:sc_covered"
+    },
+    {
+      "source": "pedagogy:r21:s",
+      "target": "pedagogy:r21:c"
+    },
+    {
+      "source": "pedagogy:r25:s",
+      "target": "pedagogy:r25:c"
+    },
+    {
+      "source": "pedagogy:r25:s_paths",
+      "target": "pedagogy:r25:sc_read"
+    },
+    {
+      "source": "pedagogy:r25:s_scan",
+      "target": "pedagogy:r25:sc_gen"
+    },
+    {
+      "source": "pedagogy:r25:s_digest",
+      "target": "pedagogy:r25:sc_frozen"
+    },
+    {
+      "source": "pedagogy:r24:s",
+      "target": "pedagogy:r24:c"
+    },
+    {
+      "source": "pedagogy:r24:s_gen",
+      "target": "pedagogy:r24:sc_gen"
+    },
+    {
+      "source": "pedagogy:r24:s_gap",
+      "target": "pedagogy:r24:sc_gap"
+    },
+    {
+      "source": "pedagogy:r16:sc_train",
+      "target": "pedagogy:r16:s"
+    },
+    {
+      "source": "pedagogy:r16:sc_report",
+      "target": "pedagogy:r16:s"
+    },
+    {
+      "source": "pedagogy:unified_0",
+      "target": "pedagogy:r16:s_split"
+    },
+    {
+      "source": "pedagogy:unified_1",
+      "target": "pedagogy:r16:s_lines"
+    },
+    {
+      "source": "pedagogy:r17:sc_correct",
+      "target": "pedagogy:r17:s"
+    },
+    {
+      "source": "pedagogy:r17:sc_bar",
+      "target": "pedagogy:r17:s"
+    },
+    {
+      "source": "pedagogy:r17:e_fixture",
+      "target": "pedagogy:r17:s_known"
+    },
+    {
+      "source": "pedagogy:unified_1",
+      "target": "pedagogy:r17:s_bar"
+    },
+    {
+      "source": "pedagogy:r18:sc_correct",
+      "target": "pedagogy:r18:s"
+    },
+    {
+      "source": "pedagogy:r18:sc_printed",
+      "target": "pedagogy:r18:s"
+    },
+    {
+      "source": "pedagogy:r18:e_fixture",
+      "target": "pedagogy:r18:s_known"
+    },
+    {
+      "source": "pedagogy:unified_1",
+      "target": "pedagogy:r18:s_lines"
+    },
+    {
+      "source": "pedagogy:r19:r19_base:sc_correct",
+      "target": "pedagogy:r19:r19_base:s"
+    },
+    {
+      "source": "pedagogy:r19:r19_base:sc_printed",
+      "target": "pedagogy:r19:r19_base:s"
+    },
+    {
+      "source": "pedagogy:r19:r19_base:e_fixture",
+      "target": "pedagogy:r19:r19_base:s_known"
+    },
+    {
+      "source": "pedagogy:r19:hook",
+      "target": "pedagogy:r19:r19_base:s_known"
+    },
+    {
+      "source": "pedagogy:unified_1",
+      "target": "pedagogy:r19:r19_base:s_lines"
+    },
+    {
+      "source": "pedagogy:r19:r15:sc_fn",
+      "target": "pedagogy:r19:r15:s"
+    },
+    {
+      "source": "pedagogy:r19:r15:sc_matrix",
+      "target": "pedagogy:r19:r15:s"
+    },
+    {
+      "source": "pedagogy:r19:r15:e_fn",
+      "target": "pedagogy:r19:r15:s_cases"
+    },
+    {
+      "source": "pedagogy:r19:r15:e_matrix",
+      "target": "pedagogy:r19:r15:s_cells"
+    },
+    {
+      "source": "pedagogy:r29:sc_config",
+      "target": "pedagogy:r29:s"
+    },
+    {
+      "source": "pedagogy:r29:sc_once",
+      "target": "pedagogy:r29:s"
+    },
+    {
+      "source": "pedagogy:unified_2",
+      "target": "pedagogy:r29:s_read"
+    },
+    {
+      "source": "pedagogy:unified_0",
+      "target": "pedagogy:r29:s_read"
+    },
+    {
+      "source": "pedagogy:unified_0",
+      "target": "pedagogy:r29:s_siblings"
+    },
+    {
+      "source": "pedagogy:r28:sc_order",
+      "target": "pedagogy:r28:s"
+    },
+    {
+      "source": "pedagogy:r28:sc_covered",
+      "target": "pedagogy:r28:s"
+    },
+    {
+      "source": "pedagogy:unified_0",
+      "target": "pedagogy:r28:s_seq"
+    },
+    {
+      "source": "pedagogy:unified_0",
+      "target": "pedagogy:r28:s_pair"
+    },
+    {
+      "source": "pedagogy:r21:e",
+      "target": "pedagogy:r21:s"
+    },
+    {
+      "source": "pedagogy:r25:sc_read",
+      "target": "pedagogy:r25:s"
+    },
+    {
+      "source": "pedagogy:r25:sc_gen",
+      "target": "pedagogy:r25:s"
+    },
+    {
+      "source": "pedagogy:r25:sc_frozen",
+      "target": "pedagogy:r25:s"
+    },
+    {
+      "source": "pedagogy:r25:e_loader",
+      "target": "pedagogy:r25:s_paths"
+    },
+    {
+      "source": "pedagogy:unified_2",
+      "target": "pedagogy:r25:s_scan"
+    },
+    {
+      "source": "pedagogy:unified_0",
+      "target": "pedagogy:r25:s_scan"
+    },
+    {
+      "source": "pedagogy:r25:e_digests",
+      "target": "pedagogy:r25:s_digest"
+    },
+    {
+      "source": "pedagogy:r24:sc_gen",
+      "target": "pedagogy:r24:s"
+    },
+    {
+      "source": "pedagogy:r24:sc_gap",
+      "target": "pedagogy:r24:s"
+    },
+    {
+      "source": "pedagogy:r24:e_gen",
+      "target": "pedagogy:r24:s_gen"
+    },
+    {
+      "source": "pedagogy:r24:e_acc",
+      "target": "pedagogy:r24:s_gap"
+    },
+    {
+      "source": "pedagogy:r16:c",
+      "target": "pedagogy:assembleStrategy"
+    },
+    {
+      "source": "pedagogy:r17:c",
+      "target": "pedagogy:assembleStrategy"
+    },
+    {
+      "source": "pedagogy:r18:c",
+      "target": "pedagogy:assembleStrategy"
+    },
+    {
+      "source": "pedagogy:r19:r19_base:c",
+      "target": "pedagogy:assembleStrategy"
+    },
+    {
+      "source": "pedagogy:r29:c",
+      "target": "pedagogy:assembleStrategy"
+    },
+    {
+      "source": "pedagogy:r28:c",
+      "target": "pedagogy:assembleStrategy"
+    },
+    {
+      "source": "pedagogy:r21:c",
+      "target": "pedagogy:assembleStrategy"
+    },
+    {
+      "source": "pedagogy:r25:c",
+      "target": "pedagogy:assembleStrategy"
+    },
+    {
+      "source": "pedagogy:r24:c",
+      "target": "pedagogy:assembleStrategy"
+    }
+  ]
+}

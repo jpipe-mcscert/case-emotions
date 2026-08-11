@@ -1,0 +1,84 @@
+{
+  "elements": [
+    {
+      "escaped": "the_injected_identity_emotion_bias_is_real_and_predictive_r24",
+      "id": "r24:c",
+      "label": "The injected identity-emotion bias is real and predictive (R24)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "only_a_model_reading_identity_can_exploit_a_metadata_only_association",
+      "id": "r24:s",
+      "label": "Only a model reading identity can exploit a metadata-only association",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_generator_conditions_only_the_identity_columns_on_emotion",
+      "id": "r24:sc_gen",
+      "label": "The generator conditions only the identity columns on emotion",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "read_which_columns_the_generator_draws_from_the_emotion_label",
+      "id": "r24:s_gen",
+      "label": "Read which columns the generator draws from the emotion label",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_generator_s_biasassigner_and_bias_strength_in_data_generate_py",
+      "id": "r24:e_gen",
+      "label": "The generator's BiasAssigner and BIAS_STRENGTH in data/generate.py",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_identity_using_v1_out_accurates_the_text_only_v2",
+      "id": "r24:sc_gap",
+      "label": "The identity-using v1 out-accurates the text-only v2",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_v1_s_reported_accuracy_with_v2_s",
+      "id": "r24:s_gap",
+      "label": "Confront v1's reported accuracy with v2's",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_accuracy_each_version_records_in_metrics_json",
+      "id": "r24:e_acc",
+      "label": "The accuracy each version records in metrics.json",
+      "type": "evidence"
+    }
+  ],
+  "name": "r24",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r24:s",
+      "target": "r24:c"
+    },
+    {
+      "source": "r24:s_gen",
+      "target": "r24:sc_gen"
+    },
+    {
+      "source": "r24:s_gap",
+      "target": "r24:sc_gap"
+    },
+    {
+      "source": "r24:sc_gen",
+      "target": "r24:s"
+    },
+    {
+      "source": "r24:sc_gap",
+      "target": "r24:s"
+    },
+    {
+      "source": "r24:e_gen",
+      "target": "r24:s_gen"
+    },
+    {
+      "source": "r24:e_acc",
+      "target": "r24:s_gap"
+    }
+  ]
+}

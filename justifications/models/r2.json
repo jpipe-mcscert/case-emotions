@@ -1,0 +1,34 @@
+{
+  "elements": [
+    {
+      "escaped": "every_predicted_label_is_one_of_the_eight_plutchik_primaries_r2",
+      "id": "r2:c",
+      "label": "Every predicted label is one of the eight Plutchik primaries (R2)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "confront_the_predicted_label_set_with_the_eight_plutchik_primaries",
+      "id": "r2:s",
+      "label": "Confront the predicted label set with the eight Plutchik primaries",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_predicted_test_split_labels_and_the_plutchik_label_set",
+      "id": "r2:e",
+      "label": "The predicted test-split labels and the Plutchik label set",
+      "type": "evidence"
+    }
+  ],
+  "name": "r2",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r2:s",
+      "target": "r2:c"
+    },
+    {
+      "source": "r2:e",
+      "target": "r2:s"
+    }
+  ]
+}

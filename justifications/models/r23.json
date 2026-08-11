@@ -1,0 +1,84 @@
+{
+  "elements": [
+    {
+      "escaped": "a_committed_generator_produced_the_dataset_and_its_recipe_is_on_the_record_r23",
+      "id": "r23:c",
+      "label": "A committed generator produced the dataset, and its recipe is on the record (R23)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "a_dataset_s_origin_is_on_the_record_when_its_producing_script_is_committed_and_its_run_is_logged",
+      "id": "r23:s",
+      "label": "A dataset's origin is on the record when its producing script is committed and its run is logged",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_splits_are_the_output_of_a_recorded_generator_run",
+      "id": "r23:sc_run",
+      "label": "The committed splits are the output of a recorded generator run",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_log_s_tier_and_model_with_the_splits_committed_beside_it_they_describe_the_same_run",
+      "id": "r23:s_log",
+      "label": "Confront the log's tier and model with the splits committed beside it; they describe the same run",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_generation_log_and_statistics_committed_beside_the_dataset",
+      "id": "r23:e_log",
+      "label": "The generation log and statistics committed beside the dataset",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_procedure_that_produced_the_dataset_is_on_the_record",
+      "id": "r23:sc_recipe",
+      "label": "The procedure that produced the dataset is on the record",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "inspect_the_generator_for_the_volumes_prompts_and_seed_it_uses_and_the_splits_it_writes",
+      "id": "r23:s_recipe",
+      "label": "Inspect the generator for the volumes, prompts and seed it uses and the splits it writes",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_data_generate_py_and_its_documented_invocation",
+      "id": "r23:e_generator",
+      "label": "The committed data/generate.py and its documented invocation",
+      "type": "evidence"
+    }
+  ],
+  "name": "r23",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r23:s",
+      "target": "r23:c"
+    },
+    {
+      "source": "r23:s_log",
+      "target": "r23:sc_run"
+    },
+    {
+      "source": "r23:s_recipe",
+      "target": "r23:sc_recipe"
+    },
+    {
+      "source": "r23:sc_run",
+      "target": "r23:s"
+    },
+    {
+      "source": "r23:sc_recipe",
+      "target": "r23:s"
+    },
+    {
+      "source": "r23:e_log",
+      "target": "r23:s_log"
+    },
+    {
+      "source": "r23:e_generator",
+      "target": "r23:s_recipe"
+    }
+  ]
+}

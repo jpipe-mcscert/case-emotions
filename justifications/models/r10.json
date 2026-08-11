@@ -1,0 +1,84 @@
+{
+  "elements": [
+    {
+      "escaped": "the_dependency_environment_is_pinned_by_committed_artifacts_r10",
+      "id": "r10:c",
+      "label": "The dependency environment is pinned by committed artifacts (R10)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "an_environment_is_pinned_when_its_declarations_are_exact_and_its_resolution_is_committed",
+      "id": "r10:s",
+      "label": "An environment is pinned when its declarations are exact and its resolution is committed",
+      "type": "strategy"
+    },
+    {
+      "escaped": "every_declared_runtime_dependency_pins_an_exact_version",
+      "id": "r10:sc_declared",
+      "label": "Every declared runtime dependency pins an exact version",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_each_declared_package_s_version_specifier_with_the_exact_form",
+      "id": "r10:s_specs",
+      "label": "Confront each declared package's version specifier with the exact == form",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_pipfile",
+      "id": "r10:e_pipfile",
+      "label": "The committed Pipfile",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_resolved_dependency_set_is_pinned_in_the_repository",
+      "id": "r10:sc_resolved",
+      "label": "The resolved dependency set is pinned in the repository",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_lock_s_resolved_entries_with_the_exact_version_and_hash_form",
+      "id": "r10:s_lock",
+      "label": "Confront the lock's resolved entries with the exact-version and hash form",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_pipfile_lock",
+      "id": "r10:e_lock",
+      "label": "The committed Pipfile.lock",
+      "type": "evidence"
+    }
+  ],
+  "name": "r10",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r10:s",
+      "target": "r10:c"
+    },
+    {
+      "source": "r10:s_specs",
+      "target": "r10:sc_declared"
+    },
+    {
+      "source": "r10:s_lock",
+      "target": "r10:sc_resolved"
+    },
+    {
+      "source": "r10:sc_declared",
+      "target": "r10:s"
+    },
+    {
+      "source": "r10:sc_resolved",
+      "target": "r10:s"
+    },
+    {
+      "source": "r10:e_pipfile",
+      "target": "r10:s_specs"
+    },
+    {
+      "source": "r10:e_lock",
+      "target": "r10:s_lock"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "elements": [
+    {
+      "escaped": "each_counterfactual_group_is_the_full_27_cell_identity_grid_r22",
+      "id": "r22:c",
+      "label": "Each counterfactual group is the full 27-cell identity grid (R22)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "confront_each_group_s_identity_cells_with_the_3x3x3_cross_product",
+      "id": "r22:s",
+      "label": "Confront each group's identity cells with the 3x3x3 cross product",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_counterfactual_splits_and_their_identity_cells_per_group_id",
+      "id": "r22:e",
+      "label": "The committed counterfactual splits and their identity cells per group_id",
+      "type": "evidence"
+    }
+  ],
+  "name": "r22",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r22:s",
+      "target": "r22:c"
+    },
+    {
+      "source": "r22:e",
+      "target": "r22:s"
+    }
+  ]
+}

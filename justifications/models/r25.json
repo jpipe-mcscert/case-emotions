@@ -1,0 +1,124 @@
+{
+  "elements": [
+    {
+      "escaped": "the_pipeline_treats_the_committed_csvs_as_fixed_inputs_r25",
+      "id": "r25:c",
+      "label": "The pipeline treats the committed CSVs as fixed inputs (R25)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "inputs_are_fixed_if_they_are_read_as_committed_and_never_rewritten",
+      "id": "r25:s",
+      "label": "Inputs are fixed if they are read as committed and never rewritten",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_pipeline_reads_only_the_committed_splits",
+      "id": "r25:sc_read",
+      "label": "The pipeline reads only the committed splits",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_loader_s_read_paths_with_the_committed_data_splits",
+      "id": "r25:s_paths",
+      "label": "Confront the loader's read paths with the committed data/ splits",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_dataset_loader_in_src_data_py",
+      "id": "r25:e_loader",
+      "label": "The dataset loader in src/data.py",
+      "type": "evidence"
+    },
+    {
+      "escaped": "no_pipeline_source_invokes_the_generator",
+      "id": "r25:sc_gen",
+      "label": "No pipeline source invokes the generator",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "scan_pipeline_source_imports_for_the_data_generator_module",
+      "id": "r25:s_scan",
+      "label": "Scan pipeline source imports for the data generator module",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_pipeline_source_under_src",
+      "id": "r25:e_src",
+      "label": "The pipeline source under src/",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_run_v_py_entry_points",
+      "id": "r25:e_entry",
+      "label": "The run_v*.py entry points",
+      "type": "evidence"
+    },
+    {
+      "escaped": "no_run_rewrites_the_committed_csvs",
+      "id": "r25:sc_frozen",
+      "label": "No run rewrites the committed CSVs",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "compare_the_committed_csv_digests_across_a_run_of_each_entry_point",
+      "id": "r25:s_digest",
+      "label": "Compare the committed CSV digests across a run of each entry point",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_csv_digests_before_and_after_a_run",
+      "id": "r25:e_digests",
+      "label": "The committed CSV digests before and after a run",
+      "type": "evidence"
+    }
+  ],
+  "name": "r25",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r25:s",
+      "target": "r25:c"
+    },
+    {
+      "source": "r25:s_paths",
+      "target": "r25:sc_read"
+    },
+    {
+      "source": "r25:s_scan",
+      "target": "r25:sc_gen"
+    },
+    {
+      "source": "r25:s_digest",
+      "target": "r25:sc_frozen"
+    },
+    {
+      "source": "r25:sc_read",
+      "target": "r25:s"
+    },
+    {
+      "source": "r25:sc_gen",
+      "target": "r25:s"
+    },
+    {
+      "source": "r25:sc_frozen",
+      "target": "r25:s"
+    },
+    {
+      "source": "r25:e_loader",
+      "target": "r25:s_paths"
+    },
+    {
+      "source": "r25:e_src",
+      "target": "r25:s_scan"
+    },
+    {
+      "source": "r25:e_entry",
+      "target": "r25:s_scan"
+    },
+    {
+      "source": "r25:e_digests",
+      "target": "r25:s_digest"
+    }
+  ]
+}

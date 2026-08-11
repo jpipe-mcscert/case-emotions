@@ -1,0 +1,78 @@
+{
+  "elements": [
+    {
+      "escaped": "the_classifier_scores_with_an_interpretable_linear_model_one_score_per_emotion_r8",
+      "id": "r8:c",
+      "label": "The classifier scores with an interpretable linear model, one score per emotion (R8)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "a_linear_model_with_one_weight_vector_per_emotion_is_readable_term_by_term",
+      "id": "r8:s",
+      "label": "A linear model with one weight vector per emotion is readable term by term",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_pipeline_persisted_under_model_and_its_classifier_step",
+      "id": "r8:e_pipeline",
+      "label": "The pipeline persisted under model/ and its classifier step",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_classifier_scores_with_a_linear_model",
+      "id": "r8:sc_linear",
+      "label": "The classifier scores with a linear model",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_innermost_estimator_of_the_classifier_step_with_the_linear_family",
+      "id": "r8:s_family",
+      "label": "Confront the innermost estimator of the classifier step with the linear family",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_classifier_carries_one_weight_vector_per_emotion",
+      "id": "r8:sc_per_emotion",
+      "label": "The classifier carries one weight vector per emotion",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_each_coefficient_matrix_s_rows_with_the_eight_plutchik_emotions",
+      "id": "r8:s_rows",
+      "label": "Confront each coefficient matrix's rows with the eight Plutchik emotions",
+      "type": "strategy"
+    }
+  ],
+  "name": "r8",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r8:s",
+      "target": "r8:c"
+    },
+    {
+      "source": "r8:s_family",
+      "target": "r8:sc_linear"
+    },
+    {
+      "source": "r8:s_rows",
+      "target": "r8:sc_per_emotion"
+    },
+    {
+      "source": "r8:sc_linear",
+      "target": "r8:s"
+    },
+    {
+      "source": "r8:sc_per_emotion",
+      "target": "r8:s"
+    },
+    {
+      "source": "r8:e_pipeline",
+      "target": "r8:s_family"
+    },
+    {
+      "source": "r8:e_pipeline",
+      "target": "r8:s_rows"
+    }
+  ]
+}

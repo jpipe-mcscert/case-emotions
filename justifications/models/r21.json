@@ -1,0 +1,34 @@
+{
+  "elements": [
+    {
+      "escaped": "the_splits_are_disjoint_committed_inputs_r21",
+      "id": "r21:c",
+      "label": "The splits are disjoint committed inputs (R21)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "intersect_the_three_splits_message_sets_pairwise_in_each_tier",
+      "id": "r21:s",
+      "label": "Intersect the three splits' message sets pairwise, in each tier",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_splits_under_data",
+      "id": "r21:e",
+      "label": "The committed splits under data/",
+      "type": "evidence"
+    }
+  ],
+  "name": "r21",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r21:s",
+      "target": "r21:c"
+    },
+    {
+      "source": "r21:e",
+      "target": "r21:s"
+    }
+  ]
+}

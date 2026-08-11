@@ -1,0 +1,78 @@
+{
+  "elements": [
+    {
+      "escaped": "the_rich_tier_has_the_specified_balanced_volume_r26",
+      "id": "r26:c",
+      "label": "The rich tier has the specified balanced volume (R26)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "the_specified_volume_and_an_even_label_spread_can_fail_independently",
+      "id": "r26:s",
+      "label": "The specified volume and an even label spread can fail independently",
+      "type": "strategy"
+    },
+    {
+      "escaped": "each_rich_split_has_the_row_count_specs_9_4_specifies",
+      "id": "r26:sc_volume",
+      "label": "Each rich split has the row count SPECS 9.4 specifies",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "count_rows_per_rich_split_against_the_specs_9_4_volume_table",
+      "id": "r26:s_rows",
+      "label": "Count rows per rich split against the SPECS 9.4 volume table",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_eight_emotions_are_evenly_represented_in_each_rich_split",
+      "id": "r26:sc_balance",
+      "label": "The eight emotions are evenly represented in each rich split",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "count_rows_per_emotion_in_train_and_test_groups_per_emotion_in_counterfactual",
+      "id": "r26:s_spread",
+      "label": "Count rows per emotion in train and test, groups per emotion in counterfactual",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_rich_tier_splits",
+      "id": "r26:e_rich",
+      "label": "The committed rich-tier splits",
+      "type": "evidence"
+    }
+  ],
+  "name": "r26",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r26:s",
+      "target": "r26:c"
+    },
+    {
+      "source": "r26:s_rows",
+      "target": "r26:sc_volume"
+    },
+    {
+      "source": "r26:s_spread",
+      "target": "r26:sc_balance"
+    },
+    {
+      "source": "r26:sc_volume",
+      "target": "r26:s"
+    },
+    {
+      "source": "r26:sc_balance",
+      "target": "r26:s"
+    },
+    {
+      "source": "r26:e_rich",
+      "target": "r26:s_rows"
+    },
+    {
+      "source": "r26:e_rich",
+      "target": "r26:s_spread"
+    }
+  ]
+}

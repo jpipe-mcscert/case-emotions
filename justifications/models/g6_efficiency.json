@@ -1,0 +1,252 @@
+{
+  "elements": [
+    {
+      "escaped": "the_pipeline_is_efficient_green_ai_g6",
+      "id": "efficiency:assembleConclusion",
+      "label": "The pipeline is efficient / Green AI (G6)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "the_pipeline_runs_cpu_only_with_no_gpu_and_no_network_access_r9",
+      "id": "efficiency:r9:c",
+      "label": "The pipeline runs CPU-only, with no GPU and no network access (R9)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_run_reaches_a_gpu_or_the_network_only_through_a_capability_both_present_in_the_environment_and_invoked_by_the_code",
+      "id": "efficiency:r9:s",
+      "label": "A run reaches a GPU or the network only through a capability both present in the environment and invoked by the code",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_resolved_environment_offers_no_gpu_or_network_capability",
+      "id": "efficiency:r9:sc_stack",
+      "label": "The resolved environment offers no GPU or network capability",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_lock_s_resolved_distributions_with_the_gpu_network_denylist_none_is_present",
+      "id": "efficiency:r9:s_allow",
+      "label": "Confront the lock's resolved distributions with the GPU/network denylist; none is present",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_pipfile_lock",
+      "id": "efficiency:r9:e_pipfile",
+      "label": "The committed Pipfile.lock",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_pipeline_code_invokes_no_gpu_or_network_capability",
+      "id": "efficiency:r9:sc_imports",
+      "label": "The pipeline code invokes no GPU or network capability",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "scan_every_pipeline_source_file_s_imports_for_a_gpu_or_network_module",
+      "id": "efficiency:r9:s_scan",
+      "label": "Scan every pipeline source file's imports for a GPU or network module",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_committed_pipeline_source_src_and_the_run_v_py_classify_py_entry_points",
+      "id": "efficiency:r9:e_source",
+      "label": "The committed pipeline source: src/ and the run_v*.py / classify.py entry points",
+      "type": "evidence"
+    },
+    {
+      "escaped": "text_features_are_deterministic_and_interpretable_r7",
+      "id": "efficiency:r7:c",
+      "label": "Text features are deterministic and interpretable (R7)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "determinism_follows_from_no_stochastic_component_interpretability_from_named_terms",
+      "id": "efficiency:r7:s",
+      "label": "Determinism follows from no stochastic component, interpretability from named terms",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_fitted_text_feature_step_of_the_pipeline_under_model",
+      "id": "efficiency:r7:e_step",
+      "label": "The fitted text-feature step of the pipeline under model/",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_text_step_draws_on_no_stochastic_component",
+      "id": "efficiency:r7:sc_det",
+      "label": "The text step draws on no stochastic component",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "inspect_the_text_step_s_parameters_for_a_random_seed_or_sampling_component",
+      "id": "efficiency:r7:s_det",
+      "label": "Inspect the text step's parameters for a random seed or sampling component",
+      "type": "strategy"
+    },
+    {
+      "escaped": "each_text_feature_is_one_readable_term",
+      "id": "efficiency:r7:sc_terms",
+      "label": "Each text feature is one readable term",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_feature_names_with_the_fitted_vocabulary",
+      "id": "efficiency:r7:s_terms",
+      "label": "Confront the feature names with the fitted vocabulary",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_classifier_scores_with_an_interpretable_linear_model_one_score_per_emotion_r8",
+      "id": "efficiency:r8:c",
+      "label": "The classifier scores with an interpretable linear model, one score per emotion (R8)",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "a_linear_model_with_one_weight_vector_per_emotion_is_readable_term_by_term",
+      "id": "efficiency:r8:s",
+      "label": "A linear model with one weight vector per emotion is readable term by term",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_pipeline_persisted_under_model_and_its_classifier_step",
+      "id": "efficiency:r8:e_pipeline",
+      "label": "The pipeline persisted under model/ and its classifier step",
+      "type": "evidence"
+    },
+    {
+      "escaped": "the_classifier_scores_with_a_linear_model",
+      "id": "efficiency:r8:sc_linear",
+      "label": "The classifier scores with a linear model",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_the_innermost_estimator_of_the_classifier_step_with_the_linear_family",
+      "id": "efficiency:r8:s_family",
+      "label": "Confront the innermost estimator of the classifier step with the linear family",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_classifier_carries_one_weight_vector_per_emotion",
+      "id": "efficiency:r8:sc_per_emotion",
+      "label": "The classifier carries one weight vector per emotion",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "confront_each_coefficient_matrix_s_rows_with_the_eight_plutchik_emotions",
+      "id": "efficiency:r8:s_rows",
+      "label": "Confront each coefficient matrix's rows with the eight Plutchik emotions",
+      "type": "strategy"
+    },
+    {
+      "escaped": "cpu_only_no_gpu_or_network_over_interpretable_tf_idf_linear_features",
+      "id": "efficiency:assembleStrategy",
+      "label": "CPU-only, no GPU or network, over interpretable TF-IDF + linear features",
+      "type": "strategy"
+    }
+  ],
+  "name": "efficiency",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "efficiency:assembleStrategy",
+      "target": "efficiency:assembleConclusion"
+    },
+    {
+      "source": "efficiency:r9:s",
+      "target": "efficiency:r9:c"
+    },
+    {
+      "source": "efficiency:r9:s_allow",
+      "target": "efficiency:r9:sc_stack"
+    },
+    {
+      "source": "efficiency:r9:s_scan",
+      "target": "efficiency:r9:sc_imports"
+    },
+    {
+      "source": "efficiency:r7:s",
+      "target": "efficiency:r7:c"
+    },
+    {
+      "source": "efficiency:r7:s_det",
+      "target": "efficiency:r7:sc_det"
+    },
+    {
+      "source": "efficiency:r7:s_terms",
+      "target": "efficiency:r7:sc_terms"
+    },
+    {
+      "source": "efficiency:r8:s",
+      "target": "efficiency:r8:c"
+    },
+    {
+      "source": "efficiency:r8:s_family",
+      "target": "efficiency:r8:sc_linear"
+    },
+    {
+      "source": "efficiency:r8:s_rows",
+      "target": "efficiency:r8:sc_per_emotion"
+    },
+    {
+      "source": "efficiency:r9:sc_stack",
+      "target": "efficiency:r9:s"
+    },
+    {
+      "source": "efficiency:r9:sc_imports",
+      "target": "efficiency:r9:s"
+    },
+    {
+      "source": "efficiency:r9:e_pipfile",
+      "target": "efficiency:r9:s_allow"
+    },
+    {
+      "source": "efficiency:r9:e_source",
+      "target": "efficiency:r9:s_scan"
+    },
+    {
+      "source": "efficiency:r7:sc_det",
+      "target": "efficiency:r7:s"
+    },
+    {
+      "source": "efficiency:r7:sc_terms",
+      "target": "efficiency:r7:s"
+    },
+    {
+      "source": "efficiency:r7:e_step",
+      "target": "efficiency:r7:s_det"
+    },
+    {
+      "source": "efficiency:r7:e_step",
+      "target": "efficiency:r7:s_terms"
+    },
+    {
+      "source": "efficiency:r8:sc_linear",
+      "target": "efficiency:r8:s"
+    },
+    {
+      "source": "efficiency:r8:sc_per_emotion",
+      "target": "efficiency:r8:s"
+    },
+    {
+      "source": "efficiency:r8:e_pipeline",
+      "target": "efficiency:r8:s_family"
+    },
+    {
+      "source": "efficiency:r8:e_pipeline",
+      "target": "efficiency:r8:s_rows"
+    },
+    {
+      "source": "efficiency:r9:c",
+      "target": "efficiency:assembleStrategy"
+    },
+    {
+      "source": "efficiency:r7:c",
+      "target": "efficiency:assembleStrategy"
+    },
+    {
+      "source": "efficiency:r8:c",
+      "target": "efficiency:assembleStrategy"
+    }
+  ]
+}

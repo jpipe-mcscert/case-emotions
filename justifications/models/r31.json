@@ -1,0 +1,78 @@
+{
+  "elements": [
+    {
+      "escaped": "the_source_is_self_documenting_r31",
+      "id": "r31:c",
+      "label": "The source is self-documenting (R31)",
+      "type": "conclusion"
+    },
+    {
+      "escaped": "a_definition_is_self_documenting_only_with_both_a_docstring_and_annotations",
+      "id": "r31:s",
+      "label": "A definition is self-documenting only with both a docstring and annotations",
+      "type": "strategy"
+    },
+    {
+      "escaped": "every_module_class_and_function_under_src_has_a_docstring",
+      "id": "r31:sc_doc",
+      "label": "Every module, class and function under src/ has a docstring",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "walk_src_for_a_docstring_on_each_module_class_and_function",
+      "id": "r31:s_doc",
+      "label": "Walk src/ for a docstring on each module, class and function",
+      "type": "strategy"
+    },
+    {
+      "escaped": "every_function_signature_under_src_is_annotated",
+      "id": "r31:sc_types",
+      "label": "Every function signature under src/ is annotated",
+      "type": "sub-conclusion"
+    },
+    {
+      "escaped": "walk_src_for_annotations_on_each_function_s_parameters_and_return",
+      "id": "r31:s_types",
+      "label": "Walk src/ for annotations on each function's parameters and return",
+      "type": "strategy"
+    },
+    {
+      "escaped": "the_pipeline_source_under_src",
+      "id": "r31:e_src",
+      "label": "The pipeline source under src/",
+      "type": "evidence"
+    }
+  ],
+  "name": "r31",
+  "type": "justification",
+  "relations": [
+    {
+      "source": "r31:s",
+      "target": "r31:c"
+    },
+    {
+      "source": "r31:s_doc",
+      "target": "r31:sc_doc"
+    },
+    {
+      "source": "r31:s_types",
+      "target": "r31:sc_types"
+    },
+    {
+      "source": "r31:sc_doc",
+      "target": "r31:s"
+    },
+    {
+      "source": "r31:sc_types",
+      "target": "r31:s"
+    },
+    {
+      "source": "r31:e_src",
+      "target": "r31:s_doc"
+    },
+    {
+      "source": "r31:e_src",
+      "target": "r31:s_types"
+    }
+  ]
+}
