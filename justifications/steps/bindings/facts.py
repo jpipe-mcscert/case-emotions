@@ -324,3 +324,105 @@ def fact_classify_output(produce) -> bool:
         return False
     produce("classify_output", labels)
     return True
+
+
+# --- provenance and determinism ------------------------------------------------------
+
+
+@jpipe_link("r23:e_log")
+@jpipe(produce=["generation_log"])
+def fact_generation_log(produce) -> bool:
+    """[fact] The generation log and statistics committed beside the dataset."""
+    log = repo.generation_log(repo.TIER)
+    produce("generation_log", log)
+    return bool(log.strip())
+
+
+@jpipe_link("r23:e_generator")
+@jpipe_link("r24:e_gen")
+@jpipe(produce=["generator_source"])
+def fact_generator_source(produce) -> bool:
+    """[fact] The committed data/generate.py and its documented invocation."""
+    source = repo.generator_source()
+    produce("generator_source", source)
+    return bool(source)
+
+
+@jpipe_link("r14:e_rule")
+@jpipe(produce=["decision_rule"])
+def fact_decision_rule(produce) -> bool:
+    """[fact] The cost rule _min_cost_labels in src/model.py (COST_POWER 1.5)."""
+    rule = repo.decision_rule()
+    produce("decision_rule", rule)
+    return rule is not None
+
+
+@jpipe_link("r14:e_severe")
+@jpipe_link("r24:e_acc")
+@jpipe(produce=["per_version_metrics"])
+def fact_per_version_metrics(produce) -> bool:
+    """[fact] The statistics each version records in metrics.json."""
+    records = {version: repo.persisted_metrics(version) for version in ("v1", "v2", "v3")}
+    if any(record is None for record in records.values()):
+        return False
+    produce("per_version_metrics", records)
+    return True
+
+
+@jpipe_link("r26:e_rich")
+@jpipe(produce=["rich_splits"])
+def fact_rich_splits(produce) -> bool:
+    """[fact] The committed rich-tier splits."""
+    splits = {split: repo.committed_splits()[("rich", split)] for split in repo.SPLITS}
+    produce("rich_splits", splits)
+    return bool(splits)
+
+
+@jpipe_link("r27:e_trace")
+@jpipe(produce=["run_trace"])
+def fact_run_trace(produce) -> bool:
+    """[fact] The log trace a run emits."""
+    trace = repo.run_trace(repo.MODEL, repo.TIER)
+    produce("run_trace", trace)
+    return bool(trace)
+
+
+@jpipe_link("r30:e_models")
+@jpipe(produce=["seeded_models"])
+def fact_seeded_models(produce) -> bool:
+    """[fact] Two smoke-tier models trained from the same seed."""
+    first, second = repo.two_seeded_models()
+    produce("seeded_models", (first, second))
+    return bool(first) and bool(second)
+
+
+@jpipe_link("r25:e_digests")
+@jpipe(produce=["csv_digests"])
+def fact_csv_digests(produce) -> bool:
+    """[fact] The committed CSV digests before and after a run."""
+    before = repo.csv_digests()
+    repo.run_entry_point(repo.MODEL, repo.TIER)
+    after = repo.csv_digests()
+    produce("csv_digests", {"before": before, "after": after})
+    return bool(before)
+
+
+@jpipe_link("r33:e_pipeline")
+@jpipe(produce=["reloaded_pipeline"])
+def fact_reloaded_pipeline(produce) -> bool:
+    """[fact] The pipeline a run persists under model/."""
+    try:
+        reloaded = repo.reloaded_predictions()
+    except FileNotFoundError:
+        return False
+    produce("reloaded_pipeline", reloaded)
+    return True
+
+
+@jpipe_link("r11:e_env")
+@jpipe(produce=["installed_environment"])
+def fact_installed_environment(produce) -> bool:
+    """[fact] The environment a pipenv sync from the lock produces."""
+    installed = repo.installed_distributions()
+    produce("installed_environment", installed)
+    return bool(installed)

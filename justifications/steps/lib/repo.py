@@ -365,3 +365,151 @@ def committed_tests() -> dict[str, str]:
         p.name: p.read_text(encoding="utf-8")
         for p in sorted((REPO_ROOT / "tests").glob("test_*.py"))
     }
+
+
+def generation_log(tier: str) -> str:
+    """The generation log committed beside a tier's splits."""
+    return (REPO_ROOT / "data" / tier / "gen.log").read_text(encoding="utf-8")
+
+
+def generator_source() -> str:
+    """The committed data/generate.py - the recipe that produced the dataset."""
+    return (REPO_ROOT / "data" / "generate.py").read_text(encoding="utf-8")
+
+
+def model_source() -> str:
+    """The committed src/model.py, where the cost-sensitive decision rule lives."""
+    return (REPO_ROOT / "src" / "model.py").read_text(encoding="utf-8")
+
+
+def run_trace(version: str, tier: str) -> list[str]:
+    """The log records a run emits, captured from the logging system rather than the console."""
+    _src_on_path()
+    import contextlib
+    import importlib
+    import io
+    import logging
+
+    records: list[str] = []
+
+    class _Collect(logging.Handler):
+        def emit(self, record: logging.LogRecord) -> None:
+            records.append(record.getMessage())
+
+    handler = _Collect()
+    root = logging.getLogger()
+    root.addHandler(handler)
+    previous = root.level
+    root.setLevel(logging.INFO)
+    module = importlib.import_module(f"run_{version}")
+    argv = sys.argv
+    sys.argv = [f"run_{version}.py", "--tier", tier]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            module.main()
+    finally:
+        sys.argv = argv
+        root.removeHandler(handler)
+        root.setLevel(previous)
+    return records
+
+
+def csv_digests() -> dict[str, str]:
+    """A digest of every committed CSV under data/, keyed by its path relative to the repo."""
+    import hashlib
+
+    return {
+        str(path.relative_to(REPO_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted((REPO_ROOT / "data").rglob("*.csv"))
+    }
+
+
+def two_seeded_models() -> tuple[list[str], list[str]]:
+    """The predictions of two trainings from the same seed, on the smoke tier.
+
+    Smoke rather than rich: determinism is a property of the seeded code path, not of the data
+    volume, and the same stochastic components are exercised either way.
+    """
+    _src_on_path()
+    from src.data import load_split
+    from src.model import EmotionClassifier
+
+    train = load_split("smoke", "train")
+    test = load_split("smoke", "test")
+    runs = []
+    for _ in range(2):
+        classifier = EmotionClassifier()
+        classifier.train(train)
+        runs.append(list(classifier.predict(test)))
+    return runs[0], runs[1]
+
+
+def reloaded_predictions() -> dict[str, list[str]]:
+    """What a freshly reloaded model predicts, beside what the in-memory one predicted.
+
+    Reloading and predicting again is the only way to see that persistence preserved the model:
+    a store that wrote nothing useful would still let the original object answer.
+    """
+    _src_on_path()
+    from src.data import load_split
+    from src.persistence import ModelStore
+
+    ensure_trained()
+    test = load_split(TIER, "test")
+    features = test.drop(*_protected()) if MODEL in FAIR_VERSIONS else test
+    original = list(fitted_pipeline().predict(features.X))
+    reloaded = list(ModelStore().load(MODEL).predict(features.X))
+    return {"original": original, "reloaded": reloaded}
+
+
+def _protected() -> tuple[str, ...]:
+    """The protected-attribute column names."""
+    _src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+
+    return tuple(PROTECTED_ATTRIBUTES)
+
+
+def decision_rule() -> dict[str, Any]:
+    """The cost-minimising decision rule and the cost power it is configured with."""
+    _src_on_path()
+    from src.model import COST_POWER, _min_cost_labels
+
+    return {"labels": _min_cost_labels, "power": COST_POWER}
+
+
+def pipfile_hash(pipfile_document: dict[str, Any]) -> str:
+    """The hash pipenv records in a lock's ``_meta`` for a given Pipfile.
+
+    Pipenv hashes a canonical JSON rendering of the Pipfile's sources, requires and the two
+    package tables. Recomputing it here rather than shelling out to ``pipenv verify`` keeps the
+    check in-process; the algorithm is reproduced from plette, and the argument would notice if
+    it drifted, because the recorded hash of a freshly locked file would stop matching.
+    """
+    import hashlib
+
+    data = {
+        "_meta": {
+            "sources": pipfile_document.get("source", []),
+            "requires": pipfile_document.get("requires", {}),
+        },
+        "default": pipfile_document.get("packages", {}),
+        "develop": pipfile_document.get("dev-packages", {}),
+    }
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def installed_distributions() -> dict[str, str]:
+    """The distributions installed in the interpreter this argument is running in.
+
+    The runner executes inside the pipenv environment, so the environment under argument is the
+    one this process already inhabits - there is nothing to install, and nothing to shell out to.
+    """
+    from importlib.metadata import distributions
+
+    return {
+        dist.metadata["Name"].lower(): dist.version
+        for dist in distributions()
+        if dist.metadata["Name"]
+    }
