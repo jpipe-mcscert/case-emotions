@@ -256,10 +256,12 @@ this pair as two legs of one strategy.
 - **Verdict** - the splits are read from where they are committed, through one entry point, and no
   run alters a byte of them.
 
-"Fixed inputs" is two claims and the legs split accordingly: the first two close *read as committed*,
-the third closes *never rewritten*. Neither subsumes the other - the static scan is exhaustive but
-sees only what the source names, the digest comparison is blind to technique but covers only the
-paths a run exercises. The same complementarity as R9's declared/resolved pair.
+"Fixed inputs" is two claims and the legs split accordingly: the resolved paths and the reader scan
+close *read as committed*, the generator scan and the digests close *never rewritten*. The reader scan
+recognises CSV readers by name (pandas, polars and numpy readers, the `csv` module), so a raw `open()`
+of a computed path is beyond it. For *never rewritten*, neither leg subsumes the other - the static
+scan is exhaustive but sees only what the source names, the digest comparison is blind to technique
+but covers only the paths a run exercises. The same complementarity as R9's declared/resolved pair.
 
 **R26 (I) - rich-tier volume, balanced across emotions.**
 - **Artifact** - the committed rich-tier splits.

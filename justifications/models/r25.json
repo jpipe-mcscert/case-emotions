@@ -31,6 +31,16 @@
       "type": "evidence"
     },
     {
+      "id": "r25:sc_reader",
+      "label": "Only the dataset loader reads a CSV",
+      "type": "sub-conclusion"
+    },
+    {
+      "id": "r25:s_readers",
+      "label": "Scan pipeline source for CSV readers outside the dataset loader",
+      "type": "strategy"
+    },
+    {
       "id": "r25:sc_gen",
       "label": "No pipeline source invokes the generator",
       "type": "sub-conclusion"
@@ -78,6 +88,10 @@
       "target": "r25:sc_read"
     },
     {
+      "source": "r25:s_readers",
+      "target": "r25:sc_reader"
+    },
+    {
       "source": "r25:s_scan",
       "target": "r25:sc_gen"
     },
@@ -87,6 +101,10 @@
     },
     {
       "source": "r25:sc_read",
+      "target": "r25:s"
+    },
+    {
+      "source": "r25:sc_reader",
       "target": "r25:s"
     },
     {
@@ -104,6 +122,14 @@
     {
       "source": "r25:e_splits",
       "target": "r25:s_paths"
+    },
+    {
+      "source": "r25:e_src",
+      "target": "r25:s_readers"
+    },
+    {
+      "source": "r25:e_entry",
+      "target": "r25:s_readers"
     },
     {
       "source": "r25:e_src",

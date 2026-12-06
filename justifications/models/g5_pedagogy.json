@@ -775,6 +775,26 @@
     {
       "origins": [{
         "model": "r25",
+        "id": "r25:sc_reader",
+        "type": "sub-conclusion"
+      }],
+      "id": "pedagogy:r25:sc_reader",
+      "label": "Only the dataset loader reads a CSV",
+      "type": "sub-conclusion"
+    },
+    {
+      "origins": [{
+        "model": "r25",
+        "id": "r25:s_readers",
+        "type": "strategy"
+      }],
+      "id": "pedagogy:r25:s_readers",
+      "label": "Scan pipeline source for CSV readers outside the dataset loader",
+      "type": "strategy"
+    },
+    {
+      "origins": [{
+        "model": "r25",
         "id": "r25:sc_gen",
         "type": "sub-conclusion"
       }],
@@ -1012,6 +1032,10 @@
       "target": "pedagogy:r25:sc_read"
     },
     {
+      "source": "pedagogy:r25:s_readers",
+      "target": "pedagogy:r25:sc_reader"
+    },
+    {
       "source": "pedagogy:r25:s_scan",
       "target": "pedagogy:r25:sc_gen"
     },
@@ -1160,6 +1184,10 @@
       "target": "pedagogy:r25:s"
     },
     {
+      "source": "pedagogy:r25:sc_reader",
+      "target": "pedagogy:r25:s"
+    },
+    {
       "source": "pedagogy:r25:sc_gen",
       "target": "pedagogy:r25:s"
     },
@@ -1174,6 +1202,14 @@
     {
       "source": "pedagogy:unified_3",
       "target": "pedagogy:r25:s_paths"
+    },
+    {
+      "source": "pedagogy:unified_2",
+      "target": "pedagogy:r25:s_readers"
+    },
+    {
+      "source": "pedagogy:unified_0",
+      "target": "pedagogy:r25:s_readers"
     },
     {
       "source": "pedagogy:unified_2",

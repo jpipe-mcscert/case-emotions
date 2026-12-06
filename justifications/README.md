@@ -12,7 +12,7 @@ real, so the rendered diagram isn't decoration: it's a live view of whether the 
 
 Each justification compiles to its **own runnable model**, so a single requirement or a whole goal
 can be executed on its own (`make run-r13`, `make run-g6_efficiency`); `deployable` is the complete
-one. 251 nodes, 42 models, and one step library shared across all of them.
+one. 253 nodes, 42 models, and one step library shared across all of them.
 
 ## The argument, goal by goal
 
@@ -73,7 +73,7 @@ rigor      (G7 - "methodologically rigorous")   =  assemble(r21, r30, r22, r24, 
     G5-G7 are leaf goals; they reuse arguments already made elsewhere, so they share heavily
 
 deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)
-└── the top of the tree, and the complete argument. v2 and v3 come out green at 251/251;
+└── the top of the tree, and the complete argument. v2 and v3 come out green at 253/253;
     v1 fails, on three nodes inside Fairness. See "The three-way tension" below.
 ```
 
@@ -81,7 +81,7 @@ deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproduci
 
 **Every justification is runnable; `deployable` is the complete one.** Each `.jd` compiles to its
 own `models/*.json` — 34 requirements, 7 goals, and the root — so you can run exactly the argument
-you are working on. The composed `deployable.json` holds 251 nodes; a requirement's own model holds
+you are working on. The composed `deployable.json` holds 253 nodes; a requirement's own model holds
 two to sixteen.
 
 **Shared requirements are argued once.** A requirement that several branches lean on — R28, R27,
@@ -89,7 +89,7 @@ R33, R34, R17, the metrics evidence, R22 (the 27-cell grid, shared by fairness v
 rigor), and R15 (severity is the wheel distance, shared across the four goals that use R19) — collapses
 into a single node when the branches are assembled, rather than being restated in each. A couple of
 requirements are also shared within a branch (R19 across FATES, R25 across reproducible_science). This
-is why 251 nodes cover the whole hierarchy without duplicating any check.
+is why 253 nodes cover the whole hierarchy without duplicating any check.
 
 **Not every node in the tree is a goal or a requirement.** There is a third kind, and `well_formed` in
 `g3_reproducible_science.jd` is the one we have: an `assemble` over R3, R4 and R5 — the three ways a
@@ -239,9 +239,9 @@ Measured on the rich tier:
 
 | model | accuracy / macro-F1 | flip-rate | mean distance | severe-error | **`make run`** |
 |---|---|---|---|---|---|
-| `v1` accurate | 0.924 / 0.925 | **0.613** | 0.187 | 0.042 | **FAIL** — 235p / 3f / 13s |
-| `v2` fair     | 0.907 / 0.908 | 0.000 | 0.232 | 0.051 | **PASS** — 251 / 251 |
-| `v3` graceful | 0.818 / 0.816 | 0.000 | 0.289 | **0.030** | **PASS** — 251 / 251 |
+| `v1` accurate | 0.924 / 0.925 | **0.613** | 0.187 | 0.042 | **FAIL** — 237p / 3f / 13s |
+| `v2` fair     | 0.907 / 0.908 | 0.000 | 0.232 | 0.051 | **PASS** — 253 / 253 |
+| `v3` graceful | 0.818 / 0.816 | 0.000 | 0.289 | **0.030** | **PASS** — 253 / 253 |
 
 Under `v1` exactly three nodes fail, and they are the right three:
 
