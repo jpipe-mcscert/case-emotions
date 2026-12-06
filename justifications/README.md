@@ -212,6 +212,12 @@ make validate                # dry-run the step library against all 42 models, -
 make check                   # the jpipe compile gate over every .jd
 ```
 
+A `.jd` compiles to its diagram and its model together, and the refine files' extra prerequisites
+are read from their `load` lines. The runner is called with `--jobs auto`, so the steps the argument
+does not order run side by side; the step library is written for it - no step patches a shared
+module (R25 exercises a private copy of the loader), the classify facade runs in a child process,
+and every deferred import of `src`, pandas or scikit-learn goes through one lock (`repo.module`).
+
 Two environment variables (both read in `steps/lib/repo.py`) choose *what* gets argued:
 
 - `JPIPE_MODEL` — which model the evidence reads (default `v2`).
@@ -221,9 +227,11 @@ Two environment variables (both read in `steps/lib/repo.py`) choose *what* gets 
 The evidence runs the real checks, but it never trains. `make train` runs each `run_vN.py` at
 `JPIPE_TIER` and keeps what the run left under `../model/<version>/`: `pipeline.joblib`,
 `metrics.json` and `predictions.json`, and beside them the report it printed (`report.txt`) and the trace it logged
-(`trace.log`). It retrains a version only when its entry point, `src/`, the tier's data or the tier
-itself changed (under a minute for all three at the rich tier on a multi-core machine), and every `run-*` target depends
-on it. The facts observe those files, and refuse a `metrics.json` that records another version or
+(`trace.log`). It retrains a version only when the content of its entry point, `src/`, the tier's
+data or the lock changed, or the tier itself did - `.trained` records the digests a run was made
+from, so a checkout that merely touches a file retrains nothing - or when one of its artifacts is
+missing or was rewritten by a run by hand. The three versions train side by side (about 15 s for all
+three at the rich tier on a multi-core machine), and every `run-*` target depends on it. The facts observe those files, and refuse a `metrics.json` that records another version or
 tier. Each version's artifacts come from one run, and no step writes a file another step reads: the
 two facts that run the pipeline themselves (R25, the CSV digests across a smoke run of each entry point, and
 R30, two smoke runs of each entry point compared label by label) run it in child processes whose `model/`

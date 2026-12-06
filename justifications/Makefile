@@ -3,7 +3,7 @@
 # The corpus has a shape, and these rules encode it:
 #   - requirements/ are leaves. All but three load nothing, so an r-target depends
 #     on its own file only. The three exceptions are the refine files (CLAUDE.md C02),
-#     listed explicitly below and guarded by `make check-deps`.
+#     whose extra prerequisites are read from their own `load` lines.
 #   - a g-branch assembles requirements, so it depends on all of them.
 #   - deployable.jd assembles the branches, so it depends on everything.
 #
@@ -26,7 +26,9 @@
 # corrupts a piped or redirected .json.
 
 JPIPE  ?= jpipe --headless
-RUNNER ?= pipenv run jpipe-runner -p .
+# --jobs auto: steps the argument does not order run side by side, one thread per CPU. The step
+# library is safe for it (steps/lib/repo.py: no global patching, one import lock).
+RUNNER ?= pipenv run jpipe-runner -p . --jobs auto
 STEPS  ?= steps/bindings/*.py
 PYTHON ?= pipenv run python
 
@@ -59,10 +61,9 @@ VERSIONS   := v1 v2 v3
 MODEL_DIR  := ../model
 PIPELINE   := $(wildcard ../src/*.py)
 TIER_DATA  := $(wildcard ../data/$(JPIPE_TIER)/*.csv)
-TIER_STAMP := $(MODEL_DIR)/.tier
 TRAINED    := $(VERSIONS:%=$(MODEL_DIR)/%/.trained)
 
-.PHONY: all diagrams models train run validate check check-deps clean help require-jpipe FORCE
+.PHONY: all diagrams models train run validate check clean help require-jpipe FORCE
 .DEFAULT_GOAL := help
 
 all: diagrams models
@@ -73,77 +74,80 @@ models: $(ALL_JSON)
 
 # --- rendering -------------------------------------------------------------
 
+# A .jd compiles to two files at once, its diagram and its runnable model, so each rule below
+# has both as targets: make runs the recipe once for the pair.
+# $(call compile,<.jd file>,<model name>,<output stem>); the model name may be a shell expression.
+define compile
+@mkdir -p diagrams models
+$(JPIPE) process -m $(2) -i $(1) -f SVG -o diagrams/$(3).svg
+$(JPIPE) process -m $(2) -i $(1) -f json -o models/$(3).json
+endef
+
 # A requirement: the stem is the model name.
-diagrams/r%.svg: requirements/r%.jd | require-jpipe
-	@mkdir -p $(@D)
-	$(JPIPE) process -m r$* -i $< -f SVG -o $@
+diagrams/r%.svg models/r%.json: requirements/r%.jd | require-jpipe
+	$(call compile,$<,r$*,r$*)
 
-models/r%.json: requirements/r%.jd | require-jpipe
-	@mkdir -p $(@D)
-	$(JPIPE) process -m r$* -i $< -f json -o $@
+# A goal branch: the model is the stem with the leading gN_ removed (the stem of
+# g3_reproducible_science is 3_reproducible_science; dropping "3_" leaves the model).
+branch_model = $(patsubst $(firstword $(subst _, ,$(1)))_%,%,$(1))
+diagrams/g%.svg models/g%.json: g%.jd $(REQS) | require-jpipe
+	$(call compile,$<,$(call branch_model,$*),g$*)
 
-# A goal branch: the model is the stem with the leading gN_ removed.
-# ${s#*_} is POSIX parameter expansion, so this is dash-safe in the devcontainer.
-diagrams/g%.svg: g%.jd $(REQS) | require-jpipe
-	@mkdir -p $(@D)
-	@s='$*'; m="$${s#*_}"; \
-	echo "$(JPIPE) process -m $$m -i $< -f SVG -o $@"; \
-	$(JPIPE) process -m "$$m" -i $< -f SVG -o $@
+# The root, deployable.jd: the stem is the model name. A pattern rule, because only a pattern
+# rule groups its two targets on GNU make 3.81 (macOS); defined after the branch rule, so a
+# gN_ file still matches that one (3.81 takes the first rule that applies, later makes the
+# shortest stem).
+diagrams/%.svg models/%.json: %.jd $(BRANCHES) $(REQS) | require-jpipe
+	$(call compile,$<,$*,$*)
 
-models/g%.json: g%.jd $(REQS) | require-jpipe
-	@mkdir -p $(@D)
-	@s='$*'; m="$${s#*_}"; \
-	echo "$(JPIPE) process -m $$m -i $< -f json -o $@"; \
-	$(JPIPE) process -m "$$m" -i $< -f json -o $@
-
-$(ROOT_SVG): deployable.jd $(BRANCHES) $(REQS) | require-jpipe
-	@mkdir -p $(@D)
-	$(JPIPE) process -m deployable -i $< -f SVG -o $@
-
-$(ROOT_JSON): deployable.jd $(BRANCHES) $(REQS) | require-jpipe
-	@mkdir -p $(@D)
-	$(JPIPE) process -m deployable -i $< -f json -o $@
-
-# The only requirements that load another requirement: the three refine files.
-# These lines add prerequisites to the pattern rules above. Keep in step with check-deps.
-diagrams/r1.svg:  requirements/r2.jd
-diagrams/r19.svg: requirements/r15.jd
-diagrams/r20.svg: requirements/r22.jd
-models/r1.json:   requirements/r2.jd
-models/r19.json:  requirements/r15.jd
-models/r20.json:  requirements/r22.jd
+# The requirements that load another - the refine files - need the loaded file as well. The
+# pairs are read from the `load` lines themselves, so a new refine needs no edit here.
+REQ_LOADS := $(shell grep -H '^load' $(REQS) | sed -E 's|^requirements/([^.]+)[.]jd:load "([^"]+)[.]jd".*|\1:\2|')
+$(foreach pair,$(REQ_LOADS),$(eval \
+  diagrams/$(word 1,$(subst :, ,$(pair))).svg models/$(word 1,$(subst :, ,$(pair))).json: \
+  requirements/$(word 2,$(subst :, ,$(pair))).jd))
 
 # --- training --------------------------------------------------------------
 
 # What a run of each version leaves under ../model/<version>/: pipeline.joblib,
 # metrics.json and predictions.json (written by run_vN.py itself), report.txt (what it
-# prints) and trace.log (what it logs). The facts read all five. A version is retrained when its entry point,
-# the source, the tier's data, the lock or the tier changed; `.trained` marks a run that
-# finished, so a run that failed is attempted again next time. The run's own artifacts are
-# prerequisites too: a run of run_vN.py by hand rewrites them, and the next `make train`
-# trains again at JPIPE_TIER rather than leave the argument a model of another tier. One that
-# is missing forces a run, since a wildcard would otherwise just drop it from the list.
-train: $(TRAINED)
+# prints) and trace.log (what it logs). The facts read all five.
+#
+# A version is retrained when the *content* of its inputs changed - its entry point, the
+# source, the tier's data, the lock - or the tier did, so a checkout that merely touches a file
+# retrains nothing. `.trained` records the digests of the inputs its run was made from, written
+# once the run finished: a run that failed leaves the old record, and is attempted again next
+# time. A version is also retrained when one of its artifacts is missing, or newer than the
+# record - a run of run_vN.py by hand rewrites them, and the argument must not be left a model
+# of another tier. The decision is taken in the recipe, by comparing contents, rather than by
+# make's timestamps: GNU make 3.81 (macOS) compares them to the second, and a change made in
+# the second a training finished would go unseen.
+#
+# The versions train side by side: each fits at most five cross-validation folds at a time,
+# so three of them share a multi-core machine well (about 12 s for all three at the rich tier
+# on an 18-core laptop, against about 40 s one after the other).
+train:
+	@$(MAKE) --no-print-directory -j$(words $(VERSIONS)) $(TRAINED)
 
 RUN_ARTIFACTS := pipeline.joblib metrics.json predictions.json report.txt trace.log
-# $(call run_artifacts,v2): the artifacts of v2's run that exist, plus FORCE if one is missing.
-present_artifacts = $(wildcard $(addprefix $(MODEL_DIR)/$(1)/,$(RUN_ARTIFACTS)))
-run_artifacts = $(call present_artifacts,$(1)) \
-  $(if $(filter $(words $(RUN_ARTIFACTS)),$(words $(call present_artifacts,$(1)))),,FORCE)
 
-# Rewritten only when the tier changes, so a switch of tier retrains, and nothing else does.
-$(TIER_STAMP): FORCE
-	@mkdir -p $(@D)
-	@[ "$$(cat $@ 2>/dev/null)" = "$(JPIPE_TIER)" ] || echo "$(JPIPE_TIER)" > $@
+# sha256sum (Linux, the devcontainer) or shasum (macOS), whichever the machine has.
+SHA256 := $(shell command -v sha256sum >/dev/null 2>&1 && echo sha256sum || echo shasum -a 256)
 
-.SECONDEXPANSION:
-$(MODEL_DIR)/%/.trained: ../run_%.py $(PIPELINE) $(TIER_DATA) ../Pipfile.lock $(TIER_STAMP) \
-                         $$(call run_artifacts,$$*)
+$(MODEL_DIR)/%/.trained: FORCE
 	@mkdir -p $(@D)
-	@echo "train $* at the $(JPIPE_TIER) tier"
-	@cd .. && $(PYTHON) run_$*.py --tier $(JPIPE_TIER) \
-	  > model/$*/report.txt 2> model/$*/trace.log || { cat model/$*/trace.log; exit 1; }
-	@touch $@
+	@inputs="$$(echo "tier $(JPIPE_TIER)"; $(SHA256) ../run_$*.py $(PIPELINE) $(TIER_DATA) ../Pipfile.lock)"; \
+	current=yes; \
+	[ "$$inputs" = "$$(cat $@ 2>/dev/null)" ] || current=no; \
+	for artifact in $(RUN_ARTIFACTS); do \
+	  [ -f $(@D)/$$artifact ] || current=no; \
+	done; \
+	[ -z "$$(find $(@D) -maxdepth 1 -type f -newer $@ 2>/dev/null)" ] || current=no; \
+	[ "$$current" = yes ] && exit 0; \
+	echo "train $* at the $(JPIPE_TIER) tier"; \
+	( cd .. && $(PYTHON) run_$*.py --tier $(JPIPE_TIER) > model/$*/report.txt 2> model/$*/trace.log ) \
+	  || { cat $(@D)/trace.log; exit 1; }; \
+	printf '%s\n' "$$inputs" > $@
 
 # --- running ---------------------------------------------------------------
 
@@ -188,20 +192,6 @@ check: | require-jpipe
 	done; \
 	exit $$fail
 
-# Fails if a requirement gained a `load` that the hard-coded prerequisites miss,
-# turning a silently stale Makefile into a build error.
-check-deps:
-	@found=$$(grep -l '^load' $(REQS) | sed 's|requirements/||; s|\.jd$$||' | sort | tr '\n' ' '); \
-	expected="r1 r19 r20 "; \
-	if [ "$$found" != "$$expected" ]; then \
-	  echo "check-deps: requirements with a 'load' have changed."; \
-	  echo "  found:      [$$found]"; \
-	  echo "  hard-coded: [$$expected]"; \
-	  echo "  -> update the refine prerequisites in the Makefile."; \
-	  exit 1; \
-	fi; \
-	echo "ok    refine prerequisites match the corpus"
-
 # --- housekeeping ----------------------------------------------------------
 
 clean:
@@ -226,5 +216,4 @@ help:
 	@echo "make train       train every version at JPIPE_TIER, if the source, data or tier changed"
 	@echo "make validate    dry-run the step library against every model (--strict)"
 	@echo "make check       run the jpipe compile gate over every .jd"
-	@echo "make check-deps  verify the hard-coded refine prerequisites still match"
 	@echo "make clean       remove every generated .svg and .json"

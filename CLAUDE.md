@@ -213,8 +213,9 @@ runs.
   clears Utility, fails Fairness).
 - **Facts read run artifacts; they never train.** `make train` runs each `run_vN.py` at `JPIPE_TIER`
   and keeps `pipeline.joblib`, `metrics.json`, `predictions.json`, `report.txt` (stdout) and `trace.log` (stderr) under
-  `model/<version>/`, retraining when the source, the tier's data or the tier changed; every `run-*`
-  depends on it. A fact observes those files and fails (`repo.unargued`) when `metrics.json` records
+  `model/<version>/`, retraining a version when the *content* of its entry point, `src/`, the tier's
+  data or the lock changed, or the tier did (`.trained` records their digests), or when an artifact is
+  missing or was rewritten by hand; the three versions train side by side. Every `run-*` depends on it. A fact observes those files and fails (`repo.unargued`) when `metrics.json` records
   another version or tier. No step writes a file another step observes: the two facts that need runs of
   their own (R25's CSV digests, R30's repeated runs) run the entry points at the smoke tier in child processes
   with `EMOTION_MODEL_DIR` pointed at a scratch folder (SPECS §10.1).
@@ -236,7 +237,8 @@ runs.
   `justifications/`): `make models` / `make diagrams` compile, `make train` builds the run artifacts,
   `make run-<model>` runs one, `make run` runs the complete argument, `make validate` dry-runs the library
   against all 42 models with `--strict`, `make check` is the compile gate. `jpipe-runner` is a pipenv
-  dev-package pinned at 4.6.0, run with `-p .` so the bindings can import `steps.lib`; the compiler
+  dev-package pinned at 4.6.0, run with `-p . --jobs auto` so the bindings can import `steps.lib` and
+  independent steps run side by side; the compiler
   `jpipe` (4.x) is the brew/apt CLI and is always called `--headless`. Recompile the models after a
   compiler upgrade: the runner reads each element's `origins`, which only jPipe 4 writes. Adding a goal:
   inline it in (or add) a branch `.jd`, extend the `deployable` assemble, recompile, add its bindings,
