@@ -300,13 +300,15 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
     # Every entry point, whichever version is argued: they all read the same splits. At the smoke
     # tier, because the rich one takes minutes: a write only the rich path takes is beyond this
     # leg, which r25.jd states as its limit.
+    after: dict[str, dict[str, str]] = {}
     for entry_point in entry_points:
         run = repo.run_into_scratch(entry_point, "smoke")
         if run.returncode != 0:
             return Fail(f"{entry_point.name} exited {run.returncode}: {run.stderr.strip()[-400:]}")
-    # Every CSV under data/ afterwards, by the same glob as before: a run that wrote a new one has
-    # changed the dataset too.
-    after = repo.digests(sorted(repo.REPO_ROOT.glob("data/**/*.csv")))
+        # After each run, not once at the end: a later run must not hide what an earlier one
+        # rewrote, nor restore it. Every CSV under data/, by the same glob as before: a run that
+        # wrote a new one has changed the dataset too.
+        after[entry_point.name] = repo.digests(sorted(repo.REPO_ROOT.glob("data/**/*.csv")))
     return Pass(csv_digests={"before": before, "after": after})
 
 

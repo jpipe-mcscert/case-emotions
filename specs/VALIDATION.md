@@ -249,7 +249,7 @@ this pair as two legs of one strategy.
 **R25 (I, T) - use the committed CSVs, never regenerate them.**
 - **Artifact** - three, read independently: the path each split resolves to at load time; the source
   of the pipeline and its entry points; the content digests of every committed CSV, taken before and
-  after a run of each entry point at the smoke tier.
+  after each run of each entry point at the smoke tier.
 - **Check** - confirm each split resolves to its committed path under `data/<tier>/`; scan the source
   for any reader of a CSV other than the single loader, and for any import of the generator; compare
   the before/after digests.

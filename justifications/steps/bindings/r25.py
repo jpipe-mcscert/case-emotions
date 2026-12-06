@@ -24,14 +24,15 @@ from steps.lib.inputs import CSV_MODULE, CSV_READ_CALLS, GENERATOR_MODULE, LOADE
 
 
 def _csv_readers(tree: ast.AST) -> list[ast.AST]:
-    """Every node of ``tree`` that reads a CSV: a CSV-reading call, an import of one, or of ``csv``."""
+    """Every node of ``tree`` that reaches a CSV reader: a reference to one, an import, or ``csv``."""
     found: list[ast.AST] = []
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call):
-            func = node.func
-            name = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", None)
-            if name in CSV_READ_CALLS:
-                found.append(node)
+        # Any reference to a reader by name, called or not: `reader = pd.read_csv` is caught where
+        # the name is taken, since the later `reader(...)` no longer carries it.
+        if isinstance(node, ast.Attribute) and node.attr in CSV_READ_CALLS:
+            found.append(node)
+        elif isinstance(node, ast.Name) and node.id in CSV_READ_CALLS:
+            found.append(node)
         elif isinstance(node, ast.Import):
             if any(alias.name.split(".")[0] == CSV_MODULE for alias in node.names):
                 found.append(node)
@@ -61,16 +62,30 @@ def _loader_body(tree: ast.AST) -> set[int]:
 @strategy("r25:s_paths", consumes=["dataset_loader", "committed_splits"])
 def r25_s_paths(dataset_loader, committed_splits: dict) -> Outcome:
     """[check] Confront the loader's read paths with the committed data/ splits."""
-    # Ask load_split for every split, with the reader replaced by one that records the path it is
-    # handed: what is confronted is the path a run reads, not one rebuilt from the loader's root.
-    handed: list[Path] = []
-    with patch.object(dataset_loader.Dataset, "from_csv", staticmethod(handed.append)):
-        for tier, split in sorted(committed_splits):
-            dataset_loader.load_split(tier, split)
-    expected = [repo.split_path(tier, split) for tier, split in sorted(committed_splits)]
-    stray = [str(path) for path, want in zip(handed, expected) if Path(path).resolve() != want.resolve()]
-    if len(handed) != len(expected) or stray:
-        return Fail(f"the loader reads outside the committed splits: {stray or handed}")
+    # Ask load_split for every split, with pandas' reader replaced by one that records the path it
+    # is handed and returns the committed frame: what is confronted is the path the reader gets at
+    # the end of load_split and from_csv, not one rebuilt from the loader's root. A loader that read
+    # through another function records nothing, and fails below.
+    handed: dict[tuple[str, str], list[str]] = {}
+    for key in sorted(committed_splits):
+        calls = handed.setdefault(key, [])
+
+        def reader(path, *_args, _frame=committed_splits[key], _calls=calls, **_kwargs):
+            _calls.append(str(path))
+            return _frame.copy()
+
+        with patch.object(dataset_loader.pd, "read_csv", reader):
+            try:
+                dataset_loader.load_split(*key)
+            except (OSError, ValueError) as error:
+                return Fail(f"the loader refuses the committed {key}: {error}")
+    stray = {
+        key: paths
+        for key, paths in handed.items()
+        if [Path(path).resolve() for path in paths] != [repo.split_path(*key).resolve()]
+    }
+    if stray:
+        return Fail(f"the loader reads outside the committed splits: {stray}")
     return Pass()
 
 
@@ -113,10 +128,13 @@ def r25_s_readers(pipeline_source: dict, entry_points: dict) -> Outcome:
 @strategy("r25:s_digest", consumes=["csv_digests"])
 def r25_s_digest(csv_digests: dict) -> Outcome:
     """[check] Compare the committed CSV digests across a run of each entry point."""
-    before, after = csv_digests["before"], csv_digests["after"]
+    before, runs = csv_digests["before"], csv_digests["after"]
     if not before:
         return Fail("no committed CSV to digest")
-    changed = sorted(path for path in before.keys() | after.keys() if before.get(path) != after.get(path))
-    if changed:
-        return Fail(f"a run changed {changed}")
+    if not runs:
+        return Fail("no entry point was run")
+    for entry_point, after in runs.items():
+        changed = sorted(path for path in before.keys() | after.keys() if before.get(path) != after.get(path))
+        if changed:
+            return Fail(f"a run of {entry_point} changed {changed}")
     return Pass()

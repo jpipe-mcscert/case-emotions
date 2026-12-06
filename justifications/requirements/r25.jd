@@ -5,17 +5,17 @@
  * "Fixed inputs" is two claims - read as committed, and never rewritten - so the argument runs one
  * leg per check, mirrored by VALIDATION.md R25:
  *   - read as committed, where: `load_split` resolves `data/<tier>/<split>.csv` under the repository
- *     root. The paths it hands the reader are confronted with the splits committed under `data/`,
- *     every tier and split.
+ *     root. The path pandas' reader is handed at the end of `load_split` and `Dataset.from_csv` is
+ *     confronted with the split committed under `data/`, for every tier and split.
  *   - read as committed, how: `Dataset.from_csv` is the pipeline's only CSV reader, so every read
  *     goes through those paths. Every pipeline source and entry point is parsed for a CSV reader
- *     anywhere else: a call to a pandas, polars or numpy CSV reader, an import of one under any
- *     alias, or an import of the `csv` module (the list is in steps/lib/inputs.py). The scan sees
+ *     anywhere else: a reference to a pandas, polars or numpy CSV reader, called or merely assigned,
+ *     an import of one under any alias, or an import of the `csv` module (the list is in steps/lib/inputs.py). The scan sees
  *     readers by name; a raw `open()` of a computed path is beyond it.
  *   - never rewritten, statically: the generator is the committed `data/generate.py`; every pipeline
  *     source is parsed and searched for an import of it. Holds over all sources, but sees imports only.
- *   - never rewritten, dynamically: the committed CSVs are digested before and after a run of each
- *     entry point at the smoke tier, in a child process with a scratch `model/`. Sees any write
+ *   - never rewritten, dynamically: the committed CSVs are digested before, and after each run of
+ *     each entry point at the smoke tier (so a later run can neither hide nor restore a write), in a child process with a scratch `model/`. Sees any write
  *     route, in-process or not, but only on the paths a run exercises - and the smoke tier's paths
  *     only: a write taken on the rich path alone is beyond it (the generator scan still covers a
  *     regeneration there). Every version is run whichever one is argued: a write in `run_v3.py`
