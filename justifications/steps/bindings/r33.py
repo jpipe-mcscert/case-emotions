@@ -12,8 +12,6 @@ import ast
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures
-
 #: The call that writes the fitted pipeline out.
 PERSIST_CALL: str = "save"
 
@@ -37,14 +35,12 @@ def r33_s_call(entry_points: dict) -> Outcome:
 @strategy("r33:s_compare", consumes=["reloaded_pipeline"])
 def r33_s_compare(reloaded_pipeline: dict) -> Outcome:
     """[check] Compare a reloaded model's predictions with the original run's."""
-    # The run scored its in-memory model and recorded the scores; a reloaded model that predicts
-    # what the original did scores the same, to the fixtures' precision.
-    recorded, rescored = reloaded_pipeline["recorded"], reloaded_pipeline["rescored"]
-    differing = {
-        name: (recorded[name], value)
-        for name, value in rescored.items()
-        if recorded[name] is None or not fixtures.agrees(value, recorded[name])
-    }
+    original, reloaded = reloaded_pipeline["original"], reloaded_pipeline["reloaded"]
+    if not original:
+        return Fail("the run saved no prediction to compare against")
+    if len(original) != len(reloaded):
+        return Fail(f"the run predicted {len(original)} labels, the reloaded model {len(reloaded)}")
+    differing = sum(a != b for a, b in zip(original, reloaded))
     if differing:
-        return Fail(f"the reloaded model scores differently (recorded, reloaded): {differing}")
+        return Fail(f"the reloaded model differs from the run's on {differing} of {len(original)} records")
     return Pass()

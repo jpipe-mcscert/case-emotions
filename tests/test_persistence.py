@@ -59,6 +59,19 @@ def test_metrics_json_round_trips(tmp_path: Path) -> None:
 
     data = json.loads((tmp_path / "model" / "v1" / "metrics.json").read_text(encoding="utf-8"))
     assert data == {"accuracy": 0.875, "version": "v1", "tier": "smoke"}
+    assert not (tmp_path / "model" / "v1" / "predictions.json").exists()
+
+
+def test_predictions_json_round_trips(tmp_path: Path) -> None:
+    """Given test predictions, ``save`` writes them in row order beside the metrics (R33)."""
+    dataset = _tiny_dataset(tmp_path)
+    classifier = EmotionClassifier().train(dataset)
+    predicted = classifier.predict(dataset).tolist()
+
+    ModelStore(root=tmp_path / "model").save("v1", classifier.pipeline, {}, predictions=predicted)
+
+    data = json.loads((tmp_path / "model" / "v1" / "predictions.json").read_text(encoding="utf-8"))
+    assert data == {"split": "test", "labels": predicted}
 
 
 def test_classify_returns_a_plutchik_label(tmp_path: Path) -> None:
@@ -119,3 +132,15 @@ def test_model_dir_variable_relocates_the_default_root(
     assert ModelStore().root == tmp_path / "elsewhere"
     monkeypatch.delenv("EMOTION_MODEL_DIR")
     assert ModelStore().root.name == "model"
+
+
+def test_save_without_predictions_removes_stale_ones(tmp_path: Path) -> None:
+    """A save without predictions leaves no earlier run's ``predictions.json`` behind (R33)."""
+    dataset = _tiny_dataset(tmp_path)
+    classifier = EmotionClassifier().train(dataset)
+    store = ModelStore(root=tmp_path / "model")
+    store.save("v1", classifier.pipeline, {}, predictions=classifier.predict(dataset).tolist())
+
+    store.save("v1", classifier.pipeline, {})
+
+    assert not (tmp_path / "model" / "v1" / "predictions.json").exists()

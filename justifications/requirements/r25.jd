@@ -4,14 +4,23 @@
  *
  * "Fixed inputs" is two claims - read as committed, and never rewritten - so the argument runs one
  * leg per check, mirrored by VALIDATION.md R25:
- *   - read as committed: `Dataset.from_csv` is the pipeline's only CSV reader, and `load_split`
- *     resolves `data/<tier>/<split>.csv` under the repository root. A second reader elsewhere would
- *     be a route around that, so the check covers both.
+ *   - read as committed, where: `load_split` resolves `data/<tier>/<split>.csv` under the repository
+ *     root. The path pandas' reader is handed at the end of `load_split` and `Dataset.from_csv` is
+ *     confronted with the split committed under `data/`, for every tier and split.
+ *   - read as committed, how: `Dataset.from_csv` is the pipeline's only CSV reader, so every read
+ *     goes through those paths. Every pipeline source and entry point is parsed for a CSV reader
+ *     anywhere else: a reference to a pandas, polars or numpy CSV reader, called or merely assigned,
+ *     an import of one under any alias, or an import of the `csv` module (the list is in steps/lib/inputs.py). The scan sees
+ *     readers by name; a raw `open()` of a computed path is beyond it.
  *   - never rewritten, statically: the generator is the committed `data/generate.py`; every pipeline
  *     source is parsed and searched for an import of it. Holds over all sources, but sees imports only.
- *   - never rewritten, dynamically: the committed CSVs are digested before and after a full run of
- *     each entry point. Sees any write route, in-process or not, but only on the paths a run exercises.
- * The last two are complementary in the same way R9's declared/resolved dependency pair is: an
+ *   - never rewritten, dynamically: the committed CSVs are digested before, and after each run of
+ *     each entry point at the smoke tier (so a later run can neither hide nor restore a write), in a child process with a scratch `model/`. Sees any write
+ *     route, in-process or not, but only on the paths a run exercises - and the smoke tier's paths
+ *     only: a write taken on the rich path alone is beyond it (the generator scan still covers a
+ *     regeneration there). Every version is run whichever one is argued: a write in `run_v3.py`
+ *     breaks the dataset all three versions read.
+ * The two "never rewritten" legs are complementary in the same way R9's declared/resolved dependency pair is: an
  * exhaustive static check and a technique-blind dynamic one, neither subsuming the other.
  */
 justification r25 {
@@ -21,6 +30,10 @@ justification r25 {
     sub-conclusion sc_read   is "The pipeline reads only the committed splits"
     strategy       s_paths   is "Confront the loader's read paths with the committed data/ splits"
     evidence       e_loader  is "The dataset loader in src/data.py"
+    evidence       e_splits  is "The committed splits under data/"
+
+    sub-conclusion sc_reader is "Only the dataset loader reads a CSV"
+    strategy       s_readers is "Scan pipeline source for CSV readers outside the dataset loader"
 
     sub-conclusion sc_gen    is "No pipeline source invokes the generator"
     strategy       s_scan    is "Scan pipeline source imports for the data generator module"
@@ -33,10 +46,15 @@ justification r25 {
 
     s         supports c
     sc_read   supports s
+    sc_reader supports s
     sc_gen    supports s
     sc_frozen supports s
     s_paths   supports sc_read
     e_loader  supports s_paths
+    e_splits  supports s_paths
+    s_readers supports sc_reader
+    e_src     supports s_readers
+    e_entry   supports s_readers
     s_scan    supports sc_gen
     e_src     supports s_scan
     e_entry   supports s_scan

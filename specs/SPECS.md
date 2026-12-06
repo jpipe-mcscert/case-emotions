@@ -354,11 +354,14 @@ trained model be reused without retraining.
 
 ### 10.1 Persisted artifacts (→ R33, R34)
 - After evaluating (§7.2), each `run_vN.py` **serializes its fitted pipeline** and **writes its
-  performance statistics as JSON** into `model/<version>/` - `pipeline.joblib` and `metrics.json`.
+  performance statistics as JSON** into `model/<version>/` - `pipeline.joblib` and `metrics.json` -
+  beside the labels it predicted for the test split, `predictions.json`.
 - The pipeline is the whole trained object (feature transformer + classifier), so loading it needs
   no retraining and reproduces the run's predictions exactly (deterministic, §3).
 - `metrics.json` records the numeric metrics that version reports (§4) plus the `version` and the
   dataset `tier` that produced them, so an artifact is self-describing.
+- `predictions.json` records `{"split": "test", "labels": [...]}`, one label per test record in file
+  order: what the run's own model predicted, before it was saved, so a reload can be held to it.
 - The `model/` folder holds the **latest** run's artifacts for each version. Artifacts are
   **generated, not committed** - the committed inputs are the `data/` CSVs (§9.3); the models are
   reproducible outputs and are git-ignored, like build output.

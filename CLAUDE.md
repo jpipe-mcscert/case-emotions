@@ -212,11 +212,11 @@ runs.
   `JPIPE_TIER` (default `rich`) - so pointing a run at `v1` exposes the accuracy-vs-fairness tension (v1
   clears Utility, fails Fairness).
 - **Facts read run artifacts; they never train.** `make train` runs each `run_vN.py` at `JPIPE_TIER`
-  and keeps `pipeline.joblib`, `metrics.json`, `report.txt` (stdout) and `trace.log` (stderr) under
+  and keeps `pipeline.joblib`, `metrics.json`, `predictions.json`, `report.txt` (stdout) and `trace.log` (stderr) under
   `model/<version>/`, retraining when the source, the tier's data or the tier changed; every `run-*`
   depends on it. A fact observes those files and fails (`repo.unargued`) when `metrics.json` records
   another version or tier. No step writes a file another step observes: the one fact that needs a run of
-  its own (R25's CSV digests) runs the entry point in a child process with `EMOTION_MODEL_DIR` pointed at
+  its own (R25's CSV digests) runs each entry point at the smoke tier in a child process with `EMOTION_MODEL_DIR` pointed at
   a scratch folder (SPECS §10.1).
 - **What the runner will reject.** Validation checks the library against the model before any step runs,
   and reports every problem at once: an evidence or strategy without a step (V04E), an id that names

@@ -11,6 +11,8 @@ Artifacts live under ``model/<version>/``:
   serialized with :mod:`joblib` (the standard tool for scikit-learn estimators).
 * ``metrics.json`` - the version's performance statistics as JSON (R34), self-describing via the
   ``version``/``tier`` keys the run adds.
+* ``predictions.json`` - the labels the run's in-memory model predicted for the test split, in row
+  order, so a reloaded model can be held to exactly what the original predicted (R33).
 
 They are **generated, not committed** (SPECS section 10.1): the committed inputs are the ``data/`` CSVs;
 the models are reproducible outputs and are git-ignored.
@@ -26,7 +28,7 @@ from __future__ import annotations
 import json
 import logging
 import os
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -45,6 +47,7 @@ MODEL_DIR_VARIABLE: str = "EMOTION_MODEL_DIR"
 #: Filenames within each ``model/<version>/`` directory.
 _MODEL_FILENAME: str = "pipeline.joblib"
 _METRICS_FILENAME: str = "metrics.json"
+_PREDICTIONS_FILENAME: str = "predictions.json"
 
 
 class ModelStore:
@@ -71,13 +74,22 @@ class ModelStore:
         """Return the ``model/<version>/`` directory for a pipeline version (e.g. ``"v1"``)."""
         return self.root / version
 
-    def save(self, version: str, pipeline: Pipeline, metrics: Mapping[str, Any]) -> Path:
+    def save(
+        self,
+        version: str,
+        pipeline: Pipeline,
+        metrics: Mapping[str, Any],
+        predictions: Sequence[str] | None = None,
+    ) -> Path:
         """Serialize a trained pipeline and its metrics for ``version`` (R33, R34).
 
         Args:
             version: Pipeline version identifier, e.g. ``"v1"`` - names the subfolder.
             pipeline: The fitted scikit-learn pipeline to persist.
             metrics: JSON-serializable performance statistics to write alongside it.
+            predictions: The labels the pipeline predicted for the test split, in row order. When
+                given, they are written as ``predictions.json``, so a reload can be compared with
+                them label by label (R33); when not, any earlier ``predictions.json`` is removed.
 
         Returns:
             The directory the artifacts were written to.
@@ -91,6 +103,15 @@ class ModelStore:
         logger.info("Writing metrics for %s -> %s", version, metrics_path)
         metrics_path.write_text(json.dumps(dict(metrics), indent=2, sort_keys=True) + "\n",
                                 encoding="utf-8")
+        predictions_path = version_dir / _PREDICTIONS_FILENAME
+        if predictions is None:
+            # A previous run's predictions would no longer describe this pipeline.
+            predictions_path.unlink(missing_ok=True)
+        else:
+            logger.info("Writing test predictions for %s -> %s", version, predictions_path)
+            predictions_path.write_text(
+                json.dumps({"split": "test", "labels": list(predictions)}) + "\n", encoding="utf-8"
+            )
         return version_dir
 
     def load(self, version: str) -> Pipeline:

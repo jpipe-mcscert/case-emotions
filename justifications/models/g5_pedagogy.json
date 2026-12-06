@@ -702,12 +702,23 @@
       "type": "strategy"
     },
     {
-      "origins": [{
-        "model": "r21",
-        "id": "r21:e",
-        "type": "evidence"
-      }],
-      "id": "pedagogy:r21:e",
+      "aliases": [
+        "pedagogy:r21:e",
+        "pedagogy:r25:e_splits"
+      ],
+      "origins": [
+        {
+          "model": "r21",
+          "id": "r21:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r25",
+          "id": "r25:e_splits",
+          "type": "evidence"
+        }
+      ],
+      "id": "pedagogy:unified_3",
       "label": "The committed splits under data/",
       "type": "evidence"
     },
@@ -760,6 +771,26 @@
       "id": "pedagogy:r25:e_loader",
       "label": "The dataset loader in src/data.py",
       "type": "evidence"
+    },
+    {
+      "origins": [{
+        "model": "r25",
+        "id": "r25:sc_reader",
+        "type": "sub-conclusion"
+      }],
+      "id": "pedagogy:r25:sc_reader",
+      "label": "Only the dataset loader reads a CSV",
+      "type": "sub-conclusion"
+    },
+    {
+      "origins": [{
+        "model": "r25",
+        "id": "r25:s_readers",
+        "type": "strategy"
+      }],
+      "id": "pedagogy:r25:s_readers",
+      "label": "Scan pipeline source for CSV readers outside the dataset loader",
+      "type": "strategy"
     },
     {
       "origins": [{
@@ -1001,6 +1032,10 @@
       "target": "pedagogy:r25:sc_read"
     },
     {
+      "source": "pedagogy:r25:s_readers",
+      "target": "pedagogy:r25:sc_reader"
+    },
+    {
       "source": "pedagogy:r25:s_scan",
       "target": "pedagogy:r25:sc_gen"
     },
@@ -1141,11 +1176,15 @@
       "target": "pedagogy:r28:s_pair"
     },
     {
-      "source": "pedagogy:r21:e",
+      "source": "pedagogy:unified_3",
       "target": "pedagogy:r21:s"
     },
     {
       "source": "pedagogy:r25:sc_read",
+      "target": "pedagogy:r25:s"
+    },
+    {
+      "source": "pedagogy:r25:sc_reader",
       "target": "pedagogy:r25:s"
     },
     {
@@ -1159,6 +1198,18 @@
     {
       "source": "pedagogy:r25:e_loader",
       "target": "pedagogy:r25:s_paths"
+    },
+    {
+      "source": "pedagogy:unified_3",
+      "target": "pedagogy:r25:s_paths"
+    },
+    {
+      "source": "pedagogy:unified_2",
+      "target": "pedagogy:r25:s_readers"
+    },
+    {
+      "source": "pedagogy:unified_0",
+      "target": "pedagogy:r25:s_readers"
     },
     {
       "source": "pedagogy:unified_2",

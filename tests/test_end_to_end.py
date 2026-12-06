@@ -131,6 +131,11 @@ def test_entry_point_trains_and_prints_report(module, header, tmp_path, monkeypa
     assert record["version"] == version
     assert record["tier"] == "smoke"
 
+    # R33: the run persisted what its in-memory model predicted, one label per test record.
+    saved = json.loads((tmp_path / "model" / version / "predictions.json").read_text(encoding="utf-8"))
+    assert saved["split"] == "test"
+    assert len(saved["labels"]) == len(load_split("smoke", "test").y)
+
 
 @pytest.mark.parametrize("cost_sensitive", [False, True], ids=["v2", "v3"])
 def test_fair_model_never_flips_within_a_counterfactual_group(cost_sensitive: bool) -> None:

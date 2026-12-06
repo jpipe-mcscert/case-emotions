@@ -69,7 +69,7 @@ pipenv run python run_v2.py     # fair
 pipenv run python run_v3.py     # gracefully failing
 ```
 
-Each run also persists its fitted model and metrics under `model/<version>/` (git-ignored,
+Each run also persists its fitted model, metrics and test predictions under `model/<version>/` (git-ignored,
 regenerated on every run). Once a version has run, the **classify** facade loads that model and
 labels arbitrary free text - no retraining, CPU-only:
 

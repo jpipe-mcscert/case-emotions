@@ -249,17 +249,20 @@ this pair as two legs of one strategy.
 **R25 (I, T) - use the committed CSVs, never regenerate them.**
 - **Artifact** - three, read independently: the path each split resolves to at load time; the source
   of the pipeline and its entry points; the content digests of every committed CSV, taken before and
-  after a full run of each entry point.
+  after each run of each entry point at the smoke tier.
 - **Check** - confirm each split resolves to its committed path under `data/<tier>/`; scan the source
   for any reader of a CSV other than the single loader, and for any import of the generator; compare
   the before/after digests.
 - **Verdict** - the splits are read from where they are committed, through one entry point, and no
   run alters a byte of them.
 
-"Fixed inputs" is two claims and the legs split accordingly: the first two close *read as committed*,
-the third closes *never rewritten*. Neither subsumes the other - the static scan is exhaustive but
-sees only what the source names, the digest comparison is blind to technique but covers only the
-paths a run exercises. The same complementarity as R9's declared/resolved pair.
+"Fixed inputs" is two claims and the legs split accordingly: the resolved paths and the reader scan
+close *read as committed*, the generator scan and the digests close *never rewritten*. The reader scan
+recognises CSV readers by name (pandas, polars and numpy readers, the `csv` module), so a raw `open()`
+of a computed path is beyond it. For *never rewritten*, neither leg subsumes the other - the static
+scan is exhaustive but sees only what the source names, the digest comparison is blind to technique
+but covers only the paths a run exercises, and those of the smoke tier only: a write taken on the
+rich path alone is beyond it. The same complementarity as R9's declared/resolved pair.
 
 **R26 (I) - rich-tier volume, balanced across emotions.**
 - **Artifact** - the committed rich-tier splits.
@@ -317,8 +320,8 @@ paths a run exercises. The same complementarity as R9's declared/resolved pair.
 **R33 (T) - persist the trained model so it reloads without retraining.**
 - **Artifact** - the pipeline a run persists (SPECS §10.1).
 - **Check** - reload it in a fresh process, apply it to the test split the original was scored on, and
-  compare the scores of the reloaded predictions with those the run recorded in `metrics.json` -
-  without any training step in between.
+  compare the reloaded predictions, label by label, with those the run's own model made and saved in
+  `predictions.json` - without any training step in between.
 - **Verdict** - the persisted object is the whole fitted pipeline and reproduces the run's
   predictions.
 

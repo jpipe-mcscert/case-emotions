@@ -443,6 +443,120 @@
     },
     {
       "aliases": [
+        "reproducible_science:reproducibility:r25:e_splits",
+        "reproducible_science:open_dataset:unified_0",
+        "reproducible_science:open_dataset:well_formed:unified_0",
+        "reproducible_science:open_dataset:well_formed:r3:e",
+        "reproducible_science:open_dataset:well_formed:r4:e_splits",
+        "reproducible_science:open_dataset:well_formed:r5:e_splits",
+        "reproducible_science:open_dataset:r21:e",
+        "reproducible_science:provenance:r25:e_splits"
+      ],
+      "origins": [
+        {
+          "model": "reproducibility",
+          "id": "reproducibility:r25:e_splits",
+          "type": "evidence"
+        },
+        {
+          "model": "open_dataset",
+          "id": "open_dataset:unified_0",
+          "type": "evidence"
+        },
+        {
+          "model": "provenance",
+          "id": "provenance:r25:e_splits",
+          "type": "evidence"
+        },
+        {
+          "model": "r25",
+          "id": "r25:e_splits",
+          "type": "evidence"
+        },
+        {
+          "model": "well_formed",
+          "id": "well_formed:unified_0",
+          "type": "evidence"
+        },
+        {
+          "model": "r21",
+          "id": "r21:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r3",
+          "id": "r3:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r4",
+          "id": "r4:e_splits",
+          "type": "evidence"
+        },
+        {
+          "model": "r5",
+          "id": "r5:e_splits",
+          "type": "evidence"
+        }
+      ],
+      "id": "reproducible_science:unified_5",
+      "label": "The committed splits under data/",
+      "type": "evidence"
+    },
+    {
+      "aliases": [
+        "reproducible_science:reproducibility:r25:sc_reader",
+        "reproducible_science:provenance:r25:sc_reader"
+      ],
+      "origins": [
+        {
+          "model": "reproducibility",
+          "id": "reproducibility:r25:sc_reader",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "provenance",
+          "id": "provenance:r25:sc_reader",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r25",
+          "id": "r25:sc_reader",
+          "type": "sub-conclusion"
+        }
+      ],
+      "id": "reproducible_science:unified_6",
+      "label": "Only the dataset loader reads a CSV",
+      "type": "sub-conclusion"
+    },
+    {
+      "aliases": [
+        "reproducible_science:reproducibility:r25:s_readers",
+        "reproducible_science:provenance:r25:s_readers"
+      ],
+      "origins": [
+        {
+          "model": "reproducibility",
+          "id": "reproducibility:r25:s_readers",
+          "type": "strategy"
+        },
+        {
+          "model": "provenance",
+          "id": "provenance:r25:s_readers",
+          "type": "strategy"
+        },
+        {
+          "model": "r25",
+          "id": "r25:s_readers",
+          "type": "strategy"
+        }
+      ],
+      "id": "reproducible_science:unified_7",
+      "label": "Scan pipeline source for CSV readers outside the dataset loader",
+      "type": "strategy"
+    },
+    {
+      "aliases": [
         "reproducible_science:reproducibility:r25:sc_gen",
         "reproducible_science:provenance:r25:sc_gen"
       ],
@@ -463,7 +577,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "reproducible_science:unified_5",
+      "id": "reproducible_science:unified_8",
       "label": "No pipeline source invokes the generator",
       "type": "sub-conclusion"
     },
@@ -489,7 +603,7 @@
           "type": "strategy"
         }
       ],
-      "id": "reproducible_science:unified_6",
+      "id": "reproducible_science:unified_9",
       "label": "Scan pipeline source imports for the data generator module",
       "type": "strategy"
     },
@@ -522,7 +636,7 @@
           "type": "evidence"
         }
       ],
-      "id": "reproducible_science:unified_7",
+      "id": "reproducible_science:unified_10",
       "label": "The pipeline source under src/",
       "type": "evidence"
     },
@@ -561,7 +675,7 @@
           "type": "evidence"
         }
       ],
-      "id": "reproducible_science:unified_8",
+      "id": "reproducible_science:unified_11",
       "label": "The run_v*.py entry points",
       "type": "evidence"
     },
@@ -587,7 +701,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "reproducible_science:unified_9",
+      "id": "reproducible_science:unified_12",
       "label": "No run rewrites the committed CSVs",
       "type": "sub-conclusion"
     },
@@ -613,7 +727,7 @@
           "type": "strategy"
         }
       ],
-      "id": "reproducible_science:unified_10",
+      "id": "reproducible_science:unified_13",
       "label": "Compare the committed CSV digests across a run of each entry point",
       "type": "strategy"
     },
@@ -639,7 +753,7 @@
           "type": "evidence"
         }
       ],
-      "id": "reproducible_science:unified_11",
+      "id": "reproducible_science:unified_14",
       "label": "The committed CSV digests before and after a run",
       "type": "evidence"
     },
@@ -742,7 +856,7 @@
         }
       ],
       "id": "reproducible_science:reproducibility:r30:s_compare",
-      "label": "Compare the predictions of two trainings on the smoke tier",
+      "label": "Compare the predictions of two trainings on the smoke tier, per decision rule",
       "type": "strategy"
     },
     {
@@ -759,7 +873,7 @@
         }
       ],
       "id": "reproducible_science:reproducibility:r30:e_models",
-      "label": "Two smoke-tier models trained from the same seed",
+      "label": "Two smoke-tier models per decision rule, trained from the same seed",
       "type": "evidence"
     },
     {
@@ -903,7 +1017,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "reproducible_science:unified_12",
+      "id": "reproducible_science:unified_15",
       "label": "The performance statistics are persisted as a self-describing record (R34)",
       "type": "sub-conclusion"
     },
@@ -929,7 +1043,7 @@
           "type": "strategy"
         }
       ],
-      "id": "reproducible_science:unified_13",
+      "id": "reproducible_science:unified_16",
       "label": "A record is self-describing if it carries the run's statistics and names their origin",
       "type": "strategy"
     },
@@ -955,7 +1069,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "reproducible_science:unified_14",
+      "id": "reproducible_science:unified_17",
       "label": "A run persists the statistics it reported",
       "type": "sub-conclusion"
     },
@@ -981,7 +1095,7 @@
           "type": "strategy"
         }
       ],
-      "id": "reproducible_science:unified_15",
+      "id": "reproducible_science:unified_18",
       "label": "Confront the record's statistics with the reported ones",
       "type": "strategy"
     },
@@ -1007,7 +1121,7 @@
           "type": "evidence"
         }
       ],
-      "id": "reproducible_science:unified_16",
+      "id": "reproducible_science:unified_19",
       "label": "The metrics report a run prints",
       "type": "evidence"
     },
@@ -1033,7 +1147,7 @@
           "type": "evidence"
         }
       ],
-      "id": "reproducible_science:unified_17",
+      "id": "reproducible_science:unified_20",
       "label": "The metrics.json a run writes",
       "type": "evidence"
     },
@@ -1059,7 +1173,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "reproducible_science:unified_18",
+      "id": "reproducible_science:unified_21",
       "label": "The record names the version and tier that produced it",
       "type": "sub-conclusion"
     },
@@ -1085,7 +1199,7 @@
           "type": "strategy"
         }
       ],
-      "id": "reproducible_science:unified_19",
+      "id": "reproducible_science:unified_22",
       "label": "Check the record for the version and tier keys",
       "type": "strategy"
     },
@@ -1169,50 +1283,6 @@
       "id": "reproducible_science:open_dataset:well_formed:r3:s",
       "label": "Confront each split's header with the SPECS 2.2 column sequence",
       "type": "strategy"
-    },
-    {
-      "aliases": [
-        "reproducible_science:open_dataset:well_formed:unified_0",
-        "reproducible_science:open_dataset:well_formed:r3:e",
-        "reproducible_science:open_dataset:well_formed:r4:e_splits",
-        "reproducible_science:open_dataset:well_formed:r5:e_splits",
-        "reproducible_science:open_dataset:r21:e"
-      ],
-      "origins": [
-        {
-          "model": "open_dataset",
-          "id": "open_dataset:unified_0",
-          "type": "evidence"
-        },
-        {
-          "model": "well_formed",
-          "id": "well_formed:unified_0",
-          "type": "evidence"
-        },
-        {
-          "model": "r21",
-          "id": "r21:e",
-          "type": "evidence"
-        },
-        {
-          "model": "r3",
-          "id": "r3:e",
-          "type": "evidence"
-        },
-        {
-          "model": "r4",
-          "id": "r4:e_splits",
-          "type": "evidence"
-        },
-        {
-          "model": "r5",
-          "id": "r5:e_splits",
-          "type": "evidence"
-        }
-      ],
-      "id": "reproducible_science:open_dataset:unified_0",
-      "label": "The committed splits under data/",
-      "type": "evidence"
     },
     {
       "origins": [
@@ -1915,12 +1985,16 @@
       "target": "reproducible_science:unified_2"
     },
     {
-      "source": "reproducible_science:unified_6",
-      "target": "reproducible_science:unified_5"
+      "source": "reproducible_science:unified_7",
+      "target": "reproducible_science:unified_6"
     },
     {
-      "source": "reproducible_science:unified_10",
-      "target": "reproducible_science:unified_9"
+      "source": "reproducible_science:unified_9",
+      "target": "reproducible_science:unified_8"
+    },
+    {
+      "source": "reproducible_science:unified_13",
+      "target": "reproducible_science:unified_12"
     },
     {
       "source": "reproducible_science:reproducibility:r30:s",
@@ -1947,16 +2021,16 @@
       "target": "reproducible_science:reproducibility:r33:sc_reloads"
     },
     {
-      "source": "reproducible_science:unified_13",
-      "target": "reproducible_science:unified_12"
+      "source": "reproducible_science:unified_16",
+      "target": "reproducible_science:unified_15"
     },
     {
-      "source": "reproducible_science:unified_15",
-      "target": "reproducible_science:unified_14"
+      "source": "reproducible_science:unified_18",
+      "target": "reproducible_science:unified_17"
     },
     {
-      "source": "reproducible_science:unified_19",
-      "target": "reproducible_science:unified_18"
+      "source": "reproducible_science:unified_22",
+      "target": "reproducible_science:unified_21"
     },
     {
       "source": "reproducible_science:open_dataset:assembleStrategy",
@@ -2071,11 +2145,15 @@
       "target": "reproducible_science:unified_1"
     },
     {
-      "source": "reproducible_science:unified_5",
+      "source": "reproducible_science:unified_6",
       "target": "reproducible_science:unified_1"
     },
     {
-      "source": "reproducible_science:unified_9",
+      "source": "reproducible_science:unified_8",
+      "target": "reproducible_science:unified_1"
+    },
+    {
+      "source": "reproducible_science:unified_12",
       "target": "reproducible_science:unified_1"
     },
     {
@@ -2083,16 +2161,28 @@
       "target": "reproducible_science:unified_3"
     },
     {
-      "source": "reproducible_science:unified_7",
-      "target": "reproducible_science:unified_6"
+      "source": "reproducible_science:unified_5",
+      "target": "reproducible_science:unified_3"
     },
     {
-      "source": "reproducible_science:unified_8",
-      "target": "reproducible_science:unified_6"
+      "source": "reproducible_science:unified_10",
+      "target": "reproducible_science:unified_7"
     },
     {
       "source": "reproducible_science:unified_11",
-      "target": "reproducible_science:unified_10"
+      "target": "reproducible_science:unified_7"
+    },
+    {
+      "source": "reproducible_science:unified_10",
+      "target": "reproducible_science:unified_9"
+    },
+    {
+      "source": "reproducible_science:unified_11",
+      "target": "reproducible_science:unified_9"
+    },
+    {
+      "source": "reproducible_science:unified_14",
+      "target": "reproducible_science:unified_13"
     },
     {
       "source": "reproducible_science:reproducibility:r30:sc_seeded",
@@ -2103,11 +2193,11 @@
       "target": "reproducible_science:reproducibility:r30:s"
     },
     {
-      "source": "reproducible_science:unified_7",
+      "source": "reproducible_science:unified_10",
       "target": "reproducible_science:reproducibility:r30:s_inspect"
     },
     {
-      "source": "reproducible_science:unified_8",
+      "source": "reproducible_science:unified_11",
       "target": "reproducible_science:reproducibility:r30:s_inspect"
     },
     {
@@ -2123,7 +2213,7 @@
       "target": "reproducible_science:reproducibility:r33:s"
     },
     {
-      "source": "reproducible_science:unified_8",
+      "source": "reproducible_science:unified_11",
       "target": "reproducible_science:reproducibility:r33:s_call"
     },
     {
@@ -2131,24 +2221,24 @@
       "target": "reproducible_science:reproducibility:r33:s_compare"
     },
     {
-      "source": "reproducible_science:unified_14",
-      "target": "reproducible_science:unified_13"
-    },
-    {
-      "source": "reproducible_science:unified_18",
-      "target": "reproducible_science:unified_13"
-    },
-    {
-      "source": "reproducible_science:unified_16",
-      "target": "reproducible_science:unified_15"
-    },
-    {
       "source": "reproducible_science:unified_17",
-      "target": "reproducible_science:unified_15"
+      "target": "reproducible_science:unified_16"
     },
     {
-      "source": "reproducible_science:unified_17",
-      "target": "reproducible_science:unified_19"
+      "source": "reproducible_science:unified_21",
+      "target": "reproducible_science:unified_16"
+    },
+    {
+      "source": "reproducible_science:unified_19",
+      "target": "reproducible_science:unified_18"
+    },
+    {
+      "source": "reproducible_science:unified_20",
+      "target": "reproducible_science:unified_18"
+    },
+    {
+      "source": "reproducible_science:unified_20",
+      "target": "reproducible_science:unified_22"
     },
     {
       "source": "reproducible_science:reproducibility:r10:c",
@@ -2171,11 +2261,11 @@
       "target": "reproducible_science:reproducibility:assembleStrategy"
     },
     {
-      "source": "reproducible_science:unified_12",
+      "source": "reproducible_science:unified_15",
       "target": "reproducible_science:reproducibility:assembleStrategy"
     },
     {
-      "source": "reproducible_science:open_dataset:unified_0",
+      "source": "reproducible_science:unified_5",
       "target": "reproducible_science:open_dataset:well_formed:r3:s"
     },
     {
@@ -2187,7 +2277,7 @@
       "target": "reproducible_science:open_dataset:well_formed:r4:s"
     },
     {
-      "source": "reproducible_science:open_dataset:unified_0",
+      "source": "reproducible_science:unified_5",
       "target": "reproducible_science:open_dataset:well_formed:r4:s_scan"
     },
     {
@@ -2203,7 +2293,7 @@
       "target": "reproducible_science:open_dataset:well_formed:r5:s"
     },
     {
-      "source": "reproducible_science:open_dataset:unified_0",
+      "source": "reproducible_science:unified_5",
       "target": "reproducible_science:open_dataset:well_formed:r5:s_member"
     },
     {
@@ -2227,7 +2317,7 @@
       "target": "reproducible_science:open_dataset:r6:s"
     },
     {
-      "source": "reproducible_science:open_dataset:unified_0",
+      "source": "reproducible_science:unified_5",
       "target": "reproducible_science:open_dataset:r21:s"
     },
     {
@@ -2287,7 +2377,7 @@
       "target": "reproducible_science:provenance:assembleStrategy"
     },
     {
-      "source": "reproducible_science:unified_12",
+      "source": "reproducible_science:unified_15",
       "target": "reproducible_science:provenance:assembleStrategy"
     },
     {
