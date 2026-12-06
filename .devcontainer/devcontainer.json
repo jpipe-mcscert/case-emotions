@@ -1,7 +1,7 @@
 // Plan B for the tutorial: a GitHub Codespace with the whole toolchain preinstalled,
 // for participants whose local install of jpipe / Java / Graphviz / Python fails.
 //
-// Open one at https://codespaces.new/jpipe-mcscert/jpipe-tutorial-2026
+// Open one at https://codespaces.new/jpipe-mcscert/case-emotions
 // (a real Codespace is required -- pressing "." for github.dev does not work, the
 // jPipe extension has no web build).
 {

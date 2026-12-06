@@ -12,7 +12,7 @@ authors:
     family-names: Mosser
   - given-names:  Kalvin Thuan-Phong
     family-names: Khuu
-repository-code: 'https://github.com/jpipe-mcscert/jpipe-tutorial-2026'
+repository-code: 'https://github.com/jpipe-mcscert/case-emotions'
 url: 'https://www.jpipe.org'
 abstract: >-
   A self-contained, A-to-Z machine-learning tutorial for
