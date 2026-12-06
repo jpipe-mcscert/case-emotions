@@ -37,6 +37,10 @@ JPIPE_TIER  ?= rich
 export JPIPE_MODEL JPIPE_TIER
 export PIPENV_VERBOSITY := -1
 
+# The argument reads model/ where the training writes it, so a relocation exported in the
+# shell (SPECS section 10.1) must reach neither.
+unexport EMOTION_MODEL_DIR
+
 REQS     := $(wildcard requirements/*.jd)
 BRANCHES := $(wildcard g[1-7]_*.jd)
 
@@ -114,8 +118,10 @@ models/r20.json:  requirements/r22.jd
 # What a run of each version leaves under ../model/<version>/: pipeline.joblib and
 # metrics.json (written by run_vN.py itself), report.txt (what it prints) and trace.log
 # (what it logs). The facts read all four. A version is retrained when its entry point,
-# the source, the tier's data or the tier changed; `.trained` marks a run that finished,
-# so a run that failed is attempted again next time.
+# the source, the tier's data, the lock or the tier changed; `.trained` marks a run that
+# finished, so a run that failed is attempted again next time. The run's own artifacts are
+# prerequisites too: a run of run_vN.py by hand rewrites them, and the next `make train`
+# trains again at JPIPE_TIER rather than leave the argument a model of another tier.
 train: $(TRAINED)
 
 # Rewritten only when the tier changes, so a switch of tier retrains, and nothing else does.
@@ -123,10 +129,12 @@ $(TIER_STAMP): FORCE
 	@mkdir -p $(@D)
 	@[ "$$(cat $@ 2>/dev/null)" = "$(JPIPE_TIER)" ] || echo "$(JPIPE_TIER)" > $@
 
-$(MODEL_DIR)/%/.trained: ../run_%.py $(PIPELINE) $(TIER_DATA) $(TIER_STAMP)
+.SECONDEXPANSION:
+$(MODEL_DIR)/%/.trained: ../run_%.py $(PIPELINE) $(TIER_DATA) ../Pipfile.lock $(TIER_STAMP) \
+                         $$(wildcard $(MODEL_DIR)/$$*/*.joblib $(MODEL_DIR)/$$*/*.json $(MODEL_DIR)/$$*/*.txt $(MODEL_DIR)/$$*/*.log)
 	@mkdir -p $(@D)
 	@echo "train $* at the $(JPIPE_TIER) tier"
-	@cd .. && env -u EMOTION_MODEL_DIR $(PYTHON) run_$*.py --tier $(JPIPE_TIER) \
+	@cd .. && $(PYTHON) run_$*.py --tier $(JPIPE_TIER) \
 	  > model/$*/report.txt 2> model/$*/trace.log || { cat model/$*/trace.log; exit 1; }
 	@touch $@
 

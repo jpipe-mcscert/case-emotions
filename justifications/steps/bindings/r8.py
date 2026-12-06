@@ -15,7 +15,7 @@ from sklearn.linear_model._base import LinearClassifierMixin
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import repo
+from steps.lib import repo, schema
 
 
 @strategy("r8:s_family", consumes=["classifier_step"])
@@ -33,7 +33,7 @@ def r8_s_family(classifier_step) -> Outcome:
 @strategy("r8:s_rows", consumes=["classifier_step"])
 def r8_s_rows(classifier_step) -> Outcome:
     """[check] Confront each coefficient matrix's rows with the eight Plutchik emotions."""
-    emotions = repo.emotions()
+    emotions = schema.EMOTIONS
     scorers = repo.linear_scorers(classifier_step)
     if not scorers:
         return Fail("the classifier step holds no estimator")

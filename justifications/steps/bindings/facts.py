@@ -38,7 +38,7 @@ from pathlib import Path
 
 from jpipe_runner import Fail, Outcome, Pass, evidence
 
-from steps.lib import fixtures, repo
+from steps.lib import fixtures, repo, schema
 from steps.lib.observables import InstalledEnvironment
 
 #: The repository root, as seen from this file: observed paths are relative to it.
@@ -300,9 +300,9 @@ def fact_csv_digests(splits: list[Path], entry_point: Path) -> Outcome:
     run = repo.run_into_scratch(entry_point, repo.TIER)
     if run.returncode != 0:
         return Fail(f"{entry_point.name} exited {run.returncode}: {run.stderr.strip()[-400:]}")
-    # Every CSV under data/ afterwards, not only those observed: a run that wrote a new one
-    # has changed the dataset too.
-    after = repo.digests(sorted(repo.REPO_ROOT.glob("data/*/*.csv")))
+    # Every CSV under data/ afterwards, at any depth, not only those observed: a run that wrote
+    # a new one has changed the dataset too.
+    after = repo.digests(sorted(repo.REPO_ROOT.glob("data/**/*.csv")))
     return Pass(csv_digests={"before": before, "after": after})
 
 
@@ -534,7 +534,7 @@ def fact_predicted_labels(fitted: Path, record: Path, test: Path) -> Outcome:
     if reason := _unargued(record):
         return Fail(reason)
     labels = _predictions(fitted, test)
-    return Pass(predicted_labels={"predicted": set(labels), "plutchik": set(repo.emotions())})
+    return Pass(predicted_labels={"predicted": set(labels), "plutchik": set(schema.EMOTIONS)})
 
 
 @evidence(

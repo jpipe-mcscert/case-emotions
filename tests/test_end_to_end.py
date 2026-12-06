@@ -84,7 +84,7 @@ def test_entry_point_trains_and_prints_report(module, header, tmp_path, monkeypa
     (R34). Only a real run can show that last one: ``ModelStore`` writes whatever mapping it is
     handed, so the correspondence is a property of the entry point, not of the store.
     """
-    monkeypatch.setattr("src.persistence._REPO_ROOT", tmp_path)  # persist into tmp, not repo model/
+    monkeypatch.setenv("EMOTION_MODEL_DIR", str(tmp_path / "model"))  # persist into tmp, not model/
     monkeypatch.setattr("sys.argv", [module.__name__, "--tier", "smoke"])
     caplog.set_level(logging.INFO)
     digests_before = _committed_csv_digests()

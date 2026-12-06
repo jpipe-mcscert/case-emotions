@@ -146,14 +146,6 @@ def decision_rule() -> tuple[ModuleType, dict[str, Any]]:
     return src.model, {"labels": src.model._min_cost_labels, "power": src.model.COST_POWER}
 
 
-def emotions() -> tuple[str, ...]:
-    """The eight Plutchik primaries, in the project's canonical wheel order."""
-    src_on_path()
-    from src import EMOTIONS
-
-    return EMOTIONS
-
-
 # --- environment artifacts -----------------------------------------------------------
 
 
