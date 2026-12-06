@@ -417,6 +417,11 @@ def classify(version: str, message: str) -> str:
     return printed.getvalue().strip()
 
 
+#: How long a run into a scratch folder may take before it is stopped, in seconds. A smoke run takes
+#: about two; the margin covers a loaded machine, and the limit keeps a hung run from hanging the case.
+SCRATCH_RUN_TIMEOUT: int = 300
+
+
 @dataclass(frozen=True)
 class ScratchRun:
     """What one run into a scratch ``model/`` left behind, read before the folder goes."""
@@ -434,15 +439,25 @@ def run_into_scratch(entry_point: Path, tier: str) -> ScratchRun:
     (r25.jd). A scratch ``model/``, so it writes nothing another fact observes: the persisted
     artifacts the argument reads stay those ``make train`` built.
     """
+    # Resolved: the runner hands over paths relative to its own working directory.
+    command = [sys.executable, str(entry_point.resolve()), "--tier", tier, "--log-level", "WARNING"]
     with tempfile.TemporaryDirectory() as scratch:
-        process = subprocess.run(
-            # Resolved: the runner hands over paths relative to its own working directory.
-            [sys.executable, str(entry_point.resolve()), "--tier", tier, "--log-level", "WARNING"],
-            cwd=REPO_ROOT,
-            env={**os.environ, MODEL_DIR_VARIABLE: scratch},
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        try:
+            process = subprocess.run(
+                command,
+                cwd=REPO_ROOT,
+                env={**os.environ, MODEL_DIR_VARIABLE: scratch},
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=SCRATCH_RUN_TIMEOUT,
+            )
+        except subprocess.TimeoutExpired:
+            stopped = f"stopped after {SCRATCH_RUN_TIMEOUT} s"
+            return ScratchRun(subprocess.CompletedProcess(command, -1, "", stopped), None)
         written = sorted(Path(scratch).glob("*/predictions.json"))
-        return ScratchRun(process, json_document(written[0]) if len(written) == 1 else None)
+        try:
+            predictions = json_document(written[0]) if len(written) == 1 else None
+        except json.JSONDecodeError:
+            predictions = None
+        return ScratchRun(process, predictions)

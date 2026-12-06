@@ -193,7 +193,7 @@ class EmotionClassifier:
         selected = ", ".join(f"{float(np.unique(search.C_)[0]):g}" for search in searches)
         if len(searches) == 1:
             logger.info("Selected C=%s by %d-fold CV", selected, CV_FOLDS)
-        else:
+        elif searches:
             logger.info("Selected C=%s by %d-fold CV, one per calibration fold", selected, CV_FOLDS)
         # Drop what only the C search needed: each fitted LogisticRegressionCV keeps the coefficients
         # of every fold at every C (coefs_paths_), about 35 times its final coef_. Prediction reads

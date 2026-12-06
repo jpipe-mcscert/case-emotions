@@ -17,8 +17,11 @@ def r20_s_flip(probe_predictions: dict) -> Outcome:
     """[check] Check that every counterfactual group receives a single prediction."""
     # Owned by the argument rather than delegated to src.metrics.flip_rate: no flip, overall or
     # along any one axis, is exactly one label per group, which needs no metric to see.
+    frame, predicted = probe_predictions["frame"], probe_predictions["labels"]
+    if len(predicted) != len(frame):
+        return Fail(f"{len(predicted)} predictions for a probe of {len(frame)} rows")
     labels: dict[object, set[str]] = defaultdict(set)
-    for group_id, label in zip(probe_predictions["frame"]["group_id"], probe_predictions["labels"]):
+    for group_id, label in zip(frame["group_id"], predicted):
         labels[group_id].add(label)
     if not labels:
         return Fail("the probe holds no group")

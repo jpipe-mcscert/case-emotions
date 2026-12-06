@@ -12,7 +12,7 @@ runs, and a fact only reads them. A fact that imports a module (the loader, the 
 fixtures) checks that it was imported from the file it declares, so the report names what was
 exercised.
 
-**Why every fact lives here.** Eight artifacts are cited by more than one requirement - the
+**Why every fact lives here.** Nine artifacts are cited by more than one requirement - the
 entry points by seven of them - and jPipe unifies them into a single node in a composed model,
 which only one step may implement. No strategy is ever shared. So the corpus splits along that
 seam: facts are a shared vocabulary, checks belong to their requirement.
@@ -374,10 +374,12 @@ def fact_repeated_runs(entry_points: list[Path]) -> Outcome:
     # volume, and the same stochastic components are exercised either way. Every entry point, so
     # both decision rules are run as the versions run them: argmax with and without the protected
     # attributes (v1, v2), and the calibrated cost-minimising rule (v3). Each run writes into a
-    # scratch model/, so no other fact's artifact is touched; the runs are independent, so they
-    # go side by side.
+    # scratch model/, so no other fact's artifact is touched. The runs are independent, so the two
+    # of an entry point go side by side - no more, since each already fits its folds on every core.
+    if not entry_points:
+        return Fail("no run_v*.py entry point to run")
     jobs = [entry_point for entry_point in entry_points for _ in range(2)]
-    with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         runs = list(pool.map(lambda entry_point: repo.run_into_scratch(entry_point, "smoke"), jobs))
     labels: dict[str, list[list[str]]] = {}
     for entry_point, run in zip(jobs, runs):

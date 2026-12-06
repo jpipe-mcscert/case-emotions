@@ -82,7 +82,7 @@ deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproduci
 **Every justification is runnable; `deployable` is the complete one.** Each `.jd` compiles to its
 own `models/*.json` — 34 requirements, 7 goals, and the root — so you can run exactly the argument
 you are working on. The composed `deployable.json` holds 254 nodes; a requirement's own model holds
-two to sixteen.
+three to seventeen.
 
 **Shared requirements are argued once.** A requirement that several branches lean on — R28, R27,
 R33, R34, R17, the metrics evidence, R22 (the 27-cell grid, shared by fairness via `refine` and by
