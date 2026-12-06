@@ -1,53 +1,92 @@
 {
   "elements": [
     {
-      "escaped": "predictions_are_identity_invariant_within_each_counterfactual_group_r20",
+      "origins": [{
+        "model": "r20_base",
+        "id": "r20_base:c",
+        "type": "conclusion"
+      }],
       "id": "r20:r20_base:c",
       "label": "Predictions are identity-invariant within each counterfactual group (R20)",
       "type": "conclusion"
     },
     {
-      "escaped": "a_no_flip_result_covers_every_identity_only_if_the_probe_is_exhaustive",
+      "origins": [{
+        "model": "r20_base",
+        "id": "r20_base:s",
+        "type": "strategy"
+      }],
       "id": "r20:r20_base:s",
       "label": "A no-flip result covers every identity only if the probe is exhaustive",
       "type": "strategy"
     },
     {
-      "escaped": "no_prediction_flips_across_the_counterfactual_probe",
+      "origins": [{
+        "model": "r20_base",
+        "id": "r20_base:sc_noflip",
+        "type": "sub-conclusion"
+      }],
       "id": "r20:r20_base:sc_noflip",
       "label": "No prediction flips across the counterfactual probe",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_probe_s_flip_rate_overall_and_per_axis_with_zero",
+      "origins": [{
+        "model": "r20_base",
+        "id": "r20_base:s_flip",
+        "type": "strategy"
+      }],
       "id": "r20:r20_base:s_flip",
       "label": "Confront the probe's flip-rate, overall and per axis, with zero",
       "type": "strategy"
     },
     {
-      "escaped": "the_predictions_a_fair_model_makes_over_the_probe",
+      "origins": [{
+        "model": "r20_base",
+        "id": "r20_base:e_preds",
+        "type": "evidence"
+      }],
       "id": "r20:r20_base:e_preds",
       "label": "The predictions a fair model makes over the probe",
       "type": "evidence"
     },
     {
-      "escaped": "each_counterfactual_group_is_the_full_27_cell_identity_grid_r22",
       "aliases": [
         "r20:r20_base:e_grid",
         "r20:r22:c"
+      ],
+      "origins": [
+        {
+          "model": "r20_base",
+          "id": "r20_base:e_grid",
+          "type": "evidence"
+        },
+        {
+          "model": "r22",
+          "id": "r22:c",
+          "type": "conclusion"
+        }
       ],
       "id": "r20:hook",
       "label": "Each counterfactual group is the full 27-cell identity grid (R22)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_group_s_identity_cells_with_the_3x3x3_cross_product",
+      "origins": [{
+        "model": "r22",
+        "id": "r22:s",
+        "type": "strategy"
+      }],
       "id": "r20:r22:s",
       "label": "Confront each group's identity cells with the 3x3x3 cross product",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_counterfactual_splits_and_their_identity_cells_per_group_id",
+      "origins": [{
+        "model": "r22",
+        "id": "r22:e",
+        "type": "evidence"
+      }],
       "id": "r20:r22:e",
       "label": "The committed counterfactual splits and their identity cells per group_id",
       "type": "evidence"

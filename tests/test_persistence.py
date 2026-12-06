@@ -109,3 +109,13 @@ def test_load_missing_model_raises(tmp_path: Path) -> None:
     """Loading a version that was never persisted fails with a clear error (SPECS section 10.2)."""
     with pytest.raises(FileNotFoundError, match="run run_v1.py first"):
         ModelStore(root=tmp_path / "model").load("v1")
+
+
+def test_model_dir_variable_relocates_the_default_root(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``EMOTION_MODEL_DIR`` moves where a default store reads and writes (SPECS section 10.1)."""
+    monkeypatch.setenv("EMOTION_MODEL_DIR", str(tmp_path / "elsewhere"))
+    assert ModelStore().root == tmp_path / "elsewhere"
+    monkeypatch.delenv("EMOTION_MODEL_DIR")
+    assert ModelStore().root.name == "model"

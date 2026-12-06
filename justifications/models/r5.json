@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "categorical_fields_stay_within_their_allowed_values_r5",
       "id": "r5:c",
       "label": "Categorical fields stay within their allowed values (R5)",
       "type": "conclusion"
     },
     {
-      "escaped": "the_committed_data_and_the_loader_are_the_only_routes_an_out_of_range_value_takes",
       "id": "r5:s",
       "label": "The committed data and the loader are the only routes an out-of-range value takes",
       "type": "strategy"
     },
     {
-      "escaped": "no_committed_value_falls_outside_its_allowed_set",
       "id": "r5:sc_data",
       "label": "No committed value falls outside its allowed set",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "test_each_categorical_column_s_values_for_membership_in_its_specs_2_2_set",
       "id": "r5:s_member",
       "label": "Test each categorical column's values for membership in its SPECS 2.2 set",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_splits_under_data",
       "id": "r5:e_splits",
       "label": "The committed splits under data/",
       "type": "evidence"
     },
     {
-      "escaped": "an_out_of_range_value_is_not_admitted",
       "id": "r5:sc_reject",
       "label": "An out-of-range value is not admitted",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "present_the_loader_an_out_of_range_categorical_value_and_observe_admission",
       "id": "r5:s_admit",
       "label": "Present the loader an out-of-range categorical value and observe admission",
       "type": "strategy"
     },
     {
-      "escaped": "the_dataset_loader_in_src_data_py",
       "id": "r5:e_loader",
       "label": "The dataset loader in src/data.py",
       "type": "evidence"

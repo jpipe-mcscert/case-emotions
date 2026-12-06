@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "every_record_is_complete_r4",
       "id": "r4:c",
       "label": "Every record is complete (R4)",
       "type": "conclusion"
     },
     {
-      "escaped": "an_empty_cell_reaches_training_only_as_committed_data_or_through_the_loader",
       "id": "r4:s",
       "label": "An empty cell reaches training only as committed data or through the loader",
       "type": "strategy"
     },
     {
-      "escaped": "no_committed_split_contains_an_empty_cell",
       "id": "r4:sc_data",
       "label": "No committed split contains an empty cell",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "scan_every_cell_of_the_committed_splits_for_a_missing_or_empty_value",
       "id": "r4:s_scan",
       "label": "Scan every cell of the committed splits for a missing or empty value",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_splits_under_data",
       "id": "r4:e_splits",
       "label": "The committed splits under data/",
       "type": "evidence"
     },
     {
-      "escaped": "a_record_with_an_empty_cell_is_not_admitted",
       "id": "r4:sc_reject",
       "label": "A record with an empty cell is not admitted",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "present_the_loader_a_record_with_an_empty_cell_and_observe_admission",
       "id": "r4:s_admit",
       "label": "Present the loader a record with an empty cell and observe admission",
       "type": "strategy"
     },
     {
-      "escaped": "the_dataset_loader_in_src_data_py",
       "id": "r4:e_loader",
       "label": "The dataset loader in src/data.py",
       "type": "evidence"

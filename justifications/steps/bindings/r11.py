@@ -11,31 +11,33 @@ the pipenv environment, so there is nothing to install and nothing to shell out 
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo
 
 
-@jpipe_link("r11:s_hash")
-@jpipe(consume=["pipfile_lock", "pipfile"])
-def r11_s_hash(pipfile_lock, pipfile) -> bool:
+@strategy("r11:s_hash", consumes=["pipfile_lock", "pipfile"])
+def r11_s_hash(pipfile_lock: dict, pipfile: dict) -> Outcome:
     """[check] Confront the lock's recorded Pipfile hash with the committed Pipfile."""
     recorded = pipfile_lock.get("_meta", {}).get("hash", {}).get("sha256")
-    return bool(recorded) and recorded == repo.pipfile_hash(pipfile)
+    if not recorded:
+        return Fail("the lock records no Pipfile hash")
+    if recorded != repo.pipfile_hash(pipfile):
+        return Fail("the lock was made from another Pipfile: run `pipenv lock`")
+    return Pass()
 
 
-@jpipe_link("r11:s_compare")
-@jpipe(consume=["installed_environment"])
-def r11_s_compare(installed_environment) -> bool:
+@strategy("r11:s_compare", consumes=["installed_environment", "locked_pins"])
+def r11_s_compare(installed_environment: dict, locked_pins: dict) -> Outcome:
     """[check] Confront the versions a sync installs with the lock's pinned set."""
-    lock = repo.pipfile_lock()
-    pinned = {
-        name.lower(): entry["version"].removeprefix("==")
-        for section in ("default", "develop")
-        for name, entry in lock.get(section, {}).items()
-        if entry.get("version", "").startswith("==")
+    if not locked_pins:
+        return Fail("the lock pins nothing")
+    drifted = {
+        name: (version, installed_environment.get(name))
+        for name, version in locked_pins.items()
+        if installed_environment.get(name) != version
     }
-    return bool(pinned) and all(
-        installed_environment.get(name) == version for name, version in pinned.items()
-    )
+    if drifted:
+        shown = ", ".join(f"{n} {w} != {i}" for n, (w, i) in sorted(drifted.items())[:5])
+        return Fail(f"{len(drifted)} pinned distributions differ (pinned != installed): {shown}")
+    return Pass()

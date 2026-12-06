@@ -5,12 +5,22 @@ artifact* - the distributions a lock resolves, the modules a source imports, the
 persisted under ``model/`` - and renders no judgement about it. The judgement is the
 strategy's job, in ``steps/bindings/``.
 
-Nothing here shells out. The argument reads the repository directly rather than delegating
-to ``pytest``, so the assurance case stands on the artifacts themselves and not on the test
-suite's verdicts. Where a denylist or an allowlist is restated from ``tests/``, that is
+**Each function reads the files it is handed.** The evidence in ``steps/bindings/facts.py``
+declares what it observes, and jpipe-runner passes those files in, records their SHA-256, and
+fails the evidence on its own when one is missing. So nothing here locates an artifact by
+itself: the paths come from the declaration, and the report names exactly what was read.
+
+**Nothing here trains.** The run artifacts - ``pipeline.joblib``, ``metrics.json``, and the
+report and trace a run prints - are built before the argument runs, by ``make train`` (see the
+Makefile), which retrains whenever the source, the data or the tier changed. A fact reads them;
+none writes a file another fact observes. The one run this module starts itself (R25, the CSV
+digests across a run) goes to a scratch ``model/`` through ``EMOTION_MODEL_DIR``.
+
+Nothing here shells out to ``pytest``. The argument reads the repository directly rather than
+delegating to the test suite, so the assurance case stands on the artifacts themselves and not on
+the suite's verdicts. Where a denylist or an allowlist is restated from ``tests/``, that is
 deliberate: both derive independently from SPECS section 3.3 and VALIDATION.md, and two
-independent readings of one artifact are worth more to an assurance case than one shared
-constant.
+independent readings of one artifact are worth more to an assurance case than one shared constant.
 
 This module is imported, never loaded by ``jpipe-runner`` - it defines no bound node.
 """
@@ -18,12 +28,18 @@ This module is imported, never loaded by ``jpipe-runner`` - it defines no bound 
 from __future__ import annotations
 
 import ast
+import contextlib
 import functools
+import hashlib
+import io
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 #: Repository root - three levels up from ``justifications/steps/lib/repo.py``.
@@ -37,12 +53,6 @@ MODEL: str = os.environ.get("JPIPE_MODEL", "v2")
 #: numbers; ``smoke`` keeps an iteration cheap.
 TIER: str = os.environ.get("JPIPE_TIER", "rich")
 
-#: The thin entry points and the classify facade (SPECS section 6).
-ENTRY_POINTS: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py", "classify.py")
-
-#: The three version entry points alone - what "the run_v*.py entry points" names.
-VERSION_ENTRY_POINTS: tuple[str, ...] = ("run_v1.py", "run_v2.py", "run_v3.py")
-
 #: The committed dataset tiers and the splits each holds (SPECS section 9).
 TIERS: tuple[str, ...] = ("smoke", "rich")
 SPLITS: tuple[str, ...] = ("train", "test", "counterfactual")
@@ -51,19 +61,27 @@ SPLITS: tuple[str, ...] = ("train", "test", "counterfactual")
 #: v1 keeps them, which is the failure the tutorial puts on show.
 FAIR_VERSIONS: frozenset[str] = frozenset({"v2", "v3"})
 
+#: The variable that relocates ``ModelStore``'s default root (SPECS section 10.1).
+MODEL_DIR_VARIABLE: str = "EMOTION_MODEL_DIR"
 
-def _src_on_path() -> None:
+
+def src_on_path() -> None:
     """Put the repo root on ``sys.path`` so ``import src`` resolves inside the runner."""
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
 
 
+def is_module_file(module: ModuleType, path: Path) -> bool:
+    """Whether ``module`` was imported from ``path`` - the file the evidence declared.
+
+    Several facts surface a *module* (the loader, the wheel, the fixtures) rather than a text.
+    The runner records the file it observed; this ties what was imported to that record, so the
+    report cannot name one file while the check exercised another.
+    """
+    return Path(module.__file__).resolve() == path.resolve()
+
+
 # --- source artifacts ----------------------------------------------------------------
-
-
-def pipeline_sources() -> list[Path]:
-    """The first-party pipeline source: the ``src/`` package plus the entry points."""
-    return sorted((REPO_ROOT / "src").glob("*.py")) + [REPO_ROOT / n for n in ENTRY_POINTS]
 
 
 def imported_modules(path: Path) -> set[str]:
@@ -77,27 +95,14 @@ def imported_modules(path: Path) -> set[str]:
     return modules
 
 
-def pipeline_imports() -> dict[str, set[str]]:
-    """The modules each pipeline source imports, keyed by file name.
-
-    Kept per file rather than flattened, so a check can name the offending source.
-    """
-    return {path.name: imported_modules(path) for path in pipeline_sources()}
+def texts(paths: list[Path]) -> dict[str, str]:
+    """The text of each file, keyed by file name."""
+    return {path.name: path.read_text(encoding="utf-8") for path in paths}
 
 
-def sources(*names: str) -> dict[str, str]:
-    """The text of the named files at the repository root, keyed by file name."""
-    return {name: (REPO_ROOT / name).read_text(encoding="utf-8") for name in names}
-
-
-def package_sources() -> dict[str, str]:
-    """The text of every module under ``src/``, keyed by file name."""
-    return {p.name: p.read_text(encoding="utf-8") for p in sorted((REPO_ROOT / "src").glob("*.py"))}
-
-
-def dataset_loader() -> Any:
+def dataset_loader() -> ModuleType:
     """The dataset loader itself - the ``src.data`` module, so a check can exercise it."""
-    _src_on_path()
+    src_on_path()
     import src.data
 
     return src.data
@@ -111,7 +116,6 @@ def loader_admits(loader: Any, record: dict[str, str]) -> bool:
     method rejects it.
     """
     import csv
-    import tempfile
 
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "probe.csv"
@@ -126,22 +130,33 @@ def loader_admits(loader: Any, record: dict[str, str]) -> bool:
     return True
 
 
+def wheel() -> ModuleType:
+    """The wheel itself - ``src.wheel``, holding the distance function and the cost matrix."""
+    src_on_path()
+    import src.wheel
+
+    return src.wheel
+
+
+def decision_rule() -> tuple[ModuleType, dict[str, Any]]:
+    """The cost-minimising decision rule and the cost power it is configured with, and its module."""
+    src_on_path()
+    import src.model
+
+    return src.model, {"labels": src.model._min_cost_labels, "power": src.model.COST_POWER}
+
+
 # --- environment artifacts -----------------------------------------------------------
 
 
-def pipfile() -> dict[str, Any]:
-    """The committed Pipfile, parsed - what the project declares it wants."""
-    return tomllib.loads((REPO_ROOT / "Pipfile").read_text(encoding="utf-8"))
+def toml(path: Path) -> dict[str, Any]:
+    """A TOML file, parsed - the Pipfile is one."""
+    return tomllib.loads(path.read_text(encoding="utf-8"))
 
 
-def pipfile_lock() -> dict[str, Any]:
-    """The committed Pipfile.lock, parsed - what a sync actually installs.
-
-    The whole document, because its readers want different parts of it: the resolved
-    distribution names, each entry's version and hashes, and the ``_meta`` hash that ties
-    the lock to a Pipfile.
-    """
-    return json.loads((REPO_ROOT / "Pipfile.lock").read_text(encoding="utf-8"))
+def json_document(path: Path) -> dict[str, Any]:
+    """A JSON file, parsed - the lock and a run's ``metrics.json`` are two."""
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def resolved_distributions(lock: dict[str, Any]) -> set[str]:
@@ -149,333 +164,14 @@ def resolved_distributions(lock: dict[str, Any]) -> set[str]:
     return {name.lower() for name in lock.get("default", {})}
 
 
-# --- the committed data --------------------------------------------------------------
-
-
-def split_path(tier: str, split: str) -> Path:
-    """Where a committed split lives."""
-    return REPO_ROOT / "data" / tier / f"{split}.csv"
-
-
-def committed_splits() -> dict[tuple[str, str], Any]:
-    """Every committed split, read raw, keyed by ``(tier, split)``.
-
-    Read with pandas directly rather than through ``src.data.load_split``: the loader
-    validates, and a schema argument that read its data through the validator would be
-    assuming what it sets out to show. R4 and R5 confront the committed file and the
-    loader as two separate routes for exactly this reason.
-    """
-    _src_on_path()
-    import pandas as pd
-
+def locked_pins(lock: dict[str, Any]) -> dict[str, str]:
+    """Every exact version the lock pins, runtime and development alike, by distribution name."""
     return {
-        (tier, split): pd.read_csv(split_path(tier, split), dtype=str, keep_default_na=False)
-        for tier in TIERS
-        for split in SPLITS
+        name.lower(): entry["version"].removeprefix("==")
+        for section in ("default", "develop")
+        for name, entry in lock.get(section, {}).items()
+        if entry.get("version", "").startswith("==")
     }
-
-
-def counterfactual_groups() -> dict[str, dict[Any, dict[str, set]]]:
-    """Each tier's counterfactual split as its groups: the identity cells, texts and emotions of each.
-
-    The identity cell is a tuple in ``PROTECTED_ATTRIBUTES`` order, so a check can confront a
-    group with the 3x3x3 cross product without re-deriving the axis order.
-    """
-    _src_on_path()
-    import pandas as pd
-
-    from src import PROTECTED_ATTRIBUTES
-
-    axes = list(PROTECTED_ATTRIBUTES)
-    grouped: dict[str, dict[Any, dict[str, set]]] = {}
-    for tier in TIERS:
-        frame = pd.read_csv(split_path(tier, "counterfactual"), dtype=str, keep_default_na=False)
-        grouped[tier] = {
-            group_id: {
-                "identities": set(map(tuple, group[axes].itertuples(index=False, name=None))),
-                "texts": set(group["text"]),
-                "emotions": set(group["emotion"]),
-            }
-            for group_id, group in frame.groupby("group_id")
-        }
-    return grouped
-
-
-# --- run-produced artifacts ----------------------------------------------------------
-
-
-@functools.lru_cache(maxsize=None)
-def run_entry_point(version: str, tier: str) -> str:
-    """Execute a version's entry point in-process and return what it printed.
-
-    In-process, so the argument observes the pipeline rather than a subprocess's exit code;
-    memoized, so the five requirements that read a run's report share one run. Running is
-    also what refreshes ``model/<version>/`` - which is the point of R33/R34's claims.
-    """
-    _src_on_path()
-    import contextlib
-    import importlib
-    import io
-
-    module = importlib.import_module(f"run_{version}")
-    printed = io.StringIO()
-    argv = sys.argv
-    sys.argv = [f"run_{version}.py", "--tier", tier]
-    try:
-        with contextlib.redirect_stdout(printed):
-            module.main()
-    finally:
-        sys.argv = argv
-    return printed.getvalue()
-
-
-def persisted_metrics(version: str) -> dict[str, Any] | None:
-    """The ``metrics.json`` a run of that version wrote, or ``None`` if it never has."""
-    path = REPO_ROOT / "model" / version / "metrics.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-
-
-def ensure_trained() -> None:
-    """Make ``model/<MODEL>/`` agree with the version and tier under argument.
-
-    A persisted model from a different tier answers a different question, so it is retrained
-    rather than trusted. Costs one run (~17s at the rich tier) and only when the artifact is
-    missing or stale.
-    """
-    record = persisted_metrics(MODEL)
-    if record is None or record.get("tier") != TIER:
-        run_entry_point(MODEL, TIER)
-
-
-@functools.lru_cache(maxsize=None)
-def fitted_pipeline() -> Any:
-    """The fitted scikit-learn pipeline persisted under ``model/<MODEL>/``."""
-    _src_on_path()
-    from src.persistence import ModelStore
-
-    ensure_trained()
-    return ModelStore().load(MODEL)
-
-
-def text_feature_step() -> Any:
-    """The fitted text-representation step of the pipeline under argument (R7's artifact)."""
-    transformers = fitted_pipeline().named_steps["features"].transformers_
-    return next(transformer for name, transformer, _ in transformers if name == "text")
-
-
-def classifier_step() -> Any:
-    """The classifier step of the pipeline under argument, as persisted (R8's artifact)."""
-    return fitted_pipeline().named_steps["classifier"]
-
-
-def linear_scorers(classifier: Any) -> list[Any]:
-    """Every innermost estimator that actually produces the per-emotion scores.
-
-    The nesting differs by version (r8.jd spells it out): v1/v2 score with the classifier
-    step itself, while v3 wraps a calibrated classifier whose folds each hold one fitted
-    linear model. Returning a list rather than one object is what lets a check say "each
-    coefficient matrix" without knowing which version it is looking at.
-    """
-    inner = getattr(classifier, "estimator_", classifier)
-    folds = getattr(inner, "calibrated_classifiers_", None)
-    if folds is None:
-        return [inner]
-    return [fold.estimator for fold in folds]
-
-
-def emotions() -> tuple[str, ...]:
-    """The eight Plutchik primaries, in the project's canonical wheel order."""
-    _src_on_path()
-    from src import EMOTIONS
-
-    return EMOTIONS
-
-
-def wheel() -> Any:
-    """The wheel itself - ``src.wheel``, holding the distance function and the cost matrix."""
-    _src_on_path()
-    import src.wheel
-
-    return src.wheel
-
-
-def predictions_over(split: str, drop_protected: bool = False) -> tuple[list[str], int]:
-    """The labels the model under argument returns for a committed split, and the row count.
-
-    ``drop_protected`` mirrors what a fair version does to its input: the columns are removed
-    before predicting, which preserves row order, so the labels line up with the full frame.
-    """
-    _src_on_path()
-    from src import PROTECTED_ATTRIBUTES
-    from src.data import load_split
-
-    dataset = load_split(TIER, split)
-    features = dataset.drop(*PROTECTED_ATTRIBUTES) if drop_protected else dataset
-    return list(fitted_pipeline().predict(features.X)), len(dataset)
-
-
-def training_dataset() -> Any:
-    """The dataset the version under argument trains on.
-
-    v2 and v3 drop the protected attributes first; v1 deliberately does not (SPECS section 5).
-    So this reflects the version being argued rather than assuming the fair one - which is what
-    lets R13 and R20 *fail* under ``JPIPE_MODEL=v1``, the tension the tutorial exists to show.
-    """
-    _src_on_path()
-    from src import PROTECTED_ATTRIBUTES
-    from src.data import load_split
-
-    dataset = load_split(TIER, "train")
-    return dataset.drop(*PROTECTED_ATTRIBUTES) if MODEL in FAIR_VERSIONS else dataset
-
-
-def feature_space_inputs() -> set[str]:
-    """The dataset columns the fitted feature transformer actually consumes."""
-    columns: set[str] = set()
-    for _, _, selection in fitted_pipeline().named_steps["features"].transformers_:
-        if isinstance(selection, str):
-            columns.add(selection)
-        else:
-            columns.update(selection)
-    return columns
-
-
-def classify(version: str, message: str) -> str:
-    """What the classify facade prints for one free-text message, for a persisted version."""
-    _src_on_path()
-    import contextlib
-    import importlib
-    import io
-
-    module = importlib.import_module("classify")
-    printed = io.StringIO()
-    argv = sys.argv
-    sys.argv = ["classify.py", "--version", version, "--text", message]
-    try:
-        with contextlib.redirect_stdout(printed):
-            module.main()
-    finally:
-        sys.argv = argv
-    return printed.getvalue().strip()
-
-
-def committed_tests() -> dict[str, str]:
-    """The text of every test module under ``tests/``, keyed by file name."""
-    return {
-        p.name: p.read_text(encoding="utf-8")
-        for p in sorted((REPO_ROOT / "tests").glob("test_*.py"))
-    }
-
-
-def generation_log(tier: str) -> str:
-    """The generation log committed beside a tier's splits."""
-    return (REPO_ROOT / "data" / tier / "gen.log").read_text(encoding="utf-8")
-
-
-def generator_source() -> str:
-    """The committed data/generate.py - the recipe that produced the dataset."""
-    return (REPO_ROOT / "data" / "generate.py").read_text(encoding="utf-8")
-
-
-def model_source() -> str:
-    """The committed src/model.py, where the cost-sensitive decision rule lives."""
-    return (REPO_ROOT / "src" / "model.py").read_text(encoding="utf-8")
-
-
-def run_trace(version: str, tier: str) -> list[str]:
-    """The log records a run emits, captured from the logging system rather than the console."""
-    _src_on_path()
-    import contextlib
-    import importlib
-    import io
-    import logging
-
-    records: list[str] = []
-
-    class _Collect(logging.Handler):
-        def emit(self, record: logging.LogRecord) -> None:
-            records.append(record.getMessage())
-
-    handler = _Collect()
-    root = logging.getLogger()
-    root.addHandler(handler)
-    previous = root.level
-    root.setLevel(logging.INFO)
-    module = importlib.import_module(f"run_{version}")
-    argv = sys.argv
-    sys.argv = [f"run_{version}.py", "--tier", tier]
-    try:
-        with contextlib.redirect_stdout(io.StringIO()):
-            module.main()
-    finally:
-        sys.argv = argv
-        root.removeHandler(handler)
-        root.setLevel(previous)
-    return records
-
-
-def csv_digests() -> dict[str, str]:
-    """A digest of every committed CSV under data/, keyed by its path relative to the repo."""
-    import hashlib
-
-    return {
-        str(path.relative_to(REPO_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted((REPO_ROOT / "data").rglob("*.csv"))
-    }
-
-
-def two_seeded_models() -> tuple[list[str], list[str]]:
-    """The predictions of two trainings from the same seed, on the smoke tier.
-
-    Smoke rather than rich: determinism is a property of the seeded code path, not of the data
-    volume, and the same stochastic components are exercised either way.
-    """
-    _src_on_path()
-    from src.data import load_split
-    from src.model import EmotionClassifier
-
-    train = load_split("smoke", "train")
-    test = load_split("smoke", "test")
-    runs = []
-    for _ in range(2):
-        classifier = EmotionClassifier()
-        classifier.train(train)
-        runs.append(list(classifier.predict(test)))
-    return runs[0], runs[1]
-
-
-def reloaded_predictions() -> dict[str, list[str]]:
-    """What a freshly reloaded model predicts, beside what the in-memory one predicted.
-
-    Reloading and predicting again is the only way to see that persistence preserved the model:
-    a store that wrote nothing useful would still let the original object answer.
-    """
-    _src_on_path()
-    from src.data import load_split
-    from src.persistence import ModelStore
-
-    ensure_trained()
-    test = load_split(TIER, "test")
-    features = test.drop(*_protected()) if MODEL in FAIR_VERSIONS else test
-    original = list(fitted_pipeline().predict(features.X))
-    reloaded = list(ModelStore().load(MODEL).predict(features.X))
-    return {"original": original, "reloaded": reloaded}
-
-
-def _protected() -> tuple[str, ...]:
-    """The protected-attribute column names."""
-    _src_on_path()
-    from src import PROTECTED_ATTRIBUTES
-
-    return tuple(PROTECTED_ATTRIBUTES)
-
-
-def decision_rule() -> dict[str, Any]:
-    """The cost-minimising decision rule and the cost power it is configured with."""
-    _src_on_path()
-    from src.model import COST_POWER, _min_cost_labels
-
-    return {"labels": _min_cost_labels, "power": COST_POWER}
 
 
 def pipfile_hash(pipfile_document: dict[str, Any]) -> str:
@@ -486,8 +182,6 @@ def pipfile_hash(pipfile_document: dict[str, Any]) -> str:
     check in-process; the algorithm is reproduced from plette, and the argument would notice if
     it drifted, because the recorded hash of a freshly locked file would stop matching.
     """
-    import hashlib
-
     data = {
         "_meta": {
             "sources": pipfile_document.get("source", []),
@@ -513,3 +207,212 @@ def installed_distributions() -> dict[str, str]:
         for dist in distributions()
         if dist.metadata["Name"]
     }
+
+
+# --- the committed data --------------------------------------------------------------
+
+
+def split_path(tier: str, split: str) -> Path:
+    """Where a committed split lives."""
+    return REPO_ROOT / "data" / tier / f"{split}.csv"
+
+
+def tier_and_split(path: Path) -> tuple[str, str]:
+    """The ``(tier, split)`` a committed split's path names: ``data/<tier>/<split>.csv``."""
+    return path.parent.name, path.stem
+
+
+def raw_frames(paths: list[Path]) -> dict[tuple[str, str], Any]:
+    """Each committed split, read raw, keyed by ``(tier, split)``.
+
+    Read with pandas directly rather than through ``src.data.load_split``: the loader
+    validates, and a schema argument that read its data through the validator would be
+    assuming what it sets out to show. R4 and R5 confront the committed file and the
+    loader as two separate routes for exactly this reason.
+    """
+    import pandas as pd
+
+    return {
+        tier_and_split(path): pd.read_csv(path, dtype=str, keep_default_na=False)
+        for path in paths
+    }
+
+
+def counterfactual_groups(paths: list[Path]) -> dict[str, dict[Any, dict[str, set]]]:
+    """Each tier's counterfactual split as its groups: the identity cells, texts and emotions of each.
+
+    The identity cell is a tuple in ``PROTECTED_ATTRIBUTES`` order, so a check can confront a
+    group with the 3x3x3 cross product without re-deriving the axis order.
+    """
+    src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+
+    axes = list(PROTECTED_ATTRIBUTES)
+    grouped: dict[str, dict[Any, dict[str, set]]] = {}
+    for (tier, _), frame in raw_frames(paths).items():
+        grouped[tier] = {
+            group_id: {
+                "identities": set(map(tuple, group[axes].itertuples(index=False, name=None))),
+                "texts": set(group["text"]),
+                "emotions": set(group["emotion"]),
+            }
+            for group_id, group in frame.groupby("group_id")
+        }
+    return grouped
+
+
+def dataset(path: Path, *, drop_protected: bool = False) -> Any:
+    """A committed split through the pipeline's own loader, as a version would see it.
+
+    ``drop_protected`` mirrors what a fair version does to its input: the columns are removed
+    before training or predicting, which preserves row order, so predictions line up with the
+    full frame.
+    """
+    src_on_path()
+    from src import PROTECTED_ATTRIBUTES
+    from src.data import Dataset
+
+    loaded = Dataset.from_csv(path)
+    return loaded.drop(*PROTECTED_ATTRIBUTES) if drop_protected else loaded
+
+
+def digests(paths: list[Path]) -> dict[str, str]:
+    """A SHA-256 of each file, keyed by its path relative to the repository."""
+    return {
+        str(path.resolve().relative_to(REPO_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in paths
+    }
+
+
+# --- what a run produced -------------------------------------------------------------
+
+
+def unargued(record: dict[str, Any], version: str) -> str | None:
+    """Why a run's ``metrics.json`` is not the run under argument, or ``None`` if it is.
+
+    ``make train`` retrains whenever the tier changes, so this only fires when the runner is
+    started by hand against artifacts built for another tier: a persisted model from a
+    different tier answers a different question, and is refused rather than trusted.
+    """
+    if record.get("version") != version:
+        return f"metrics.json records version {record.get('version')!r}, not {version!r}"
+    if record.get("tier") != TIER:
+        return (
+            f"{version} was trained at the {record.get('tier')!r} tier, and the argument is "
+            f"made at {TIER!r}: run `make train` first"
+        )
+    return None
+
+
+@functools.lru_cache(maxsize=None)
+def _pipeline_at(path: Path, modified: int) -> Any:
+    """The fitted pipeline in one ``pipeline.joblib``, read once per file version."""
+    import joblib
+
+    src_on_path()
+    return joblib.load(path)
+
+
+def pipeline(path: Path) -> Any:
+    """The fitted scikit-learn pipeline a run persisted at ``path``.
+
+    Several facts read the same file; it is loaded once for as long as it is unchanged.
+    """
+    return _pipeline_at(path.resolve(), path.stat().st_mtime_ns)
+
+
+def text_feature_step(fitted: Any) -> Any:
+    """The fitted text-representation step of a pipeline (R7's artifact)."""
+    transformers = fitted.named_steps["features"].transformers_
+    return next(step for name, step, _ in transformers if name == "text")
+
+
+def classifier_step(fitted: Any) -> Any:
+    """The classifier step of a pipeline (R8's artifact)."""
+    return fitted.named_steps["classifier"]
+
+
+def linear_scorers(classifier: Any) -> list[Any]:
+    """Every innermost estimator that actually produces the per-emotion scores.
+
+    The nesting differs by version (r8.jd spells it out): v1/v2 score with the classifier
+    step itself, while v3 wraps a calibrated classifier whose folds each hold one fitted
+    linear model. Returning a list rather than one object is what lets a check say "each
+    coefficient matrix" without knowing which version it is looking at.
+    """
+    inner = getattr(classifier, "estimator_", classifier)
+    folds = getattr(inner, "calibrated_classifiers_", None)
+    if folds is None:
+        return [inner]
+    return [fold.estimator for fold in folds]
+
+
+def feature_space_inputs(fitted: Any) -> set[str]:
+    """The dataset columns a fitted pipeline's feature transformer actually consumes."""
+    columns: set[str] = set()
+    for _, _, selection in fitted.named_steps["features"].transformers_:
+        if isinstance(selection, str):
+            columns.add(selection)
+        else:
+            columns.update(selection)
+    return columns
+
+
+def trace_messages(log: str) -> list[str]:
+    """The messages of the log records a run wrote, in order.
+
+    A run logs as ``<date> <time> <LEVEL> <message>`` (the entry points' ``basicConfig``); a line
+    in any other shape - a warning a library printed itself - is not a record of the run's own.
+    """
+    messages = []
+    for line in log.splitlines():
+        parts = line.split(" ", 3)
+        if len(parts) == 4 and parts[2].isupper() and parts[0][:4].isdigit():
+            messages.append(parts[3])
+    return messages
+
+
+def classify(version: str, message: str) -> str:
+    """What the classify facade prints for one free-text message, for a persisted version."""
+    src_on_path()
+    import importlib
+
+    module = importlib.import_module("classify")
+    printed = io.StringIO()
+    argv = sys.argv
+    sys.argv = ["classify.py", "--version", version, "--text", message]
+    try:
+        with contextlib.redirect_stdout(printed):
+            module.main()
+    finally:
+        sys.argv = argv
+    return printed.getvalue().strip()
+
+
+def train_in_memory(train: Path, test: Path) -> list[str]:
+    """The predictions of one training on ``train``, over ``test``; nothing is persisted."""
+    src_on_path()
+    from src.model import EmotionClassifier
+
+    classifier = EmotionClassifier()
+    classifier.train(dataset(train))
+    return list(classifier.predict(dataset(test)))
+
+
+def run_into_scratch(entry_point: Path, tier: str) -> subprocess.CompletedProcess[str]:
+    """Run an entry point in a child process whose ``model/`` is a scratch folder.
+
+    A child process, so the run reaches the CSVs by whatever route it takes, in-process or not
+    (r25.jd). A scratch ``model/``, so it writes nothing another fact observes: the persisted
+    artifacts the argument reads stay those ``make train`` built.
+    """
+    with tempfile.TemporaryDirectory() as scratch:
+        return subprocess.run(
+            # Resolved: the runner hands over paths relative to its own working directory.
+            [sys.executable, str(entry_point.resolve()), "--tier", tier, "--log-level", "WARNING"],
+            cwd=REPO_ROOT,
+            env={**os.environ, MODEL_DIR_VARIABLE: scratch},
+            capture_output=True,
+            text=True,
+            check=False,
+        )

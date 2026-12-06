@@ -1,55 +1,46 @@
 {
   "elements": [
     {
-      "escaped": "runs_are_deterministic_r30",
       "id": "r30:c",
       "label": "Runs are deterministic (R30)",
       "type": "conclusion"
     },
     {
-      "escaped": "nothing_is_left_to_chance_when_every_seed_is_fixed_and_retraining_agrees",
       "id": "r30:s",
       "label": "Nothing is left to chance when every seed is fixed and retraining agrees",
       "type": "strategy"
     },
     {
-      "escaped": "every_stochastic_component_carries_the_project_seed",
       "id": "r30:sc_seeded",
       "label": "Every stochastic component carries the project seed",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_stochastic_component_in_the_source_with_the_project_seed",
       "id": "r30:s_inspect",
       "label": "Confront each stochastic component in the source with the project seed",
       "type": "strategy"
     },
     {
-      "escaped": "the_pipeline_source_under_src",
       "id": "r30:e_src",
       "label": "The pipeline source under src/",
       "type": "evidence"
     },
     {
-      "escaped": "the_run_v_py_entry_points",
       "id": "r30:e_entry",
       "label": "The run_v*.py entry points",
       "type": "evidence"
     },
     {
-      "escaped": "retraining_from_the_same_seed_yields_identical_predictions",
       "id": "r30:sc_repeat",
       "label": "Retraining from the same seed yields identical predictions",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_the_predictions_of_two_trainings_on_the_smoke_tier",
       "id": "r30:s_compare",
       "label": "Compare the predictions of two trainings on the smoke tier",
       "type": "strategy"
     },
     {
-      "escaped": "two_smoke_tier_models_trained_from_the_same_seed",
       "id": "r30:e_models",
       "label": "Two smoke-tier models trained from the same seed",
       "type": "evidence"

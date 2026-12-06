@@ -13,16 +13,33 @@
 #
 # Every justification compiles to its own runnable model, so a requirement or a goal
 # can be executed on its own (`make run-r13`, `make run-g6_efficiency`); `deployable`
-# is the complete one. The step library is loaded whole for every run - a @jpipe_link
-# id that names no node in the model being run is simply ignored.
+# is the complete one. The step library is loaded whole for every run - a step whose
+# ids name no node in the model being run is simply left out (jpipe-runner 4).
+#
+# The argument reads what a run produced - the pipeline, metrics.json, the report it
+# prints and the trace it logs - but never trains. `make train` builds those artifacts
+# under ../model/<version>/, and every `run-*` depends on it, so a change to the source,
+# the data or the tier retrains before the argument is made.
 #
 # `jpipe` is the compiler CLI (brew / apt), not the pipenv dev-package `jpipe-runner`.
 # It is always called --headless: the banner it prints otherwise goes to stdout and
 # corrupts a piped or redirected .json.
 
 JPIPE  ?= jpipe --headless
-RUNNER ?= pipenv run jpipe-runner
+RUNNER ?= pipenv run jpipe-runner -p .
 STEPS  ?= steps/bindings/*.py
+PYTHON ?= pipenv run python
+
+# What is argued: the version (v1, v2, v3) and the dataset tier (smoke, rich). Exported,
+# so the step library (steps/lib/repo.py) and the training below agree on them.
+JPIPE_MODEL ?= v2
+JPIPE_TIER  ?= rich
+export JPIPE_MODEL JPIPE_TIER
+export PIPENV_VERBOSITY := -1
+
+# The argument reads model/ where the training writes it, so a relocation exported in the
+# shell (SPECS section 10.1) must reach neither.
+unexport EMOTION_MODEL_DIR
 
 REQS     := $(wildcard requirements/*.jd)
 BRANCHES := $(wildcard g[1-7]_*.jd)
@@ -38,7 +55,14 @@ ALL_JSON    := $(REQ_JSON) $(BRANCH_JSON) $(ROOT_JSON)
 
 ALL_JD := deployable.jd $(BRANCHES) $(REQS)
 
-.PHONY: all diagrams models run audit audit-strict check check-deps clean help require-jpipe
+VERSIONS   := v1 v2 v3
+MODEL_DIR  := ../model
+PIPELINE   := $(wildcard ../src/*.py)
+TIER_DATA  := $(wildcard ../data/$(JPIPE_TIER)/*.csv)
+TIER_STAMP := $(MODEL_DIR)/.tier
+TRAINED    := $(VERSIONS:%=$(MODEL_DIR)/%/.trained)
+
+.PHONY: all diagrams models train run validate check check-deps clean help require-jpipe FORCE
 .DEFAULT_GOAL := help
 
 all: diagrams models
@@ -89,26 +113,63 @@ models/r1.json:   requirements/r2.jd
 models/r19.json:  requirements/r15.jd
 models/r20.json:  requirements/r22.jd
 
+# --- training --------------------------------------------------------------
+
+# What a run of each version leaves under ../model/<version>/: pipeline.joblib and
+# metrics.json (written by run_vN.py itself), report.txt (what it prints) and trace.log
+# (what it logs). The facts read all four. A version is retrained when its entry point,
+# the source, the tier's data, the lock or the tier changed; `.trained` marks a run that
+# finished, so a run that failed is attempted again next time. The run's own artifacts are
+# prerequisites too: a run of run_vN.py by hand rewrites them, and the next `make train`
+# trains again at JPIPE_TIER rather than leave the argument a model of another tier. One that
+# is missing forces a run, since a wildcard would otherwise just drop it from the list.
+train: $(TRAINED)
+
+RUN_ARTIFACTS := pipeline.joblib metrics.json report.txt trace.log
+# $(call run_artifacts,v2): the artifacts of v2's run that exist, plus FORCE if one is missing.
+present_artifacts = $(wildcard $(addprefix $(MODEL_DIR)/$(1)/,$(RUN_ARTIFACTS)))
+run_artifacts = $(call present_artifacts,$(1)) \
+  $(if $(filter $(words $(RUN_ARTIFACTS)),$(words $(call present_artifacts,$(1)))),,FORCE)
+
+# Rewritten only when the tier changes, so a switch of tier retrains, and nothing else does.
+$(TIER_STAMP): FORCE
+	@mkdir -p $(@D)
+	@[ "$$(cat $@ 2>/dev/null)" = "$(JPIPE_TIER)" ] || echo "$(JPIPE_TIER)" > $@
+
+.SECONDEXPANSION:
+$(MODEL_DIR)/%/.trained: ../run_%.py $(PIPELINE) $(TIER_DATA) ../Pipfile.lock $(TIER_STAMP) \
+                         $$(call run_artifacts,$$*)
+	@mkdir -p $(@D)
+	@echo "train $* at the $(JPIPE_TIER) tier"
+	@cd .. && $(PYTHON) run_$*.py --tier $(JPIPE_TIER) \
+	  > model/$*/report.txt 2> model/$*/trace.log || { cat model/$*/trace.log; exit 1; }
+	@touch $@
+
 # --- running ---------------------------------------------------------------
 
 # Execute one model against the step library: `make run-r13`, `make run-g2_fates`,
 # `make run-deployable`. JPIPE_TARGET tells the library which model is under way, so
 # steps/bindings/structural.py can bind that model's own assemble strategies.
-run-%: models/%.json
+run-%: models/%.json train
 	JPIPE_TARGET=$< $(RUNNER) -l '$(STEPS)' $<
 
 # The complete argument.
 run: run-deployable
 
-# Which nodes have no binding, which keys resolve ambiguously, and which requirement
-# citing a shared fact is missing from that fact's @jpipe_link stack. Fails on an error;
-# `make audit-strict` also fails on a node that is merely not bound yet - the gate for a
-# finished corpus, too noisy while the library is still being written.
-audit: $(ALL_JSON)
-	pipenv run python steps/lib/audit.py
-
-audit-strict: $(ALL_JSON)
-	pipenv run python steps/lib/audit.py --strict
+# Validate the step library against every model, calling no step: each evidence and
+# strategy has exactly one step, every id resolves, and every value a step consumes is
+# produced below it. --strict, so a warning fails too. A shared fact missing one of its
+# citing requirements shows up here, as an unbound evidence in that requirement's model.
+validate: $(ALL_JSON)
+	@fail=0; \
+	for m in $(ALL_JSON); do \
+	  if JPIPE_TARGET=$$m $(RUNNER) --dry-run --strict -l '$(STEPS)' $$m >/dev/null 2>&1; then \
+	    echo "ok    $$m"; \
+	  else \
+	    echo "FAIL  $$m"; JPIPE_TARGET=$$m $(RUNNER) --dry-run --strict -l '$(STEPS)' $$m; fail=1; \
+	  fi; \
+	done; \
+	exit $$fail
 
 # --- checks ----------------------------------------------------------------
 
@@ -154,14 +215,16 @@ require-jpipe:
 	  echo "(the pipenv dev-package jpipe-runner executes models; this is the compiler)"; \
 	  exit 1; }
 
+FORCE:
+
 help:
 	@echo "make diagrams    render every .jd to diagrams/*.svg"
 	@echo "make models      compile every .jd to its own runnable models/*.json"
 	@echo "make all         diagrams + models"
 	@echo "make run-<model> run one model (run-r13, run-g6_efficiency, run-deployable)"
 	@echo "make run         run the complete argument (= run-deployable)"
-	@echo "make audit       report unbound nodes and unresolved binding keys"
-	@echo "make audit-strict  audit, failing while any node is still unbound"
+	@echo "make train       train every version at JPIPE_TIER, if the source, data or tier changed"
+	@echo "make validate    dry-run the step library against every model (--strict)"
 	@echo "make check       run the jpipe compile gate over every .jd"
 	@echo "make check-deps  verify the hard-coded refine prerequisites still match"
 	@echo "make clean       remove every generated .svg and .json"

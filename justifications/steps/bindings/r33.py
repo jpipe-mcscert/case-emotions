@@ -10,33 +10,41 @@ from __future__ import annotations
 
 import ast
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
+
+from steps.lib import fixtures
 
 #: The call that writes the fitted pipeline out.
 PERSIST_CALL: str = "save"
 
 
-@jpipe_link("r33:s_call")
-@jpipe(consume=["entry_points"])
-def r33_s_call(entry_points) -> bool:
+@strategy("r33:s_call", consumes=["entry_points"])
+def r33_s_call(entry_points: dict) -> Outcome:
     """[check] Scan each entry point for the call that writes the fitted pipeline."""
-    for source in entry_points.values():
+    if not entry_points:
+        return Fail("no entry point to read")
+    for name, source in sorted(entry_points.items()):
         called = {
             node.func.attr
             for node in ast.walk(ast.parse(source))
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
         }
         if PERSIST_CALL not in called:
-            return False
-    return bool(entry_points)
+            return Fail(f"{name} never calls {PERSIST_CALL}()")
+    return Pass()
 
 
-@jpipe_link("r33:s_compare")
-@jpipe(consume=["reloaded_pipeline"])
-def r33_s_compare(reloaded_pipeline) -> bool:
+@strategy("r33:s_compare", consumes=["reloaded_pipeline"])
+def r33_s_compare(reloaded_pipeline: dict) -> Outcome:
     """[check] Compare a reloaded model's predictions with the original run's."""
-    return (
-        bool(reloaded_pipeline["original"])
-        and reloaded_pipeline["original"] == reloaded_pipeline["reloaded"]
-    )
+    # The run scored its in-memory model and recorded the scores; a reloaded model that predicts
+    # what the original did scores the same, to the fixtures' precision.
+    recorded, rescored = reloaded_pipeline["recorded"], reloaded_pipeline["rescored"]
+    differing = {
+        name: (recorded[name], value)
+        for name, value in rescored.items()
+        if recorded[name] is None or not fixtures.agrees(value, recorded[name])
+    }
+    if differing:
+        return Fail(f"the reloaded model scores differently (recorded, reloaded): {differing}")
+    return Pass()

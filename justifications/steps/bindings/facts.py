@@ -1,428 +1,634 @@
-"""The facts: one function per artifact the assurance case reads.
+"""The facts: one evidence step per artifact the assurance case reads.
 
 An evidence leaf names an artifact that simply *exists* - "The committed Pipfile.lock", "The
-pipeline source under src/". It surfaces that artifact and passes it on; it renders no
+pipeline source under src/". Its step surfaces that artifact and passes it on; it renders no
 judgement. The judgement is a strategy's, in the per-requirement modules beside this one.
+
+**Each step declares what it reads.** ``observes`` maps each parameter to a path, relative to
+this file, so ``../../../`` is the repository root. jpipe-runner passes the files in, records
+their SHA-256 in the report, and fails the evidence without calling it when one is missing. The
+run artifacts under ``model/`` are no exception: ``make train`` builds them before the argument
+runs, and a fact only reads them. A fact that imports a module (the loader, the wheel, the
+fixtures) checks that it was imported from the file it declares, so the report names what was
+exercised.
 
 **Why every fact lives here.** Eight artifacts are cited by more than one requirement - the
 entry points by seven of them - and jPipe unifies them into a single node in a composed model,
-which may be bound exactly once. No strategy is ever shared. So the corpus splits along that
-seam: facts are a shared vocabulary, checks belong to their requirement. It is also how the
-runner sees the world - its context is one flat namespace with one producer per variable.
+which only one step may implement. No strategy is ever shared. So the corpus splits along that
+seam: facts are a shared vocabulary, checks belong to their requirement.
 
-**Why the stacked links.** A shared artifact carries one ``@jpipe_link`` per citing requirement,
-naming each in the language of its own ``.jd``. That is what makes the models independently
-runnable: ``make run-r16`` executes a model whose node is literally ``r16:e_entry``, so a fact
-carrying only one of the seven keys would leave the other six requirements unrunnable. In a
-composed model the keys collapse onto the unified node - one matches, the rest name no node and
-are ignored.
+**Why several ids.** A shared artifact's step names each citing requirement, in the language
+of its own ``.jd`` (``r16:e_entry``, ``r33:e_entry``, ...). That is what keeps the models
+independently runnable: ``make run-r16`` executes a model whose node is literally
+``r16:e_entry``, so a step carrying only one of the seven ids would leave the other six
+requirements without their evidence. In a composed model every id designates the one unified
+node; in a requirement's own model the ids of the others designate nothing, and are left out.
+Two artifacts that look alike but are separate nodes (R23's and R24's view of the generator,
+R14's and R24's per-version statistics) get a step each, sharing their code in ``repo``.
 
-A fact returns ``False`` when its artifact is absent. That is the honest verdict: an argument
-about a model cannot be made where no model exists, and the runner sinks the whole leg.
+A fact fails when its artifact is not what the argument is about - a model trained at another
+tier, a module imported from somewhere else. That is the honest verdict: an argument about a
+model cannot be made where that model does not exist, and the runner sinks the whole leg.
 """
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+import sys
+from pathlib import Path
 
-from steps.lib import fixtures, repo
+from jpipe_runner import Fail, Outcome, Pass, evidence
+
+from steps.lib import fixtures, repo, schema
+from steps.lib.observables import InstalledEnvironment
+
+#: The repository root, as seen from this file: observed paths are relative to it.
+ROOT = "../../.."
+
+#: What a run of the version under argument left under ``model/`` (``make train`` builds it).
+FITTED = f"{ROOT}/model/{repo.MODEL}/pipeline.joblib"
+RECORD = f"{ROOT}/model/{repo.MODEL}/metrics.json"
+
+
+def _unargued(record: Path, version: str = repo.MODEL) -> str | None:
+    """Why the run whose ``metrics.json`` this is is not the run under argument, if it is not."""
+    return repo.unargued(repo.json_document(record), version)
+
 
 # --- the environment -----------------------------------------------------------------
 
 
-@jpipe_link("r9:e_pipfile")
-@jpipe_link("r10:e_lock")
-@jpipe_link("r11:e_lock")
-@jpipe(produce=["pipfile_lock"])
-def fact_pipfile_lock(produce) -> bool:
+@evidence(
+    "r9:e_pipfile", "r10:e_lock", "r11:e_lock",
+    observes={"lock": f"{ROOT}/Pipfile.lock"},
+    produces=["pipfile_lock"],
+)
+def fact_pipfile_lock(lock: Path) -> Outcome:
     """[fact] The committed Pipfile.lock."""
-    lock = repo.pipfile_lock()
-    produce("pipfile_lock", lock)
-    return bool(lock)
+    document = repo.json_document(lock)
+    if not document:
+        return Fail(f"{lock.name} is empty")
+    return Pass(pipfile_lock=document)
 
 
-@jpipe_link("r10:e_pipfile")
-@jpipe_link("r11:e_pipfile")
-@jpipe(produce=["pipfile"])
-def fact_pipfile(produce) -> bool:
+@evidence(
+    "r10:e_pipfile", "r11:e_pipfile",
+    observes={"pipfile": f"{ROOT}/Pipfile"},
+    produces=["pipfile"],
+)
+def fact_pipfile(pipfile: Path) -> Outcome:
     """[fact] The committed Pipfile."""
-    declared = repo.pipfile()
-    produce("pipfile", declared)
-    return bool(declared)
+    declared = repo.toml(pipfile)
+    if not declared:
+        return Fail(f"{pipfile.name} declares nothing")
+    return Pass(pipfile=declared)
+
+
+@evidence(
+    "r11:e_env",
+    observes={"installed": InstalledEnvironment(), "lock": f"{ROOT}/Pipfile.lock"},
+    produces=["installed_environment", "locked_pins"],
+)
+def fact_installed_environment(installed: dict[str, str], lock: Path) -> Outcome:
+    """[fact] The environment a pipenv sync from the lock produces, beside the pins it was synced from."""
+    return Pass(
+        installed_environment=installed,
+        locked_pins=repo.locked_pins(repo.json_document(lock)),
+    )
 
 
 # --- the source ----------------------------------------------------------------------
 
 
-@jpipe_link("r9:e_source")
-@jpipe(produce=["pipeline_imports"])
-def fact_pipeline_imports(produce) -> bool:
+@evidence(
+    "r9:e_source",
+    observes={
+        "package": f"{ROOT}/src/*.py",
+        "entry_points": f"{ROOT}/run_v*.py",
+        "facade": f"{ROOT}/classify.py",
+    },
+    produces=["pipeline_imports"],
+)
+def fact_pipeline_imports(package: list[Path], entry_points: list[Path], facade: Path) -> Outcome:
     """[fact] The committed pipeline source - the modules src/ and the entry points import."""
-    imports = repo.pipeline_imports()
-    produce("pipeline_imports", imports)
-    return bool(imports)
+    sources = [*package, *entry_points, facade]
+    return Pass(pipeline_imports={path.name: repo.imported_modules(path) for path in sources})
 
 
-@jpipe_link("r25:e_src")
-@jpipe_link("r29:e_src")
-@jpipe_link("r30:e_src")
-@jpipe_link("r31:e_src")
-@jpipe(produce=["pipeline_source"])
-def fact_pipeline_source(produce) -> bool:
+@evidence(
+    "r25:e_src", "r29:e_src", "r30:e_src", "r31:e_src",
+    observes={"package": f"{ROOT}/src/*.py"},
+    produces=["pipeline_source"],
+)
+def fact_pipeline_source(package: list[Path]) -> Outcome:
     """[fact] The pipeline source under src/."""
-    source = repo.package_sources()
-    produce("pipeline_source", source)
-    return bool(source)
+    return Pass(pipeline_source=repo.texts(package))
 
 
-@jpipe_link("r16:e_entry")
-@jpipe_link("r25:e_entry")
-@jpipe_link("r27:e_entry")
-@jpipe_link("r28:e")
-@jpipe_link("r29:e_entry")
-@jpipe_link("r30:e_entry")
-@jpipe_link("r33:e_entry")
-@jpipe(produce=["entry_points"])
-def fact_entry_points(produce) -> bool:
+@evidence(
+    "r16:e_entry", "r25:e_entry", "r27:e_entry", "r28:e", "r29:e_entry", "r30:e_entry",
+    "r33:e_entry",
+    observes={"entry_points": f"{ROOT}/run_v*.py"},
+    produces=["entry_points"],
+)
+def fact_entry_points(entry_points: list[Path]) -> Outcome:
     """[fact] The run_v*.py entry points."""
-    source = repo.sources(*repo.VERSION_ENTRY_POINTS)
-    produce("entry_points", source)
-    return bool(source)
+    return Pass(entry_points=repo.texts(entry_points))
 
 
-# --- the committed data --------------------------------------------------------------
-
-
-@jpipe_link("r3:e")
-@jpipe_link("r4:e_splits")
-@jpipe_link("r5:e_splits")
-@jpipe_link("r21:e")
-@jpipe(produce=["committed_splits"])
-def fact_committed_splits(produce) -> bool:
-    """[fact] The committed splits under data/."""
-    splits = repo.committed_splits()
-    produce("committed_splits", splits)
-    return bool(splits)
-
-
-@jpipe_link("r6:e")
-@jpipe_link("r22:e")
-@jpipe(produce=["counterfactual_groups"])
-def fact_counterfactual_groups(produce) -> bool:
-    """[fact] The committed counterfactual splits and their identity cells per group_id."""
-    groups = repo.counterfactual_groups()
-    produce("counterfactual_groups", groups)
-    return bool(groups)
-
-
-@jpipe_link("r4:e_loader")
-@jpipe_link("r5:e_loader")
-@jpipe_link("r25:e_loader")
-@jpipe(produce=["dataset_loader"])
-def fact_dataset_loader(produce) -> bool:
+@evidence(
+    "r4:e_loader", "r5:e_loader", "r25:e_loader",
+    observes={"data_module": f"{ROOT}/src/data.py"},
+    produces=["dataset_loader"],
+)
+def fact_dataset_loader(data_module: Path) -> Outcome:
     """[fact] The dataset loader in src/data.py."""
     loader = repo.dataset_loader()
-    produce("dataset_loader", loader)
-    return loader is not None
+    if not repo.is_module_file(loader, data_module):
+        return Fail(f"src.data was imported from {loader.__file__}, not {data_module}")
+    return Pass(dataset_loader=loader)
 
 
-# --- what a run produces -------------------------------------------------------------
-
-
-@jpipe_link("r16:e_report")
-@jpipe_link("r17:e_report")
-@jpipe_link("r18:e_report")
-@jpipe_link("r19_base:e_report")
-@jpipe_link("r34:e_report")
-@jpipe(produce=["metrics_report"])
-def fact_metrics_report(produce) -> bool:
-    """[fact] The metrics report a run prints."""
-    report = repo.run_entry_point(repo.MODEL, repo.TIER)
-    produce("metrics_report", report)
-    return bool(report.strip())
-
-
-@jpipe_link("r34:e_record")
-@jpipe(produce=["metrics_record"])
-def fact_metrics_record(produce) -> bool:
-    """[fact] The metrics.json a run writes."""
-    repo.ensure_trained()
-    record = repo.persisted_metrics(repo.MODEL)
-    if record is None:
-        return False
-    produce("metrics_record", record)
-    return True
-
-
-# --- hand-built cases, whose answers are known without running the pipeline -----------
-
-
-@jpipe_link("r17:e_fixture")
-@jpipe(produce=["performance_fixture"])
-def fact_performance_fixture(produce) -> bool:
-    """[fact] Hand-built prediction/truth pairs whose scores are known."""
-    produce("performance_fixture", fixtures.PERFORMANCE)
-    return bool(fixtures.PERFORMANCE)
-
-
-@jpipe_link("r18:e_fixture")
-@jpipe(produce=["flip_rate_fixture"])
-def fact_flip_rate_fixture(produce) -> bool:
-    """[fact] Hand-built group predictions whose flip-rate is known."""
-    produce("flip_rate_fixture", fixtures.FLIP_RATE)
-    return bool(fixtures.FLIP_RATE)
-
-
-@jpipe_link("r19_base:e_fixture")
-@jpipe(produce=["distance_fixture"])
-def fact_distance_fixture(produce) -> bool:
-    """[fact] Hand-built prediction/truth pairs whose distances are known."""
-    produce("distance_fixture", fixtures.DISTANCE)
-    return bool(fixtures.DISTANCE)
-
-
-# --- the trained model ---------------------------------------------------------------
-
-
-@jpipe_link("r7:e_step")
-@jpipe(produce=["text_feature_step"])
-def fact_text_feature_step(produce) -> bool:
-    """[fact] The fitted text-feature step of the pipeline under model/."""
-    try:
-        step = repo.text_feature_step()
-    except (FileNotFoundError, KeyError, StopIteration):
-        return False
-    produce("text_feature_step", step)
-    return True
-
-
-@jpipe_link("r8:e_pipeline")
-@jpipe(produce=["classifier_step"])
-def fact_classifier_step(produce) -> bool:
-    """[fact] The pipeline persisted under model/ and its classifier step."""
-    try:
-        step = repo.classifier_step()
-    except (FileNotFoundError, KeyError):
-        return False
-    produce("classifier_step", step)
-    return True
+@evidence(
+    "r14:e_rule",
+    observes={"model_module": f"{ROOT}/src/model.py"},
+    produces=["decision_rule"],
+)
+def fact_decision_rule(model_module: Path) -> Outcome:
+    """[fact] The cost rule _min_cost_labels in src/model.py (COST_POWER 1.5)."""
+    module, rule = repo.decision_rule()
+    if not repo.is_module_file(module, model_module):
+        return Fail(f"src.model was imported from {module.__file__}, not {model_module}")
+    return Pass(decision_rule=rule)
 
 
 # --- the wheel -----------------------------------------------------------------------
 
 
-@jpipe_link("r15:e_fn")
-@jpipe(produce=["distance_function"])
-def fact_distance_function(produce) -> bool:
+@evidence(
+    "r15:e_fn",
+    observes={"wheel_module": f"{ROOT}/src/wheel.py"},
+    produces=["distance_function"],
+)
+def fact_distance_function(wheel_module: Path) -> Outcome:
     """[fact] The distance function over the eight emotions."""
-    produce("distance_function", repo.wheel().distance)
-    return True
+    wheel = repo.wheel()
+    if not repo.is_module_file(wheel, wheel_module):
+        return Fail(f"src.wheel was imported from {wheel.__file__}, not {wheel_module}")
+    return Pass(distance_function=wheel.distance)
 
 
-@jpipe_link("r15:e_matrix")
-@jpipe(produce=["cost_matrix"])
-def fact_cost_matrix(produce) -> bool:
+@evidence(
+    "r15:e_matrix",
+    observes={"wheel_module": f"{ROOT}/src/wheel.py"},
+    produces=["cost_matrix"],
+)
+def fact_cost_matrix(wheel_module: Path) -> Outcome:
     """[fact] The 8x8 cost matrix derived from the distance function."""
-    matrix = repo.wheel().COST_MATRIX
-    produce("cost_matrix", matrix)
-    return matrix is not None
+    wheel = repo.wheel()
+    if not repo.is_module_file(wheel, wheel_module):
+        return Fail(f"src.wheel was imported from {wheel.__file__}, not {wheel_module}")
+    if wheel.COST_MATRIX is None:
+        return Fail("src.wheel defines no COST_MATRIX")
+    return Pass(cost_matrix=wheel.COST_MATRIX)
+
+
+# --- the committed data --------------------------------------------------------------
+
+
+@evidence(
+    "r3:e", "r4:e_splits", "r5:e_splits", "r21:e",
+    observes={"splits": f"{ROOT}/data/*/*.csv"},
+    produces=["committed_splits"],
+)
+def fact_committed_splits(splits: list[Path]) -> Outcome:
+    """[fact] The committed splits under data/."""
+    frames = repo.raw_frames(splits)
+    missing = {(t, s) for t in repo.TIERS for s in repo.SPLITS} - set(frames)
+    if missing:
+        return Fail(f"no committed split for {sorted(missing)}")
+    return Pass(committed_splits=frames)
+
+
+@evidence(
+    "r6:e", "r22:e",
+    observes={"probes": f"{ROOT}/data/*/counterfactual.csv"},
+    produces=["counterfactual_groups"],
+)
+def fact_counterfactual_groups(probes: list[Path]) -> Outcome:
+    """[fact] The committed counterfactual splits and their identity cells per group_id."""
+    groups = repo.counterfactual_groups(probes)
+    if not any(groups.values()):
+        return Fail("the counterfactual splits hold no group")
+    return Pass(counterfactual_groups=groups)
+
+
+@evidence(
+    "r26:e_rich",
+    observes={"splits": f"{ROOT}/data/rich/*.csv"},
+    produces=["rich_splits"],
+)
+def fact_rich_splits(splits: list[Path]) -> Outcome:
+    """[fact] The committed rich-tier splits."""
+    frames = {split: frame for (_, split), frame in repo.raw_frames(splits).items()}
+    missing = set(repo.SPLITS) - set(frames)
+    if missing:
+        return Fail(f"no committed rich-tier split for {sorted(missing)}")
+    return Pass(rich_splits=frames)
+
+
+@evidence(
+    "r13:e_data",
+    observes={"train": f"{ROOT}/data/{repo.TIER}/train.csv"},
+    produces=["training_dataset"],
+)
+def fact_training_dataset(train: Path) -> Outcome:
+    """[fact] The dataset a fair version trains on."""
+    # v2 and v3 drop the protected attributes first; v1 deliberately does not (SPECS section 5).
+    # So this reflects the version being argued rather than assuming the fair one - which is
+    # what lets R13 and R20 *fail* under JPIPE_MODEL=v1, the tension the tutorial exists to show.
+    dataset = repo.dataset(train, drop_protected=repo.MODEL in repo.FAIR_VERSIONS)
+    return Pass(training_dataset=set(dataset.X.columns))
+
+
+# --- provenance ----------------------------------------------------------------------
+
+
+@evidence(
+    "r23:e_log",
+    observes={"log": f"{ROOT}/data/{repo.TIER}/gen.log"},
+    produces=["generation_log"],
+)
+def fact_generation_log(log: Path) -> Outcome:
+    """[fact] The generation log and statistics committed beside the dataset."""
+    text = log.read_text(encoding="utf-8")
+    if not text.strip():
+        return Fail(f"{log} is empty")
+    return Pass(generation_log=text)
+
+
+@evidence(
+    "r23:e_generator",
+    observes={"generator": f"{ROOT}/data/generate.py"},
+    produces=["generator_source"],
+)
+def fact_generator_recipe(generator: Path) -> Outcome:
+    """[fact] The committed data/generate.py and its documented invocation."""
+    return Pass(generator_source=generator.read_text(encoding="utf-8"))
+
+
+@evidence(
+    "r24:e_gen",
+    observes={"generator": f"{ROOT}/data/generate.py"},
+    produces=["generator_source"],
+)
+def fact_generator_bias(generator: Path) -> Outcome:
+    """[fact] The committed data/generate.py, whose bias assigner draws from the emotion label."""
+    return Pass(generator_source=generator.read_text(encoding="utf-8"))
+
+
+@evidence(
+    "r25:e_digests",
+    observes={
+        "splits": f"{ROOT}/data/*/*.csv",
+        "entry_point": f"{ROOT}/run_{repo.MODEL}.py",
+    },
+    produces=["csv_digests"],
+)
+def fact_csv_digests(splits: list[Path], entry_point: Path) -> Outcome:
+    """[fact] The committed CSV digests before and after a run."""
+    before = repo.digests(splits)
+    run = repo.run_into_scratch(entry_point, repo.TIER)
+    if run.returncode != 0:
+        return Fail(f"{entry_point.name} exited {run.returncode}: {run.stderr.strip()[-400:]}")
+    # Every CSV under data/ afterwards, at any depth, not only those observed: a run that wrote
+    # a new one has changed the dataset too.
+    after = repo.digests(sorted(repo.REPO_ROOT.glob("data/**/*.csv")))
+    return Pass(csv_digests={"before": before, "after": after})
+
+
+# --- hand-built cases, whose answers are known without running the pipeline -----------
+
+
+@evidence(
+    "r17:e_fixture",
+    observes={"source": "../lib/fixtures.py"},
+    produces=["performance_fixture"],
+)
+def fact_performance_fixture(source: Path) -> Outcome:
+    """[fact] Hand-built prediction/truth pairs whose scores are known."""
+    if not repo.is_module_file(fixtures, source):
+        return Fail(f"the fixtures were imported from {fixtures.__file__}, not {source}")
+    return Pass(performance_fixture=fixtures.PERFORMANCE)
+
+
+@evidence(
+    "r18:e_fixture",
+    observes={"source": "../lib/fixtures.py"},
+    produces=["flip_rate_fixture"],
+)
+def fact_flip_rate_fixture(source: Path) -> Outcome:
+    """[fact] Hand-built group predictions whose flip-rate is known."""
+    if not repo.is_module_file(fixtures, source):
+        return Fail(f"the fixtures were imported from {fixtures.__file__}, not {source}")
+    return Pass(flip_rate_fixture=fixtures.FLIP_RATE)
+
+
+@evidence(
+    "r19_base:e_fixture",
+    observes={"source": "../lib/fixtures.py"},
+    produces=["distance_fixture"],
+)
+def fact_distance_fixture(source: Path) -> Outcome:
+    """[fact] Hand-built prediction/truth pairs whose distances are known."""
+    if not repo.is_module_file(fixtures, source):
+        return Fail(f"the fixtures were imported from {fixtures.__file__}, not {source}")
+    return Pass(distance_fixture=fixtures.DISTANCE)
+
+
+@evidence(
+    "r30:e_models",
+    observes={
+        "train": f"{ROOT}/data/smoke/train.csv",
+        "test": f"{ROOT}/data/smoke/test.csv",
+    },
+    produces=["seeded_models"],
+)
+def fact_seeded_models(train: Path, test: Path) -> Outcome:
+    """[fact] Two smoke-tier models trained from the same seed."""
+    # Smoke rather than rich: determinism is a property of the seeded code path, not of the
+    # data volume, and the same stochastic components are exercised either way. In memory:
+    # nothing is persisted, so no other fact's artifact is touched.
+    first, second = (repo.train_in_memory(train, test) for _ in range(2))
+    return Pass(seeded_models=(first, second))
+
+
+# --- what a run produced (make train) ------------------------------------------------
+
+
+@evidence(
+    "r16:e_report", "r17:e_report", "r18:e_report", "r19_base:e_report", "r34:e_report",
+    observes={"report": f"{ROOT}/model/{repo.MODEL}/report.txt", "record": RECORD},
+    produces=["metrics_report"],
+)
+def fact_metrics_report(report: Path, record: Path) -> Outcome:
+    """[fact] The metrics report a run prints."""
+    if reason := _unargued(record):
+        return Fail(reason)
+    text = report.read_text(encoding="utf-8")
+    if not text.strip():
+        return Fail(f"{report} is empty")
+    return Pass(metrics_report=text)
+
+
+@evidence(
+    "r34:e_record",
+    observes={"record": RECORD},
+    produces=["metrics_record"],
+)
+def fact_metrics_record(record: Path) -> Outcome:
+    """[fact] The metrics.json a run writes."""
+    document = repo.json_document(record)
+    if reason := repo.unargued(document, repo.MODEL):
+        return Fail(reason)
+    return Pass(metrics_record=document)
+
+
+@evidence(
+    "r27:e_trace",
+    observes={"trace": f"{ROOT}/model/{repo.MODEL}/trace.log", "record": RECORD},
+    produces=["run_trace"],
+)
+def fact_run_trace(trace: Path, record: Path) -> Outcome:
+    """[fact] The log trace a run emits."""
+    if reason := _unargued(record):
+        return Fail(reason)
+    messages = repo.trace_messages(trace.read_text(encoding="utf-8"))
+    if not messages:
+        return Fail(f"{trace} holds no log record")
+    return Pass(run_trace=messages)
+
+
+@evidence(
+    "r14:e_severe",
+    observes={
+        "fair": f"{ROOT}/model/v2/metrics.json",
+        "graceful": f"{ROOT}/model/v3/metrics.json",
+    },
+    produces=["per_version_metrics"],
+)
+def fact_severe_error_rates(fair: Path, graceful: Path) -> Outcome:
+    """[fact] The statistics v2 and v3 record in metrics.json."""
+    records = {"v2": repo.json_document(fair), "v3": repo.json_document(graceful)}
+    for version, record in records.items():
+        if reason := repo.unargued(record, version):
+            return Fail(reason)
+    return Pass(per_version_metrics=records)
+
+
+@evidence(
+    "r24:e_acc",
+    observes={
+        "accurate": f"{ROOT}/model/v1/metrics.json",
+        "fair": f"{ROOT}/model/v2/metrics.json",
+    },
+    produces=["per_version_metrics"],
+)
+def fact_accuracies(accurate: Path, fair: Path) -> Outcome:
+    """[fact] The statistics v1 and v2 record in metrics.json."""
+    records = {"v1": repo.json_document(accurate), "v2": repo.json_document(fair)}
+    for version, record in records.items():
+        if reason := repo.unargued(record, version):
+            return Fail(reason)
+    return Pass(per_version_metrics=records)
+
+
+# --- the trained model ---------------------------------------------------------------
+
+
+@evidence(
+    "r7:e_step",
+    observes={"fitted": FITTED, "record": RECORD},
+    produces=["text_feature_step"],
+)
+def fact_text_feature_step(fitted: Path, record: Path) -> Outcome:
+    """[fact] The fitted text-feature step of the pipeline under model/."""
+    if reason := _unargued(record):
+        return Fail(reason)
+    try:
+        step = repo.text_feature_step(repo.pipeline(fitted))
+    except (KeyError, StopIteration):
+        return Fail(f"the pipeline in {fitted} has no text feature step")
+    return Pass(text_feature_step=step)
+
+
+@evidence(
+    "r8:e_pipeline",
+    observes={"fitted": FITTED, "record": RECORD},
+    produces=["classifier_step"],
+)
+def fact_classifier_step(fitted: Path, record: Path) -> Outcome:
+    """[fact] The pipeline persisted under model/ and its classifier step."""
+    if reason := _unargued(record):
+        return Fail(reason)
+    try:
+        step = repo.classifier_step(repo.pipeline(fitted))
+    except KeyError:
+        return Fail(f"the pipeline in {fitted} has no classifier step")
+    return Pass(classifier_step=step)
+
+
+@evidence(
+    "r13:e_feats",
+    observes={"fitted": FITTED, "record": RECORD},
+    produces=["feature_space"],
+)
+def fact_feature_space(fitted: Path, record: Path) -> Outcome:
+    """[fact] The feature space a fair version builds."""
+    if reason := _unargued(record):
+        return Fail(reason)
+    try:
+        columns = repo.feature_space_inputs(repo.pipeline(fitted))
+    except KeyError:
+        return Fail(f"the pipeline in {fitted} has no feature step")
+    return Pass(feature_space=columns)
 
 
 # --- what the model predicts ---------------------------------------------------------
 
 
-@jpipe_link("r1_base:e_one")
-@jpipe(produce=["batch_predictions"])
-def fact_batch_predictions(produce) -> bool:
+def _predictions(fitted: Path, split: Path) -> list[str]:
+    """The labels the persisted pipeline returns for a committed split, as its version feeds it."""
+    features = repo.dataset(split, drop_protected=repo.MODEL in repo.FAIR_VERSIONS)
+    return list(repo.pipeline(fitted).predict(features.X))
+
+
+@evidence(
+    "r1_base:e_one",
+    observes={
+        "fitted": FITTED,
+        "record": RECORD,
+        "test": f"{ROOT}/data/{repo.TIER}/test.csv",
+    },
+    produces=["batch_predictions"],
+)
+def fact_batch_predictions(fitted: Path, record: Path, test: Path) -> Outcome:
     """[fact] The labels a fitted pipeline returns for a batch of records."""
-    try:
-        labels, rows = repo.predictions_over("test", repo.MODEL in repo.FAIR_VERSIONS)
-    except FileNotFoundError:
-        return False
-    produce("batch_predictions", {"labels": labels, "rows": rows})
-    return True
+    if reason := _unargued(record):
+        return Fail(reason)
+    labels = _predictions(fitted, test)
+    rows = len(repo.dataset(test))
+    return Pass(batch_predictions={"labels": labels, "rows": rows})
 
 
-@jpipe_link("r2:e")
-@jpipe(produce=["predicted_labels"])
-def fact_predicted_labels(produce) -> bool:
+@evidence(
+    "r2:e",
+    observes={
+        "fitted": FITTED,
+        "record": RECORD,
+        "test": f"{ROOT}/data/{repo.TIER}/test.csv",
+    },
+    produces=["predicted_labels"],
+)
+def fact_predicted_labels(fitted: Path, record: Path, test: Path) -> Outcome:
     """[fact] The predicted test-split labels and the Plutchik label set."""
-    try:
-        labels, _ = repo.predictions_over("test", repo.MODEL in repo.FAIR_VERSIONS)
-    except FileNotFoundError:
-        return False
-    produce("predicted_labels", {"predicted": set(labels), "plutchik": set(repo.emotions())})
-    return True
+    if reason := _unargued(record):
+        return Fail(reason)
+    labels = _predictions(fitted, test)
+    return Pass(predicted_labels={"predicted": set(labels), "plutchik": set(schema.EMOTIONS)})
 
 
-@jpipe_link("r20_base:e_preds")
-@jpipe(produce=["probe_predictions"])
-def fact_probe_predictions(produce) -> bool:
+@evidence(
+    "r20_base:e_preds",
+    observes={
+        "fitted": FITTED,
+        "record": RECORD,
+        "probe": f"{ROOT}/data/{repo.TIER}/counterfactual.csv",
+    },
+    produces=["probe_predictions"],
+)
+def fact_probe_predictions(fitted: Path, record: Path, probe: Path) -> Outcome:
     """[fact] The predictions a fair model makes over the probe."""
-    try:
-        labels, _ = repo.predictions_over("counterfactual", repo.MODEL in repo.FAIR_VERSIONS)
-    except FileNotFoundError:
-        return False
-    produce("probe_predictions", labels)
-    return True
+    if reason := _unargued(record):
+        return Fail(reason)
+    # The frame goes with the labels: the flip-rate groups the predictions by its identity
+    # columns, and the check must not have to read the probe again.
+    frame = repo.raw_frames([probe])[repo.tier_and_split(probe)]
+    return Pass(probe_predictions={"frame": frame, "labels": _predictions(fitted, probe)})
 
 
-# --- what a fair version trains on ---------------------------------------------------
+@evidence(
+    "r33:e_pipeline",
+    observes={
+        "fitted": FITTED,
+        "record": RECORD,
+        "test": f"{ROOT}/data/{repo.TIER}/test.csv",
+    },
+    produces=["reloaded_pipeline"],
+)
+def fact_reloaded_pipeline(fitted: Path, record: Path, test: Path) -> Outcome:
+    """[fact] The pipeline a run persists under model/."""
+    document = repo.json_document(record)
+    if reason := repo.unargued(document, repo.MODEL):
+        return Fail(reason)
+    # Reloaded through ModelStore, the route classify.py takes: R33 is about what persistence
+    # preserved. The run scored its in-memory model and recorded the scores; the same scores
+    # from the reloaded one are what "reproduces the run's predictions" can be held to.
+    repo.src_on_path()
+    from src.metrics import accuracy_f1, emotion_distance
+    from src.persistence import ModelStore
 
-
-@jpipe_link("r13:e_data")
-@jpipe(produce=["training_dataset"])
-def fact_training_dataset(produce) -> bool:
-    """[fact] The dataset a fair version trains on."""
-    dataset = repo.training_dataset()
-    produce("training_dataset", set(dataset.X.columns))
-    return True
-
-
-@jpipe_link("r13:e_feats")
-@jpipe(produce=["feature_space"])
-def fact_feature_space(produce) -> bool:
-    """[fact] The feature space a fair version builds."""
-    try:
-        columns = repo.feature_space_inputs()
-    except (FileNotFoundError, KeyError):
-        return False
-    produce("feature_space", columns)
-    return True
+    store = ModelStore()
+    if (store.root / repo.MODEL / fitted.name).resolve() != fitted.resolve():
+        return Fail(f"ModelStore reads {store.root / repo.MODEL}, not {fitted.parent}")
+    dataset = repo.dataset(test, drop_protected=repo.MODEL in repo.FAIR_VERSIONS)
+    predicted = list(store.load(repo.MODEL).predict(dataset.X))
+    truth = dataset.y.tolist()
+    rescored = {**accuracy_f1(truth, predicted).as_dict(), **emotion_distance(truth, predicted).as_dict()}
+    recorded = {name: document.get(name) for name in rescored}
+    return Pass(reloaded_pipeline={"recorded": recorded, "rescored": rescored})
 
 
 # --- the surrounding artifacts -------------------------------------------------------
 
 
-@jpipe_link("r32:e")
-@jpipe(produce=["committed_tests"])
-def fact_committed_tests(produce) -> bool:
+@evidence(
+    "r32:e",
+    observes={"tests": f"{ROOT}/tests/test_*.py"},
+    produces=["committed_tests"],
+)
+def fact_committed_tests(tests: list[Path]) -> Outcome:
     """[fact] The committed tests under tests/."""
-    modules = repo.committed_tests()
-    produce("committed_tests", modules)
-    return bool(modules)
+    return Pass(committed_tests=repo.texts(tests))
 
 
-@jpipe_link("r35:e_tool")
-@jpipe(produce=["classify_source"])
-def fact_classify_source(produce) -> bool:
+@evidence(
+    "r35:e_tool",
+    observes={"facade": f"{ROOT}/classify.py"},
+    produces=["classify_source"],
+)
+def fact_classify_source(facade: Path) -> Outcome:
     """[fact] The classify.py facade."""
-    source = repo.sources("classify.py")
-    produce("classify_source", source["classify.py"])
-    return bool(source)
+    source = facade.read_text(encoding="utf-8")
+    if not source.strip():
+        return Fail(f"{facade} is empty")
+    return Pass(classify_source=source)
 
 
-@jpipe_link("r35:e_out")
-@jpipe(produce=["classify_output"])
-def fact_classify_output(produce) -> bool:
+@evidence(
+    "r35:e_out",
+    observes={"facade": f"{ROOT}/classify.py", "fitted": FITTED, "record": RECORD},
+    produces=["classify_output"],
+)
+def fact_classify_output(facade: Path, fitted: Path, record: Path) -> Outcome:
     """[fact] The label classify() returns, per persisted version."""
-    repo.ensure_trained()
-    try:
-        labels = {repo.MODEL: repo.classify(repo.MODEL, "I am delighted by this news")}
-    except FileNotFoundError:
-        return False
-    produce("classify_output", labels)
-    return True
+    if reason := _unargued(record):
+        return Fail(reason)
+    label = repo.classify(repo.MODEL, "I am delighted by this news")
+    if not repo.is_module_file(sys.modules["classify"], facade):
+        return Fail(f"classify was imported from {sys.modules['classify'].__file__}, not {facade}")
+    repo.src_on_path()
+    from src.persistence import ModelStore
 
-
-# --- provenance and determinism ------------------------------------------------------
-
-
-@jpipe_link("r23:e_log")
-@jpipe(produce=["generation_log"])
-def fact_generation_log(produce) -> bool:
-    """[fact] The generation log and statistics committed beside the dataset."""
-    log = repo.generation_log(repo.TIER)
-    produce("generation_log", log)
-    return bool(log.strip())
-
-
-@jpipe_link("r23:e_generator")
-@jpipe_link("r24:e_gen")
-@jpipe(produce=["generator_source"])
-def fact_generator_source(produce) -> bool:
-    """[fact] The committed data/generate.py and its documented invocation."""
-    source = repo.generator_source()
-    produce("generator_source", source)
-    return bool(source)
-
-
-@jpipe_link("r14:e_rule")
-@jpipe(produce=["decision_rule"])
-def fact_decision_rule(produce) -> bool:
-    """[fact] The cost rule _min_cost_labels in src/model.py (COST_POWER 1.5)."""
-    rule = repo.decision_rule()
-    produce("decision_rule", rule)
-    return rule is not None
-
-
-@jpipe_link("r14:e_severe")
-@jpipe_link("r24:e_acc")
-@jpipe(produce=["per_version_metrics"])
-def fact_per_version_metrics(produce) -> bool:
-    """[fact] The statistics each version records in metrics.json."""
-    records = {version: repo.persisted_metrics(version) for version in ("v1", "v2", "v3")}
-    if any(record is None for record in records.values()):
-        return False
-    produce("per_version_metrics", records)
-    return True
-
-
-@jpipe_link("r26:e_rich")
-@jpipe(produce=["rich_splits"])
-def fact_rich_splits(produce) -> bool:
-    """[fact] The committed rich-tier splits."""
-    splits = {split: repo.committed_splits()[("rich", split)] for split in repo.SPLITS}
-    produce("rich_splits", splits)
-    return bool(splits)
-
-
-@jpipe_link("r27:e_trace")
-@jpipe(produce=["run_trace"])
-def fact_run_trace(produce) -> bool:
-    """[fact] The log trace a run emits."""
-    trace = repo.run_trace(repo.MODEL, repo.TIER)
-    produce("run_trace", trace)
-    return bool(trace)
-
-
-@jpipe_link("r30:e_models")
-@jpipe(produce=["seeded_models"])
-def fact_seeded_models(produce) -> bool:
-    """[fact] Two smoke-tier models trained from the same seed."""
-    first, second = repo.two_seeded_models()
-    produce("seeded_models", (first, second))
-    return bool(first) and bool(second)
-
-
-@jpipe_link("r25:e_digests")
-@jpipe(produce=["csv_digests"])
-def fact_csv_digests(produce) -> bool:
-    """[fact] The committed CSV digests before and after a run."""
-    before = repo.csv_digests()
-    repo.run_entry_point(repo.MODEL, repo.TIER)
-    after = repo.csv_digests()
-    produce("csv_digests", {"before": before, "after": after})
-    return bool(before)
-
-
-@jpipe_link("r33:e_pipeline")
-@jpipe(produce=["reloaded_pipeline"])
-def fact_reloaded_pipeline(produce) -> bool:
-    """[fact] The pipeline a run persists under model/."""
-    try:
-        reloaded = repo.reloaded_predictions()
-    except FileNotFoundError:
-        return False
-    produce("reloaded_pipeline", reloaded)
-    return True
-
-
-@jpipe_link("r11:e_env")
-@jpipe(produce=["installed_environment"])
-def fact_installed_environment(produce) -> bool:
-    """[fact] The environment a pipenv sync from the lock produces."""
-    installed = repo.installed_distributions()
-    produce("installed_environment", installed)
-    return bool(installed)
+    if (ModelStore().root / repo.MODEL / fitted.name).resolve() != fitted.resolve():
+        return Fail(f"classify reads a model other than {fitted}")
+    return Pass(classify_output={repo.MODEL: label})

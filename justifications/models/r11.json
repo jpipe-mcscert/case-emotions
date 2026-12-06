@@ -1,55 +1,46 @@
 {
   "elements": [
     {
-      "escaped": "a_sync_from_the_committed_lock_installs_exactly_the_pinned_versions_r11",
       "id": "r11:c",
       "label": "A sync from the committed lock installs exactly the pinned versions (R11)",
       "type": "conclusion"
     },
     {
-      "escaped": "an_exact_reconstruction_needs_an_authoritative_lock_and_a_sync_that_matches_it",
       "id": "r11:s",
       "label": "An exact reconstruction needs an authoritative lock and a sync that matches it",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_lock_is_up_to_date_with_the_pipfile",
       "id": "r11:sc_current",
       "label": "The committed lock is up to date with the Pipfile",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_lock_s_recorded_pipfile_hash_with_the_committed_pipfile",
       "id": "r11:s_hash",
       "label": "Confront the lock's recorded Pipfile hash with the committed Pipfile",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_pipfile_lock",
       "id": "r11:e_lock",
       "label": "The committed Pipfile.lock",
       "type": "evidence"
     },
     {
-      "escaped": "the_committed_pipfile",
       "id": "r11:e_pipfile",
       "label": "The committed Pipfile",
       "type": "evidence"
     },
     {
-      "escaped": "a_sync_installs_the_versions_the_lock_pins",
       "id": "r11:sc_installed",
       "label": "A sync installs the versions the lock pins",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_versions_a_sync_installs_with_the_lock_s_pinned_set",
       "id": "r11:s_compare",
       "label": "Confront the versions a sync installs with the lock's pinned set",
       "type": "strategy"
     },
     {
-      "escaped": "the_environment_a_pipenv_sync_from_the_lock_produces",
       "id": "r11:e_env",
       "label": "The environment a pipenv sync from the lock produces",
       "type": "evidence"

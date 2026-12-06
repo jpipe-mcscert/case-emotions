@@ -14,8 +14,7 @@ from __future__ import annotations
 
 import re
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo
 
@@ -28,22 +27,23 @@ LOG_MODEL = re.compile(r"model=([\w.:\-]+)")
 RECIPE_SYMBOLS: tuple[str, ...] = ("RANDOM_SEED", "SYSTEM_PROMPT", "CSV_COLUMNS", "EMOTIONS")
 
 
-@jpipe_link("r23:s_log")
-@jpipe(consume=["generation_log"])
-def r23_s_log(generation_log) -> bool:
+@strategy("r23:s_log", consumes=["generation_log"])
+def r23_s_log(generation_log: str) -> Outcome:
     """[check] Confront the log's tier and model with the splits committed beside it."""
     tier = LOG_TIER.search(generation_log)
     model = LOG_MODEL.search(generation_log)
     if not tier or not model:
-        return False
+        return Fail("the generation log states no tier or no model")
     # The log sits in the tier's own folder, so it must be describing that tier's generation.
-    return tier.group(1) == repo.TIER
+    if tier.group(1) != repo.TIER:
+        return Fail(f"the {repo.TIER} log describes the {tier.group(1)} tier")
+    return Pass()
 
 
-@jpipe_link("r23:s_recipe")
-@jpipe(consume=["generator_source"])
-def r23_s_recipe(generator_source) -> bool:
+@strategy("r23:s_recipe", consumes=["generator_source"])
+def r23_s_recipe(generator_source: str) -> Outcome:
     """[check] Inspect the generator for the volumes, prompts and seed it uses and the splits it writes."""
-    if not all(symbol in generator_source for symbol in RECIPE_SYMBOLS):
-        return False
-    return all(split in generator_source for split in repo.SPLITS)
+    missing = [s for s in (*RECIPE_SYMBOLS, *repo.SPLITS) if s not in generator_source]
+    if missing:
+        return Fail(f"the generator does not show {missing}")
+    return Pass()

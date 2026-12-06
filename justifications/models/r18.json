@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "the_counterfactual_flip_rate_is_reported_r18",
       "id": "r18:c",
       "label": "The counterfactual flip-rate is reported (R18)",
       "type": "conclusion"
     },
     {
-      "escaped": "a_reported_number_is_only_informative_if_the_metric_behind_it_is_correct",
       "id": "r18:s",
       "label": "A reported number is only informative if the metric behind it is correct",
       "type": "strategy"
     },
     {
-      "escaped": "the_flip_rate_measures_identity_sensitivity_as_specified",
       "id": "r18:sc_correct",
       "label": "The flip-rate measures identity sensitivity as specified",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_flip_rate_on_known_answer_group_predictions_with_the_expected_scores",
       "id": "r18:s_known",
       "label": "Confront the flip-rate on known-answer group predictions with the expected scores",
       "type": "strategy"
     },
     {
-      "escaped": "hand_built_group_predictions_whose_flip_rate_is_known",
       "id": "r18:e_fixture",
       "label": "Hand-built group predictions whose flip-rate is known",
       "type": "evidence"
     },
     {
-      "escaped": "all_four_flip_rate_numbers_appear_in_the_report",
       "id": "r18:sc_printed",
       "label": "All four flip-rate numbers appear in the report",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "check_the_report_for_the_overall_line_and_its_three_per_axis_lines",
       "id": "r18:s_lines",
       "label": "Check the report for the overall line and its three per-axis lines",
       "type": "strategy"
     },
     {
-      "escaped": "the_metrics_report_a_run_prints",
       "id": "r18:e_report",
       "label": "The metrics report a run prints",
       "type": "evidence"

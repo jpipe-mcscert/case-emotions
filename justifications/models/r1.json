@@ -1,53 +1,92 @@
 {
   "elements": [
     {
-      "escaped": "exactly_one_plutchik_emotion_is_assigned_per_record_r1",
+      "origins": [{
+        "model": "r1_base",
+        "id": "r1_base:c",
+        "type": "conclusion"
+      }],
       "id": "r1:r1_base:c",
       "label": "Exactly one Plutchik emotion is assigned per record (R1)",
       "type": "conclusion"
     },
     {
-      "escaped": "well_formedness_is_cardinality_and_membership_and_they_fail_independently",
+      "origins": [{
+        "model": "r1_base",
+        "id": "r1_base:s",
+        "type": "strategy"
+      }],
       "id": "r1:r1_base:s",
       "label": "Well-formedness is cardinality and membership, and they fail independently",
       "type": "strategy"
     },
     {
-      "escaped": "one_label_comes_out_per_record_in",
+      "origins": [{
+        "model": "r1_base",
+        "id": "r1_base:sc_one",
+        "type": "sub-conclusion"
+      }],
       "id": "r1:r1_base:sc_one",
       "label": "One label comes out per record in",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_the_prediction_count_with_the_input_row_count",
+      "origins": [{
+        "model": "r1_base",
+        "id": "r1_base:s_one",
+        "type": "strategy"
+      }],
       "id": "r1:r1_base:s_one",
       "label": "Compare the prediction count with the input row count",
       "type": "strategy"
     },
     {
-      "escaped": "the_labels_a_fitted_pipeline_returns_for_a_batch_of_records",
+      "origins": [{
+        "model": "r1_base",
+        "id": "r1_base:e_one",
+        "type": "evidence"
+      }],
       "id": "r1:r1_base:e_one",
       "label": "The labels a fitted pipeline returns for a batch of records",
       "type": "evidence"
     },
     {
-      "escaped": "every_predicted_label_is_one_of_the_eight_plutchik_primaries_r2",
       "aliases": [
         "r1:r1_base:e_valid",
         "r1:r2:c"
+      ],
+      "origins": [
+        {
+          "model": "r1_base",
+          "id": "r1_base:e_valid",
+          "type": "evidence"
+        },
+        {
+          "model": "r2",
+          "id": "r2:c",
+          "type": "conclusion"
+        }
       ],
       "id": "r1:hook",
       "label": "Every predicted label is one of the eight Plutchik primaries (R2)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_predicted_label_set_with_the_eight_plutchik_primaries",
+      "origins": [{
+        "model": "r2",
+        "id": "r2:s",
+        "type": "strategy"
+      }],
       "id": "r1:r2:s",
       "label": "Confront the predicted label set with the eight Plutchik primaries",
       "type": "strategy"
     },
     {
-      "escaped": "the_predicted_test_split_labels_and_the_plutchik_label_set",
+      "origins": [{
+        "model": "r2",
+        "id": "r2:e",
+        "type": "evidence"
+      }],
       "id": "r1:r2:e",
       "label": "The predicted test-split labels and the Plutchik label set",
       "type": "evidence"

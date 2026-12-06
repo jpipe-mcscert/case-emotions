@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "when_wrong_the_model_prefers_near_miss_over_opposite_emotion_errors_r14",
       "id": "r14:c",
       "label": "When wrong, the model prefers near-miss over opposite-emotion errors (R14)",
       "type": "conclusion"
     },
     {
-      "escaped": "a_rule_that_avoids_opposite_emotions_makes_fewer_severe_errors",
       "id": "r14:s",
       "label": "A rule that avoids opposite emotions makes fewer severe errors",
       "type": "strategy"
     },
     {
-      "escaped": "the_rule_picks_a_central_emotion_not_the_most_likely_one",
       "id": "r14:sc_rule",
       "label": "The rule picks a central emotion, not the most likely one",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "run_the_rule_on_a_probability_split_between_two_opposite_emotions",
       "id": "r14:s_rule",
       "label": "Run the rule on a probability split between two opposite emotions",
       "type": "strategy"
     },
     {
-      "escaped": "the_cost_rule_min_cost_labels_in_src_model_py_cost_power_1_5",
       "id": "r14:e_rule",
       "label": "The cost rule _min_cost_labels in src/model.py (COST_POWER 1.5)",
       "type": "evidence"
     },
     {
-      "escaped": "v3_makes_fewer_severe_errors_than_the_cost_neutral_v2",
       "id": "r14:sc_rate",
       "label": "v3 makes fewer severe errors than the cost-neutral v2",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_v3_s_severe_error_rate_with_v2_s",
       "id": "r14:s_rate",
       "label": "Compare v3's severe-error rate with v2's",
       "type": "strategy"
     },
     {
-      "escaped": "the_severe_error_rate_v2_and_v3_each_record_in_metrics_json",
       "id": "r14:e_severe",
       "label": "The severe-error rate v2 and v3 each record in metrics.json",
       "type": "evidence"

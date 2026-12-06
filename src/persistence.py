@@ -14,12 +14,18 @@ Artifacts live under ``model/<version>/``:
 
 They are **generated, not committed** (SPECS section 10.1): the committed inputs are the ``data/`` CSVs;
 the models are reproducible outputs and are git-ignored.
+
+The root defaults to the repository's ``model/``, and the ``EMOTION_MODEL_DIR`` environment
+variable relocates it, so a whole run - entry point included - can write somewhere else without
+touching the artifacts already there (the assurance case runs a pipeline into a scratch folder
+this way, SPECS section 10.1).
 """
 
 from __future__ import annotations
 
 import json
 import logging
+import os
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -32,6 +38,9 @@ logger = logging.getLogger(__name__)
 #: Repository root - the parent of the ``src/`` package - used to resolve the ``model/`` folder,
 #: mirroring :data:`src.data._REPO_ROOT`.
 _REPO_ROOT: Path = Path(__file__).resolve().parent.parent
+
+#: Environment variable that relocates the default ``model/`` root.
+MODEL_DIR_VARIABLE: str = "EMOTION_MODEL_DIR"
 
 #: Filenames within each ``model/<version>/`` directory.
 _MODEL_FILENAME: str = "pipeline.joblib"
@@ -50,9 +59,13 @@ class ModelStore:
         """Configure the store.
 
         Args:
-            root: Directory holding the per-version subfolders. Defaults to ``<repo>/model``.
+            root: Directory holding the per-version subfolders. Defaults to the directory named by
+                ``EMOTION_MODEL_DIR`` when it is set, and to ``<repo>/model`` otherwise.
         """
-        self.root = root if root is not None else _REPO_ROOT / "model"
+        if root is None:
+            relocated = os.environ.get(MODEL_DIR_VARIABLE)
+            root = Path(relocated) if relocated else _REPO_ROOT / "model"
+        self.root = root
 
     def _version_dir(self, version: str) -> Path:
         """Return the ``model/<version>/`` directory for a pipeline version (e.g. ``"v1"``)."""

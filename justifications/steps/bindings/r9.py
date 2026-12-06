@@ -11,8 +11,7 @@ than one shared constant.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo
 
@@ -34,21 +33,23 @@ GPU_NETWORK_MODULES: frozenset[str] = frozenset(
 )
 
 
-@jpipe_link("r9:s_allow")
-@jpipe(consume=["pipfile_lock"])
-def r9_s_allow(pipfile_lock) -> bool:
+@strategy("r9:s_allow", consumes=["pipfile_lock"])
+def r9_s_allow(pipfile_lock: dict) -> Outcome:
     """[check] Confront the lock's resolved distributions with the GPU/network denylist."""
     resolved = repo.resolved_distributions(pipfile_lock)
     offending = (resolved & GPU_NETWORK_DISTRIBUTIONS) | {
         name for name in resolved if name.startswith(GPU_DISTRIBUTION_PREFIXES)
     }
-    return not offending
+    if offending:
+        return Fail(f"the lock resolves {sorted(offending)}")
+    return Pass()
 
 
-@jpipe_link("r9:s_scan")
-@jpipe(consume=["pipeline_imports"])
-def r9_s_scan(pipeline_imports) -> bool:
+@strategy("r9:s_scan", consumes=["pipeline_imports"])
+def r9_s_scan(pipeline_imports: dict) -> Outcome:
     """[check] Scan every pipeline source file's imports for a GPU or network module."""
-    return not any(
-        modules & GPU_NETWORK_MODULES for modules in pipeline_imports.values()
-    )
+    for source, modules in sorted(pipeline_imports.items()):
+        offending = modules & GPU_NETWORK_MODULES
+        if offending:
+            return Fail(f"{source} imports {sorted(offending)}")
+    return Pass()

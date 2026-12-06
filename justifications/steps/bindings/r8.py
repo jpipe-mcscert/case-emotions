@@ -13,27 +13,34 @@ from __future__ import annotations
 
 from sklearn.linear_model._base import LinearClassifierMixin
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import repo
+from steps.lib import repo, schema
 
 
-@jpipe_link("r8:s_family")
-@jpipe(consume=["classifier_step"])
-def r8_s_family(classifier_step) -> bool:
+@strategy("r8:s_family", consumes=["classifier_step"])
+def r8_s_family(classifier_step) -> Outcome:
     """[check] Confront the innermost estimator of the classifier step with the linear family."""
     scorers = repo.linear_scorers(classifier_step)
-    return bool(scorers) and all(isinstance(s, LinearClassifierMixin) for s in scorers)
+    if not scorers:
+        return Fail("the classifier step holds no estimator")
+    nonlinear = [type(s).__name__ for s in scorers if not isinstance(s, LinearClassifierMixin)]
+    if nonlinear:
+        return Fail(f"not a linear classifier: {sorted(set(nonlinear))}")
+    return Pass()
 
 
-@jpipe_link("r8:s_rows")
-@jpipe(consume=["classifier_step"])
-def r8_s_rows(classifier_step) -> bool:
+@strategy("r8:s_rows", consumes=["classifier_step"])
+def r8_s_rows(classifier_step) -> Outcome:
     """[check] Confront each coefficient matrix's rows with the eight Plutchik emotions."""
-    emotions = repo.emotions()
+    emotions = schema.EMOTIONS
     scorers = repo.linear_scorers(classifier_step)
-    return bool(scorers) and all(
-        scorer.coef_.shape[0] == len(emotions) and set(scorer.classes_) == set(emotions)
-        for scorer in scorers
-    )
+    if not scorers:
+        return Fail("the classifier step holds no estimator")
+    for scorer in scorers:
+        if scorer.coef_.shape[0] != len(emotions) or set(scorer.classes_) != set(emotions):
+            return Fail(
+                f"a coefficient matrix has {scorer.coef_.shape[0]} rows for classes "
+                f"{sorted(scorer.classes_)}"
+            )
+    return Pass()

@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "error_severity_is_the_plutchik_wheel_distance_r15",
       "id": "r15:c",
       "label": "Error severity is the Plutchik wheel distance (R15)",
       "type": "conclusion"
     },
     {
-      "escaped": "severity_is_read_through_both_the_function_and_the_matrix_so_both_must_agree",
       "id": "r15:s",
       "label": "Severity is read through both the function and the matrix, so both must agree",
       "type": "strategy"
     },
     {
-      "escaped": "distance_matches_specs_4_3_s_closed_form",
       "id": "r15:sc_fn",
       "label": "distance() matches SPECS 4.3's closed form",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_distance_with_the_closed_form_on_self_adjacent_and_opposite_pairs",
       "id": "r15:s_cases",
       "label": "Confront distance() with the closed form on self, adjacent and opposite pairs",
       "type": "strategy"
     },
     {
-      "escaped": "the_distance_function_over_the_eight_emotions",
       "id": "r15:e_fn",
       "label": "The distance function over the eight emotions",
       "type": "evidence"
     },
     {
-      "escaped": "the_cost_matrix_agrees_with_the_distance_function_everywhere",
       "id": "r15:sc_matrix",
       "label": "The cost matrix agrees with the distance function everywhere",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_each_cost_matrix_cell_with_the_distance_function_s_value",
       "id": "r15:s_cells",
       "label": "Compare each cost-matrix cell with the distance function's value",
       "type": "strategy"
     },
     {
-      "escaped": "the_8x8_cost_matrix_derived_from_the_distance_function",
       "id": "r15:e_matrix",
       "label": "The 8x8 cost matrix derived from the distance function",
       "type": "evidence"

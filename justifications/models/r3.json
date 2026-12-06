@@ -1,19 +1,16 @@
 {
   "elements": [
     {
-      "escaped": "every_split_has_the_exact_column_schema_r3",
       "id": "r3:c",
       "label": "Every split has the exact column schema (R3)",
       "type": "conclusion"
     },
     {
-      "escaped": "confront_each_split_s_header_with_the_specs_2_2_column_sequence",
       "id": "r3:s",
       "label": "Confront each split's header with the SPECS 2.2 column sequence",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_splits_under_data",
       "id": "r3:e",
       "label": "The committed splits under data/",
       "type": "evidence"

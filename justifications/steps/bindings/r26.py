@@ -11,8 +11,7 @@ an exact count.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 #: The rich-tier volume table (SPECS section 9.4), and the counterfactual's exact decomposition.
 EXPECTED_ROWS: dict[str, int] = {"train": 16_000, "test": 4_000, "counterfactual": 10_800}
@@ -27,32 +26,34 @@ BALANCE_TOLERANCE: float = 0.10
 VARIANTS_PER_GROUP: int = 27
 
 
-@jpipe_link("r26:s_rows")
-@jpipe(consume=["rich_splits"])
-def r26_s_rows(rich_splits) -> bool:
+@strategy("r26:s_rows", consumes=["rich_splits"])
+def r26_s_rows(rich_splits: dict) -> Outcome:
     """[check] Count rows per rich split against the SPECS 9.4 volume table."""
     for split, expected in EXPECTED_ROWS.items():
         actual = len(rich_splits[split])
         if abs(actual - expected) > expected * TOLERANCE:
-            return False
+            return Fail(f"{split} has {actual} rows, specified ~{expected}")
     # The counterfactual decomposes as groups x 27, exactly - a partial group would break R22.
-    counterfactual = rich_splits["counterfactual"]
-    return len(counterfactual) % VARIANTS_PER_GROUP == 0
+    counterfactual = len(rich_splits["counterfactual"])
+    if counterfactual % VARIANTS_PER_GROUP:
+        return Fail(f"{counterfactual} counterfactual rows are not whole groups of 27")
+    return Pass()
 
 
-@jpipe_link("r26:s_spread")
-@jpipe(consume=["rich_splits"])
-def r26_s_spread(rich_splits) -> bool:
+@strategy("r26:s_spread", consumes=["rich_splits"])
+def r26_s_spread(rich_splits: dict) -> Outcome:
     """[check] Count rows per emotion in train and test, groups per emotion in counterfactual."""
     for split in ("train", "test"):
         counts = rich_splits[split]["emotion"].value_counts()
         if not _even(list(counts)):
-            return False
+            return Fail(f"{split} is unbalanced across emotions: {dict(counts)}")
     # Counterfactual balance is over *groups*, not rows: every group contributes 27 rows, so
     # counting rows would say the same thing 27 times over.
     frame = rich_splits["counterfactual"]
     groups_per_emotion = frame.groupby("emotion")["group_id"].nunique()
-    return _even(list(groups_per_emotion))
+    if not _even(list(groups_per_emotion)):
+        return Fail(f"counterfactual groups are unbalanced: {dict(groups_per_emotion)}")
+    return Pass()
 
 
 def _even(counts: list[int]) -> bool:

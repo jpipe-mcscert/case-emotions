@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "the_three_versions_share_one_implementation_r29",
       "id": "r29:c",
       "label": "The three versions share one implementation (R29)",
       "type": "conclusion"
     },
     {
-      "escaped": "an_entry_point_breaks_this_by_adding_logic_or_by_repeating_a_sibling",
       "id": "r29:s",
       "label": "An entry point breaks this by adding logic or by repeating a sibling",
       "type": "strategy"
     },
     {
-      "escaped": "each_entry_point_holds_only_its_version_s_configuration",
       "id": "r29:sc_config",
       "label": "Each entry point holds only its version's configuration",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_entry_point_s_content_with_the_mechanisms_src_provides",
       "id": "r29:s_read",
       "label": "Confront each entry point's content with the mechanisms src/ provides",
       "type": "strategy"
     },
     {
-      "escaped": "the_pipeline_source_under_src",
       "id": "r29:e_src",
       "label": "The pipeline source under src/",
       "type": "evidence"
     },
     {
-      "escaped": "the_run_v_py_entry_points",
       "id": "r29:e_entry",
       "label": "The run_v*.py entry points",
       "type": "evidence"
     },
     {
-      "escaped": "no_mechanism_appears_in_more_than_one_entry_point",
       "id": "r29:sc_once",
       "label": "No mechanism appears in more than one entry point",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_the_three_entry_points_with_each_other_for_repeated_logic",
       "id": "r29:s_siblings",
       "label": "Compare the three entry points with each other for repeated logic",
       "type": "strategy"

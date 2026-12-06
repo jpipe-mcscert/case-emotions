@@ -1,19 +1,16 @@
 {
   "elements": [
     {
-      "escaped": "the_load_bearing_logic_is_covered_by_tests_r32",
       "id": "r32:c",
       "label": "The load-bearing logic is covered by tests (R32)",
       "type": "conclusion"
     },
     {
-      "escaped": "map_each_unit_r32_names_to_the_tests_that_exercise_it",
       "id": "r32:s",
       "label": "Map each unit R32 names to the tests that exercise it",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_tests_under_tests",
       "id": "r32:e",
       "label": "The committed tests under tests/",
       "type": "evidence"

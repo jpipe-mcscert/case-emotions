@@ -1,213 +1,543 @@
 {
   "elements": [
     {
-      "escaped": "the_software_engineering_quality_holds_g1",
       "id": "se_quality:assembleConclusion",
       "label": "The software-engineering quality holds (G1)",
       "type": "conclusion"
     },
     {
-      "escaped": "the_code_is_maintainable_and_reusable_g1_1",
+      "origins": [{
+        "model": "maintainability",
+        "id": "maintainability:assembleConclusion",
+        "type": "conclusion"
+      }],
       "id": "se_quality:maintainability:assembleConclusion",
       "label": "The code is maintainable and reusable (G1.1)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_three_versions_share_one_implementation_r29",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r29:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r29",
+          "id": "r29:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r29:c",
       "label": "The three versions share one implementation (R29)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "an_entry_point_breaks_this_by_adding_logic_or_by_repeating_a_sibling",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r29:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r29",
+          "id": "r29:s",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r29:s",
       "label": "An entry point breaks this by adding logic or by repeating a sibling",
       "type": "strategy"
     },
     {
-      "escaped": "each_entry_point_holds_only_its_version_s_configuration",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r29:sc_config",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r29",
+          "id": "r29:sc_config",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r29:sc_config",
       "label": "Each entry point holds only its version's configuration",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_entry_point_s_content_with_the_mechanisms_src_provides",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r29:s_read",
+          "type": "strategy"
+        },
+        {
+          "model": "r29",
+          "id": "r29:s_read",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r29:s_read",
       "label": "Confront each entry point's content with the mechanisms src/ provides",
       "type": "strategy"
     },
     {
-      "escaped": "the_pipeline_source_under_src",
       "aliases": [
         "se_quality:maintainability:r29:e_src",
         "se_quality:maintainability:r31:e_src"
+      ],
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:unified_0",
+          "type": "evidence"
+        },
+        {
+          "model": "r29",
+          "id": "r29:e_src",
+          "type": "evidence"
+        },
+        {
+          "model": "r31",
+          "id": "r31:e_src",
+          "type": "evidence"
+        }
       ],
       "id": "se_quality:maintainability:unified_0",
       "label": "The pipeline source under src/",
       "type": "evidence"
     },
     {
-      "escaped": "the_run_v_py_entry_points",
       "aliases": [
         "se_quality:maintainability:unified_1",
+        "se_quality:maintainability:r29:e_entry",
+        "se_quality:maintainability:r28:e",
         "se_quality:traceability:r27:e_entry"
+      ],
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:unified_1",
+          "type": "evidence"
+        },
+        {
+          "model": "traceability",
+          "id": "traceability:r27:e_entry",
+          "type": "evidence"
+        },
+        {
+          "model": "r29",
+          "id": "r29:e_entry",
+          "type": "evidence"
+        },
+        {
+          "model": "r28",
+          "id": "r28:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r27",
+          "id": "r27:e_entry",
+          "type": "evidence"
+        }
       ],
       "id": "se_quality:unified_0",
       "label": "The run_v*.py entry points",
       "type": "evidence"
     },
     {
-      "escaped": "no_mechanism_appears_in_more_than_one_entry_point",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r29:sc_once",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r29",
+          "id": "r29:sc_once",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r29:sc_once",
       "label": "No mechanism appears in more than one entry point",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_the_three_entry_points_with_each_other_for_repeated_logic",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r29:s_siblings",
+          "type": "strategy"
+        },
+        {
+          "model": "r29",
+          "id": "r29:s_siblings",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r29:s_siblings",
       "label": "Compare the three entry points with each other for repeated logic",
       "type": "strategy"
     },
     {
-      "escaped": "the_ordered_pipeline_stages_are_legible_in_the_source_r28",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r28:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r28",
+          "id": "r28:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r28:c",
       "label": "The ordered pipeline stages are legible in the source (R28)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "stages_are_legible_when_every_stage_is_marked_and_the_markers_read_in_order",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r28:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r28",
+          "id": "r28:s",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r28:s",
       "label": "Stages are legible when every stage is marked and the markers read in order",
       "type": "strategy"
     },
     {
-      "escaped": "the_stage_markers_read_as_a_gapless_run_from_1",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r28:sc_order",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r28",
+          "id": "r28:sc_order",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r28:sc_order",
       "label": "The stage markers read as a gapless run from 1",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_entry_point_s_stage_markers_with_a_gapless_ascending_run",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r28:s_seq",
+          "type": "strategy"
+        },
+        {
+          "model": "r28",
+          "id": "r28:s_seq",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r28:s_seq",
       "label": "Confront each entry point's stage markers with a gapless ascending run",
       "type": "strategy"
     },
     {
-      "escaped": "every_announced_stage_carries_a_reader_visible_marker",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r28:sc_covered",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r28",
+          "id": "r28:sc_covered",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r28:sc_covered",
       "label": "Every announced stage carries a reader-visible marker",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_entry_point_s_stage_markers_with_its_logged_step_calls",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r28:s_pair",
+          "type": "strategy"
+        },
+        {
+          "model": "r28",
+          "id": "r28:s_pair",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r28:s_pair",
       "label": "Confront each entry point's stage markers with its logged step calls",
       "type": "strategy"
     },
     {
-      "escaped": "the_source_is_self_documenting_r31",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r31:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r31",
+          "id": "r31:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r31:c",
       "label": "The source is self-documenting (R31)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_definition_is_self_documenting_only_with_both_a_docstring_and_annotations",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r31:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r31",
+          "id": "r31:s",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r31:s",
       "label": "A definition is self-documenting only with both a docstring and annotations",
       "type": "strategy"
     },
     {
-      "escaped": "every_module_class_and_function_under_src_has_a_docstring",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r31:sc_doc",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r31",
+          "id": "r31:sc_doc",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r31:sc_doc",
       "label": "Every module, class and function under src/ has a docstring",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "walk_src_for_a_docstring_on_each_module_class_and_function",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r31:s_doc",
+          "type": "strategy"
+        },
+        {
+          "model": "r31",
+          "id": "r31:s_doc",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r31:s_doc",
       "label": "Walk src/ for a docstring on each module, class and function",
       "type": "strategy"
     },
     {
-      "escaped": "every_function_signature_under_src_is_annotated",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r31:sc_types",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r31",
+          "id": "r31:sc_types",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "se_quality:maintainability:r31:sc_types",
       "label": "Every function signature under src/ is annotated",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "walk_src_for_annotations_on_each_function_s_parameters_and_return",
+      "origins": [
+        {
+          "model": "maintainability",
+          "id": "maintainability:r31:s_types",
+          "type": "strategy"
+        },
+        {
+          "model": "r31",
+          "id": "r31:s_types",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:maintainability:r31:s_types",
       "label": "Walk src/ for annotations on each function's parameters and return",
       "type": "strategy"
     },
     {
-      "escaped": "one_shared_implementation_legible_and_self_documenting",
+      "origins": [{
+        "model": "maintainability",
+        "id": "maintainability:assembleStrategy",
+        "type": "strategy"
+      }],
       "id": "se_quality:maintainability:assembleStrategy",
       "label": "One shared implementation, legible and self-documenting",
       "type": "strategy"
     },
     {
-      "escaped": "the_load_bearing_logic_is_testable_g1_2",
+      "origins": [{
+        "model": "testability",
+        "id": "testability:assembleConclusion",
+        "type": "conclusion"
+      }],
       "id": "se_quality:testability:assembleConclusion",
       "label": "The load-bearing logic is testable (G1.2)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_load_bearing_logic_is_covered_by_tests_r32",
+      "origins": [
+        {
+          "model": "testability",
+          "id": "testability:r32:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r32",
+          "id": "r32:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "se_quality:testability:r32:c",
       "label": "The load-bearing logic is covered by tests (R32)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "map_each_unit_r32_names_to_the_tests_that_exercise_it",
+      "origins": [
+        {
+          "model": "testability",
+          "id": "testability:r32:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r32",
+          "id": "r32:s",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:testability:r32:s",
       "label": "Map each unit R32 names to the tests that exercise it",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_tests_under_tests",
+      "origins": [
+        {
+          "model": "testability",
+          "id": "testability:r32:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r32",
+          "id": "r32:e",
+          "type": "evidence"
+        }
+      ],
       "id": "se_quality:testability:r32:e",
       "label": "The committed tests under tests/",
       "type": "evidence"
     },
     {
-      "escaped": "core_logic_is_covered_by_automated_tests",
+      "origins": [{
+        "model": "testability",
+        "id": "testability:assembleStrategy",
+        "type": "strategy"
+      }],
       "id": "se_quality:testability:assembleStrategy",
       "label": "Core logic is covered by automated tests",
       "type": "strategy"
     },
     {
-      "escaped": "a_run_is_traceable_and_analyzable_g1_3",
+      "origins": [{
+        "model": "traceability",
+        "id": "traceability:assembleConclusion",
+        "type": "conclusion"
+      }],
       "id": "se_quality:traceability:assembleConclusion",
       "label": "A run is traceable and analyzable (G1.3)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "each_pipeline_step_is_traceable_in_the_logs_r27",
+      "origins": [
+        {
+          "model": "traceability",
+          "id": "traceability:r27:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r27",
+          "id": "r27:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "se_quality:traceability:r27:c",
       "label": "Each pipeline step is traceable in the logs (R27)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_a_run_s_step_records_with_the_entry_point_s_stage_markers",
+      "origins": [
+        {
+          "model": "traceability",
+          "id": "traceability:r27:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r27",
+          "id": "r27:s",
+          "type": "strategy"
+        }
+      ],
       "id": "se_quality:traceability:r27:s",
       "label": "Confront a run's step records with the entry point's stage markers",
       "type": "strategy"
     },
     {
-      "escaped": "the_log_trace_a_run_emits",
+      "origins": [
+        {
+          "model": "traceability",
+          "id": "traceability:r27:e_trace",
+          "type": "evidence"
+        },
+        {
+          "model": "r27",
+          "id": "r27:e_trace",
+          "type": "evidence"
+        }
+      ],
       "id": "se_quality:traceability:r27:e_trace",
       "label": "The log trace a run emits",
       "type": "evidence"
     },
     {
-      "escaped": "each_pipeline_step_announces_its_start_in_the_logs",
+      "origins": [{
+        "model": "traceability",
+        "id": "traceability:assembleStrategy",
+        "type": "strategy"
+      }],
       "id": "se_quality:traceability:assembleStrategy",
       "label": "Each pipeline step announces its start in the logs",
       "type": "strategy"
     },
     {
-      "escaped": "maintainable_testable_and_traceable",
       "id": "se_quality:assembleStrategy",
       "label": "Maintainable, testable, and traceable",
       "type": "strategy"

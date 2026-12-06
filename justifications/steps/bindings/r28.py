@@ -9,8 +9,7 @@ from __future__ import annotations
 
 import re
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 #: The stage marker convention: `# Step N - <what the stage does>` (CLAUDE.md, R28).
 MARKER = re.compile(r"^\s*#\s*Step\s+(\d+)\s*-", re.MULTILINE)
@@ -19,24 +18,24 @@ MARKER = re.compile(r"^\s*#\s*Step\s+(\d+)\s*-", re.MULTILINE)
 STEP_LOG = re.compile(r'logger\.info\(\s*"Step\s+(\d+)\s')
 
 
-@jpipe_link("r28:s_seq")
-@jpipe(consume=["entry_points"])
-def r28_s_seq(entry_points) -> bool:
+@strategy("r28:s_seq", consumes=["entry_points"])
+def r28_s_seq(entry_points: dict) -> Outcome:
     """[check] Confront each entry point's stage markers with a gapless ascending run."""
-    for source in entry_points.values():
+    if not entry_points:
+        return Fail("no entry point to read")
+    for name, source in sorted(entry_points.items()):
         numbers = [int(n) for n in MARKER.findall(source)]
         if numbers != list(range(1, len(numbers) + 1)):
-            return False
-    return bool(entry_points)
+            return Fail(f"{name} marks stages {numbers}")
+    return Pass()
 
 
-@jpipe_link("r28:s_pair")
-@jpipe(consume=["entry_points"])
-def r28_s_pair(entry_points) -> bool:
+@strategy("r28:s_pair", consumes=["entry_points"])
+def r28_s_pair(entry_points: dict) -> Outcome:
     """[check] Confront each entry point's stage markers with its logged step calls."""
-    for source in entry_points.values():
+    for name, source in sorted(entry_points.items()):
         marked = {int(n) for n in MARKER.findall(source)}
         logged = {int(n) for n in STEP_LOG.findall(source)}
         if not marked or marked != logged:
-            return False
-    return True
+            return Fail(f"{name} marks {sorted(marked)} but logs {sorted(logged)}")
+    return Pass()

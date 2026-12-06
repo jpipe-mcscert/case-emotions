@@ -10,21 +10,23 @@ the tutorial exists to make visible.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import schema
 
 
-@jpipe_link("r13:s_cols")
-@jpipe(consume=["training_dataset"])
-def r13_s_cols(training_dataset) -> bool:
+@strategy("r13:s_cols", consumes=["training_dataset"])
+def r13_s_cols(training_dataset: set) -> Outcome:
     """[check] Confront the dropped dataset's columns with the protected-attribute set."""
-    return not (training_dataset & set(schema.IDENTITY_AXES))
+    kept = training_dataset & set(schema.IDENTITY_AXES)
+    if kept:
+        return Fail(f"the training data still holds {sorted(kept)}")
+    return Pass()
 
 
-@jpipe_link("r13:s_feats")
-@jpipe(consume=["feature_space"])
-def r13_s_feats(feature_space) -> bool:
+@strategy("r13:s_feats", consumes=["feature_space"])
+def r13_s_feats(feature_space: set) -> Outcome:
     """[check] Confront the fitted feature space's inputs with the text column."""
-    return feature_space == {"text"}
+    if feature_space != {"text"}:
+        return Fail(f"the features are built from {sorted(feature_space)}, not text alone")
+    return Pass()

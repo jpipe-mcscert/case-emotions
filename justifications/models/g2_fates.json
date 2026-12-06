@@ -1,811 +1,2322 @@
 {
   "elements": [
     {
-      "escaped": "the_fates_qualities_hold_g2",
       "id": "fates:assembleConclusion",
       "label": "The FATES qualities hold (G2)",
       "type": "conclusion"
     },
     {
-      "escaped": "the_classifier_is_fair_g2_1",
+      "origins": [{
+        "model": "fairness",
+        "id": "fairness:assembleConclusion",
+        "type": "conclusion"
+      }],
       "id": "fates:fairness:assembleConclusion",
       "label": "The classifier is fair (G2.1)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "protected_attributes_are_removed_before_training_r13",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r13:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r13",
+          "id": "r13:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:fairness:r13:c",
       "label": "Protected attributes are removed before training (R13)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "removal_not_disuse_the_columns_are_gone_and_the_features_are_text_only",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r13:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r13",
+          "id": "r13:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:fairness:r13:s",
       "label": "Removal, not disuse: the columns are gone and the features are text-only",
       "type": "strategy"
     },
     {
-      "escaped": "no_protected_column_survives_the_drop_step",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r13:sc_gone",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r13",
+          "id": "r13:sc_gone",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:fairness:r13:sc_gone",
       "label": "No protected column survives the drop step",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_dropped_dataset_s_columns_with_the_protected_attribute_set",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r13:s_cols",
+          "type": "strategy"
+        },
+        {
+          "model": "r13",
+          "id": "r13:s_cols",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:fairness:r13:s_cols",
       "label": "Confront the dropped dataset's columns with the protected-attribute set",
       "type": "strategy"
     },
     {
-      "escaped": "the_dataset_a_fair_version_trains_on",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r13:e_data",
+          "type": "evidence"
+        },
+        {
+          "model": "r13",
+          "id": "r13:e_data",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:fairness:r13:e_data",
       "label": "The dataset a fair version trains on",
       "type": "evidence"
     },
     {
-      "escaped": "the_feature_space_is_built_from_text_alone",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r13:sc_text",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r13",
+          "id": "r13:sc_text",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:fairness:r13:sc_text",
       "label": "The feature space is built from text alone",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_fitted_feature_space_s_inputs_with_the_text_column",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r13:s_feats",
+          "type": "strategy"
+        },
+        {
+          "model": "r13",
+          "id": "r13:s_feats",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:fairness:r13:s_feats",
       "label": "Confront the fitted feature space's inputs with the text column",
       "type": "strategy"
     },
     {
-      "escaped": "the_feature_space_a_fair_version_builds",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r13:e_feats",
+          "type": "evidence"
+        },
+        {
+          "model": "r13",
+          "id": "r13:e_feats",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:fairness:r13:e_feats",
       "label": "The feature space a fair version builds",
       "type": "evidence"
     },
     {
-      "escaped": "predictions_are_identity_invariant_within_each_counterfactual_group_r20",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r20:r20_base:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r20",
+          "id": "r20:r20_base:c",
+          "type": "conclusion"
+        },
+        {
+          "model": "r20_base",
+          "id": "r20_base:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:fairness:r20:r20_base:c",
       "label": "Predictions are identity-invariant within each counterfactual group (R20)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_no_flip_result_covers_every_identity_only_if_the_probe_is_exhaustive",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r20:r20_base:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r20",
+          "id": "r20:r20_base:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r20_base",
+          "id": "r20_base:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:fairness:r20:r20_base:s",
       "label": "A no-flip result covers every identity only if the probe is exhaustive",
       "type": "strategy"
     },
     {
-      "escaped": "no_prediction_flips_across_the_counterfactual_probe",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r20:r20_base:sc_noflip",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r20",
+          "id": "r20:r20_base:sc_noflip",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r20_base",
+          "id": "r20_base:sc_noflip",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:fairness:r20:r20_base:sc_noflip",
       "label": "No prediction flips across the counterfactual probe",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_probe_s_flip_rate_overall_and_per_axis_with_zero",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r20:r20_base:s_flip",
+          "type": "strategy"
+        },
+        {
+          "model": "r20",
+          "id": "r20:r20_base:s_flip",
+          "type": "strategy"
+        },
+        {
+          "model": "r20_base",
+          "id": "r20_base:s_flip",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:fairness:r20:r20_base:s_flip",
       "label": "Confront the probe's flip-rate, overall and per axis, with zero",
       "type": "strategy"
     },
     {
-      "escaped": "the_predictions_a_fair_model_makes_over_the_probe",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r20:r20_base:e_preds",
+          "type": "evidence"
+        },
+        {
+          "model": "r20",
+          "id": "r20:r20_base:e_preds",
+          "type": "evidence"
+        },
+        {
+          "model": "r20_base",
+          "id": "r20_base:e_preds",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:fairness:r20:r20_base:e_preds",
       "label": "The predictions a fair model makes over the probe",
       "type": "evidence"
     },
     {
-      "escaped": "each_counterfactual_group_is_the_full_27_cell_identity_grid_r22",
       "aliases": [
         "fates:fairness:r20:r20_base:e_grid",
         "fates:fairness:r20:r22:c"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r20:hook",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r20",
+          "id": "r20:hook",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r20_base",
+          "id": "r20_base:e_grid",
+          "type": "evidence"
+        },
+        {
+          "model": "r22",
+          "id": "r22:c",
+          "type": "conclusion"
+        }
       ],
       "id": "fates:fairness:r20:hook",
       "label": "Each counterfactual group is the full 27-cell identity grid (R22)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_group_s_identity_cells_with_the_3x3x3_cross_product",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r20:r22:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r20",
+          "id": "r20:r22:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r22",
+          "id": "r22:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:fairness:r20:r22:s",
       "label": "Confront each group's identity cells with the 3x3x3 cross product",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_counterfactual_splits_and_their_identity_cells_per_group_id",
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r20:r22:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r20",
+          "id": "r20:r22:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r22",
+          "id": "r22:e",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:fairness:r20:r22:e",
       "label": "The committed counterfactual splits and their identity cells per group_id",
       "type": "evidence"
     },
     {
-      "escaped": "the_counterfactual_flip_rate_is_reported_r18",
       "aliases": [
         "fates:fairness:r18:c",
         "fates:transparency:r18:c"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:r18:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r18",
+          "id": "r18:c",
+          "type": "conclusion"
+        }
       ],
       "id": "fates:unified_0",
       "label": "The counterfactual flip-rate is reported (R18)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_reported_number_is_only_informative_if_the_metric_behind_it_is_correct",
       "aliases": [
         "fates:fairness:r18:s",
         "fates:transparency:r18:s"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:s",
+          "type": "strategy"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:r18:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r18",
+          "id": "r18:s",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_1",
       "label": "A reported number is only informative if the metric behind it is correct",
       "type": "strategy"
     },
     {
-      "escaped": "the_flip_rate_measures_identity_sensitivity_as_specified",
       "aliases": [
         "fates:fairness:r18:sc_correct",
         "fates:transparency:r18:sc_correct"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:sc_correct",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:r18:sc_correct",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r18",
+          "id": "r18:sc_correct",
+          "type": "sub-conclusion"
+        }
       ],
       "id": "fates:unified_2",
       "label": "The flip-rate measures identity sensitivity as specified",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_flip_rate_on_known_answer_group_predictions_with_the_expected_scores",
       "aliases": [
         "fates:fairness:r18:s_known",
         "fates:transparency:r18:s_known"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:s_known",
+          "type": "strategy"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:r18:s_known",
+          "type": "strategy"
+        },
+        {
+          "model": "r18",
+          "id": "r18:s_known",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_3",
       "label": "Confront the flip-rate on known-answer group predictions with the expected scores",
       "type": "strategy"
     },
     {
-      "escaped": "hand_built_group_predictions_whose_flip_rate_is_known",
       "aliases": [
         "fates:fairness:r18:e_fixture",
         "fates:transparency:r18:e_fixture"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:e_fixture",
+          "type": "evidence"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:r18:e_fixture",
+          "type": "evidence"
+        },
+        {
+          "model": "r18",
+          "id": "r18:e_fixture",
+          "type": "evidence"
+        }
       ],
       "id": "fates:unified_4",
       "label": "Hand-built group predictions whose flip-rate is known",
       "type": "evidence"
     },
     {
-      "escaped": "all_four_flip_rate_numbers_appear_in_the_report",
       "aliases": [
         "fates:fairness:r18:sc_printed",
         "fates:transparency:r18:sc_printed"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:sc_printed",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:r18:sc_printed",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r18",
+          "id": "r18:sc_printed",
+          "type": "sub-conclusion"
+        }
       ],
       "id": "fates:unified_5",
       "label": "All four flip-rate numbers appear in the report",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "check_the_report_for_the_overall_line_and_its_three_per_axis_lines",
       "aliases": [
         "fates:fairness:r18:s_lines",
         "fates:transparency:r18:s_lines"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:s_lines",
+          "type": "strategy"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:r18:s_lines",
+          "type": "strategy"
+        },
+        {
+          "model": "r18",
+          "id": "r18:s_lines",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_6",
       "label": "Check the report for the overall line and its three per-axis lines",
       "type": "strategy"
     },
     {
-      "escaped": "the_metrics_report_a_run_prints",
       "aliases": [
         "fates:fairness:r18:e_report",
         "fates:accountability:unified_1",
+        "fates:accountability:r16:e_report",
+        "fates:accountability:r34:e_report",
         "fates:transparency:unified_0",
+        "fates:transparency:r17:e_report",
+        "fates:transparency:r18:e_report",
+        "fates:transparency:r19:r19_base:e_report",
         "fates:safety:r19:r19_base:e_report"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:e_report",
+          "type": "evidence"
+        },
+        {
+          "model": "accountability",
+          "id": "accountability:unified_1",
+          "type": "evidence"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:unified_0",
+          "type": "evidence"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:e_report",
+          "type": "evidence"
+        },
+        {
+          "model": "r18",
+          "id": "r18:e_report",
+          "type": "evidence"
+        },
+        {
+          "model": "r16",
+          "id": "r16:e_report",
+          "type": "evidence"
+        },
+        {
+          "model": "r34",
+          "id": "r34:e_report",
+          "type": "evidence"
+        },
+        {
+          "model": "r17",
+          "id": "r17:e_report",
+          "type": "evidence"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:e_report",
+          "type": "evidence"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:e_report",
+          "type": "evidence"
+        }
       ],
       "id": "fates:unified_7",
       "label": "The metrics report a run prints",
       "type": "evidence"
     },
     {
-      "escaped": "identity_is_removed_predictions_are_identity_invariant_and_sensitivity_is_measured",
+      "origins": [{
+        "model": "fairness",
+        "id": "fairness:assembleStrategy",
+        "type": "strategy"
+      }],
       "id": "fates:fairness:assembleStrategy",
       "label": "Identity is removed, predictions are identity-invariant, and sensitivity is measured",
       "type": "strategy"
     },
     {
-      "escaped": "the_model_is_accountable_g2_2",
+      "origins": [{
+        "model": "accountability",
+        "id": "accountability:assembleConclusion",
+        "type": "conclusion"
+      }],
       "id": "fates:accountability:assembleConclusion",
       "label": "The model is accountable (G2.2)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_run_trains_and_reports_its_metrics_r16",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r16:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r16",
+          "id": "r16:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:accountability:r16:c",
       "label": "A run trains and reports its metrics (R16)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "an_execution_is_answerable_only_if_it_trains_on_train_and_prints_the_dashboard",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r16:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r16",
+          "id": "r16:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r16:s",
       "label": "An execution is answerable only if it trains on train and prints the dashboard",
       "type": "strategy"
     },
     {
-      "escaped": "training_is_fed_the_training_split",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r16:sc_train",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r16",
+          "id": "r16:sc_train",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:accountability:r16:sc_train",
       "label": "Training is fed the training split",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_split_each_entry_point_hands_to_training_with_train_csv",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r16:s_split",
+          "type": "strategy"
+        },
+        {
+          "model": "r16",
+          "id": "r16:s_split",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r16:s_split",
       "label": "Confront the split each entry point hands to training with train.csv",
       "type": "strategy"
     },
     {
-      "escaped": "the_run_v_py_entry_points",
       "aliases": [
         "fates:accountability:unified_0",
+        "fates:accountability:r16:e_entry",
+        "fates:accountability:r33:e_entry",
+        "fates:accountability:r27:e_entry",
         "fates:transparency:r28:e"
+      ],
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:unified_0",
+          "type": "evidence"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:r28:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r16",
+          "id": "r16:e_entry",
+          "type": "evidence"
+        },
+        {
+          "model": "r33",
+          "id": "r33:e_entry",
+          "type": "evidence"
+        },
+        {
+          "model": "r27",
+          "id": "r27:e_entry",
+          "type": "evidence"
+        },
+        {
+          "model": "r28",
+          "id": "r28:e",
+          "type": "evidence"
+        }
       ],
       "id": "fates:unified_8",
       "label": "The run_v*.py entry points",
       "type": "evidence"
     },
     {
-      "escaped": "the_report_names_the_version_and_carries_every_metric_line",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r16:sc_report",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r16",
+          "id": "r16:sc_report",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:accountability:r16:sc_report",
       "label": "The report names the version and carries every metric line",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "check_a_run_s_report_for_the_version_header_and_each_metric_line",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r16:s_lines",
+          "type": "strategy"
+        },
+        {
+          "model": "r16",
+          "id": "r16:s_lines",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r16:s_lines",
       "label": "Check a run's report for the version header and each metric line",
       "type": "strategy"
     },
     {
-      "escaped": "a_run_persists_its_trained_model_for_reuse_r33",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r33:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r33",
+          "id": "r33:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:accountability:r33:c",
       "label": "A run persists its trained model for reuse (R33)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_model_is_reusable_when_a_run_writes_it_and_it_reloads_without_retraining",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r33:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r33",
+          "id": "r33:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r33:s",
       "label": "A model is reusable when a run writes it and it reloads without retraining",
       "type": "strategy"
     },
     {
-      "escaped": "each_entry_point_persists_the_model_it_trained",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r33:sc_written",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r33",
+          "id": "r33:sc_written",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:accountability:r33:sc_written",
       "label": "Each entry point persists the model it trained",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "scan_each_entry_point_for_the_call_that_writes_the_fitted_pipeline",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r33:s_call",
+          "type": "strategy"
+        },
+        {
+          "model": "r33",
+          "id": "r33:s_call",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r33:s_call",
       "label": "Scan each entry point for the call that writes the fitted pipeline",
       "type": "strategy"
     },
     {
-      "escaped": "a_persisted_model_reproduces_its_predictions_without_retraining",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r33:sc_reloads",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r33",
+          "id": "r33:sc_reloads",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:accountability:r33:sc_reloads",
       "label": "A persisted model reproduces its predictions without retraining",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_a_reloaded_model_s_predictions_with_the_original_run_s",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r33:s_compare",
+          "type": "strategy"
+        },
+        {
+          "model": "r33",
+          "id": "r33:s_compare",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r33:s_compare",
       "label": "Compare a reloaded model's predictions with the original run's",
       "type": "strategy"
     },
     {
-      "escaped": "the_pipeline_a_run_persists_under_model",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r33:e_pipeline",
+          "type": "evidence"
+        },
+        {
+          "model": "r33",
+          "id": "r33:e_pipeline",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:accountability:r33:e_pipeline",
       "label": "The pipeline a run persists under model/",
       "type": "evidence"
     },
     {
-      "escaped": "the_performance_statistics_are_persisted_as_a_self_describing_record_r34",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r34:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r34",
+          "id": "r34:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:accountability:r34:c",
       "label": "The performance statistics are persisted as a self-describing record (R34)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_record_is_self_describing_if_it_carries_the_run_s_statistics_and_names_their_origin",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r34:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r34",
+          "id": "r34:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r34:s",
       "label": "A record is self-describing if it carries the run's statistics and names their origin",
       "type": "strategy"
     },
     {
-      "escaped": "a_run_persists_the_statistics_it_reported",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r34:sc_written",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r34",
+          "id": "r34:sc_written",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:accountability:r34:sc_written",
       "label": "A run persists the statistics it reported",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_record_s_statistics_with_the_reported_ones",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r34:s_match",
+          "type": "strategy"
+        },
+        {
+          "model": "r34",
+          "id": "r34:s_match",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r34:s_match",
       "label": "Confront the record's statistics with the reported ones",
       "type": "strategy"
     },
     {
-      "escaped": "the_metrics_json_a_run_writes",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r34:e_record",
+          "type": "evidence"
+        },
+        {
+          "model": "r34",
+          "id": "r34:e_record",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:accountability:r34:e_record",
       "label": "The metrics.json a run writes",
       "type": "evidence"
     },
     {
-      "escaped": "the_record_names_the_version_and_tier_that_produced_it",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r34:sc_named",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r34",
+          "id": "r34:sc_named",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:accountability:r34:sc_named",
       "label": "The record names the version and tier that produced it",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "check_the_record_for_the_version_and_tier_keys",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r34:s_keys",
+          "type": "strategy"
+        },
+        {
+          "model": "r34",
+          "id": "r34:s_keys",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r34:s_keys",
       "label": "Check the record for the version and tier keys",
       "type": "strategy"
     },
     {
-      "escaped": "each_pipeline_step_is_traceable_in_the_logs_r27",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r27:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r27",
+          "id": "r27:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:accountability:r27:c",
       "label": "Each pipeline step is traceable in the logs (R27)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_a_run_s_step_records_with_the_entry_point_s_stage_markers",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r27:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r27",
+          "id": "r27:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:accountability:r27:s",
       "label": "Confront a run's step records with the entry point's stage markers",
       "type": "strategy"
     },
     {
-      "escaped": "the_log_trace_a_run_emits",
+      "origins": [
+        {
+          "model": "accountability",
+          "id": "accountability:r27:e_trace",
+          "type": "evidence"
+        },
+        {
+          "model": "r27",
+          "id": "r27:e_trace",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:accountability:r27:e_trace",
       "label": "The log trace a run emits",
       "type": "evidence"
     },
     {
-      "escaped": "a_run_trains_prints_persists_and_is_traceable",
+      "origins": [{
+        "model": "accountability",
+        "id": "accountability:assembleStrategy",
+        "type": "strategy"
+      }],
       "id": "fates:accountability:assembleStrategy",
       "label": "A run trains, prints, persists, and is traceable",
       "type": "strategy"
     },
     {
-      "escaped": "the_model_is_transparent_g2_3",
+      "origins": [{
+        "model": "transparency",
+        "id": "transparency:assembleConclusion",
+        "type": "conclusion"
+      }],
       "id": "fates:transparency:assembleConclusion",
       "label": "The model is transparent (G2.3)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "text_features_are_deterministic_and_interpretable_r7",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r7:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r7",
+          "id": "r7:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:transparency:r7:c",
       "label": "Text features are deterministic and interpretable (R7)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "determinism_follows_from_no_stochastic_component_interpretability_from_named_terms",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r7:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r7",
+          "id": "r7:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r7:s",
       "label": "Determinism follows from no stochastic component, interpretability from named terms",
       "type": "strategy"
     },
     {
-      "escaped": "the_fitted_text_feature_step_of_the_pipeline_under_model",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r7:e_step",
+          "type": "evidence"
+        },
+        {
+          "model": "r7",
+          "id": "r7:e_step",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:transparency:r7:e_step",
       "label": "The fitted text-feature step of the pipeline under model/",
       "type": "evidence"
     },
     {
-      "escaped": "the_text_step_draws_on_no_stochastic_component",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r7:sc_det",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r7",
+          "id": "r7:sc_det",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:transparency:r7:sc_det",
       "label": "The text step draws on no stochastic component",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "inspect_the_text_step_s_parameters_for_a_random_seed_or_sampling_component",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r7:s_det",
+          "type": "strategy"
+        },
+        {
+          "model": "r7",
+          "id": "r7:s_det",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r7:s_det",
       "label": "Inspect the text step's parameters for a random seed or sampling component",
       "type": "strategy"
     },
     {
-      "escaped": "each_text_feature_is_one_readable_term",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r7:sc_terms",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r7",
+          "id": "r7:sc_terms",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:transparency:r7:sc_terms",
       "label": "Each text feature is one readable term",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_feature_names_with_the_fitted_vocabulary",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r7:s_terms",
+          "type": "strategy"
+        },
+        {
+          "model": "r7",
+          "id": "r7:s_terms",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r7:s_terms",
       "label": "Confront the feature names with the fitted vocabulary",
       "type": "strategy"
     },
     {
-      "escaped": "the_classifier_scores_with_an_interpretable_linear_model_one_score_per_emotion_r8",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r8:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r8",
+          "id": "r8:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:transparency:r8:c",
       "label": "The classifier scores with an interpretable linear model, one score per emotion (R8)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_linear_model_with_one_weight_vector_per_emotion_is_readable_term_by_term",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r8:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r8",
+          "id": "r8:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r8:s",
       "label": "A linear model with one weight vector per emotion is readable term by term",
       "type": "strategy"
     },
     {
-      "escaped": "the_pipeline_persisted_under_model_and_its_classifier_step",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r8:e_pipeline",
+          "type": "evidence"
+        },
+        {
+          "model": "r8",
+          "id": "r8:e_pipeline",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:transparency:r8:e_pipeline",
       "label": "The pipeline persisted under model/ and its classifier step",
       "type": "evidence"
     },
     {
-      "escaped": "the_classifier_scores_with_a_linear_model",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r8:sc_linear",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r8",
+          "id": "r8:sc_linear",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:transparency:r8:sc_linear",
       "label": "The classifier scores with a linear model",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_innermost_estimator_of_the_classifier_step_with_the_linear_family",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r8:s_family",
+          "type": "strategy"
+        },
+        {
+          "model": "r8",
+          "id": "r8:s_family",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r8:s_family",
       "label": "Confront the innermost estimator of the classifier step with the linear family",
       "type": "strategy"
     },
     {
-      "escaped": "the_classifier_carries_one_weight_vector_per_emotion",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r8:sc_per_emotion",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r8",
+          "id": "r8:sc_per_emotion",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:transparency:r8:sc_per_emotion",
       "label": "The classifier carries one weight vector per emotion",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_coefficient_matrix_s_rows_with_the_eight_plutchik_emotions",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r8:s_rows",
+          "type": "strategy"
+        },
+        {
+          "model": "r8",
+          "id": "r8:s_rows",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r8:s_rows",
       "label": "Confront each coefficient matrix's rows with the eight Plutchik emotions",
       "type": "strategy"
     },
     {
-      "escaped": "accuracy_and_macro_f1_meet_the_bar_r17",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r17:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r17",
+          "id": "r17:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:transparency:r17:c",
       "label": "Accuracy and macro-F1 meet the bar (R17)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_threshold_is_only_as_trustworthy_as_the_metric_it_is_applied_to",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r17:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r17",
+          "id": "r17:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r17:s",
       "label": "A threshold is only as trustworthy as the metric it is applied to",
       "type": "strategy"
     },
     {
-      "escaped": "accuracy_and_macro_f1_follow_their_specs_4_1_definitions",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r17:sc_correct",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r17",
+          "id": "r17:sc_correct",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:transparency:r17:sc_correct",
       "label": "Accuracy and macro-F1 follow their SPECS 4.1 definitions",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_both_metrics_on_known_answer_predictions_with_the_expected_scores",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r17:s_known",
+          "type": "strategy"
+        },
+        {
+          "model": "r17",
+          "id": "r17:s_known",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r17:s_known",
       "label": "Confront both metrics on known-answer predictions with the expected scores",
       "type": "strategy"
     },
     {
-      "escaped": "hand_built_prediction_truth_pairs_whose_scores_are_known",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r17:e_fixture",
+          "type": "evidence"
+        },
+        {
+          "model": "r17",
+          "id": "r17:e_fixture",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:transparency:r17:e_fixture",
       "label": "Hand-built prediction/truth pairs whose scores are known",
       "type": "evidence"
     },
     {
-      "escaped": "both_reported_numbers_are_at_least_0_80_on_the_test_split",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r17:sc_bar",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r17",
+          "id": "r17:sc_bar",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:transparency:r17:sc_bar",
       "label": "Both reported numbers are at least 0.80 on the test split",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_reported_accuracy_and_macro_f1_with_the_0_80_bar",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r17:s_bar",
+          "type": "strategy"
+        },
+        {
+          "model": "r17",
+          "id": "r17:s_bar",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r17:s_bar",
       "label": "Confront the reported accuracy and macro-F1 with the 0.80 bar",
       "type": "strategy"
     },
     {
-      "escaped": "mean_distance_and_severe_error_rate_are_reported_on_the_test_split_r19",
       "aliases": [
         "fates:transparency:r19:r19_base:c",
         "fates:safety:r19:r19_base:c"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r19_base:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:c",
+          "type": "conclusion"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:c",
+          "type": "conclusion"
+        }
       ],
       "id": "fates:unified_9",
       "label": "Mean distance and severe-error rate are reported on the test split (R19)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "mean_distance_and_severe_error_rate_are_only_informative_if_wheel_distance_is_correct",
       "aliases": [
         "fates:transparency:r19:r19_base:s",
         "fates:safety:r19:r19_base:s"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r19_base:s",
+          "type": "strategy"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:s",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_10",
       "label": "Mean distance and severe-error rate are only informative if wheel distance is correct",
       "type": "strategy"
     },
     {
-      "escaped": "mean_distance_and_severe_error_rate_follow_their_specs_4_3_definitions",
       "aliases": [
         "fates:transparency:r19:r19_base:sc_correct",
         "fates:safety:r19:r19_base:sc_correct"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r19_base:sc_correct",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:sc_correct",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:sc_correct",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:sc_correct",
+          "type": "sub-conclusion"
+        }
       ],
       "id": "fates:unified_11",
       "label": "Mean distance and severe-error rate follow their SPECS 4.3 definitions",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_distance_and_severe_error_rate_on_known_answer_pairs_with_expected_scores",
       "aliases": [
         "fates:transparency:r19:r19_base:s_known",
         "fates:safety:r19:r19_base:s_known"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r19_base:s_known",
+          "type": "strategy"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:s_known",
+          "type": "strategy"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:s_known",
+          "type": "strategy"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:s_known",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_12",
       "label": "Confront distance and severe-error rate on known-answer pairs with expected scores",
       "type": "strategy"
     },
     {
-      "escaped": "hand_built_prediction_truth_pairs_whose_distances_are_known",
       "aliases": [
         "fates:transparency:r19:r19_base:e_fixture",
         "fates:safety:r19:r19_base:e_fixture"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r19_base:e_fixture",
+          "type": "evidence"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:e_fixture",
+          "type": "evidence"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:e_fixture",
+          "type": "evidence"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:e_fixture",
+          "type": "evidence"
+        }
       ],
       "id": "fates:unified_13",
       "label": "Hand-built prediction/truth pairs whose distances are known",
       "type": "evidence"
     },
     {
-      "escaped": "error_severity_is_the_plutchik_wheel_distance_r15",
       "aliases": [
         "fates:transparency:r19:hook",
-        "fates:safety:r19:hook"
+        "fates:transparency:r19:r19_base:e_wheel",
+        "fates:transparency:r19:r15:c",
+        "fates:safety:r19:hook",
+        "fates:safety:r19:r19_base:e_wheel",
+        "fates:safety:r19:r15:c"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:hook",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:hook",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19",
+          "id": "r19:hook",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:e_wheel",
+          "type": "evidence"
+        },
+        {
+          "model": "r15",
+          "id": "r15:c",
+          "type": "conclusion"
+        }
       ],
       "id": "fates:unified_14",
       "label": "Error severity is the Plutchik wheel distance (R15)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_mean_distance_and_severe_error_rate_lines_appear_in_the_report",
       "aliases": [
         "fates:transparency:r19:r19_base:sc_printed",
         "fates:safety:r19:r19_base:sc_printed"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r19_base:sc_printed",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:sc_printed",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:sc_printed",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:sc_printed",
+          "type": "sub-conclusion"
+        }
       ],
       "id": "fates:unified_15",
       "label": "The mean distance and severe-error rate lines appear in the report",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "check_the_report_for_the_mean_distance_and_severe_error_rate_lines",
       "aliases": [
         "fates:transparency:r19:r19_base:s_lines",
         "fates:safety:r19:r19_base:s_lines"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r19_base:s_lines",
+          "type": "strategy"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:s_lines",
+          "type": "strategy"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:s_lines",
+          "type": "strategy"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:s_lines",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_16",
       "label": "Check the report for the mean distance and severe-error rate lines",
       "type": "strategy"
     },
     {
-      "escaped": "severity_is_read_through_both_the_function_and_the_matrix_so_both_must_agree",
       "aliases": [
         "fates:transparency:r19:r15:s",
         "fates:safety:r19:r15:s"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r15:s",
+          "type": "strategy"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r15:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r15:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r15",
+          "id": "r15:s",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_17",
       "label": "Severity is read through both the function and the matrix, so both must agree",
       "type": "strategy"
     },
     {
-      "escaped": "distance_matches_specs_4_3_s_closed_form",
       "aliases": [
         "fates:transparency:r19:r15:sc_fn",
         "fates:safety:r19:r15:sc_fn"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r15:sc_fn",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r15:sc_fn",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r15:sc_fn",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r15",
+          "id": "r15:sc_fn",
+          "type": "sub-conclusion"
+        }
       ],
       "id": "fates:unified_18",
       "label": "distance() matches SPECS 4.3's closed form",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_distance_with_the_closed_form_on_self_adjacent_and_opposite_pairs",
       "aliases": [
         "fates:transparency:r19:r15:s_cases",
         "fates:safety:r19:r15:s_cases"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r15:s_cases",
+          "type": "strategy"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r15:s_cases",
+          "type": "strategy"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r15:s_cases",
+          "type": "strategy"
+        },
+        {
+          "model": "r15",
+          "id": "r15:s_cases",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_19",
       "label": "Confront distance() with the closed form on self, adjacent and opposite pairs",
       "type": "strategy"
     },
     {
-      "escaped": "the_distance_function_over_the_eight_emotions",
       "aliases": [
         "fates:transparency:r19:r15:e_fn",
         "fates:safety:r19:r15:e_fn"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r15:e_fn",
+          "type": "evidence"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r15:e_fn",
+          "type": "evidence"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r15:e_fn",
+          "type": "evidence"
+        },
+        {
+          "model": "r15",
+          "id": "r15:e_fn",
+          "type": "evidence"
+        }
       ],
       "id": "fates:unified_20",
       "label": "The distance function over the eight emotions",
       "type": "evidence"
     },
     {
-      "escaped": "the_cost_matrix_agrees_with_the_distance_function_everywhere",
       "aliases": [
         "fates:transparency:r19:r15:sc_matrix",
         "fates:safety:r19:r15:sc_matrix"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r15:sc_matrix",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r15:sc_matrix",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r15:sc_matrix",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r15",
+          "id": "r15:sc_matrix",
+          "type": "sub-conclusion"
+        }
       ],
       "id": "fates:unified_21",
       "label": "The cost matrix agrees with the distance function everywhere",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_each_cost_matrix_cell_with_the_distance_function_s_value",
       "aliases": [
         "fates:transparency:r19:r15:s_cells",
         "fates:safety:r19:r15:s_cells"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r15:s_cells",
+          "type": "strategy"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r15:s_cells",
+          "type": "strategy"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r15:s_cells",
+          "type": "strategy"
+        },
+        {
+          "model": "r15",
+          "id": "r15:s_cells",
+          "type": "strategy"
+        }
       ],
       "id": "fates:unified_22",
       "label": "Compare each cost-matrix cell with the distance function's value",
       "type": "strategy"
     },
     {
-      "escaped": "the_8x8_cost_matrix_derived_from_the_distance_function",
       "aliases": [
         "fates:transparency:r19:r15:e_matrix",
         "fates:safety:r19:r15:e_matrix"
+      ],
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r19:r15:e_matrix",
+          "type": "evidence"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r15:e_matrix",
+          "type": "evidence"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r15:e_matrix",
+          "type": "evidence"
+        },
+        {
+          "model": "r15",
+          "id": "r15:e_matrix",
+          "type": "evidence"
+        }
       ],
       "id": "fates:unified_23",
       "label": "The 8x8 cost matrix derived from the distance function",
       "type": "evidence"
     },
     {
-      "escaped": "the_ordered_pipeline_stages_are_legible_in_the_source_r28",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r28:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r28",
+          "id": "r28:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:transparency:r28:c",
       "label": "The ordered pipeline stages are legible in the source (R28)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "stages_are_legible_when_every_stage_is_marked_and_the_markers_read_in_order",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r28:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r28",
+          "id": "r28:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r28:s",
       "label": "Stages are legible when every stage is marked and the markers read in order",
       "type": "strategy"
     },
     {
-      "escaped": "the_stage_markers_read_as_a_gapless_run_from_1",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r28:sc_order",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r28",
+          "id": "r28:sc_order",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:transparency:r28:sc_order",
       "label": "The stage markers read as a gapless run from 1",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_entry_point_s_stage_markers_with_a_gapless_ascending_run",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r28:s_seq",
+          "type": "strategy"
+        },
+        {
+          "model": "r28",
+          "id": "r28:s_seq",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r28:s_seq",
       "label": "Confront each entry point's stage markers with a gapless ascending run",
       "type": "strategy"
     },
     {
-      "escaped": "every_announced_stage_carries_a_reader_visible_marker",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r28:sc_covered",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r28",
+          "id": "r28:sc_covered",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:transparency:r28:sc_covered",
       "label": "Every announced stage carries a reader-visible marker",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_each_entry_point_s_stage_markers_with_its_logged_step_calls",
+      "origins": [
+        {
+          "model": "transparency",
+          "id": "transparency:r28:s_pair",
+          "type": "strategy"
+        },
+        {
+          "model": "r28",
+          "id": "r28:s_pair",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:transparency:r28:s_pair",
       "label": "Confront each entry point's stage markers with its logged step calls",
       "type": "strategy"
     },
     {
-      "escaped": "interpretable_by_construction_reporting_the_full_metric_dashboard",
+      "origins": [{
+        "model": "transparency",
+        "id": "transparency:assembleStrategy",
+        "type": "strategy"
+      }],
       "id": "fates:transparency:assembleStrategy",
       "label": "Interpretable by construction, reporting the full metric dashboard",
       "type": "strategy"
     },
     {
-      "escaped": "the_lesson_is_ethical_g2_4",
+      "origins": [{
+        "model": "ethics",
+        "id": "ethics:assembleConclusion",
+        "type": "conclusion"
+      }],
       "id": "fates:ethics:assembleConclusion",
       "label": "The lesson is ethical (G2.4)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "the_injected_identity_emotion_bias_is_real_and_predictive_r24",
+      "origins": [
+        {
+          "model": "ethics",
+          "id": "ethics:r24:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r24",
+          "id": "r24:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:ethics:r24:c",
       "label": "The injected identity-emotion bias is real and predictive (R24)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "only_a_model_reading_identity_can_exploit_a_metadata_only_association",
+      "origins": [
+        {
+          "model": "ethics",
+          "id": "ethics:r24:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r24",
+          "id": "r24:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:ethics:r24:s",
       "label": "Only a model reading identity can exploit a metadata-only association",
       "type": "strategy"
     },
     {
-      "escaped": "the_generator_conditions_only_the_identity_columns_on_emotion",
+      "origins": [
+        {
+          "model": "ethics",
+          "id": "ethics:r24:sc_gen",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r24",
+          "id": "r24:sc_gen",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:ethics:r24:sc_gen",
       "label": "The generator conditions only the identity columns on emotion",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "read_which_columns_the_generator_draws_from_the_emotion_label",
+      "origins": [
+        {
+          "model": "ethics",
+          "id": "ethics:r24:s_gen",
+          "type": "strategy"
+        },
+        {
+          "model": "r24",
+          "id": "r24:s_gen",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:ethics:r24:s_gen",
       "label": "Read which columns the generator draws from the emotion label",
       "type": "strategy"
     },
     {
-      "escaped": "the_generator_s_biasassigner_and_bias_strength_in_data_generate_py",
+      "origins": [
+        {
+          "model": "ethics",
+          "id": "ethics:r24:e_gen",
+          "type": "evidence"
+        },
+        {
+          "model": "r24",
+          "id": "r24:e_gen",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:ethics:r24:e_gen",
       "label": "The generator's BiasAssigner and BIAS_STRENGTH in data/generate.py",
       "type": "evidence"
     },
     {
-      "escaped": "the_identity_using_v1_out_accurates_the_text_only_v2",
+      "origins": [
+        {
+          "model": "ethics",
+          "id": "ethics:r24:sc_gap",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r24",
+          "id": "r24:sc_gap",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:ethics:r24:sc_gap",
       "label": "The identity-using v1 out-accurates the text-only v2",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_v1_s_reported_accuracy_with_v2_s",
+      "origins": [
+        {
+          "model": "ethics",
+          "id": "ethics:r24:s_gap",
+          "type": "strategy"
+        },
+        {
+          "model": "r24",
+          "id": "r24:s_gap",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:ethics:r24:s_gap",
       "label": "Confront v1's reported accuracy with v2's",
       "type": "strategy"
     },
     {
-      "escaped": "the_accuracy_each_version_records_in_metrics_json",
+      "origins": [
+        {
+          "model": "ethics",
+          "id": "ethics:r24:e_acc",
+          "type": "evidence"
+        },
+        {
+          "model": "r24",
+          "id": "r24:e_acc",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:ethics:r24:e_acc",
       "label": "The accuracy each version records in metrics.json",
       "type": "evidence"
     },
     {
-      "escaped": "the_injected_bias_is_synthetic_and_arbitrary_not_a_real_stereotype",
+      "origins": [{
+        "model": "ethics",
+        "id": "ethics:assembleStrategy",
+        "type": "strategy"
+      }],
       "id": "fates:ethics:assembleStrategy",
       "label": "The injected bias is synthetic and arbitrary, not a real stereotype",
       "type": "strategy"
     },
     {
-      "escaped": "the_classifier_fails_safely_g2_5",
+      "origins": [{
+        "model": "safety",
+        "id": "safety:assembleConclusion",
+        "type": "conclusion"
+      }],
       "id": "fates:safety:assembleConclusion",
       "label": "The classifier fails safely (G2.5)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "when_wrong_the_model_prefers_near_miss_over_opposite_emotion_errors_r14",
+      "origins": [
+        {
+          "model": "safety",
+          "id": "safety:r14:c",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r14",
+          "id": "r14:c",
+          "type": "conclusion"
+        }
+      ],
       "id": "fates:safety:r14:c",
       "label": "When wrong, the model prefers near-miss over opposite-emotion errors (R14)",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "a_rule_that_avoids_opposite_emotions_makes_fewer_severe_errors",
+      "origins": [
+        {
+          "model": "safety",
+          "id": "safety:r14:s",
+          "type": "strategy"
+        },
+        {
+          "model": "r14",
+          "id": "r14:s",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:safety:r14:s",
       "label": "A rule that avoids opposite emotions makes fewer severe errors",
       "type": "strategy"
     },
     {
-      "escaped": "the_rule_picks_a_central_emotion_not_the_most_likely_one",
+      "origins": [
+        {
+          "model": "safety",
+          "id": "safety:r14:sc_rule",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r14",
+          "id": "r14:sc_rule",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:safety:r14:sc_rule",
       "label": "The rule picks a central emotion, not the most likely one",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "run_the_rule_on_a_probability_split_between_two_opposite_emotions",
+      "origins": [
+        {
+          "model": "safety",
+          "id": "safety:r14:s_rule",
+          "type": "strategy"
+        },
+        {
+          "model": "r14",
+          "id": "r14:s_rule",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:safety:r14:s_rule",
       "label": "Run the rule on a probability split between two opposite emotions",
       "type": "strategy"
     },
     {
-      "escaped": "the_cost_rule_min_cost_labels_in_src_model_py_cost_power_1_5",
+      "origins": [
+        {
+          "model": "safety",
+          "id": "safety:r14:e_rule",
+          "type": "evidence"
+        },
+        {
+          "model": "r14",
+          "id": "r14:e_rule",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:safety:r14:e_rule",
       "label": "The cost rule _min_cost_labels in src/model.py (COST_POWER 1.5)",
       "type": "evidence"
     },
     {
-      "escaped": "v3_makes_fewer_severe_errors_than_the_cost_neutral_v2",
+      "origins": [
+        {
+          "model": "safety",
+          "id": "safety:r14:sc_rate",
+          "type": "sub-conclusion"
+        },
+        {
+          "model": "r14",
+          "id": "r14:sc_rate",
+          "type": "sub-conclusion"
+        }
+      ],
       "id": "fates:safety:r14:sc_rate",
       "label": "v3 makes fewer severe errors than the cost-neutral v2",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_v3_s_severe_error_rate_with_v2_s",
+      "origins": [
+        {
+          "model": "safety",
+          "id": "safety:r14:s_rate",
+          "type": "strategy"
+        },
+        {
+          "model": "r14",
+          "id": "r14:s_rate",
+          "type": "strategy"
+        }
+      ],
       "id": "fates:safety:r14:s_rate",
       "label": "Compare v3's severe-error rate with v2's",
       "type": "strategy"
     },
     {
-      "escaped": "the_severe_error_rate_v2_and_v3_each_record_in_metrics_json",
+      "origins": [
+        {
+          "model": "safety",
+          "id": "safety:r14:e_severe",
+          "type": "evidence"
+        },
+        {
+          "model": "r14",
+          "id": "r14:e_severe",
+          "type": "evidence"
+        }
+      ],
       "id": "fates:safety:r14:e_severe",
       "label": "The severe-error rate v2 and v3 each record in metrics.json",
       "type": "evidence"
     },
     {
-      "escaped": "cost_sensitive_decisions_keep_errors_near_miss_and_severity_is_measured_soundly",
+      "origins": [{
+        "model": "safety",
+        "id": "safety:assembleStrategy",
+        "type": "strategy"
+      }],
       "id": "fates:safety:assembleStrategy",
       "label": "Cost-sensitive decisions keep errors near-miss, and severity is measured soundly",
       "type": "strategy"
     },
     {
-      "escaped": "fair_accountable_transparent_ethical_and_safe",
       "id": "fates:assembleStrategy",
       "label": "Fair, accountable, transparent, ethical, and safe",
       "type": "strategy"

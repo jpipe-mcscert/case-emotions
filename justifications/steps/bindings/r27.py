@@ -10,8 +10,7 @@ from __future__ import annotations
 
 import re
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo
 
@@ -20,10 +19,13 @@ MARKER = re.compile(r"^\s*#\s*Step\s+(\d+)\s*-", re.MULTILINE)
 RECORD = re.compile(r"^Step\s+(\d+)\s")
 
 
-@jpipe_link("r27:s")
-@jpipe(consume=["run_trace", "entry_points"])
-def r27_s(run_trace, entry_points) -> bool:
+@strategy("r27:s", consumes=["run_trace", "entry_points"])
+def r27_s(run_trace: list, entry_points: dict) -> Outcome:
     """[check] Confront a run's step records with the entry point's stage markers."""
     marked = {int(n) for n in MARKER.findall(entry_points[f"run_{repo.MODEL}.py"])}
     logged = {int(match.group(1)) for record in run_trace if (match := RECORD.match(record))}
-    return bool(marked) and marked == logged
+    if not marked:
+        return Fail(f"run_{repo.MODEL}.py marks no stage")
+    if marked != logged:
+        return Fail(f"stages marked {sorted(marked)}, step records logged {sorted(logged)}")
+    return Pass()

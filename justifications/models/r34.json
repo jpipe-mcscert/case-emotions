@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "the_performance_statistics_are_persisted_as_a_self_describing_record_r34",
       "id": "r34:c",
       "label": "The performance statistics are persisted as a self-describing record (R34)",
       "type": "conclusion"
     },
     {
-      "escaped": "a_record_is_self_describing_if_it_carries_the_run_s_statistics_and_names_their_origin",
       "id": "r34:s",
       "label": "A record is self-describing if it carries the run's statistics and names their origin",
       "type": "strategy"
     },
     {
-      "escaped": "a_run_persists_the_statistics_it_reported",
       "id": "r34:sc_written",
       "label": "A run persists the statistics it reported",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_record_s_statistics_with_the_reported_ones",
       "id": "r34:s_match",
       "label": "Confront the record's statistics with the reported ones",
       "type": "strategy"
     },
     {
-      "escaped": "the_metrics_report_a_run_prints",
       "id": "r34:e_report",
       "label": "The metrics report a run prints",
       "type": "evidence"
     },
     {
-      "escaped": "the_metrics_json_a_run_writes",
       "id": "r34:e_record",
       "label": "The metrics.json a run writes",
       "type": "evidence"
     },
     {
-      "escaped": "the_record_names_the_version_and_tier_that_produced_it",
       "id": "r34:sc_named",
       "label": "The record names the version and tier that produced it",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "check_the_record_for_the_version_and_tier_keys",
       "id": "r34:s_keys",
       "label": "Check the record for the version and tier keys",
       "type": "strategy"

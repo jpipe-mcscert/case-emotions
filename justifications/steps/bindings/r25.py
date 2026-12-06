@@ -11,8 +11,7 @@ could catch a write.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo
 
@@ -20,9 +19,8 @@ from steps.lib import repo
 GENERATOR_MODULE: str = "generate"
 
 
-@jpipe_link("r25:s_paths")
-@jpipe(consume=["dataset_loader"])
-def r25_s_paths(dataset_loader) -> bool:
+@strategy("r25:s_paths", consumes=["dataset_loader"])
+def r25_s_paths(dataset_loader) -> Outcome:
     """[check] Confront the loader's read paths with the committed data/ splits."""
     resolved = {
         dataset_loader._REPO_ROOT / "data" / tier / f"{split}.csv"
@@ -30,30 +28,40 @@ def r25_s_paths(dataset_loader) -> bool:
         for split in repo.SPLITS
     }
     committed = {repo.split_path(tier, split) for tier in repo.TIERS for split in repo.SPLITS}
-    return resolved == committed and all(path.exists() for path in resolved)
+    if resolved != committed:
+        return Fail(f"the loader reads {sorted(map(str, resolved - committed))}")
+    if not all(path.exists() for path in resolved):
+        return Fail("the loader resolves a split that is not committed")
+    return Pass()
 
 
-@jpipe_link("r25:s_scan")
-@jpipe(consume=["pipeline_source", "entry_points"])
-def r25_s_scan(pipeline_source, entry_points) -> bool:
+@strategy("r25:s_scan", consumes=["pipeline_source", "entry_points"])
+def r25_s_scan(pipeline_source: dict, entry_points: dict) -> Outcome:
     """[check] Scan pipeline source imports for the data generator module."""
     import ast
 
-    for source in {**pipeline_source, **entry_points}.values():
+    for name, source in {**pipeline_source, **entry_points}.items():
         for node in ast.walk(ast.parse(source)):
             if isinstance(node, ast.Import):
-                if any(a.name.split(".")[-1] == GENERATOR_MODULE for a in node.names):
-                    return False
+                reached = any(a.name.split(".")[-1] == GENERATOR_MODULE for a in node.names)
             elif isinstance(node, ast.ImportFrom):
-                if node.module and node.module.split(".")[-1] == GENERATOR_MODULE:
-                    return False
-                if any(a.name == GENERATOR_MODULE for a in node.names):
-                    return False
-    return True
+                reached = (
+                    bool(node.module) and node.module.split(".")[-1] == GENERATOR_MODULE
+                ) or any(a.name == GENERATOR_MODULE for a in node.names)
+            else:
+                continue
+            if reached:
+                return Fail(f"{name} imports the generator")
+    return Pass()
 
 
-@jpipe_link("r25:s_digest")
-@jpipe(consume=["csv_digests"])
-def r25_s_digest(csv_digests) -> bool:
+@strategy("r25:s_digest", consumes=["csv_digests"])
+def r25_s_digest(csv_digests: dict) -> Outcome:
     """[check] Compare the committed CSV digests across a run of each entry point."""
-    return bool(csv_digests["before"]) and csv_digests["before"] == csv_digests["after"]
+    before, after = csv_digests["before"], csv_digests["after"]
+    if not before:
+        return Fail("no committed CSV to digest")
+    changed = sorted(path for path in before.keys() | after.keys() if before.get(path) != after.get(path))
+    if changed:
+        return Fail(f"a run changed {changed}")
+    return Pass()

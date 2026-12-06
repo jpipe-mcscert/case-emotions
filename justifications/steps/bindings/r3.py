@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import schema
 
 
-@jpipe_link("r3:s")
-@jpipe(consume=["committed_splits"])
-def r3_s(committed_splits) -> bool:
+@strategy("r3:s", consumes=["committed_splits"])
+def r3_s(committed_splits: dict) -> Outcome:
     """[check] Confront each split's header with the SPECS 2.2 column sequence."""
-    return all(
-        tuple(frame.columns) == schema.COLUMNS for frame in committed_splits.values()
+    wrong = sorted(
+        f"{tier}/{split}"
+        for (tier, split), frame in committed_splits.items()
+        if tuple(frame.columns) != schema.COLUMNS
     )
+    if wrong:
+        return Fail(f"header differs from SPECS 2.2 in {wrong}")
+    return Pass()

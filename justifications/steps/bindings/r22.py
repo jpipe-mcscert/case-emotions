@@ -9,21 +9,23 @@ from __future__ import annotations
 
 import itertools
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import schema
 
 
-@jpipe_link("r22:s")
-@jpipe(consume=["counterfactual_groups"])
-def r22_s(counterfactual_groups) -> bool:
+@strategy("r22:s", consumes=["counterfactual_groups"])
+def r22_s(counterfactual_groups: dict) -> Outcome:
     """[check] Confront each group's identity cells with the 3x3x3 cross product."""
     grid = set(
         itertools.product(*(sorted(schema.CATEGORICAL_RANGES[a]) for a in schema.IDENTITY_AXES))
     )
-    return bool(counterfactual_groups) and all(
-        group["identities"] == grid
-        for groups in counterfactual_groups.values()
-        for group in groups.values()
-    )
+    if not counterfactual_groups:
+        return Fail("no counterfactual group to confront")
+    for tier, groups in counterfactual_groups.items():
+        for group_id, group in groups.items():
+            if group["identities"] != grid:
+                return Fail(
+                    f"{tier} group {group_id} covers {len(group['identities'])} of the 27 cells"
+                )
+    return Pass()

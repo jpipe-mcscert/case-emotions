@@ -7,29 +7,30 @@ the loader would accept, and a strict loader says nothing about what is committe
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo, schema
 
 
-@jpipe_link("r4:s_scan")
-@jpipe(consume=["committed_splits"])
-def r4_s_scan(committed_splits) -> bool:
+@strategy("r4:s_scan", consumes=["committed_splits"])
+def r4_s_scan(committed_splits: dict) -> Outcome:
     """[check] Scan every cell of the committed splits for a missing or empty value."""
-    for frame in committed_splits.values():
+    for (tier, split), frame in committed_splits.items():
         if frame.isna().to_numpy().any():
-            return False
+            return Fail(f"{tier}/{split} has a missing value")
         if frame.map(lambda cell: str(cell).strip() == "").to_numpy().any():
-            return False
-    return True
+            return Fail(f"{tier}/{split} has an empty cell")
+    return Pass()
 
 
-@jpipe_link("r4:s_admit")
-@jpipe(consume=["dataset_loader"])
-def r4_s_admit(dataset_loader) -> bool:
+@strategy("r4:s_admit", consumes=["dataset_loader"])
+def r4_s_admit(dataset_loader) -> Outcome:
     """[check] Present the loader a record with an empty cell and observe admission."""
-    return not any(
-        repo.loader_admits(dataset_loader, {**schema.VALID_RECORD, column: ""})
+    admitted = [
+        column
         for column in schema.COLUMNS
-    )
+        if repo.loader_admits(dataset_loader, {**schema.VALID_RECORD, column: ""})
+    ]
+    if admitted:
+        return Fail(f"the loader admits a record with an empty {admitted}")
+    return Pass()

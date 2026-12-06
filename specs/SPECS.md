@@ -362,6 +362,10 @@ trained model be reused without retraining.
 - The `model/` folder holds the **latest** run's artifacts for each version. Artifacts are
   **generated, not committed** - the committed inputs are the `data/` CSVs (§9.3); the models are
   reproducible outputs and are git-ignored, like build output.
+- The `EMOTION_MODEL_DIR` environment variable, when set, relocates the `model/` folder: a run then
+  reads and writes `<EMOTION_MODEL_DIR>/<version>/` instead, and leaves `model/` untouched.
+- The assurance case's `make train` (`justifications/Makefile`) runs each entry point and also keeps
+  what the run printed and logged beside its artifacts, as `report.txt` and `trace.log`.
 
 ### 10.2 The classify facade (→ R35)
 - `classify.py` is a standalone tool that **loads a persisted model and classifies free text** into
