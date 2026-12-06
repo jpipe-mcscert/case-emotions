@@ -121,8 +121,15 @@ models/r20.json:  requirements/r22.jd
 # the source, the tier's data, the lock or the tier changed; `.trained` marks a run that
 # finished, so a run that failed is attempted again next time. The run's own artifacts are
 # prerequisites too: a run of run_vN.py by hand rewrites them, and the next `make train`
-# trains again at JPIPE_TIER rather than leave the argument a model of another tier.
+# trains again at JPIPE_TIER rather than leave the argument a model of another tier. One that
+# is missing forces a run, since a wildcard would otherwise just drop it from the list.
 train: $(TRAINED)
+
+RUN_ARTIFACTS := pipeline.joblib metrics.json report.txt trace.log
+# $(call run_artifacts,v2): the artifacts of v2's run that exist, plus FORCE if one is missing.
+present_artifacts = $(wildcard $(addprefix $(MODEL_DIR)/$(1)/,$(RUN_ARTIFACTS)))
+run_artifacts = $(call present_artifacts,$(1)) \
+  $(if $(filter $(words $(RUN_ARTIFACTS)),$(words $(call present_artifacts,$(1)))),,FORCE)
 
 # Rewritten only when the tier changes, so a switch of tier retrains, and nothing else does.
 $(TIER_STAMP): FORCE
@@ -131,7 +138,7 @@ $(TIER_STAMP): FORCE
 
 .SECONDEXPANSION:
 $(MODEL_DIR)/%/.trained: ../run_%.py $(PIPELINE) $(TIER_DATA) ../Pipfile.lock $(TIER_STAMP) \
-                         $$(wildcard $(MODEL_DIR)/$$*/*.joblib $(MODEL_DIR)/$$*/*.json $(MODEL_DIR)/$$*/*.txt $(MODEL_DIR)/$$*/*.log)
+                         $$(call run_artifacts,$$*)
 	@mkdir -p $(@D)
 	@echo "train $* at the $(JPIPE_TIER) tier"
 	@cd .. && $(PYTHON) run_$*.py --tier $(JPIPE_TIER) \
