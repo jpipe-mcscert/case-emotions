@@ -240,10 +240,12 @@ identity columns and out-performs the text-only v2 (0.924 > 0.907) - the intende
 
 **Consequences.** Determinism is preserved: the folds are unshuffled `StratifiedKFold`, so selection is
 reproducible (R30, ADR-002). Every version pays one CV search at train time - modest on CPU. The folds
-are fitted in parallel, one worker per core (`N_JOBS = -1`, for the search and for v3's calibration):
-they are independent and gathered in a fixed order, so the selected `C` and every prediction are the
-same whatever the core count, and only the wall-clock time changes (all three rich-tier versions train
-in well under a minute on a multi-core laptop). Once trained, each search drops its per-fold
+are fitted in parallel, one worker per core (`N_JOBS = -1`): they are independent and gathered in a
+fixed order, so the selected `C` and every prediction are the same whatever the core count, and only
+the wall-clock time changes (all three rich-tier versions train in well under a minute on a multi-core
+laptop). Only the outermost cross-validation is parallel - the `C` search for v1/v2, the calibration
+folds for v3, whose searches then run one after the other: nesting both would start a thread per core
+inside every fold's process and oversubscribe the CPU, for a gain of about 10% on an 18-core machine. Once trained, each search drops its per-fold
 coefficient paths (`coefs_paths_`): prediction reads only the refit `coef_`, and the paths were ~96% of
 a persisted pipeline - v3, which holds one search per calibration fold, shrinks from ~630 MB to ~19 MB
 (ADR-011).

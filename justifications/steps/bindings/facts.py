@@ -317,12 +317,12 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
 
 @evidence(
     "r17:e_fixture",
-    observes={"source": "../lib/fixtures.py"},
+    observes={"source": "../lib/fixtures.py", "wheel": "../lib/schema.py"},
     produces=["performance_fixture"],
 )
-def fact_performance_fixture(source: Path) -> Outcome:
-    """[fact] Hand-built prediction/truth pairs whose scores are known."""
-    if reason := repo.imported_elsewhere(fixtures, source):
+def fact_performance_fixture(source: Path, wheel: Path) -> Outcome:
+    """[fact] Hand-built prediction/truth pairs whose scores are known. Built over the wheel order ``schema.WHEEL``."""
+    if reason := repo.imported_elsewhere(fixtures, source) or repo.imported_elsewhere(schema, wheel):
         return Fail(reason)
     return Pass(performance_fixture=fixtures.PERFORMANCE)
 
@@ -341,12 +341,12 @@ def fact_flip_rate_fixture(source: Path) -> Outcome:
 
 @evidence(
     "r19_base:e_fixture",
-    observes={"source": "../lib/fixtures.py"},
+    observes={"source": "../lib/fixtures.py", "wheel": "../lib/schema.py"},
     produces=["distance_fixture"],
 )
-def fact_distance_fixture(source: Path) -> Outcome:
-    """[fact] Hand-built prediction/truth pairs whose distances are known."""
-    if reason := repo.imported_elsewhere(fixtures, source):
+def fact_distance_fixture(source: Path, wheel: Path) -> Outcome:
+    """[fact] Hand-built prediction/truth pairs whose distances are known. Built over the wheel order ``schema.WHEEL``."""
+    if reason := repo.imported_elsewhere(fixtures, source) or repo.imported_elsewhere(schema, wheel):
         return Fail(reason)
     return Pass(distance_fixture=fixtures.DISTANCE)
 

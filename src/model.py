@@ -45,7 +45,10 @@ CV_FOLDS: int = 5
 
 #: Worker processes for the cross-validation folds (``-1``: one per CPU core). The folds are fitted
 #: independently and gathered in a fixed order, so the selected ``C``, the calibration and every
-#: prediction are the same whatever the count (R30); only the wall-clock time changes.
+#: prediction are the same whatever the count (R30); only the wall-clock time changes. Only the
+#: outermost cross-validation runs in parallel: the ``C`` search, or for v3 the calibration folds,
+#: each of which then searches ``C`` on its own - nesting both would start a thread per core inside
+#: every fold's process and oversubscribe the CPU.
 N_JOBS: int = -1
 
 #: Exponent applied to wheel distance when pricing v3's cost-minimizing decision
@@ -118,15 +121,17 @@ class EmotionClassifier:
         # it is multinomial for multiclass targets under the default L-BFGS solver (R8). l1_ratios
         # (elasticnet-only; our penalty is l2) and use_legacy_attributes are pinned to their future
         # scikit-learn 1.10 defaults to silence FutureWarnings - both are inert on the fit.
+        calibrated = self.cost_sensitive and CALIBRATION_METHOD is not None
         classifier: BaseEstimator = LogisticRegressionCV(
             Cs=list(C_GRID), cv=CV_FOLDS, scoring="accuracy",
-            max_iter=_MAX_ITER, random_state=self.random_state, n_jobs=N_JOBS,
+            max_iter=_MAX_ITER, random_state=self.random_state,
+            n_jobs=None if calibrated else N_JOBS,
             l1_ratios=(0,), use_legacy_attributes=False,
         )
         # v3's decision model: calibrate the posteriors (so the Bayes argmin is well-founded), then
         # wrap in the cost-minimizing decision. Both stay inside the pipeline, so a persisted model
         # keeps calibrating and deciding by minimum cost with no extra wiring (SPECS section 10).
-        if self.cost_sensitive and CALIBRATION_METHOD is not None:
+        if calibrated:
             classifier = CalibratedClassifierCV(classifier, method=CALIBRATION_METHOD, cv=CV_FOLDS,
                                                 n_jobs=N_JOBS)
         if self.cost_sensitive:
