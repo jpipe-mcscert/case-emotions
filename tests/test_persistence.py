@@ -132,3 +132,15 @@ def test_model_dir_variable_relocates_the_default_root(
     assert ModelStore().root == tmp_path / "elsewhere"
     monkeypatch.delenv("EMOTION_MODEL_DIR")
     assert ModelStore().root.name == "model"
+
+
+def test_save_without_predictions_removes_stale_ones(tmp_path: Path) -> None:
+    """A save without predictions leaves no earlier run's ``predictions.json`` behind (R33)."""
+    dataset = _tiny_dataset(tmp_path)
+    classifier = EmotionClassifier().train(dataset)
+    store = ModelStore(root=tmp_path / "model")
+    store.save("v1", classifier.pipeline, {}, predictions=classifier.predict(dataset).tolist())
+
+    store.save("v1", classifier.pipeline, {})
+
+    assert not (tmp_path / "model" / "v1" / "predictions.json").exists()

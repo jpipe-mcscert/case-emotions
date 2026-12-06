@@ -12,7 +12,7 @@
  *   - reproducible, dynamically: two trainings from that seed predict identically. This exercises the
  *     fit path, which a save/reload cannot - reloading never refits, so it cannot see a missing seed.
  *     It is run for both decision rules: the argmax classifier of v1/v2, and the calibrated,
- *     cost-minimising one of v3, whose calibration folds are the other stochastic component.
+ *     cost-minimising one of v3, on v3's text-only features, which adds the calibration named above.
  * Neither leg subsumes the other: an inspection cannot see a nondeterministic fit, and agreeing runs
  * cannot show *why* they agree.
  *

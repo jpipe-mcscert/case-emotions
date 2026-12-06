@@ -249,7 +249,7 @@ this pair as two legs of one strategy.
 **R25 (I, T) - use the committed CSVs, never regenerate them.**
 - **Artifact** - three, read independently: the path each split resolves to at load time; the source
   of the pipeline and its entry points; the content digests of every committed CSV, taken before and
-  after a run of each entry point at the smoke tier (a write route does not depend on the tier).
+  after a run of each entry point at the smoke tier.
 - **Check** - confirm each split resolves to its committed path under `data/<tier>/`; scan the source
   for any reader of a CSV other than the single loader, and for any import of the generator; compare
   the before/after digests.
@@ -261,7 +261,8 @@ close *read as committed*, the generator scan and the digests close *never rewri
 recognises CSV readers by name (pandas, polars and numpy readers, the `csv` module), so a raw `open()`
 of a computed path is beyond it. For *never rewritten*, neither leg subsumes the other - the static
 scan is exhaustive but sees only what the source names, the digest comparison is blind to technique
-but covers only the paths a run exercises. The same complementarity as R9's declared/resolved pair.
+but covers only the paths a run exercises, and those of the smoke tier only: a write taken on the
+rich path alone is beyond it. The same complementarity as R9's declared/resolved pair.
 
 **R26 (I) - rich-tier volume, balanced across emotions.**
 - **Artifact** - the committed rich-tier splits.

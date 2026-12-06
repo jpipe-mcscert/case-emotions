@@ -89,7 +89,7 @@ class ModelStore:
             metrics: JSON-serializable performance statistics to write alongside it.
             predictions: The labels the pipeline predicted for the test split, in row order. When
                 given, they are written as ``predictions.json``, so a reload can be compared with
-                them label by label (R33).
+                them label by label (R33); when not, any earlier ``predictions.json`` is removed.
 
         Returns:
             The directory the artifacts were written to.
@@ -103,8 +103,11 @@ class ModelStore:
         logger.info("Writing metrics for %s -> %s", version, metrics_path)
         metrics_path.write_text(json.dumps(dict(metrics), indent=2, sort_keys=True) + "\n",
                                 encoding="utf-8")
-        if predictions is not None:
-            predictions_path = version_dir / _PREDICTIONS_FILENAME
+        predictions_path = version_dir / _PREDICTIONS_FILENAME
+        if predictions is None:
+            # A previous run's predictions would no longer describe this pipeline.
+            predictions_path.unlink(missing_ok=True)
+        else:
             logger.info("Writing test predictions for %s -> %s", version, predictions_path)
             predictions_path.write_text(
                 json.dumps({"split": "test", "labels": list(predictions)}) + "\n", encoding="utf-8"

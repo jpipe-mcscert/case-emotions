@@ -2,12 +2,13 @@
 
 Four legs, because there are four ways a "fixed input" stops being one. It could be read from
 somewhere else - so the paths the loader hands its reader are confronted with the committed splits.
-It could be read by something other than the loader - so the source is scanned for a second reader. The generator
-could be invoked from inside a run - so the pipeline source is scanned for it. Or a run could
-rewrite the files it read - so the CSV digests are compared across a smoke run of each entry point.
+It could be read by something other than the loader - so the source is scanned for a second
+reader. The generator could be invoked from inside a run - so the source is scanned for it too. Or
+a run could rewrite the files it read - so the CSV digests are compared across a smoke run of each
+entry point.
 
-The third leg is the only one that must actually run the pipeline, and it is the only one that
-could catch a write.
+The digest leg is the only one that must actually run the pipeline, and the only one that could
+catch a write. The references the scans confront the source with live in ``steps/lib/inputs.py``.
 """
 
 from __future__ import annotations
@@ -19,23 +20,11 @@ from unittest.mock import patch
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo
-
-#: The generator module a run must never reach for.
-GENERATOR_MODULE: str = "generate"
-
-#: Calls that read a CSV, by the name they are called through: pandas and polars ``read_csv`` and
-#: ``read_table``, numpy ``loadtxt`` and ``genfromtxt``.
-CSV_READ_CALLS: frozenset[str] = frozenset({"read_csv", "read_table", "loadtxt", "genfromtxt"})
-
-#: The standard-library module whose readers parse CSV.
-CSV_MODULE: str = "csv"
-
-#: The one place a CSV may be read: ``Dataset.from_csv`` in ``src/data.py``.
-LOADER: tuple[str, str, str] = ("data.py", "Dataset", "from_csv")
+from steps.lib.inputs import CSV_MODULE, CSV_READ_CALLS, GENERATOR_MODULE, LOADER
 
 
 def _csv_readers(tree: ast.AST) -> list[ast.AST]:
-    """Every node of ``tree`` that reads a CSV: a CSV-reading call, or an import of ``csv``."""
+    """Every node of ``tree`` that reads a CSV: a CSV-reading call, an import of one, or of ``csv``."""
     found: list[ast.AST] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
@@ -47,7 +36,11 @@ def _csv_readers(tree: ast.AST) -> list[ast.AST]:
             if any(alias.name.split(".")[0] == CSV_MODULE for alias in node.names):
                 found.append(node)
         elif isinstance(node, ast.ImportFrom):
+            # An imported reader is flagged where it is imported: under an alias, its calls no
+            # longer carry the name.
             if node.level == 0 and (node.module or "").split(".")[0] == CSV_MODULE:
+                found.append(node)
+            elif any(alias.name in CSV_READ_CALLS for alias in node.names):
                 found.append(node)
     return found
 
