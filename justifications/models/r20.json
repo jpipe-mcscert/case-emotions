@@ -37,7 +37,7 @@
         "type": "strategy"
       }],
       "id": "r20:r20_base:s_flip",
-      "label": "Confront the probe's flip-rate, overall and per axis, with zero",
+      "label": "Check that every counterfactual group receives a single prediction",
       "type": "strategy"
     },
     {

@@ -78,6 +78,9 @@ The TF-IDF vectors are classified by a **multinomial Logistic Regression**, a li
 a score for each of the 8 emotions (→ R8). The feature vector may additionally include one-hot
 encodings of the identity columns; whether it does is a per-version choice (§5).
 
+A fitted classifier reads the columns it was fitted on, and only those: a split fed to it for
+prediction may carry more columns, but not fewer.
+
 Its regularization strength `C` is chosen by 5-fold cross-validation over a fixed grid. The folds of
 the outermost cross-validation - the `C` search, or v3's calibration (§5.3) - are fitted in parallel,
 one worker process per CPU core.
@@ -373,6 +376,8 @@ trained model be reused without retraining.
   reproducible outputs and are git-ignored, like build output.
 - The `EMOTION_MODEL_DIR` environment variable, when set, relocates the `model/` folder: a run then
   reads and writes `<EMOTION_MODEL_DIR>/<version>/` instead, and leaves `model/` untouched.
+- The assurance case also runs entry points itself, each into a scratch folder through
+  `EMOTION_MODEL_DIR`: once each at the smoke tier for R25, and twice each for R30.
 - The assurance case's `make train` (`justifications/Makefile`) runs each entry point and also keeps
   what the run printed and logged beside its artifacts, as `report.txt` and `trace.log`.
 

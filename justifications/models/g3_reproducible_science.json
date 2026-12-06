@@ -856,24 +856,24 @@
         }
       ],
       "id": "reproducible_science:reproducibility:r30:s_compare",
-      "label": "Compare the predictions of two trainings on the smoke tier, per decision rule",
+      "label": "Compare the predictions of each entry point's two smoke runs",
       "type": "strategy"
     },
     {
       "origins": [
         {
           "model": "reproducibility",
-          "id": "reproducibility:r30:e_models",
+          "id": "reproducibility:r30:e_runs",
           "type": "evidence"
         },
         {
           "model": "r30",
-          "id": "r30:e_models",
+          "id": "r30:e_runs",
           "type": "evidence"
         }
       ],
-      "id": "reproducible_science:reproducibility:r30:e_models",
-      "label": "Two smoke-tier models per decision rule, trained from the same seed",
+      "id": "reproducible_science:reproducibility:r30:e_runs",
+      "label": "The test predictions of two smoke runs of each entry point",
       "type": "evidence"
     },
     {
@@ -2201,7 +2201,7 @@
       "target": "reproducible_science:reproducibility:r30:s_inspect"
     },
     {
-      "source": "reproducible_science:reproducibility:r30:e_models",
+      "source": "reproducible_science:reproducibility:r30:e_runs",
       "target": "reproducible_science:reproducibility:r30:s_compare"
     },
     {

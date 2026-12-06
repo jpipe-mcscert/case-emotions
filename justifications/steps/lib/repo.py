@@ -34,10 +34,12 @@ import hashlib
 import io
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
 import tomllib
+from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -56,10 +58,6 @@ TIER: str = os.environ.get("JPIPE_TIER", "rich")
 #: The committed dataset tiers and the splits each holds (SPECS section 9).
 TIERS: tuple[str, ...] = ("smoke", "rich")
 SPLITS: tuple[str, ...] = ("train", "test", "counterfactual")
-
-#: The versions that remove the protected attributes before training (SPECS section 5.2, 5.3).
-#: v1 keeps them, which is the failure the tutorial puts on show.
-FAIR_VERSIONS: frozenset[str] = frozenset({"v2", "v3"})
 
 #: The variable that relocates ``ModelStore``'s default root (SPECS section 10.1).
 MODEL_DIR_VARIABLE: str = "EMOTION_MODEL_DIR"
@@ -267,24 +265,24 @@ def counterfactual_groups(paths: list[Path]) -> dict[str, dict[Any, dict[str, se
     return grouped
 
 
-def dataset(path: Path, *, drop_protected: bool = False) -> Any:
-    """A committed split through the pipeline's own loader, as a version would see it.
-
-    ``drop_protected`` mirrors what a fair version does to its input: the columns are removed
-    before training or predicting, which preserves row order, so predictions line up with the
-    full frame.
-    """
+def dataset(path: Path) -> Any:
+    """A committed split through the pipeline's own loader, with every column it holds."""
     src_on_path()
-    from src import PROTECTED_ATTRIBUTES
     from src.data import Dataset
 
-    loaded = Dataset.from_csv(path)
-    return loaded.drop(*PROTECTED_ATTRIBUTES) if drop_protected else loaded
+    return Dataset.from_csv(path)
 
 
-def argued_view(path: Path) -> Any:
-    """A committed split as the version under argument feeds it: a fair one drops the attributes."""
-    return dataset(path, drop_protected=MODEL in FAIR_VERSIONS)
+def predictions(fitted: Any, path: Path) -> list[str]:
+    """The labels a fitted pipeline returns for a committed split, in row order.
+
+    Through ``EmotionClassifier.predict``, the route the entry points take: the model reads the
+    columns it was fitted on, so the whole split is fed whichever version is argued.
+    """
+    src_on_path()
+    from src.model import EmotionClassifier
+
+    return list(EmotionClassifier.from_pipeline(fitted).predict(dataset(path)))
 
 
 def digests(paths: list[Path]) -> dict[str, str]:
@@ -420,36 +418,53 @@ def classify(version: str, message: str) -> str:
     return printed.getvalue().strip()
 
 
-def train_in_memory(
-    train: Path, test: Path, *, cost_sensitive: bool = False, drop_protected: bool = False
-) -> list[str]:
-    """The predictions of one training on ``train``, over ``test``; nothing is persisted.
-
-    ``cost_sensitive`` selects v3's calibrated, cost-minimising decision rule instead of argmax;
-    ``drop_protected`` trains on text alone, as the fair versions do.
-    """
-    src_on_path()
-    from src.model import EmotionClassifier
-
-    classifier = EmotionClassifier(cost_sensitive=cost_sensitive)
-    classifier.train(dataset(train, drop_protected=drop_protected))
-    return list(classifier.predict(dataset(test, drop_protected=drop_protected)))
+#: How long a run into a scratch folder may take before it is stopped, in seconds. A smoke run takes
+#: about two; the margin covers a loaded machine, and the limit keeps a hung run from hanging the case.
+SCRATCH_RUN_TIMEOUT: int = 300
 
 
-def run_into_scratch(entry_point: Path, tier: str) -> subprocess.CompletedProcess[str]:
+@dataclass(frozen=True)
+class ScratchRun:
+    """What one run into a scratch ``model/`` left behind, read before the folder goes."""
+
+    #: The finished child process, with what it printed and logged.
+    process: subprocess.CompletedProcess[str]
+    #: The ``predictions.json`` the run wrote, parsed; ``None`` when it wrote none.
+    predictions: Any
+
+
+def run_into_scratch(entry_point: Path, tier: str) -> ScratchRun:
     """Run an entry point in a child process whose ``model/`` is a scratch folder.
 
     A child process, so the run reaches the CSVs by whatever route it takes, in-process or not
     (r25.jd). A scratch ``model/``, so it writes nothing another fact observes: the persisted
     artifacts the argument reads stay those ``make train`` built.
     """
+    # Resolved: the runner hands over paths relative to its own working directory.
+    command = [sys.executable, str(entry_point.resolve()), "--tier", tier, "--log-level", "WARNING"]
     with tempfile.TemporaryDirectory() as scratch:
-        return subprocess.run(
-            # Resolved: the runner hands over paths relative to its own working directory.
-            [sys.executable, str(entry_point.resolve()), "--tier", tier, "--log-level", "WARNING"],
+        # A session of its own, so a run that overstays is stopped with every process it started -
+        # training fits its folds in worker processes, which would otherwise outlive it.
+        child = subprocess.Popen(
+            command,
             cwd=REPO_ROOT,
             env={**os.environ, MODEL_DIR_VARIABLE: scratch},
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
             text=True,
-            check=False,
+            start_new_session=True,
         )
+        try:
+            stdout, stderr = child.communicate(timeout=SCRATCH_RUN_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            os.killpg(child.pid, signal.SIGKILL)
+            child.communicate()
+            stopped = f"stopped after {SCRATCH_RUN_TIMEOUT} s"
+            return ScratchRun(subprocess.CompletedProcess(command, -1, "", stopped), None)
+        process = subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
+        written = sorted(Path(scratch).glob("*/predictions.json"))
+        try:
+            predictions = json_document(written[0]) if len(written) == 1 else None
+        except json.JSONDecodeError:
+            predictions = None
+        return ScratchRun(process, predictions)

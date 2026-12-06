@@ -11,23 +11,29 @@
  * A pipeline that kept the columns and narrowed its transformer would satisfy the second leg and fail
  * the first, which is why one cannot stand in for the other.
  *
- * Both leaves are *produced*: the drop happens at run time via the generic
- * `Dataset.drop(*PROTECTED_ATTRIBUTES)` (src/data.py), called from each fair entry point. That the
- * drop is a generic mechanism with the policy in the entry point is ADR-007's design, argued by R29.
- * That the resulting predictions do not vary across a counterfactual group is R20.
+ * Both leaves are read from the persisted pipeline, so they show what the version under argument did
+ * rather than restating which versions are meant to be fair:
+ *   - `e_data` is scikit-learn's own record of the training frame, `feature_names_in_`: every column
+ *     the model was given at fit time, used or not. That is what tells removal from disuse.
+ *   - `e_feats` is the set of columns the fitted feature transformer consumes.
+ * The drop itself happens at run time via the generic `Dataset.drop(*PROTECTED_ATTRIBUTES)`
+ * (src/data.py), called from each fair entry point; that the mechanism is generic with the policy in
+ * the entry point is ADR-007's design, argued by R29. A fitted model reads only the columns it
+ * recorded (ADR-015), so the record is also what it reads when predicting. That the resulting
+ * predictions do not vary across a counterfactual group is R20.
  */
  
 justification r13 {
     conclusion     c       is "Protected attributes are removed before training (R13)"
     strategy       s       is "Removal, not disuse: the columns are gone and the features are text-only"
 
-    sub-conclusion sc_gone is "No protected column survives the drop step"
-    strategy       s_cols  is "Confront the dropped dataset's columns with the protected-attribute set"
-    evidence       e_data  is "The dataset a fair version trains on"
+    sub-conclusion sc_gone is "No protected column reaches training"
+    strategy       s_cols  is "Confront the fitted columns with the protected-attribute set"
+    evidence       e_data  is "The columns the persisted pipeline was fitted on"
 
     sub-conclusion sc_text is "The feature space is built from text alone"
     strategy       s_feats is "Confront the fitted feature space's inputs with the text column"
-    evidence       e_feats is "The feature space a fair version builds"
+    evidence       e_feats is "The feature space the persisted pipeline builds"
 
     s supports c
     sc_gone supports s

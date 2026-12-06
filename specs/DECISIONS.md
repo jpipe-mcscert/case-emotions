@@ -50,6 +50,7 @@ cost-sensitive. New decisions supersede old ones with a new record rather than r
 | [ADR-013](#adr-013--v2-fairness-by-column-removal-drop-the-protected-attributes-from-the-data) | v2 fairness by column removal (drop the protected attributes from the data) | R13, R20 | Accepted |
 | **v3 - gracefully failing** | | | |
 | [ADR-014](#adr-014--v3-cost-sensitive-decision-calibrated-convex-cost-minimizing-rule-p15) | v3 cost-sensitive decision: calibrated convex cost-minimizing rule (p=1.5) | R14 | Accepted |
+| [ADR-015](#adr-015--a-fitted-classifier-reads-the-columns-it-was-fitted-on) | A fitted classifier reads the columns it was fitted on | R1, R13 | Accepted |
 
 ---
 
@@ -366,6 +367,36 @@ paths, which prediction never reads (ADR-005).
 pipeline so a model reloads without retraining and reproduces predictions exactly (R30); JSON metrics
 are self-describing and machine-readable. The tiered layout lets a run pick one tier's three files
 without touching the pipeline code.
+
+---
+
+## ADR-015 - A fitted classifier reads the columns it was fitted on
+
+- **Status:** Accepted - 2026-12-06
+- **Traces:** R1, R13
+
+**Context.** The versions differ in the columns they train on: v1 keeps the protected attributes, v2
+and v3 drop them (ADR-013). Before this decision, `EmotionClassifier.predict` handed the whole split it
+was given to the pipeline, so every caller had to feed a version the columns it was trained on - and
+so had to know which versions are fair. The assurance case restated that policy in its own library
+(`FAIR_VERSIONS = {"v2", "v3"}`) to feed each persisted model, which is a second copy of a decision
+that belongs to the entry points (ADR-007). scikit-learn's `ColumnTransformer` already selected its
+columns by name, so the extra columns were in fact ignored - but by a library detail, not by design.
+`classify` (SPECS §10.2) already read the fitted columns (`feature_names_in_`) to build its one-row
+input.
+
+**Decision.** `EmotionClassifier.predict` selects the columns the fitted pipeline records it was fitted
+on (`feature_names_in_`) from the split it is given, and predicts on those. A split may carry more
+columns than the model uses; a split *missing* one of them raises a `KeyError` rather than predicting
+on a guess.
+
+**Consequences.** Any committed split can be fed to any version, so the assurance case feeds the whole
+split and no longer lists the fair versions; R13 argues from the fitted pipeline itself - the columns
+it was fitted on and those its feature transformer consumes - rather than from a restated policy. The
+fairness guarantee is unchanged: it rests on the columns being *absent at training* (ADR-013), which is
+exactly what `feature_names_in_` records. The entry points still drop the protected attributes from
+every split they load, so their own code reads as the policy it applies. Predictions are identical to
+before for all three versions.
 
 ---
 

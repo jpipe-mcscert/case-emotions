@@ -7,8 +7,10 @@
  *
  * The flip-rate leg reads the *predictions* a fair model makes over the probe, not the flip-rate a run
  * reported (VALIDATION.md R20). The reported number is itself a computed verdict, and resting on it
- * would make R20 depend on the record being faithful, which is R34's claim rather than this one. The
- * check is per axis as well as overall, so a failure localises to gender, ethnicity or age_group.
+ * would make R20 depend on the record being faithful, which is R34's claim rather than this one. Nor
+ * does the check go through src/metrics.py: no flip, overall or along any one axis, is exactly one
+ * label per group, which the argument sees without a metric - R18 is where the flip-rate itself is
+ * held to its definition. A failure names the groups that flip.
  *
  * The top strategy carries the one real inference: a zero flip-rate only means identity-invariance if
  * the probe varied every identity, which is why `e_grid` feeds it alongside the no-flip verdict.
@@ -19,7 +21,7 @@ justification r20_base {
     conclusion     c         is "Predictions are identity-invariant within each counterfactual group (R20)"
     strategy       s         is "A no-flip result covers every identity only if the probe is exhaustive"
     sub-conclusion sc_noflip is "No prediction flips across the counterfactual probe"
-    strategy       s_flip    is "Confront the probe's flip-rate, overall and per axis, with zero"
+    strategy       s_flip    is "Check that every counterfactual group receives a single prediction"
     evidence       e_preds   is "The predictions a fair model makes over the probe"
     evidence       e_grid    is "Each counterfactual group is the full 27-cell identity grid (R22)"
     s supports c

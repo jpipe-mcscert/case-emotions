@@ -12,22 +12,21 @@ look like a regression rather than a trade.
 
 from __future__ import annotations
 
+from types import ModuleType
+
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures, repo, report as report_lib
+from steps.lib import fixtures, report as report_lib
 
 #: The accuracy and macro-F1 floor a version must clear on the test split.
 BAR: float = 0.80
 
 
-@strategy("r17:s_known", consumes=["performance_fixture"])
-def r17_s_known(performance_fixture: tuple) -> Outcome:
+@strategy("r17:s_known", consumes=["performance_fixture", "metrics_module"])
+def r17_s_known(performance_fixture: tuple, metrics_module: ModuleType) -> Outcome:
     """[check] Confront both metrics on known-answer predictions with the expected scores."""
-    repo.src_on_path()
-    from src.metrics import accuracy_f1
-
     for index, (truth, predicted, expected) in enumerate(performance_fixture):
-        score = accuracy_f1(truth, predicted)
+        score = metrics_module.accuracy_f1(truth, predicted)
         if not fixtures.agrees(score.accuracy, expected["accuracy"]):
             return Fail(f"case {index}: accuracy {score.accuracy}, expected {expected['accuracy']}")
         if not fixtures.agrees(score.macro_f1, expected["macro_f1"]):

@@ -140,10 +140,45 @@ def test_training_drops_the_cv_paths_without_changing_predictions(
     untrimmed = EmotionClassifier(cost_sensitive=cost_sensitive).train(dataset)
     monkeypatch.undo()  # the walk recurses through the module name: restore it before walking
 
-    searches = list(_fitted_searches(untrimmed.pipeline.named_steps["classifier"]))
-    assert len(searches) == (CV_FOLDS if cost_sensitive else 1)  # one per calibration fold
-    assert not list(_fitted_searches(trimmed.pipeline.named_steps["classifier"]))
+    def searches(classifier: EmotionClassifier) -> list:
+        return list(_fitted_searches(classifier.pipeline.named_steps["classifier"]))
+
+    assert len(searches(trimmed)) == (CV_FOLDS if cost_sensitive else 1)  # one per calibration fold
+    assert all(hasattr(search, "coefs_paths_") for search in searches(untrimmed))
+    assert not any(hasattr(search, "coefs_paths_") for search in searches(trimmed))
     assert list(trimmed.predict(dataset)) == list(untrimmed.predict(dataset))
+
+
+def test_cost_sensitive_training_logs_the_c_of_each_calibration_fold(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """v3 selects one C per calibration fold, and the trace names each of them (R27)."""
+    dataset = _tiny_dataset(tmp_path, per_class=8).drop(*PROTECTED_ATTRIBUTES)
+    with caplog.at_level("INFO", logger="src.model"):
+        EmotionClassifier(cost_sensitive=True).train(dataset)
+
+    [record] = [r.getMessage() for r in caplog.records if r.getMessage().startswith("Selected C=")]
+    assert record.endswith("one per calibration fold")
+    assert len(record.removeprefix("Selected C=").split(" by ")[0].split(", ")) == CV_FOLDS
+
+
+def test_predict_reads_only_the_columns_the_model_was_fitted_on(tmp_path: Path) -> None:
+    """A text-only model fed a split that still holds the protected attributes ignores them."""
+    full = _tiny_dataset(tmp_path)
+    text_only = full.drop(*PROTECTED_ATTRIBUTES)
+    classifier = EmotionClassifier().train(text_only)
+
+    assert list(classifier.pipeline.feature_names_in_) == ["text"]
+    assert list(classifier.predict(full)) == list(classifier.predict(text_only))
+
+
+def test_predict_refuses_a_split_missing_a_fitted_column(tmp_path: Path) -> None:
+    """A model fitted on the protected attributes cannot predict on a split stripped of them."""
+    full = _tiny_dataset(tmp_path)
+    classifier = EmotionClassifier().train(full)
+
+    with pytest.raises(KeyError):
+        classifier.predict(full.drop(*PROTECTED_ATTRIBUTES))
 
 
 def test_load_missing_model_raises(tmp_path: Path) -> None:

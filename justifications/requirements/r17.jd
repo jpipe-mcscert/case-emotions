@@ -12,6 +12,8 @@
  *     is absent from a run, macro-F1 must still average over all eight classes, which src/metrics.py
  *     pins with `labels=list(EMOTIONS)` and `zero_division=0`. That guarantee is the subtle thing
  *     worth localising, which is why it gets its own leg rather than hiding inside the bar check.
+ *     The leg confronts the implementations in src/metrics.py themselves (`e_metrics`, a fact shared
+ *     with R18 and R19), so the report records which file was held to the expected scores.
  *   - meets the bar: both reported numbers are at least 0.80 on the test split (SPECS 7.3 report).
  *
  * The bar. R17's own text sets no threshold - it requires the numbers to be *reported*. The 0.80
@@ -31,6 +33,7 @@ justification r17 {
     sub-conclusion sc_correct is "Accuracy and macro-F1 follow their SPECS 4.1 definitions"
     strategy       s_known    is "Confront both metrics on known-answer predictions with the expected scores"
     evidence       e_fixture  is "Hand-built prediction/truth pairs whose scores are known"
+    evidence       e_metrics  is "The metric implementations in src/metrics.py"
 
     sub-conclusion sc_bar     is "Both reported numbers are at least 0.80 on the test split"
     strategy       s_bar      is "Confront the reported accuracy and macro-F1 with the 0.80 bar"
@@ -41,6 +44,7 @@ justification r17 {
     sc_bar     supports s
     s_known   supports sc_correct
     e_fixture supports s_known
+    e_metrics supports s_known
     s_bar     supports sc_bar
     e_report  supports s_bar
 }

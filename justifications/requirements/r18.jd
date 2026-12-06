@@ -6,7 +6,8 @@
  * VALIDATION.md R18 is (T, D) with a two-part verdict, so the argument runs a leg each:
  *   - correct: the flip-rate scores 0 on a constant-per-group prediction, counts flipped groups in
  *     the overall rate, and isolates the varying axis in a per-axis marginal - inputs whose answer is
- *     known by construction.
+ *     known by construction, scored by the implementation in src/metrics.py (`e_metrics`, shared
+ *     with R17 and R19).
  *   - reported: the `flip-rate (overall):` line and its three per-axis lines appear in a live report
  *     (SPECS section 7.3).
  *
@@ -22,6 +23,7 @@ justification r18 {
     sub-conclusion sc_correct is "The flip-rate measures identity sensitivity as specified"
     strategy       s_known    is "Confront the flip-rate on known-answer group predictions with the expected scores"
     evidence       e_fixture  is "Hand-built group predictions whose flip-rate is known"
+    evidence       e_metrics  is "The metric implementations in src/metrics.py"
 
     sub-conclusion sc_printed is "All four flip-rate numbers appear in the report"
     strategy       s_lines    is "Check the report for the overall line and its three per-axis lines"
@@ -32,6 +34,7 @@ justification r18 {
     sc_printed supports s
     s_known   supports sc_correct
     e_fixture supports s_known
+    e_metrics supports s_known
     s_lines   supports sc_printed
     e_report  supports s_lines
 }

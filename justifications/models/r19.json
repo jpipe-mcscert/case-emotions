@@ -51,6 +51,16 @@
       "type": "evidence"
     },
     {
+      "origins": [{
+        "model": "r19_base",
+        "id": "r19_base:e_metrics",
+        "type": "evidence"
+      }],
+      "id": "r19:r19_base:e_metrics",
+      "label": "The metric implementations in src/metrics.py",
+      "type": "evidence"
+    },
+    {
       "aliases": [
         "r19:r19_base:e_wheel",
         "r19:r15:c"
@@ -209,6 +219,10 @@
     },
     {
       "source": "r19:r19_base:e_fixture",
+      "target": "r19:r19_base:s_known"
+    },
+    {
+      "source": "r19:r19_base:e_metrics",
       "target": "r19:r19_base:s_known"
     },
     {

@@ -112,17 +112,17 @@
         "type": "strategy"
       }],
       "id": "rigor:r30:s_compare",
-      "label": "Compare the predictions of two trainings on the smoke tier, per decision rule",
+      "label": "Compare the predictions of each entry point's two smoke runs",
       "type": "strategy"
     },
     {
       "origins": [{
         "model": "r30",
-        "id": "r30:e_models",
+        "id": "r30:e_runs",
         "type": "evidence"
       }],
-      "id": "rigor:r30:e_models",
-      "label": "Two smoke-tier models per decision rule, trained from the same seed",
+      "id": "rigor:r30:e_runs",
+      "label": "The test predictions of two smoke runs of each entry point",
       "type": "evidence"
     },
     {
@@ -356,6 +356,38 @@
       "type": "evidence"
     },
     {
+      "aliases": [
+        "rigor:r17:e_metrics",
+        "rigor:r18:e_metrics",
+        "rigor:r19:r19_base:e_metrics"
+      ],
+      "origins": [
+        {
+          "model": "r17",
+          "id": "r17:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r18",
+          "id": "r18:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:e_metrics",
+          "type": "evidence"
+        }
+      ],
+      "id": "rigor:unified_0",
+      "label": "The metric implementations in src/metrics.py",
+      "type": "evidence"
+    },
+    {
       "origins": [{
         "model": "r17",
         "id": "r17:sc_bar",
@@ -403,7 +435,7 @@
           "type": "evidence"
         }
       ],
-      "id": "rigor:unified_0",
+      "id": "rigor:unified_1",
       "label": "The metrics report a run prints",
       "type": "evidence"
     },
@@ -867,7 +899,7 @@
       "target": "rigor:r30:s_inspect"
     },
     {
-      "source": "rigor:r30:e_models",
+      "source": "rigor:r30:e_runs",
       "target": "rigor:r30:s_compare"
     },
     {
@@ -920,6 +952,10 @@
     },
     {
       "source": "rigor:unified_0",
+      "target": "rigor:r17:s_known"
+    },
+    {
+      "source": "rigor:unified_1",
       "target": "rigor:r17:s_bar"
     },
     {
@@ -936,6 +972,10 @@
     },
     {
       "source": "rigor:unified_0",
+      "target": "rigor:r18:s_known"
+    },
+    {
+      "source": "rigor:unified_1",
       "target": "rigor:r18:s_lines"
     },
     {
@@ -951,11 +991,15 @@
       "target": "rigor:r19:r19_base:s_known"
     },
     {
+      "source": "rigor:unified_0",
+      "target": "rigor:r19:r19_base:s_known"
+    },
+    {
       "source": "rigor:r19:hook",
       "target": "rigor:r19:r19_base:s_known"
     },
     {
-      "source": "rigor:unified_0",
+      "source": "rigor:unified_1",
       "target": "rigor:r19:r19_base:s_lines"
     },
     {

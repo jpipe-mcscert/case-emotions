@@ -37,12 +37,12 @@
     },
     {
       "id": "r30:s_compare",
-      "label": "Compare the predictions of two trainings on the smoke tier, per decision rule",
+      "label": "Compare the predictions of each entry point's two smoke runs",
       "type": "strategy"
     },
     {
-      "id": "r30:e_models",
-      "label": "Two smoke-tier models per decision rule, trained from the same seed",
+      "id": "r30:e_runs",
+      "label": "The test predictions of two smoke runs of each entry point",
       "type": "evidence"
     }
   ],
@@ -78,7 +78,7 @@
       "target": "r30:s_inspect"
     },
     {
-      "source": "r30:e_models",
+      "source": "r30:e_runs",
       "target": "r30:s_compare"
     }
   ]

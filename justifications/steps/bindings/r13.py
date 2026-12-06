@@ -15,12 +15,12 @@ from jpipe_runner import Fail, Outcome, Pass, strategy
 from steps.lib import schema
 
 
-@strategy("r13:s_cols", consumes=["training_dataset"])
-def r13_s_cols(training_dataset: set) -> Outcome:
-    """[check] Confront the dropped dataset's columns with the protected-attribute set."""
-    kept = training_dataset & set(schema.IDENTITY_AXES)
+@strategy("r13:s_cols", consumes=["training_columns"])
+def r13_s_cols(training_columns: set) -> Outcome:
+    """[check] Confront the fitted columns with the protected-attribute set."""
+    kept = training_columns & set(schema.IDENTITY_AXES)
     if kept:
-        return Fail(f"the training data still holds {sorted(kept)}")
+        return Fail(f"the model was fitted on {sorted(kept)}")
     return Pass()
 
 
