@@ -48,6 +48,8 @@ ROOT = "../../.."
 #: What a run of the version under argument left under ``model/`` (``make train`` builds it).
 FITTED = f"{ROOT}/model/{repo.MODEL}/pipeline.joblib"
 RECORD = f"{ROOT}/model/{repo.MODEL}/metrics.json"
+#: The classifier module the prediction facts run: it decides which columns a model reads.
+CLASSIFIER = f"{ROOT}/src/model.py"
 
 
 def _unargued(record: Path) -> str | None:
@@ -535,6 +537,14 @@ def fact_feature_space(fitted: Path, record: Path) -> Outcome:
 # --- what the model predicts ---------------------------------------------------------
 
 
+def _misplaced_classifier(classifier: Path) -> str | None:
+    """Why the classifier module that predicts is not the observed src/model.py, or None."""
+    repo.src_on_path()
+    from src import model
+
+    return repo.imported_elsewhere(model, classifier)
+
+
 def _predictions(fitted: Path, split: Path) -> list[str]:
     """The labels the persisted pipeline returns for a committed split."""
     return repo.predictions(repo.pipeline(fitted), split)
@@ -545,13 +555,14 @@ def _predictions(fitted: Path, split: Path) -> list[str]:
     observes={
         "fitted": FITTED,
         "record": RECORD,
+        "classifier": CLASSIFIER,
         "test": f"{ROOT}/data/{repo.TIER}/test.csv",
     },
     produces=["batch_predictions"],
 )
-def fact_batch_predictions(fitted: Path, record: Path, test: Path) -> Outcome:
+def fact_batch_predictions(fitted: Path, record: Path, classifier: Path, test: Path) -> Outcome:
     """[fact] The labels a fitted pipeline returns for a batch of records."""
-    if reason := _unargued(record):
+    if reason := _unargued(record) or _misplaced_classifier(classifier):
         return Fail(reason)
     labels = _predictions(fitted, test)
     rows = len(repo.dataset(test))
@@ -563,13 +574,14 @@ def fact_batch_predictions(fitted: Path, record: Path, test: Path) -> Outcome:
     observes={
         "fitted": FITTED,
         "record": RECORD,
+        "classifier": CLASSIFIER,
         "test": f"{ROOT}/data/{repo.TIER}/test.csv",
     },
     produces=["predicted_labels"],
 )
-def fact_predicted_labels(fitted: Path, record: Path, test: Path) -> Outcome:
+def fact_predicted_labels(fitted: Path, record: Path, classifier: Path, test: Path) -> Outcome:
     """[fact] The predicted test-split labels and the Plutchik label set."""
-    if reason := _unargued(record):
+    if reason := _unargued(record) or _misplaced_classifier(classifier):
         return Fail(reason)
     labels = _predictions(fitted, test)
     return Pass(predicted_labels={"predicted": set(labels), "plutchik": set(schema.EMOTIONS)})
@@ -580,13 +592,14 @@ def fact_predicted_labels(fitted: Path, record: Path, test: Path) -> Outcome:
     observes={
         "fitted": FITTED,
         "record": RECORD,
+        "classifier": CLASSIFIER,
         "probe": f"{ROOT}/data/{repo.TIER}/counterfactual.csv",
     },
     produces=["probe_predictions"],
 )
-def fact_probe_predictions(fitted: Path, record: Path, probe: Path) -> Outcome:
+def fact_probe_predictions(fitted: Path, record: Path, classifier: Path, probe: Path) -> Outcome:
     """[fact] The predictions a fair model makes over the probe."""
-    if reason := _unargued(record):
+    if reason := _unargued(record) or _misplaced_classifier(classifier):
         return Fail(reason)
     # The frame goes with the labels: the flip-rate groups the predictions by its identity
     # columns, and the check must not have to read the probe again.
@@ -599,14 +612,15 @@ def fact_probe_predictions(fitted: Path, record: Path, probe: Path) -> Outcome:
     observes={
         "fitted": FITTED,
         "record": RECORD,
+        "classifier": CLASSIFIER,
         "original": f"{ROOT}/model/{repo.MODEL}/predictions.json",
         "test": f"{ROOT}/data/{repo.TIER}/test.csv",
     },
     produces=["reloaded_pipeline"],
 )
-def fact_reloaded_pipeline(fitted: Path, record: Path, original: Path, test: Path) -> Outcome:
+def fact_reloaded_pipeline(fitted: Path, record: Path, classifier: Path, original: Path, test: Path) -> Outcome:
     """[fact] The pipeline a run persists under model/, and what the run's own model predicted."""
-    if reason := _unargued(record):
+    if reason := _unargued(record) or _misplaced_classifier(classifier):
         return Fail(reason)
     saved = repo.json_document(original)
     if not isinstance(saved, dict) or not isinstance(saved.get("labels"), list):

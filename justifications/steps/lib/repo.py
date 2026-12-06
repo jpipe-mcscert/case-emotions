@@ -34,6 +34,7 @@ import hashlib
 import io
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -442,19 +443,25 @@ def run_into_scratch(entry_point: Path, tier: str) -> ScratchRun:
     # Resolved: the runner hands over paths relative to its own working directory.
     command = [sys.executable, str(entry_point.resolve()), "--tier", tier, "--log-level", "WARNING"]
     with tempfile.TemporaryDirectory() as scratch:
+        # A session of its own, so a run that overstays is stopped with every process it started -
+        # training fits its folds in worker processes, which would otherwise outlive it.
+        child = subprocess.Popen(
+            command,
+            cwd=REPO_ROOT,
+            env={**os.environ, MODEL_DIR_VARIABLE: scratch},
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            start_new_session=True,
+        )
         try:
-            process = subprocess.run(
-                command,
-                cwd=REPO_ROOT,
-                env={**os.environ, MODEL_DIR_VARIABLE: scratch},
-                capture_output=True,
-                text=True,
-                check=False,
-                timeout=SCRATCH_RUN_TIMEOUT,
-            )
+            stdout, stderr = child.communicate(timeout=SCRATCH_RUN_TIMEOUT)
         except subprocess.TimeoutExpired:
+            os.killpg(child.pid, signal.SIGKILL)
+            child.communicate()
             stopped = f"stopped after {SCRATCH_RUN_TIMEOUT} s"
             return ScratchRun(subprocess.CompletedProcess(command, -1, "", stopped), None)
+        process = subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
         written = sorted(Path(scratch).glob("*/predictions.json"))
         try:
             predictions = json_document(written[0]) if len(written) == 1 else None
