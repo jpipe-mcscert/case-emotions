@@ -377,7 +377,8 @@ trained model be reused without retraining.
 - The `EMOTION_MODEL_DIR` environment variable, when set, relocates the `model/` folder: a run then
   reads and writes `<EMOTION_MODEL_DIR>/<version>/` instead, and leaves `model/` untouched.
 - The assurance case also runs entry points itself, each into a scratch folder through
-  `EMOTION_MODEL_DIR`: once each at the smoke tier for R25, and twice each for R30.
+  `EMOTION_MODEL_DIR`: once each at the smoke tier for R25, and twice each for R30. It also runs
+  the classify facade (§10.2) as a command, against the persisted models.
 - The assurance case's `make train` (`justifications/Makefile`) runs each entry point and also keeps
   what the run printed and logged beside its artifacts, as `report.txt` and `trace.log`.
 

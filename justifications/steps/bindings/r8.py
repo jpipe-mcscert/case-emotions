@@ -21,7 +21,7 @@ def r8_s_family(classifier_step) -> Outcome:
     """[check] Confront the innermost estimator of the classifier step with the linear family."""
     # Imported here, not at module level: scikit-learn costs half a second to import, and every
     # runner process loads this module, including the dry runs of `make validate`.
-    from sklearn.linear_model._base import LinearClassifierMixin
+    LinearClassifierMixin = repo.module("sklearn.linear_model._base").LinearClassifierMixin  # noqa: N806
 
     scorers = repo.linear_scorers(classifier_step)
     if not scorers:

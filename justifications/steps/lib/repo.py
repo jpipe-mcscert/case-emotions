@@ -28,16 +28,17 @@ This module is imported, never loaded by ``jpipe-runner`` - it defines no bound 
 from __future__ import annotations
 
 import ast
-import contextlib
 import functools
 import hashlib
-import io
+import importlib
+import importlib.util
 import json
 import os
 import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -68,6 +69,23 @@ MODEL_DIR_VARIABLE: str = "EMOTION_MODEL_DIR"
 # each helper having to remember to arrange it first.
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+
+#: Held while a step imports a heavy module or unpickles a pipeline. The runner may run steps side
+#: by side (``--jobs``), and two threads first-importing scikit-learn's mutually recursive
+#: submodules at once deadlock (Python raises ``_DeadlockError``). Re-entrant, because unpickling
+#: imports and a private module copy executes imports of its own.
+IMPORT_LOCK = threading.RLock()
+
+
+def module(name: str) -> ModuleType:
+    """Import ``name`` (``src.model``, ``pandas``, ...) under :data:`IMPORT_LOCK`.
+
+    Steps import ``src``, pandas, numpy and scikit-learn when they first need them, not when the
+    library loads: every runner process loads it, the dry runs of ``make validate`` included, and
+    scikit-learn alone costs half a second. Every such deferred import goes through here.
+    """
+    with IMPORT_LOCK:
+        return importlib.import_module(name)
 
 
 def is_module_file(module: ModuleType, path: Path) -> bool:
@@ -117,9 +135,29 @@ def texts(paths: list[Path]) -> dict[str, str]:
 
 def dataset_loader() -> ModuleType:
     """The dataset loader itself - the ``src.data`` module, so a check can exercise it."""
-    import src.data
+    return module("src.data")
 
-    return src.data
+
+def private_copy(module: ModuleType) -> ModuleType:
+    """A fresh instance of a package module, executed from its own file under a private name.
+
+    Same code, same package - its relative imports resolve as the original's do - but its globals
+    are its own, so a check can replace a name the module uses (``pd`` in ``src.data``) without
+    touching the module every other step is using at the same time (``--jobs``). It is registered
+    in ``sys.modules`` only while it executes, as dataclasses need.
+    """
+    name = f"{module.__package__}._private_{module.__name__.rpartition('.')[2]}_{threading.get_ident()}"
+    spec = importlib.util.spec_from_file_location(name, module.__file__)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load a copy of {module.__name__} from {module.__file__}")
+    copy = importlib.util.module_from_spec(spec)
+    with IMPORT_LOCK:
+        sys.modules[name] = copy
+        try:
+            spec.loader.exec_module(copy)
+        finally:
+            del sys.modules[name]
+    return copy
 
 
 def loader_admits(loader: Any, record: dict[str, str]) -> bool:
@@ -146,16 +184,13 @@ def loader_admits(loader: Any, record: dict[str, str]) -> bool:
 
 def wheel() -> ModuleType:
     """The wheel itself - ``src.wheel``, holding the distance function and the cost matrix."""
-    import src.wheel
-
-    return src.wheel
+    return module("src.wheel")
 
 
 def decision_rule() -> tuple[ModuleType, dict[str, Any]]:
     """The cost-minimising decision rule and the cost power it is configured with, and its module."""
-    import src.model
-
-    return src.model, {"labels": src.model._min_cost_labels, "power": src.model.COST_POWER}
+    model = module("src.model")
+    return model, {"labels": model._min_cost_labels, "power": model.COST_POWER}
 
 
 # --- environment artifacts -----------------------------------------------------------
@@ -242,8 +277,7 @@ def raw_frames(paths: list[Path]) -> dict[tuple[str, str], Any]:
     assuming what it sets out to show. R4 and R5 confront the committed file and the
     loader as two separate routes for exactly this reason.
     """
-    import pandas as pd
-
+    pd = module("pandas")
     return {
         tier_and_split(path): pd.read_csv(path, dtype=str, keep_default_na=False)
         for path in paths
@@ -274,9 +308,7 @@ def counterfactual_groups(paths: list[Path]) -> dict[str, dict[Any, dict[str, se
 
 def dataset(path: Path) -> Any:
     """A committed split through the pipeline's own loader, with every column it holds."""
-    from src.data import Dataset
-
-    return Dataset.from_csv(path)
+    return module("src.data").Dataset.from_csv(path)
 
 
 def predictions(fitted: Any, split: Any) -> list[str]:
@@ -285,9 +317,8 @@ def predictions(fitted: Any, split: Any) -> list[str]:
     Through ``EmotionClassifier.predict``, the route the entry points take: the model reads the
     columns it was fitted on, so the whole split is fed whichever version is argued.
     """
-    from src.model import EmotionClassifier
-
-    return list(EmotionClassifier.from_pipeline(fitted).predict(split))
+    classifier = module("src.model").EmotionClassifier.from_pipeline(fitted)
+    return list(classifier.predict(split))
 
 
 def digests(paths: list[Path]) -> dict[str, str]:
@@ -312,9 +343,7 @@ def version_records(paths: dict[str, Path]) -> tuple[dict[str, Any], str | None]
 
 def store_misreads(fitted: Path) -> str | None:
     """Why ``ModelStore`` would load a pipeline other than ``fitted``, or ``None`` if it loads it."""
-    from src.persistence import ModelStore
-
-    reads = ModelStore().root / MODEL / fitted.name
+    reads = module("src.persistence").ModelStore().root / MODEL / fitted.name
     if reads.resolve() != fitted.resolve():
         return f"ModelStore reads {reads}, not {fitted}"
     return None
@@ -340,9 +369,8 @@ def unargued(record: dict[str, Any], version: str) -> str | None:
 @functools.lru_cache(maxsize=None)
 def _pipeline_at(path: Path, modified: int) -> Any:
     """The fitted pipeline in one ``pipeline.joblib``, read once per file version."""
-    import joblib
-
-    return joblib.load(path)
+    # Unpickling imports the classes the pipeline is made of, so it holds the import lock.
+    return module("joblib").load(path)
 
 
 def pipeline(path: Path) -> Any:
@@ -350,7 +378,9 @@ def pipeline(path: Path) -> Any:
 
     Several facts read the same file; it is loaded once for as long as it is unchanged.
     """
-    return _pipeline_at(path.resolve(), path.stat().st_mtime_ns)
+    # Under the import lock: steps running side by side (``--jobs``) then load each file once.
+    with IMPORT_LOCK:
+        return _pipeline_at(path.resolve(), path.stat().st_mtime_ns)
 
 
 def text_feature_step(fitted: Any) -> Any:
@@ -404,25 +434,20 @@ def trace_messages(log: str) -> list[str]:
     return messages
 
 
-def classify(version: str, message: str) -> str:
-    """What the classify facade prints for one free-text message, for a persisted version."""
-    import importlib
+def classify(facade: Path, version: str, message: str) -> subprocess.CompletedProcess[str]:
+    """What the classify facade prints for one free-text message, for a persisted version.
 
-    module = importlib.import_module("classify")
-    printed = io.StringIO()
-    argv = sys.argv
-    sys.argv = ["classify.py", "--version", version, "--text", message]
-    try:
-        with contextlib.redirect_stdout(printed):
-            module.main()
-    finally:
-        sys.argv = argv
-    return printed.getvalue().strip()
+    Run as a command, the way a user runs it: in a child process, so the facade's argument parsing,
+    logging set-up and printing touch nothing in the runner, whose other steps may be running at the
+    same time (``--jobs``).
+    """
+    return run_child([sys.executable, str(facade.resolve()), "--version", version, "--text", message])
 
 
-#: How long a run into a scratch folder may take before it is stopped, in seconds. A smoke run takes
-#: about two; the margin covers a loaded machine, and the limit keeps a hung run from hanging the case.
-SCRATCH_RUN_TIMEOUT: int = 300
+#: How long a child process may take before it is stopped, in seconds. A smoke run takes about two
+#: and a classify call about one; the margin covers a loaded machine, and the limit keeps a hung
+#: child from hanging the case.
+CHILD_TIMEOUT: int = 300
 
 
 @dataclass(frozen=True)
@@ -435,6 +460,31 @@ class ScratchRun:
     predictions: Any
 
 
+def run_child(command: list[str], env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    """Run a command from the repository root, capturing what it prints; stop it if it overstays.
+
+    A session of its own, so a command that overstays :data:`CHILD_TIMEOUT` is stopped with every
+    process it started - training fits its folds in worker processes, which would otherwise outlive
+    it. A stopped command comes back with return code -1.
+    """
+    child = subprocess.Popen(
+        command,
+        cwd=REPO_ROOT,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=True,
+    )
+    try:
+        stdout, stderr = child.communicate(timeout=CHILD_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        os.killpg(child.pid, signal.SIGKILL)
+        child.communicate()
+        return subprocess.CompletedProcess(command, -1, "", f"stopped after {CHILD_TIMEOUT} s")
+    return subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
+
+
 def run_into_scratch(entry_point: Path, tier: str) -> ScratchRun:
     """Run an entry point in a child process whose ``model/`` is a scratch folder.
 
@@ -445,25 +495,9 @@ def run_into_scratch(entry_point: Path, tier: str) -> ScratchRun:
     # Resolved: the runner hands over paths relative to its own working directory.
     command = [sys.executable, str(entry_point.resolve()), "--tier", tier, "--log-level", "WARNING"]
     with tempfile.TemporaryDirectory() as scratch:
-        # A session of its own, so a run that overstays is stopped with every process it started -
-        # training fits its folds in worker processes, which would otherwise outlive it.
-        child = subprocess.Popen(
-            command,
-            cwd=REPO_ROOT,
-            env={**os.environ, MODEL_DIR_VARIABLE: scratch},
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            start_new_session=True,
-        )
-        try:
-            stdout, stderr = child.communicate(timeout=SCRATCH_RUN_TIMEOUT)
-        except subprocess.TimeoutExpired:
-            os.killpg(child.pid, signal.SIGKILL)
-            child.communicate()
-            stopped = f"stopped after {SCRATCH_RUN_TIMEOUT} s"
-            return ScratchRun(subprocess.CompletedProcess(command, -1, "", stopped), None)
-        process = subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
+        process = run_child(command, env={**os.environ, MODEL_DIR_VARIABLE: scratch})
+        if process.returncode == -1:
+            return ScratchRun(process, None)
         written = sorted(Path(scratch).glob("*/predictions.json"))
         try:
             predictions = json_document(written[0]) if len(written) == 1 else None

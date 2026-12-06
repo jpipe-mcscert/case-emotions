@@ -33,7 +33,6 @@ model cannot be made where that model does not exist, and the runner sinks the w
 
 from __future__ import annotations
 
-import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -316,8 +315,7 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
 )
 def fact_metrics_module(source: Path) -> Outcome:
     """[fact] The metric implementations in src/metrics.py."""
-    from src import metrics
-
+    metrics = repo.module("src.metrics")
     if reason := repo.imported_elsewhere(metrics, source):
         return Fail(reason)
     return Pass(metrics_module=metrics)
@@ -538,9 +536,7 @@ def fact_feature_space(fitted: Path, record: Path) -> Outcome:
 
 def _misplaced_classifier(classifier: Path) -> str | None:
     """Why the classifier module that predicts is not the observed src/model.py, or None."""
-    from src import model
-
-    return repo.imported_elsewhere(model, classifier)
+    return repo.imported_elsewhere(repo.module("src.model"), classifier)
 
 
 def _predictions(fitted: Path, split: Path) -> list[str]:
@@ -627,11 +623,11 @@ def fact_reloaded_pipeline(fitted: Path, record: Path, classifier: Path, origina
         return Fail(f"{original} holds predictions for {saved.get('split')!r}, not the test split")
     # Reloaded through ModelStore, the route classify.py takes: R33 is about what persistence
     # preserved, held against the labels the run's in-memory model predicted before it was saved.
-    from src.persistence import ModelStore
-
     if reason := repo.store_misreads(fitted):
         return Fail(reason)
-    reloaded = repo.predictions(ModelStore().load(repo.MODEL), repo.dataset(test))
+    with repo.IMPORT_LOCK:  # unpickling imports
+        persisted = repo.module("src.persistence").ModelStore().load(repo.MODEL)
+    reloaded = repo.predictions(persisted, repo.dataset(test))
     return Pass(reloaded_pipeline={"original": saved["labels"], "reloaded": reloaded})
 
 
@@ -670,9 +666,11 @@ def fact_classify_output(facade: Path, fitted: Path, record: Path) -> Outcome:
     """[fact] The label classify() returns, per persisted version."""
     if reason := _unargued(record):
         return Fail(reason)
-    label = repo.classify(repo.MODEL, "I am delighted by this news")
-    if reason := repo.imported_elsewhere(sys.modules["classify"], facade):
-        return Fail(reason)
+    # The facade is run as the observed file itself, so what it prints comes from that file. That
+    # it reads the persisted pipeline this fact observes is ModelStore's default route, checked here.
     if reason := repo.store_misreads(fitted):
         return Fail(reason)
-    return Pass(classify_output={repo.MODEL: label})
+    run = repo.classify(facade, repo.MODEL, "I am delighted by this news")
+    if run.returncode != 0:
+        return Fail(f"classify.py exited {run.returncode}: {run.stderr.strip()[-400:]}")
+    return Pass(classify_output={repo.MODEL: run.stdout.strip()})

@@ -14,8 +14,10 @@ catch a write. The references the scans confront the source with live in ``steps
 from __future__ import annotations
 
 import ast
+from collections.abc import Callable
 from pathlib import Path
-from unittest.mock import patch
+from types import ModuleType
+from typing import Any
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
@@ -59,13 +61,29 @@ def _loader_body(tree: ast.AST) -> set[int]:
     }
 
 
+class _Pandas:
+    """pandas, as one loader copy sees it: the real module, but with ``read_csv`` replaced."""
+
+    def __init__(self, pandas: ModuleType, read_csv: Callable[..., Any]) -> None:
+        """Hold pandas and the replacement reader."""
+        self._pandas = pandas
+        self.read_csv = read_csv
+
+    def __getattr__(self, name: str) -> Any:
+        """Everything else is pandas' own."""
+        return getattr(self._pandas, name)
+
+
 @strategy("r25:s_paths", consumes=["dataset_loader", "committed_splits"])
 def r25_s_paths(dataset_loader, committed_splits: dict) -> Outcome:
     """[check] Confront the loader's read paths with the committed data/ splits."""
     # Ask load_split for every split, with pandas' reader replaced by one that records the path it
     # is handed and returns the committed frame: what is confronted is the path the reader gets at
     # the end of load_split and from_csv, not one rebuilt from the loader's root. A loader that read
-    # through another function records nothing, and fails below.
+    # through another function records nothing, and fails below. The reader is replaced in a private
+    # copy of the loader only: pandas itself, and the loader other steps use, stay untouched.
+    loader = repo.private_copy(dataset_loader)
+    pandas = loader.pd
     handed: dict[tuple[str, str], list[str]] = {}
     for key in sorted(committed_splits):
         calls = handed.setdefault(key, [])
@@ -74,11 +92,11 @@ def r25_s_paths(dataset_loader, committed_splits: dict) -> Outcome:
             _calls.append(str(path))
             return _frame.copy()
 
-        with patch.object(dataset_loader.pd, "read_csv", reader):
-            try:
-                dataset_loader.load_split(*key)
-            except (OSError, ValueError) as error:
-                return Fail(f"the loader refuses the committed {key}: {error}")
+        loader.pd = _Pandas(pandas, reader)
+        try:
+            loader.load_split(*key)
+        except (OSError, ValueError) as error:
+            return Fail(f"the loader refuses the committed {key}: {error}")
     stray = {
         key: paths
         for key, paths in handed.items()
