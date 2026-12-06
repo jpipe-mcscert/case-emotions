@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures, repo, report as report_lib
+from steps.lib import fixtures, repo, report as report_lib, schema
 
 #: The four numbers a report must carry: the overall rate and one per identity axis.
 FLIP_RATE_LINES: tuple[str, ...] = (
@@ -27,7 +27,7 @@ def r18_s_known(flip_rate_fixture: tuple) -> Outcome:
     from src.metrics import flip_rate
 
     for index, (rows, predictions, expected) in enumerate(flip_rate_fixture):
-        frame = pd.DataFrame(rows, columns=["group_id", "gender", "ethnicity", "age_group"])
+        frame = pd.DataFrame(rows, columns=["group_id", *schema.IDENTITY_AXES])
         scored = flip_rate(frame, predictions).as_dict()
         wrong = {n: scored[n] for n, v in expected.items() if not fixtures.agrees(scored[n], v)}
         if wrong:

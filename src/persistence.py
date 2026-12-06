@@ -35,11 +35,9 @@ from typing import Any
 import joblib
 from sklearn.pipeline import Pipeline
 
-logger = logging.getLogger(__name__)
+from . import REPO_ROOT
 
-#: Repository root - the parent of the ``src/`` package - used to resolve the ``model/`` folder,
-#: mirroring :data:`src.data._REPO_ROOT`.
-_REPO_ROOT: Path = Path(__file__).resolve().parent.parent
+logger = logging.getLogger(__name__)
 
 #: Environment variable that relocates the default ``model/`` root.
 MODEL_DIR_VARIABLE: str = "EMOTION_MODEL_DIR"
@@ -67,7 +65,7 @@ class ModelStore:
         """
         if root is None:
             relocated = os.environ.get(MODEL_DIR_VARIABLE)
-            root = Path(relocated) if relocated else _REPO_ROOT / "model"
+            root = Path(relocated) if relocated else REPO_ROOT / "model"
         self.root = root
 
     def _version_dir(self, version: str) -> Path:

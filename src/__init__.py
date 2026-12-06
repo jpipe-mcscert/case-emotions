@@ -2,15 +2,21 @@
 
 This package holds *all* pipeline logic (SPECS section 6); the ``run_vN.py`` entry points are thin and
 differ only by configuration. This module is the single source of truth for the domain constants
-shared across :mod:`src.data`, :mod:`src.model`, :mod:`src.metrics` (and, later, ``src.wheel``):
-the ordered Plutchik emotion labels, the identity-column specification, and the project-wide random
-seed that keeps every run deterministic (R30).
+shared across :mod:`src.data`, :mod:`src.model`, :mod:`src.metrics`, :mod:`src.wheel` and
+:mod:`src.persistence`: the ordered Plutchik emotion labels, the identity-column specification, the
+project-wide random seed that keeps every run deterministic (R30), and the repository root the
+committed ``data/`` and the persisted ``model/`` are resolved under.
 """
 
 from __future__ import annotations
 
+from pathlib import Path
+
+#: Repository root - the parent of the ``src/`` package - under which ``data/`` and ``model/`` live.
+REPO_ROOT: Path = Path(__file__).resolve().parent.parent
+
 #: The eight Plutchik primary emotions in wheel order, positions 0-7 (SPECS section 1.1, section 4.3).
-#: Order is significant: ``src.wheel`` will define distance over these positions.
+#: Order is significant: ``src.wheel`` defines distance over these positions.
 EMOTIONS: tuple[str, ...] = (
     "joy",  # 0
     "trust",  # 1

@@ -97,18 +97,16 @@ class EmotionClassifier:
         self.cost_sensitive = cost_sensitive
         self.pipeline: Pipeline | None = None
 
-    def _build_pipeline(self, categorical_columns: list[str],
-                        cost_minimizing: bool = False, calibrate: bool = False) -> Pipeline:
+    def _build_pipeline(self, categorical_columns: list[str]) -> Pipeline:
         """Compose the feature transformer (for the given categorical columns) with the classifier.
+
+        When :attr:`cost_sensitive` is set (v3, SPECS section 5.3), the base classifier is wrapped in
+        :class:`~sklearn.calibration.CalibratedClassifierCV` (if :data:`CALIBRATION_METHOD` is set)
+        so its posteriors are calibrated, then in :class:`CostMinimizingClassifier` so ``predict``
+        returns the least-expected-cost emotion under the convex :data:`COST_POWER` cost.
 
         Args:
             categorical_columns: Protected-attribute columns to one-hot-encode (empty => text only).
-            calibrate: When ``True`` and :data:`CALIBRATION_METHOD` is set, wrap the base classifier
-                in :class:`~sklearn.calibration.CalibratedClassifierCV` so its posteriors are
-                calibrated before the decision (v3, SPECS section 5.3).
-            cost_minimizing: When ``True``, wrap the (optionally calibrated) classifier in
-                :class:`CostMinimizingClassifier` so ``predict`` returns the least-expected-cost
-                emotion under the convex :data:`COST_POWER` cost (v3 decisions, SPECS section 5.3).
         """
         # LogisticRegressionCV cross-validates C over C_GRID and refits on the full training split;
         # it is multinomial for multiclass targets under the default L-BFGS solver (R8). l1_ratios
@@ -122,9 +120,9 @@ class EmotionClassifier:
         # v3's decision model: calibrate the posteriors (so the Bayes argmin is well-founded), then
         # wrap in the cost-minimizing decision. Both stay inside the pipeline, so a persisted model
         # keeps calibrating and deciding by minimum cost with no extra wiring (SPECS section 10).
-        if calibrate and CALIBRATION_METHOD is not None:
+        if self.cost_sensitive and CALIBRATION_METHOD is not None:
             classifier = CalibratedClassifierCV(classifier, method=CALIBRATION_METHOD, cv=CV_FOLDS)
-        if cost_minimizing:
+        if self.cost_sensitive:
             classifier = CostMinimizingClassifier(classifier, cost_power=COST_POWER)
         return Pipeline(
             steps=[
@@ -134,8 +132,7 @@ class EmotionClassifier:
         )
 
     @classmethod
-    def from_pipeline(cls, pipeline: Pipeline,
-                      random_state: int = RANDOM_STATE) -> "EmotionClassifier":
+    def from_pipeline(cls, pipeline: Pipeline) -> "EmotionClassifier":
         """Wrap an already-fitted pipeline (e.g. one loaded from disk) as a classifier (SPECS section 10.2).
 
         Used by the classify facade: :class:`~src.persistence.ModelStore` returns the bare fitted
@@ -145,12 +142,11 @@ class EmotionClassifier:
 
         Args:
             pipeline: A fitted scikit-learn pipeline (feature transformer + classifier).
-            random_state: Seed recorded for reference; the pipeline is already fitted.
 
         Returns:
             An :class:`EmotionClassifier` whose :attr:`pipeline` is the given fitted one.
         """
-        instance = cls(random_state=random_state)
+        instance = cls()
         instance.pipeline = pipeline
         return instance
 
@@ -176,8 +172,7 @@ class EmotionClassifier:
         # v3's final model calibrates its posteriors and decides by minimum convex cost (the
         # CostMinimizingClassifier wrapper); v1/v2 decide by argmax. Either way the fit is on the true
         # labels - cost-sensitivity lives entirely in the (persisted) decision, not the targets.
-        self.pipeline = self._build_pipeline(
-            categorical_columns, cost_minimizing=self.cost_sensitive, calibrate=self.cost_sensitive)
+        self.pipeline = self._build_pipeline(categorical_columns)
         self.pipeline.fit(dataset.X, dataset.y)
         # Trace the cross-validated choice so a run can be traced (R27). C_ holds the selected C (one
         # value under the multinomial fit); unwrap the cost-minimizing decision wrapper to reach it.

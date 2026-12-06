@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures
+from steps.lib import schema
 
 
 @strategy("r14:s_rule", consumes=["decision_rule"])
@@ -21,7 +21,7 @@ def r14_s_rule(decision_rule: dict) -> Outcome:
     """[check] Run the rule on a probability split between two opposite emotions."""
     import numpy as np
 
-    wheel = list(fixtures.EMOTIONS)
+    wheel = list(schema.WHEEL)
     # Mass split evenly between joy (0) and sadness (4) - opposite poles, distance 4. Argmax
     # would take either pole; minimising expected cost should take a label between them.
     posterior = np.zeros((1, len(wheel)))

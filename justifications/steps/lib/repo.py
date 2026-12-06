@@ -81,13 +81,20 @@ def is_module_file(module: ModuleType, path: Path) -> bool:
     return Path(module.__file__).resolve() == path.resolve()
 
 
+def imported_elsewhere(module: ModuleType, path: Path) -> str | None:
+    """Why ``module`` is not the file the evidence observed, or ``None`` if it is."""
+    if is_module_file(module, path):
+        return None
+    return f"{module.__name__} was imported from {module.__file__}, not {path}"
+
+
 # --- source artifacts ----------------------------------------------------------------
 
 
-def imported_modules(path: Path) -> set[str]:
-    """The top-level modules one source file imports, by AST - no execution involved."""
+def imported_modules(source: str) -> set[str]:
+    """The top-level modules a source text imports, by AST - no execution involved."""
     modules: set[str] = set()
-    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+    for node in ast.walk(ast.parse(source)):
         if isinstance(node, ast.Import):
             modules.update(alias.name.split(".")[0] for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
@@ -241,13 +248,12 @@ def raw_frames(paths: list[Path]) -> dict[tuple[str, str], Any]:
 def counterfactual_groups(paths: list[Path]) -> dict[str, dict[Any, dict[str, set]]]:
     """Each tier's counterfactual split as its groups: the identity cells, texts and emotions of each.
 
-    The identity cell is a tuple in ``PROTECTED_ATTRIBUTES`` order, so a check can confront a
-    group with the 3x3x3 cross product without re-deriving the axis order.
+    The identity cell is a tuple in ``schema.IDENTITY_AXES`` order, the order R22 builds the
+    3x3x3 cross product in, so a check confronts the two without re-deriving the axis order.
     """
-    src_on_path()
-    from src import PROTECTED_ATTRIBUTES
+    from steps.lib import schema
 
-    axes = list(PROTECTED_ATTRIBUTES)
+    axes = list(schema.IDENTITY_AXES)
     grouped: dict[str, dict[Any, dict[str, set]]] = {}
     for (tier, _), frame in raw_frames(paths).items():
         grouped[tier] = {
@@ -276,6 +282,11 @@ def dataset(path: Path, *, drop_protected: bool = False) -> Any:
     return loaded.drop(*PROTECTED_ATTRIBUTES) if drop_protected else loaded
 
 
+def argued_view(path: Path) -> Any:
+    """A committed split as the version under argument feeds it: a fair one drops the attributes."""
+    return dataset(path, drop_protected=MODEL in FAIR_VERSIONS)
+
+
 def digests(paths: list[Path]) -> dict[str, str]:
     """A SHA-256 of each file, keyed by its path relative to the repository."""
     return {
@@ -285,6 +296,26 @@ def digests(paths: list[Path]) -> dict[str, str]:
 
 
 # --- what a run produced -------------------------------------------------------------
+
+
+def version_records(paths: dict[str, Path]) -> tuple[dict[str, Any], str | None]:
+    """Each version's ``metrics.json``, read, and why one is not that version's run, if one is not."""
+    records = {version: json_document(path) for version, path in paths.items()}
+    for version, record in records.items():
+        if reason := unargued(record, version):
+            return records, reason
+    return records, None
+
+
+def store_misreads(fitted: Path) -> str | None:
+    """Why ``ModelStore`` would load a pipeline other than ``fitted``, or ``None`` if it loads it."""
+    src_on_path()
+    from src.persistence import ModelStore
+
+    reads = ModelStore().root / MODEL / fitted.name
+    if reads.resolve() != fitted.resolve():
+        return f"ModelStore reads {reads}, not {fitted}"
+    return None
 
 
 def unargued(record: dict[str, Any], version: str) -> str | None:

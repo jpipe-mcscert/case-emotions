@@ -11,8 +11,7 @@ import re
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-#: The stage marker convention: `# Step N - <what the stage does>` (CLAUDE.md, R28).
-MARKER = re.compile(r"^\s*#\s*Step\s+(\d+)\s*-", re.MULTILINE)
+from steps.lib.stages import MARKER
 
 #: The logged announcement a marked stage is expected to carry beside it.
 STEP_LOG = re.compile(r'logger\.info\(\s*"Step\s+(\d+)\s')

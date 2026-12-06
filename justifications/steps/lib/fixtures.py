@@ -15,7 +15,7 @@ with ``d(a, b) = min(|i - j|, 8 - |i - j|)``.
 
 from __future__ import annotations
 
-EMOTIONS = ("joy", "trust", "fear", "surprise", "sadness", "disgust", "anger", "anticipation")
+from steps.lib.schema import WHEEL as EMOTIONS
 
 #: Decimal places at which a computed score must agree with its hand-derived expectation. The
 #: expectations are exact rationals like ``(2/3 + 2/3 + 1) / 8``, so both sides are rounded -

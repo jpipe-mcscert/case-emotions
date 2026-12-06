@@ -18,6 +18,8 @@ import itertools
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
+from steps.lib import repo
+
 #: All an entry point may import: its argument parsing, its logging, and the shared package.
 ALLOWED_IMPORTS: frozenset[str] = frozenset({"__future__", "argparse", "logging", "src"})
 
@@ -30,17 +32,6 @@ _COMPUTATION = (
     ast.BinOp, ast.BoolOp, ast.Compare, ast.IfExp, ast.For, ast.While, ast.If,
     ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp, ast.Lambda,
 )
-
-
-def _imports(source: str) -> set[str]:
-    """The top-level packages a source file imports."""
-    packages: set[str] = set()
-    for node in ast.walk(ast.parse(source)):
-        if isinstance(node, ast.Import):
-            packages.update(alias.name.split(".")[0] for alias in node.names)
-        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
-            packages.add(node.module.split(".")[0])
-    return packages
 
 
 def _definitions(source: str) -> set[str]:
@@ -84,7 +75,7 @@ def r29_s_read(entry_points: dict, pipeline_source: dict) -> Outcome:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 provided.add(node.name)
     for name, source in sorted(entry_points.items()):
-        outside = _imports(source) - ALLOWED_IMPORTS
+        outside = repo.imported_modules(source) - ALLOWED_IMPORTS
         if outside:
             return Fail(f"{name} reaches for {sorted(outside)}, outside src/")
         own = _definitions(source) - ALLOWED_DEFINITIONS
