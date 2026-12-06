@@ -8,28 +8,29 @@ restating it - which is why the node names here are `r19_base`, the argument bef
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures, report as report_lib
+from steps.lib import fixtures, repo, report as report_lib
 
 
-@jpipe_link("r19_base:s_known")
-@jpipe(consume=["distance_fixture"])
-def r19_s_known(distance_fixture) -> bool:
+@strategy("r19_base:s_known", consumes=["distance_fixture"])
+def r19_s_known(distance_fixture: tuple) -> Outcome:
     """[check] Confront distance and severe-error rate on known-answer pairs with expected scores."""
+    repo.src_on_path()
     from src.metrics import emotion_distance
 
-    for truth, predicted, expected in distance_fixture:
+    for index, (truth, predicted, expected) in enumerate(distance_fixture):
         scored = emotion_distance(truth, predicted).as_dict()
-        if not all(fixtures.agrees(scored[name], value) for name, value in expected.items()):
-            return False
-    return True
+        wrong = {n: scored[n] for n, v in expected.items() if not fixtures.agrees(scored[n], v)}
+        if wrong:
+            return Fail(f"case {index}: {wrong}, expected {expected}")
+    return Pass()
 
 
-@jpipe_link("r19_base:s_lines")
-@jpipe(consume=["metrics_report"])
-def r19_s_lines(metrics_report) -> bool:
+@strategy("r19_base:s_lines", consumes=["metrics_report"])
+def r19_s_lines(metrics_report: str) -> Outcome:
     """[check] Check the report for the mean distance and severe-error rate lines."""
-    reported = report_lib.values(metrics_report)
-    return "mean_distance" in reported and "severe_error_rate" in reported
+    missing = {"mean_distance", "severe_error_rate"} - set(report_lib.values(metrics_report))
+    if missing:
+        return Fail(f"the report lacks {sorted(missing)}")
+    return Pass()

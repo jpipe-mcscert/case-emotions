@@ -12,8 +12,7 @@ from __future__ import annotations
 
 import itertools
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import fixtures
 
@@ -27,26 +26,24 @@ def _closed_form(a: str, b: str) -> int:
     return min(abs(i - j), len(WHEEL) - abs(i - j))
 
 
-@jpipe_link("r15:s_cases")
-@jpipe(consume=["distance_function"])
-def r15_s_cases(distance_function) -> bool:
+@strategy("r15:s_cases", consumes=["distance_function"])
+def r15_s_cases(distance_function) -> Outcome:
     """[check] Confront distance() with the closed form on self, adjacent and opposite pairs."""
     # Every pair, so the three cases R15 names - self 0, adjacent 1, opposite 4 - are covered
     # along with everything between them.
-    return all(
-        distance_function(a, b) == _closed_form(a, b)
-        for a, b in itertools.product(WHEEL, repeat=2)
-    )
+    for a, b in itertools.product(WHEEL, repeat=2):
+        if distance_function(a, b) != _closed_form(a, b):
+            return Fail(f"distance({a}, {b}) is {distance_function(a, b)}, not {_closed_form(a, b)}")
+    return Pass()
 
 
-@jpipe_link("r15:s_cells")
-@jpipe(consume=["cost_matrix"])
-def r15_s_cells(cost_matrix) -> bool:
+@strategy("r15:s_cells", consumes=["cost_matrix"])
+def r15_s_cells(cost_matrix) -> Outcome:
     """[check] Compare each cost-matrix cell with the distance function's value."""
     if cost_matrix.shape != (len(WHEEL), len(WHEEL)):
-        return False
-    return all(
-        float(cost_matrix[i][j]) == float(_closed_form(a, b))
-        for i, a in enumerate(WHEEL)
-        for j, b in enumerate(WHEEL)
-    )
+        return Fail(f"the cost matrix is {cost_matrix.shape}, not 8x8")
+    for i, a in enumerate(WHEEL):
+        for j, b in enumerate(WHEEL):
+            if float(cost_matrix[i][j]) != float(_closed_form(a, b)):
+                return Fail(f"cell ({a}, {b}) is {cost_matrix[i][j]}, not {_closed_form(a, b)}")
+    return Pass()

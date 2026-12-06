@@ -8,8 +8,7 @@ drifts the moment anyone re-locks.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 
 def _version_of(specifier) -> str:
@@ -17,22 +16,29 @@ def _version_of(specifier) -> str:
     return specifier if isinstance(specifier, str) else specifier.get("version", "")
 
 
-@jpipe_link("r10:s_specs")
-@jpipe(consume=["pipfile"])
-def r10_s_specs(pipfile) -> bool:
+@strategy("r10:s_specs", consumes=["pipfile"])
+def r10_s_specs(pipfile: dict) -> Outcome:
     """[check] Confront each declared package's version specifier with the exact == form."""
     declared = pipfile.get("packages", {})
-    return bool(declared) and all(
-        _version_of(specifier).startswith("==") for specifier in declared.values()
-    )
+    if not declared:
+        return Fail("the Pipfile declares no package")
+    loose = sorted(name for name, spec in declared.items() if not _version_of(spec).startswith("=="))
+    if loose:
+        return Fail(f"not pinned with ==: {loose}")
+    return Pass()
 
 
-@jpipe_link("r10:s_lock")
-@jpipe(consume=["pipfile_lock"])
-def r10_s_lock(pipfile_lock) -> bool:
+@strategy("r10:s_lock", consumes=["pipfile_lock"])
+def r10_s_lock(pipfile_lock: dict) -> Outcome:
     """[check] Confront the lock's resolved entries with the exact-version and hash form."""
     resolved = pipfile_lock.get("default", {})
-    return bool(resolved) and all(
-        entry.get("version", "").startswith("==") and entry.get("hashes")
-        for entry in resolved.values()
+    if not resolved:
+        return Fail("the lock resolves no runtime distribution")
+    loose = sorted(
+        name
+        for name, entry in resolved.items()
+        if not (entry.get("version", "").startswith("==") and entry.get("hashes"))
     )
+    if loose:
+        return Fail(f"resolved without an exact version and hashes: {loose}")
+    return Pass()

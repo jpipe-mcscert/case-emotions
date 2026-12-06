@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "the_pipeline_runs_cpu_only_with_no_gpu_and_no_network_access_r9",
       "id": "r9:c",
       "label": "The pipeline runs CPU-only, with no GPU and no network access (R9)",
       "type": "conclusion"
     },
     {
-      "escaped": "a_run_reaches_a_gpu_or_the_network_only_through_a_capability_both_present_in_the_environment_and_invoked_by_the_code",
       "id": "r9:s",
       "label": "A run reaches a GPU or the network only through a capability both present in the environment and invoked by the code",
       "type": "strategy"
     },
     {
-      "escaped": "the_resolved_environment_offers_no_gpu_or_network_capability",
       "id": "r9:sc_stack",
       "label": "The resolved environment offers no GPU or network capability",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_lock_s_resolved_distributions_with_the_gpu_network_denylist_none_is_present",
       "id": "r9:s_allow",
       "label": "Confront the lock's resolved distributions with the GPU/network denylist; none is present",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_pipfile_lock",
       "id": "r9:e_pipfile",
       "label": "The committed Pipfile.lock",
       "type": "evidence"
     },
     {
-      "escaped": "the_pipeline_code_invokes_no_gpu_or_network_capability",
       "id": "r9:sc_imports",
       "label": "The pipeline code invokes no GPU or network capability",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "scan_every_pipeline_source_file_s_imports_for_a_gpu_or_network_module",
       "id": "r9:s_scan",
       "label": "Scan every pipeline source file's imports for a GPU or network module",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_pipeline_source_src_and_the_run_v_py_classify_py_entry_points",
       "id": "r9:e_source",
       "label": "The committed pipeline source: src/ and the run_v*.py / classify.py entry points",
       "type": "evidence"

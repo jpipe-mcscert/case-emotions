@@ -9,20 +9,20 @@ from __future__ import annotations
 
 import itertools
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo
 
 
-@jpipe_link("r21:s")
-@jpipe(consume=["committed_splits"])
-def r21_s(committed_splits) -> bool:
+@strategy("r21:s", consumes=["committed_splits"])
+def r21_s(committed_splits: dict) -> Outcome:
     """[check] Intersect the three splits' message sets pairwise, in each tier."""
     for tier in repo.TIERS:
         messages = {
             split: set(committed_splits[(tier, split)]["text"]) for split in repo.SPLITS
         }
-        if any(a & b for a, b in itertools.combinations(messages.values(), 2)):
-            return False
-    return True
+        for (a, left), (b, right) in itertools.combinations(messages.items(), 2):
+            shared = left & right
+            if shared:
+                return Fail(f"{tier}: {len(shared)} messages are in both {a} and {b}")
+    return Pass()

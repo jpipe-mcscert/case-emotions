@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "a_run_trains_and_reports_its_metrics_r16",
       "id": "r16:c",
       "label": "A run trains and reports its metrics (R16)",
       "type": "conclusion"
     },
     {
-      "escaped": "an_execution_is_answerable_only_if_it_trains_on_train_and_prints_the_dashboard",
       "id": "r16:s",
       "label": "An execution is answerable only if it trains on train and prints the dashboard",
       "type": "strategy"
     },
     {
-      "escaped": "training_is_fed_the_training_split",
       "id": "r16:sc_train",
       "label": "Training is fed the training split",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_split_each_entry_point_hands_to_training_with_train_csv",
       "id": "r16:s_split",
       "label": "Confront the split each entry point hands to training with train.csv",
       "type": "strategy"
     },
     {
-      "escaped": "the_run_v_py_entry_points",
       "id": "r16:e_entry",
       "label": "The run_v*.py entry points",
       "type": "evidence"
     },
     {
-      "escaped": "the_report_names_the_version_and_carries_every_metric_line",
       "id": "r16:sc_report",
       "label": "The report names the version and carries every metric line",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "check_a_run_s_report_for_the_version_header_and_each_metric_line",
       "id": "r16:s_lines",
       "label": "Check a run's report for the version header and each metric line",
       "type": "strategy"
     },
     {
-      "escaped": "the_metrics_report_a_run_prints",
       "id": "r16:e_report",
       "label": "The metrics report a run prints",
       "type": "evidence"

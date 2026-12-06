@@ -104,39 +104,52 @@ moves to its own top-level `.jd` — a goal file must never be loaded by another
 **The Python bindings split where the corpus actually splits: facts are shared, checks are not.**
 Eight artifacts are cited by more than one requirement — the entry points by seven of them — while
 *no* strategy label is ever shared. So `steps/bindings/facts.py` holds every fact, one function per
-artifact, and each `steps/bindings/rNN.py` holds only that requirement's checks. It is also how the
-runner sees the world: its context is one flat namespace with a single producer per variable.
+artifact, and each `steps/bindings/rNN.py` holds only that requirement's checks.
 
-**A shared fact names every requirement that cites it.** It carries one `@jpipe_link` per citing
-requirement, in the language of that requirement's own `.jd`:
+**A shared fact names every requirement that cites it.** Its step lists one id per citing
+requirement, in the language of that requirement's own `.jd`, and declares the files it reads:
 
 ```python
-@jpipe_link("r16:e_entry")   @jpipe_link("r25:e_entry")   @jpipe_link("r27:e_entry")
-@jpipe_link("r28:e")         @jpipe_link("r29:e_entry")   @jpipe_link("r30:e_entry")
-@jpipe_link("r33:e_entry")
-@jpipe(produce=["entry_points"])
-def fact_entry_points(produce) -> bool:
+@evidence(
+    "r16:e_entry", "r25:e_entry", "r27:e_entry", "r28:e", "r29:e_entry", "r30:e_entry",
+    "r33:e_entry",
+    observes={"entry_points": "../../../run_v*.py"},
+    produces=["entry_points"],
+)
+def fact_entry_points(entry_points: list[Path]) -> Outcome:
     """[fact] The run_v*.py entry points."""
+    return Pass(entry_points=repo.texts(entry_points))
 ```
 
 That is what keeps the models independently runnable: `make run-r16` executes a model whose node is
-literally `r16:e_entry`, so a fact carrying only one of the seven keys would leave the other six
-requirements unrunnable. In the composed model the keys collapse onto the one unified node — the
-runner matches a key as a trailing suffix of a node's id *or any of its aliases*, so one key
-matches and the rest name nothing and are ignored. Note that the three `refine` files declare
-`rNN_base`, so their keys read `r19_base:e_report`.
+literally `r16:e_entry`, so a fact carrying only one of the seven ids would leave the other six
+requirements unrunnable. In the composed model every id names the one unified node: the runner
+resolves an id against a node's id *and all of its aliases*. In a requirement's own model the ids of
+the other six name nothing, and are left out. Note that the three `refine` files declare
+`rNN_base`, so their ids read `r19_base:e_report`.
+
+**One step, one node.** All of a step's ids must name the same node. Two artifacts that look alike
+but stay separate nodes get a step each: R23 and R24 both read `data/generate.py`, and R14 and R24
+both read per-version `metrics.json` files, but their labels differ, so jPipe keeps them apart. Their
+steps share their code in `steps/lib/repo.py` instead.
 
 **Nothing binds a positional id.** jPipe unifies a node reached by several paths into
-`deployable:unified_N`, where `N` renumbers whenever the corpus changes. The step library never
-writes one; `make audit` is what checks that every key still resolves, and resolves to exactly one
-node.
+`deployable:unified_N`, where `N` renumbers whenever the corpus changes. The hand-written steps never
+name one; `make validate` checks, for every model, that every evidence and strategy has exactly one
+step and that every value a check consumes is produced by a step below it.
+
+**The evidence declares what it reads.** Each fact lists its files in `observes`, relative to
+`facts.py` (`../../../` is the repository root). The runner hands them in, records each one's SHA-256
+in its report, and fails the evidence without calling it when one is missing, so a report says
+exactly which artifacts the verdict stands on. A fact that imports a module (the loader, the wheel,
+the fixtures) also checks that it came from the file it declares.
 
 **The strategies that combine verdicts are bound structurally.** A requirement's top strategy stands
 over sub-conclusions, not evidence, and so does every `assemble` — 47 of them in `deployable`. They
 carry no check of their own, and the runner already sinks a failed leg by SKIP before their code
 could run, so `steps/bindings/structural.py` binds them all in one loop over the model being run.
-Sub-conclusions are left unbound entirely: an unbound one defaults to PASS and skips when a leg
-below it fails, which is exactly the behaviour wanted.
+Sub-conclusions are left unbound entirely: an unbound one passes when its legs do and is skipped
+when a leg below it fails, which is exactly the behaviour wanted.
 
 ## Layout
 
@@ -149,10 +162,10 @@ justifications/
     r*.jd                                            # 34 requirement arguments, shared and goal-agnostic
   steps/
     lib/                                             # imported, never loaded by the runner
-      repo.py                                        #   the repository's artifacts, read in-process
+      repo.py                                        #   the repository's artifacts, read from the paths a fact observes
+      observables.py                                 #   the installed environment, observed like a file
       graph.py                                       #   reading a compiled model as a graph
       schema.py  report.py  fixtures.py              #   the SPECS references the checks confront
-      audit.py                                       #   `make audit`
     bindings/                                        # loaded by the runner: -l 'steps/bindings/*.py'
       facts.py                                       #   every fact, one per artifact
       structural.py                                  #   the combining strategies, bound in one loop
@@ -162,7 +175,7 @@ justifications/
 ```
 
 `lib/` sits outside the glob deliberately: a module loaded both by `import` and by the runner's
-file loader becomes two distinct module objects, which would register its variables twice.
+file loader becomes two distinct module objects, which would declare its steps twice.
 
 ### Why 34 requirement files and not 35
 
@@ -182,19 +195,20 @@ tension table in GOALS.md.
 
 ## Running it
 
-`jpipe-runner` ships as a pipenv dev-dependency (>= 3.5.0, for its alias and suffix binding), so the
-checks run in the same environment as the rest of the project. The compiler, `jpipe`, is a separate
-tool installed via Homebrew or apt. Everything goes through the Makefile, from this folder:
+`jpipe-runner` 4 ships as a pipenv dev-dependency, so the checks run in the same environment as
+the rest of the project. The compiler, `jpipe` 4, is a separate tool installed via Homebrew or apt.
+Everything goes through the Makefile, from this folder:
 
 ```
 make models                  # compile every .jd to its own runnable models/*.json
 make diagrams                # render every .jd to diagrams/*.svg
 
+make train                   # train v1, v2 and v3 at JPIPE_TIER, if anything changed
 make run-r13                 # run one requirement
 make run-g6_efficiency       # run one goal
 make run                     # run the complete argument (= run-deployable)
 
-make audit                   # unbound nodes, unresolved keys, incomplete @jpipe_link stacks
+make validate                # dry-run the step library against all 42 models, --strict
 make check                   # the jpipe compile gate over every .jd
 ```
 
@@ -204,9 +218,15 @@ Two environment variables (both read in `steps/lib/repo.py`) choose *what* gets 
 - `JPIPE_TIER` — which dataset tier it reads (default `rich`, the canonical dataset). `smoke` keeps
   an iteration cheap.
 
-The evidence runs the real checks. Facts that need a trained model produce one: if
-`model/<version>/metrics.json` is missing or was written at another tier, the fact runs
-`run_<version>.py` in-process (~17s at the rich tier) and reads what it wrote. Nothing here shells
+The evidence runs the real checks, but it never trains. `make train` runs each `run_vN.py` at
+`JPIPE_TIER` and keeps what the run left under `../model/<version>/`: `pipeline.joblib` and
+`metrics.json`, and beside them the report it printed (`report.txt`) and the trace it logged
+(`trace.log`). It retrains a version only when its entry point, `src/`, the tier's data or the tier
+itself changed (about two minutes for all three at the rich tier), and every `run-*` target depends
+on it. The facts observe those files, and refuse a `metrics.json` that records another version or
+tier. Each version's artifacts come from one run, and no step writes a file another step reads: the
+only fact that runs a pipeline itself (R25, the CSV digests across a run) runs it in a child process
+whose `model/` is a scratch folder, through `EMOTION_MODEL_DIR` (SPECS §10.1). Nothing here shells
 out to `pytest` — the assurance case reads the repository itself, so it stands on the artifacts
 rather than on the test suite's verdicts.
 
@@ -254,10 +274,10 @@ name (`g2_...`) while requirement arguments stay goal-agnostic under `requiremen
 tracing it back to GOALS / REQUIREMENTS / DECISIONS; and the concrete *how* of each check stays in the
 step docstrings, not in the `.jd`.
 
-For the bindings: a fact surfaces an artifact and judges nothing, a check judges and reads nothing
-else; facts live in `facts.py` and carry a `@jpipe_link` for every citing requirement; checks live
-in their requirement's module; function names and produced-variable names are one flat global
-namespace, so both are prefixed. The references a check confronts an artifact with — the schema, the
+For the bindings: a fact surfaces an artifact, declares the files it reads in `observes`, and judges
+nothing; a check judges and reads nothing else; every step returns `Pass(...)` or `Fail("why")`; facts
+live in `facts.py` and name every citing requirement among their ids; checks live in their
+requirement's module, prefixed with it (`r13_s_cols`). The references a check confronts an artifact with — the schema, the
 denylists, the metric expectations — are restated in `steps/lib/`, not imported from `src/` or
 `tests/`: an argument that read its reference out of the implementation would let a change to the
 code redefine what the code is held to.

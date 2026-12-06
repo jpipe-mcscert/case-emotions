@@ -10,17 +10,17 @@ from __future__ import annotations
 
 import ast
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import report as report_lib
 
 
-@jpipe_link("r16:s_split")
-@jpipe(consume=["entry_points"])
-def r16_s_split(entry_points) -> bool:
+@strategy("r16:s_split", consumes=["entry_points"])
+def r16_s_split(entry_points: dict) -> Outcome:
     """[check] Confront the split each entry point hands to training with train.csv."""
-    for source in entry_points.values():
+    if not entry_points:
+        return Fail("no entry point to read")
+    for name, source in sorted(entry_points.items()):
         tree = ast.parse(source)
         # Which local name each split was loaded into: `train = load_split(tier, "train")`.
         loaded: dict[str, str] = {}
@@ -42,15 +42,19 @@ def r16_s_split(entry_points) -> bool:
             and node.args
             and isinstance(node.args[0], ast.Name)
         }
-        if not trained_on or any(loaded.get(name) != "train" for name in trained_on):
-            return False
-    return bool(entry_points)
+        if not trained_on:
+            return Fail(f"{name} trains on nothing it names")
+        if any(loaded.get(variable) != "train" for variable in trained_on):
+            return Fail(f"{name} trains on a split other than train")
+    return Pass()
 
 
-@jpipe_link("r16:s_lines")
-@jpipe(consume=["metrics_report"])
-def r16_s_lines(metrics_report) -> bool:
+@strategy("r16:s_lines", consumes=["metrics_report"])
+def r16_s_lines(metrics_report: str) -> Outcome:
     """[check] Check a run's report for the version header and each metric line."""
-    return report_lib.names_a_version(metrics_report) and not report_lib.missing_lines(
-        metrics_report
-    )
+    if not report_lib.names_a_version(metrics_report):
+        return Fail("the report names no version")
+    missing = report_lib.missing_lines(metrics_report)
+    if missing:
+        return Fail(f"the report lacks {sorted(missing)}")
+    return Pass()

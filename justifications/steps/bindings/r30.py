@@ -12,8 +12,7 @@ from __future__ import annotations
 
 import ast
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 #: The project seed (src/__init__.py), and the keyword through which a component receives it.
 SEED_NAME: str = "RANDOM_STATE"
@@ -46,12 +45,11 @@ def _carries_the_seed(source: str) -> set[str]:
     return carriers
 
 
-@jpipe_link("r30:s_inspect")
-@jpipe(consume=["pipeline_source", "entry_points"])
-def r30_s_inspect(pipeline_source, entry_points) -> bool:
+@strategy("r30:s_inspect", consumes=["pipeline_source", "entry_points"])
+def r30_s_inspect(pipeline_source: dict, entry_points: dict) -> Outcome:
     """[check] Confront each stochastic component in the source with the project seed."""
     seeded = 0
-    for source in {**pipeline_source, **entry_points}.values():
+    for name, source in {**pipeline_source, **entry_points}.items():
         carriers = _carries_the_seed(source)
         for node in ast.walk(ast.parse(source)):
             if not isinstance(node, ast.Call):
@@ -60,19 +58,25 @@ def r30_s_inspect(pipeline_source, entry_points) -> bool:
                 if keyword.arg != SEED_KEYWORD:
                     continue
                 value = keyword.value
-                name = value.id if isinstance(value, ast.Name) else getattr(value, "attr", None)
+                held = value.id if isinstance(value, ast.Name) else getattr(value, "attr", None)
                 # A literal seed, a None, or a name that never touched RANDOM_STATE all mean the
                 # component is seeded from somewhere other than the project seed.
-                if name not in carriers:
-                    return False
+                if held not in carriers:
+                    return Fail(f"{name}:{node.lineno} seeds a component from {ast.unparse(value)}")
                 seeded += 1
     # At least one component must be seeded: a pipeline that seeds nothing would pass vacuously.
-    return seeded > 0
+    if not seeded:
+        return Fail("no component is seeded at all")
+    return Pass()
 
 
-@jpipe_link("r30:s_compare")
-@jpipe(consume=["seeded_models"])
-def r30_s_compare(seeded_models) -> bool:
+@strategy("r30:s_compare", consumes=["seeded_models"])
+def r30_s_compare(seeded_models: tuple) -> Outcome:
     """[check] Compare the predictions of two trainings on the smoke tier."""
     first, second = seeded_models
-    return bool(first) and first == second
+    if not first:
+        return Fail("the trainings predicted nothing")
+    if first != second:
+        differing = sum(a != b for a, b in zip(first, second))
+        return Fail(f"two trainings from one seed disagree on {differing} predictions")
+    return Pass()

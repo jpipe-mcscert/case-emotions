@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "a_classify_tool_returns_exactly_one_plutchik_label_from_a_saved_model_r35",
       "id": "r35:c",
       "label": "A classify tool returns exactly one Plutchik label from a saved model (R35)",
       "type": "conclusion"
     },
     {
-      "escaped": "loading_is_read_in_the_source_the_single_label_in_what_comes_back",
       "id": "r35:s",
       "label": "Loading is read in the source, the single label in what comes back",
       "type": "strategy"
     },
     {
-      "escaped": "the_tool_loads_a_persisted_model_and_demands_no_protected_attribute",
       "id": "r35:sc_load",
       "label": "The tool loads a persisted model and demands no protected attribute",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "scan_classify_py_for_the_load_call_and_the_inputs_it_accepts",
       "id": "r35:s_load",
       "label": "Scan classify.py for the load call and the inputs it accepts",
       "type": "strategy"
     },
     {
-      "escaped": "the_classify_py_facade",
       "id": "r35:e_tool",
       "label": "The classify.py facade",
       "type": "evidence"
     },
     {
-      "escaped": "one_plutchik_label_comes_back_for_a_free_text_message",
       "id": "r35:sc_label",
       "label": "One Plutchik label comes back for a free-text message",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_what_classify_returns_with_a_single_label_from_the_eight_primaries",
       "id": "r35:s_label",
       "label": "Confront what classify() returns with a single label from the eight primaries",
       "type": "strategy"
     },
     {
-      "escaped": "the_label_classify_returns_per_persisted_version",
       "id": "r35:e_out",
       "label": "The label classify() returns, per persisted version",
       "type": "evidence"

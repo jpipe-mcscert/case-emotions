@@ -8,8 +8,7 @@ runs them.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 #: The units R32 names, and the callables a test must reach for to be exercising each.
 LOAD_BEARING: dict[str, tuple[str, ...]] = {
@@ -21,11 +20,13 @@ LOAD_BEARING: dict[str, tuple[str, ...]] = {
 }
 
 
-@jpipe_link("r32:s")
-@jpipe(consume=["committed_tests"])
-def r32_s(committed_tests) -> bool:
+@strategy("r32:s", consumes=["committed_tests"])
+def r32_s(committed_tests: dict) -> Outcome:
     """[check] Map each unit R32 names to the tests that exercise it."""
     suite = "\n".join(committed_tests.values())
-    return all(
-        any(f"{name}(" in suite for name in names) for names in LOAD_BEARING.values()
-    )
+    untested = [
+        unit for unit, names in LOAD_BEARING.items() if not any(f"{n}(" in suite for n in names)
+    ]
+    if untested:
+        return Fail(f"no test exercises {untested}")
+    return Pass()

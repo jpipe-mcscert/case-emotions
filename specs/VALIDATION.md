@@ -316,8 +316,9 @@ paths a run exercises. The same complementarity as R9's declared/resolved pair.
 
 **R33 (T) - persist the trained model so it reloads without retraining.**
 - **Artifact** - the pipeline a run persists (SPECS §10.1).
-- **Check** - reload it in a fresh process, apply it to inputs the original saw, and compare - without
-  any training step in between.
+- **Check** - reload it in a fresh process, apply it to the test split the original was scored on, and
+  compare the scores of the reloaded predictions with those the run recorded in `metrics.json` -
+  without any training step in between.
 - **Verdict** - the persisted object is the whole fitted pipeline and reproduces the run's
   predictions.
 

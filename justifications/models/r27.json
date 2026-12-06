@@ -1,25 +1,21 @@
 {
   "elements": [
     {
-      "escaped": "each_pipeline_step_is_traceable_in_the_logs_r27",
       "id": "r27:c",
       "label": "Each pipeline step is traceable in the logs (R27)",
       "type": "conclusion"
     },
     {
-      "escaped": "confront_a_run_s_step_records_with_the_entry_point_s_stage_markers",
       "id": "r27:s",
       "label": "Confront a run's step records with the entry point's stage markers",
       "type": "strategy"
     },
     {
-      "escaped": "the_log_trace_a_run_emits",
       "id": "r27:e_trace",
       "label": "The log trace a run emits",
       "type": "evidence"
     },
     {
-      "escaped": "the_run_v_py_entry_points",
       "id": "r27:e_entry",
       "label": "The run_v*.py entry points",
       "type": "evidence"

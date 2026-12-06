@@ -12,35 +12,34 @@ look like a regression rather than a trade.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures, report as report_lib
+from steps.lib import fixtures, repo, report as report_lib
 
 #: The accuracy and macro-F1 floor a version must clear on the test split.
 BAR: float = 0.80
 
 
-@jpipe_link("r17:s_known")
-@jpipe(consume=["performance_fixture"])
-def r17_s_known(performance_fixture) -> bool:
+@strategy("r17:s_known", consumes=["performance_fixture"])
+def r17_s_known(performance_fixture: tuple) -> Outcome:
     """[check] Confront both metrics on known-answer predictions with the expected scores."""
+    repo.src_on_path()
     from src.metrics import accuracy_f1
 
-    for truth, predicted, expected in performance_fixture:
+    for index, (truth, predicted, expected) in enumerate(performance_fixture):
         score = accuracy_f1(truth, predicted)
         if not fixtures.agrees(score.accuracy, expected["accuracy"]):
-            return False
+            return Fail(f"case {index}: accuracy {score.accuracy}, expected {expected['accuracy']}")
         if not fixtures.agrees(score.macro_f1, expected["macro_f1"]):
-            return False
-    return True
+            return Fail(f"case {index}: macro-F1 {score.macro_f1}, expected {expected['macro_f1']}")
+    return Pass()
 
 
-@jpipe_link("r17:s_bar")
-@jpipe(consume=["metrics_report"])
-def r17_s_bar(metrics_report) -> bool:
+@strategy("r17:s_bar", consumes=["metrics_report"])
+def r17_s_bar(metrics_report: str) -> Outcome:
     """[check] Confront the reported accuracy and macro-F1 with the 0.80 bar."""
     reported = report_lib.values(metrics_report)
-    return (
-        reported.get("accuracy", 0.0) >= BAR and reported.get("macro_f1", 0.0) >= BAR
-    )
+    accuracy, macro_f1 = reported.get("accuracy", 0.0), reported.get("macro_f1", 0.0)
+    if accuracy >= BAR and macro_f1 >= BAR:
+        return Pass()
+    return Fail(f"accuracy {accuracy:.3f} / macro-F1 {macro_f1:.3f} below the {BAR} bar")

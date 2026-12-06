@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "protected_attributes_are_removed_before_training_r13",
       "id": "r13:c",
       "label": "Protected attributes are removed before training (R13)",
       "type": "conclusion"
     },
     {
-      "escaped": "removal_not_disuse_the_columns_are_gone_and_the_features_are_text_only",
       "id": "r13:s",
       "label": "Removal, not disuse: the columns are gone and the features are text-only",
       "type": "strategy"
     },
     {
-      "escaped": "no_protected_column_survives_the_drop_step",
       "id": "r13:sc_gone",
       "label": "No protected column survives the drop step",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_dropped_dataset_s_columns_with_the_protected_attribute_set",
       "id": "r13:s_cols",
       "label": "Confront the dropped dataset's columns with the protected-attribute set",
       "type": "strategy"
     },
     {
-      "escaped": "the_dataset_a_fair_version_trains_on",
       "id": "r13:e_data",
       "label": "The dataset a fair version trains on",
       "type": "evidence"
     },
     {
-      "escaped": "the_feature_space_is_built_from_text_alone",
       "id": "r13:sc_text",
       "label": "The feature space is built from text alone",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "confront_the_fitted_feature_space_s_inputs_with_the_text_column",
       "id": "r13:s_feats",
       "label": "Confront the fitted feature space's inputs with the text column",
       "type": "strategy"
     },
     {
-      "escaped": "the_feature_space_a_fair_version_builds",
       "id": "r13:e_feats",
       "label": "The feature space a fair version builds",
       "type": "evidence"

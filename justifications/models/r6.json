@@ -1,19 +1,16 @@
 {
   "elements": [
     {
-      "escaped": "within_a_counterfactual_group_text_and_emotion_are_constant_r6",
       "id": "r6:c",
       "label": "Within a counterfactual group, text and emotion are constant (R6)",
       "type": "conclusion"
     },
     {
-      "escaped": "count_the_distinct_text_and_emotion_values_within_each_group_id",
       "id": "r6:s",
       "label": "Count the distinct text and emotion values within each group_id",
       "type": "strategy"
     },
     {
-      "escaped": "the_committed_counterfactual_splits_and_their_identity_cells_per_group_id",
       "id": "r6:e",
       "label": "The committed counterfactual splits and their identity cells per group_id",
       "type": "evidence"

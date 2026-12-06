@@ -9,8 +9,7 @@ provenance keys.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import report as report_lib
 
@@ -21,22 +20,27 @@ PROVENANCE_KEYS: tuple[str, ...] = ("version", "tier")
 PRINTED_PRECISION: int = 3
 
 
-@jpipe_link("r34:s_match")
-@jpipe(consume=["metrics_report", "metrics_record"])
-def r34_s_match(metrics_report, metrics_record) -> bool:
+@strategy("r34:s_match", consumes=["metrics_report", "metrics_record"])
+def r34_s_match(metrics_report: str, metrics_record: dict) -> Outcome:
     """[check] Confront the record's statistics with the reported ones."""
     reported = report_lib.values(metrics_report)
     if not reported:
-        return False
-    return all(
-        name in metrics_record
-        and round(metrics_record[name], PRINTED_PRECISION) == round(value, PRINTED_PRECISION)
+        return Fail("the report states no metric")
+    differing = sorted(
+        name
         for name, value in reported.items()
+        if name not in metrics_record
+        or round(metrics_record[name], PRINTED_PRECISION) != round(value, PRINTED_PRECISION)
     )
+    if differing:
+        return Fail(f"the record disagrees with the report on {differing}")
+    return Pass()
 
 
-@jpipe_link("r34:s_keys")
-@jpipe(consume=["metrics_record"])
-def r34_s_keys(metrics_record) -> bool:
+@strategy("r34:s_keys", consumes=["metrics_record"])
+def r34_s_keys(metrics_record: dict) -> Outcome:
     """[check] Check the record for the version and tier keys."""
-    return all(metrics_record.get(key) for key in PROVENANCE_KEYS)
+    missing = [key for key in PROVENANCE_KEYS if not metrics_record.get(key)]
+    if missing:
+        return Fail(f"the record lacks {missing}")
+    return Pass()

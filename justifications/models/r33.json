@@ -1,49 +1,41 @@
 {
   "elements": [
     {
-      "escaped": "a_run_persists_its_trained_model_for_reuse_r33",
       "id": "r33:c",
       "label": "A run persists its trained model for reuse (R33)",
       "type": "conclusion"
     },
     {
-      "escaped": "a_model_is_reusable_when_a_run_writes_it_and_it_reloads_without_retraining",
       "id": "r33:s",
       "label": "A model is reusable when a run writes it and it reloads without retraining",
       "type": "strategy"
     },
     {
-      "escaped": "each_entry_point_persists_the_model_it_trained",
       "id": "r33:sc_written",
       "label": "Each entry point persists the model it trained",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "scan_each_entry_point_for_the_call_that_writes_the_fitted_pipeline",
       "id": "r33:s_call",
       "label": "Scan each entry point for the call that writes the fitted pipeline",
       "type": "strategy"
     },
     {
-      "escaped": "the_run_v_py_entry_points",
       "id": "r33:e_entry",
       "label": "The run_v*.py entry points",
       "type": "evidence"
     },
     {
-      "escaped": "a_persisted_model_reproduces_its_predictions_without_retraining",
       "id": "r33:sc_reloads",
       "label": "A persisted model reproduces its predictions without retraining",
       "type": "sub-conclusion"
     },
     {
-      "escaped": "compare_a_reloaded_model_s_predictions_with_the_original_run_s",
       "id": "r33:s_compare",
       "label": "Compare a reloaded model's predictions with the original run's",
       "type": "strategy"
     },
     {
-      "escaped": "the_pipeline_a_run_persists_under_model",
       "id": "r33:e_pipeline",
       "label": "The pipeline a run persists under model/",
       "type": "evidence"

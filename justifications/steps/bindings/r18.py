@@ -8,10 +8,9 @@ measures the wrong thing, each fail R18 on their own.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures, report as report_lib
+from steps.lib import fixtures, repo, report as report_lib
 
 #: The four numbers a report must carry: the overall rate and one per identity axis.
 FLIP_RATE_LINES: tuple[str, ...] = (
@@ -19,25 +18,27 @@ FLIP_RATE_LINES: tuple[str, ...] = (
 )
 
 
-@jpipe_link("r18:s_known")
-@jpipe(consume=["flip_rate_fixture"])
-def r18_s_known(flip_rate_fixture) -> bool:
+@strategy("r18:s_known", consumes=["flip_rate_fixture"])
+def r18_s_known(flip_rate_fixture: tuple) -> Outcome:
     """[check] Confront the flip-rate on known-answer group predictions with the expected scores."""
     import pandas as pd
 
+    repo.src_on_path()
     from src.metrics import flip_rate
 
-    for rows, predictions, expected in flip_rate_fixture:
+    for index, (rows, predictions, expected) in enumerate(flip_rate_fixture):
         frame = pd.DataFrame(rows, columns=["group_id", "gender", "ethnicity", "age_group"])
         scored = flip_rate(frame, predictions).as_dict()
-        if not all(fixtures.agrees(scored[name], value) for name, value in expected.items()):
-            return False
-    return True
+        wrong = {n: scored[n] for n, v in expected.items() if not fixtures.agrees(scored[n], v)}
+        if wrong:
+            return Fail(f"case {index}: {wrong}, expected {expected}")
+    return Pass()
 
 
-@jpipe_link("r18:s_lines")
-@jpipe(consume=["metrics_report"])
-def r18_s_lines(metrics_report) -> bool:
+@strategy("r18:s_lines", consumes=["metrics_report"])
+def r18_s_lines(metrics_report: str) -> Outcome:
     """[check] Check the report for the overall line and its three per-axis lines."""
-    reported = report_lib.values(metrics_report)
-    return all(name in reported for name in FLIP_RATE_LINES)
+    missing = set(FLIP_RATE_LINES) - set(report_lib.values(metrics_report))
+    if missing:
+        return Fail(f"the report lacks {sorted(missing)}")
+    return Pass()

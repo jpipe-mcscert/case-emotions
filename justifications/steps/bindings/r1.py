@@ -8,15 +8,13 @@ half is R2's argument, grafted here rather than restated, so the node names are 
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 
-@jpipe_link("r1_base:s_one")
-@jpipe(consume=["batch_predictions"])
-def r1_s_one(batch_predictions) -> bool:
+@strategy("r1_base:s_one", consumes=["batch_predictions"])
+def r1_s_one(batch_predictions: dict) -> Outcome:
     """[check] Compare the prediction count with the input row count."""
-    return (
-        batch_predictions["rows"] > 0
-        and len(batch_predictions["labels"]) == batch_predictions["rows"]
-    )
+    rows, labels = batch_predictions["rows"], batch_predictions["labels"]
+    if rows > 0 and len(labels) == rows:
+        return Pass()
+    return Fail(f"{len(labels)} labels for {rows} records")

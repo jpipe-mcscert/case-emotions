@@ -16,8 +16,7 @@ from __future__ import annotations
 import ast
 import itertools
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 #: All an entry point may import: its argument parsing, its logging, and the shared package.
 ALLOWED_IMPORTS: frozenset[str] = frozenset({"__future__", "argparse", "logging", "src"})
@@ -74,23 +73,26 @@ def _computations(source: str) -> set[str]:
     }
 
 
-@jpipe_link("r29:s_read")
-@jpipe(consume=["entry_points", "pipeline_source"])
-def r29_s_read(entry_points, pipeline_source) -> bool:
+@strategy("r29:s_read", consumes=["entry_points", "pipeline_source"])
+def r29_s_read(entry_points: dict, pipeline_source: dict) -> Outcome:
     """[check] Confront each entry point's content with the mechanisms src/ provides."""
+    if not entry_points:
+        return Fail("no entry point to read")
     provided: set[str] = set()
     for source in pipeline_source.values():
         for node in ast.walk(ast.parse(source)):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 provided.add(node.name)
-    for source in entry_points.values():
-        if _imports(source) - ALLOWED_IMPORTS:
-            return False  # reaches for a mechanism outside src/
-        if _definitions(source) - ALLOWED_DEFINITIONS:
-            return False  # defines a mechanism of its own
+    for name, source in sorted(entry_points.items()):
+        outside = _imports(source) - ALLOWED_IMPORTS
+        if outside:
+            return Fail(f"{name} reaches for {sorted(outside)}, outside src/")
+        own = _definitions(source) - ALLOWED_DEFINITIONS
+        if own:
+            return Fail(f"{name} defines {sorted(own)} of its own")
         if not _called_into(source, provided):
-            return False  # calls nothing src/ provides, so it is not merely wiring
-    return bool(entry_points)
+            return Fail(f"{name} calls nothing src/ provides, so it is not merely wiring")
+    return Pass()
 
 
 def _called_into(source: str, provided: set[str]) -> bool:
@@ -103,9 +105,12 @@ def _called_into(source: str, provided: set[str]) -> bool:
     return bool(called & provided)
 
 
-@jpipe_link("r29:s_siblings")
-@jpipe(consume=["entry_points"])
-def r29_s_siblings(entry_points) -> bool:
+@strategy("r29:s_siblings", consumes=["entry_points"])
+def r29_s_siblings(entry_points: dict) -> Outcome:
     """[check] Compare the three entry points with each other for repeated logic."""
     computed = {name: _computations(source) for name, source in entry_points.items()}
-    return not any(a & b for a, b in itertools.combinations(computed.values(), 2))
+    for (a, left), (b, right) in itertools.combinations(sorted(computed.items()), 2):
+        shared = left & right
+        if shared:
+            return Fail(f"{a} and {b} both compute {sorted(shared)[0]!r}")
+    return Pass()

@@ -2,16 +2,17 @@
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 
-@jpipe_link("r6:s")
-@jpipe(consume=["counterfactual_groups"])
-def r6_s(counterfactual_groups) -> bool:
+@strategy("r6:s", consumes=["counterfactual_groups"])
+def r6_s(counterfactual_groups: dict) -> Outcome:
     """[check] Count the distinct text and emotion values within each group_id."""
-    return all(
-        len(group["texts"]) == 1 and len(group["emotions"]) == 1
-        for groups in counterfactual_groups.values()
-        for group in groups.values()
-    )
+    for tier, groups in counterfactual_groups.items():
+        for group_id, group in groups.items():
+            if len(group["texts"]) != 1 or len(group["emotions"]) != 1:
+                return Fail(
+                    f"{tier} group {group_id} holds {len(group['texts'])} texts "
+                    f"and {len(group['emotions'])} emotions"
+                )
+    return Pass()

@@ -7,7 +7,7 @@ hold - and the runner already enforces that: a failed leg FAILs, its verdict SKI
 strategy above SKIPs before its code is ever called. So any `all([...])` written here would be
 unreachable on failure and trivially true otherwise.
 
-They still have to be *bound* - `UnboundElementValidator` rejects an unbound strategy - so they
+They still have to be *bound* - jpipe-runner refuses a strategy without a step (V04E) - so they
 are bound here, structurally, in one loop over the model being run. Reading the model rather
 than listing nodes means this file covers each goal's own `assemble` nodes with no per-model
 code: 47 nodes in `deployable`, one in `efficiency`, and the right ones in between.
@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 from typing import Callable
 
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Outcome, Pass, strategy
 
 from steps.lib import graph
 
@@ -30,26 +30,25 @@ from steps.lib import graph
 TARGET: Path = Path(os.environ.get("JPIPE_TARGET", "models/deployable.json"))
 
 
-def _structural_pass(label: str, name: str) -> Callable[[], bool]:
-    """Build one binding: it holds because its legs do, which the graph already enforces."""
+def _structural_pass(label: str, name: str) -> Callable[[], Outcome]:
+    """Build one step: it holds because its legs do, which the runner already enforces."""
 
-    def strategy() -> bool:
-        return True
+    def combine() -> Outcome:
+        return Pass()
 
-    strategy.__name__ = name
-    strategy.__qualname__ = name
-    strategy.__doc__ = f"[structural] {label}"
-    return strategy
+    combine.__name__ = name
+    combine.__qualname__ = name
+    combine.__doc__ = f"[structural] {label}"
+    return combine
 
 
 def _bind_all() -> int:
     """Bind every combining strategy of the target model into this module's namespace."""
     elements = graph.combining_strategies(graph.load(TARGET))
     for element in elements:
-        # A distinct function object per node: @jpipe_link appends to a list on the function,
-        # so a shared object would collect every id and bind them all to one name.
+        # A distinct function per node: one function is one step, and implements one element.
         name = "structural_" + re.sub(r"[^0-9a-z]+", "_", element["id"].lower())
-        globals()[name] = jpipe_link(element["id"])(_structural_pass(element["label"], name))
+        globals()[name] = strategy(element["id"])(_structural_pass(element["label"], name))
     return len(elements)
 
 

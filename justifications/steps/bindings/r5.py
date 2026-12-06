@@ -6,8 +6,7 @@ already committed, or the loader lets one in.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo, schema
 
@@ -15,22 +14,25 @@ from steps.lib import repo, schema
 OUT_OF_RANGE: str = "not_a_permitted_value"
 
 
-@jpipe_link("r5:s_member")
-@jpipe(consume=["committed_splits"])
-def r5_s_member(committed_splits) -> bool:
+@strategy("r5:s_member", consumes=["committed_splits"])
+def r5_s_member(committed_splits: dict) -> Outcome:
     """[check] Test each categorical column's values for membership in its SPECS 2.2 set."""
-    return all(
-        set(frame[column].unique()) <= allowed
-        for frame in committed_splits.values()
-        for column, allowed in schema.CATEGORICAL_RANGES.items()
-    )
+    for (tier, split), frame in committed_splits.items():
+        for column, allowed in schema.CATEGORICAL_RANGES.items():
+            outside = set(frame[column].unique()) - allowed
+            if outside:
+                return Fail(f"{tier}/{split} {column} holds {sorted(outside)}")
+    return Pass()
 
 
-@jpipe_link("r5:s_admit")
-@jpipe(consume=["dataset_loader"])
-def r5_s_admit(dataset_loader) -> bool:
+@strategy("r5:s_admit", consumes=["dataset_loader"])
+def r5_s_admit(dataset_loader) -> Outcome:
     """[check] Present the loader an out-of-range categorical value and observe admission."""
-    return not any(
-        repo.loader_admits(dataset_loader, {**schema.VALID_RECORD, column: OUT_OF_RANGE})
+    admitted = [
+        column
         for column in schema.CATEGORICAL_RANGES
-    )
+        if repo.loader_admits(dataset_loader, {**schema.VALID_RECORD, column: OUT_OF_RANGE})
+    ]
+    if admitted:
+        return Fail(f"the loader admits an out-of-range value in {admitted}")
+    return Pass()

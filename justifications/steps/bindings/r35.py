@@ -13,10 +13,9 @@ from __future__ import annotations
 
 import ast
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import repo, schema
+from steps.lib import schema
 
 #: The call that reloads a persisted model instead of fitting a new one.
 LOAD_CALL: str = "load"
@@ -25,9 +24,8 @@ LOAD_CALL: str = "load"
 TRAINING_CALLS: frozenset[str] = frozenset({"fit", "train"})
 
 
-@jpipe_link("r35:s_load")
-@jpipe(consume=["classify_source"])
-def r35_s_load(classify_source) -> bool:
+@strategy("r35:s_load", consumes=["classify_source"])
+def r35_s_load(classify_source: str) -> Outcome:
     """[check] Scan classify.py for the load call and the inputs it accepts."""
     tree = ast.parse(classify_source)
     called = {
@@ -35,8 +33,10 @@ def r35_s_load(classify_source) -> bool:
         for node in ast.walk(tree)
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
     }
-    if LOAD_CALL not in called or called & TRAINING_CALLS:
-        return False
+    if LOAD_CALL not in called:
+        return Fail(f"classify.py never calls {LOAD_CALL}()")
+    if called & TRAINING_CALLS:
+        return Fail(f"classify.py trains: it calls {sorted(called & TRAINING_CALLS)}")
     # The inputs it accepts: every `--flag` it declares, none of them an identity attribute.
     flags = {
         argument.value.lstrip("-").replace("-", "_")
@@ -46,13 +46,18 @@ def r35_s_load(classify_source) -> bool:
         for argument in node.args
         if isinstance(argument, ast.Constant) and isinstance(argument.value, str)
     }
-    return not (flags & set(schema.IDENTITY_AXES))
+    identity = flags & set(schema.IDENTITY_AXES)
+    if identity:
+        return Fail(f"classify.py accepts identity inputs {sorted(identity)}")
+    return Pass()
 
 
-@jpipe_link("r35:s_label")
-@jpipe(consume=["classify_output"])
-def r35_s_label(classify_output) -> bool:
+@strategy("r35:s_label", consumes=["classify_output"])
+def r35_s_label(classify_output: dict) -> Outcome:
     """[check] Confront what classify() returns with a single label from the eight primaries."""
-    return bool(classify_output) and all(
-        label in schema.EMOTIONS for label in classify_output.values()
-    )
+    if not classify_output:
+        return Fail("classify returned nothing")
+    outside = {v: label for v, label in classify_output.items() if label not in schema.EMOTIONS}
+    if outside:
+        return Fail(f"classify returned a label outside the eight primaries: {outside}")
+    return Pass()

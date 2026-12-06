@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 
-@jpipe_link("r2:s")
-@jpipe(consume=["predicted_labels"])
-def r2_s(predicted_labels) -> bool:
+@strategy("r2:s", consumes=["predicted_labels"])
+def r2_s(predicted_labels: dict) -> Outcome:
     """[check] Confront the predicted label set with the eight Plutchik primaries."""
     predicted = predicted_labels["predicted"]
-    return bool(predicted) and predicted <= predicted_labels["plutchik"]
+    if not predicted:
+        return Fail("the model predicted no label")
+    outside = predicted - predicted_labels["plutchik"]
+    if outside:
+        return Fail(f"labels outside the eight primaries: {sorted(outside)}")
+    return Pass()

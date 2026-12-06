@@ -5,7 +5,7 @@
 set -euo pipefail
 
 PYTHON_VERSION="3.13"   # must match [requires] python_version in the Pipfile
-JPIPE_VERSION="2.3.1"   # used only by the fallback install path below
+JPIPE_VERSION="4.1.0"   # used only by the fallback install path below
 
 log() { echo "[setup] $*"; }
 

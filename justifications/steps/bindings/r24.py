@@ -10,8 +10,7 @@ bite on.
 
 from __future__ import annotations
 
-from jpipe_runner.framework.decorators.jpipe_decorator import jpipe
-from jpipe_runner.framework.decorators.link_decorator import jpipe_link
+from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import schema
 
@@ -19,14 +18,14 @@ from steps.lib import schema
 BIAS_SYMBOLS: tuple[str, ...] = ("BiasAssigner", "BIAS_STRENGTH")
 
 
-@jpipe_link("r24:s_gen")
-@jpipe(consume=["generator_source"])
-def r24_s_gen(generator_source) -> bool:
+@strategy("r24:s_gen", consumes=["generator_source"])
+def r24_s_gen(generator_source: str) -> Outcome:
     """[check] Read which columns the generator draws from the emotion label."""
     import ast
 
-    if not all(symbol in generator_source for symbol in BIAS_SYMBOLS):
-        return False
+    missing = [symbol for symbol in BIAS_SYMBOLS if symbol not in generator_source]
+    if missing:
+        return Fail(f"the generator does not show {missing}")
     # The bias assigner must produce identity values and nothing else: its own source may name
     # the identity axes, but must not touch the text column.
     tree = ast.parse(generator_source)
@@ -35,14 +34,20 @@ def r24_s_gen(generator_source) -> bool:
         None,
     )
     if assigner is None:
-        return False
+        return Fail("the generator defines no BiasAssigner class")
     body = ast.unparse(assigner)
-    names_identity = any(axis in body for axis in schema.IDENTITY_AXES)
-    return names_identity and '"text"' not in body and "'text'" not in body
+    if not any(axis in body for axis in schema.IDENTITY_AXES):
+        return Fail("the bias assigner names no identity axis")
+    if '"text"' in body or "'text'" in body:
+        return Fail("the bias assigner touches the text column")
+    return Pass()
 
 
-@jpipe_link("r24:s_gap")
-@jpipe(consume=["per_version_metrics"])
-def r24_s_gap(per_version_metrics) -> bool:
+@strategy("r24:s_gap", consumes=["per_version_metrics"])
+def r24_s_gap(per_version_metrics: dict) -> Outcome:
     """[check] Confront v1's reported accuracy with v2's."""
-    return per_version_metrics["v1"]["accuracy"] > per_version_metrics["v2"]["accuracy"]
+    accurate = per_version_metrics["v1"]["accuracy"]
+    fair = per_version_metrics["v2"]["accuracy"]
+    if accurate > fair:
+        return Pass()
+    return Fail(f"v1's accuracy {accurate:.3f} is not above v2's {fair:.3f}")
