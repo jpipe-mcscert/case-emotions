@@ -5,12 +5,14 @@
  * "Fixed inputs" is two claims - read as committed, and never rewritten - so the argument runs one
  * leg per check, mirrored by VALIDATION.md R25:
  *   - read as committed: `Dataset.from_csv` is the pipeline's only CSV reader, and `load_split`
- *     resolves `data/<tier>/<split>.csv` under the repository root. A second reader elsewhere would
- *     be a route around that, so the check covers both.
+ *     resolves `data/<tier>/<split>.csv` under the repository root. The paths `load_split` hands
+ *     the reader are confronted with the splits committed under `data/`, every tier and split.
  *   - never rewritten, statically: the generator is the committed `data/generate.py`; every pipeline
  *     source is parsed and searched for an import of it. Holds over all sources, but sees imports only.
- *   - never rewritten, dynamically: the committed CSVs are digested before and after a full run of
- *     each entry point. Sees any write route, in-process or not, but only on the paths a run exercises.
+ *   - never rewritten, dynamically: the committed CSVs are digested before and after a run of each
+ *     entry point at the smoke tier, in a child process with a scratch `model/`. Sees any write
+ *     route, in-process or not, but only on the paths a run exercises. Every version is run whichever
+ *     one is argued: a write in `run_v3.py` breaks the dataset all three versions read.
  * The last two are complementary in the same way R9's declared/resolved dependency pair is: an
  * exhaustive static check and a technique-blind dynamic one, neither subsuming the other.
  */
@@ -21,6 +23,7 @@ justification r25 {
     sub-conclusion sc_read   is "The pipeline reads only the committed splits"
     strategy       s_paths   is "Confront the loader's read paths with the committed data/ splits"
     evidence       e_loader  is "The dataset loader in src/data.py"
+    evidence       e_splits  is "The committed splits under data/"
 
     sub-conclusion sc_gen    is "No pipeline source invokes the generator"
     strategy       s_scan    is "Scan pipeline source imports for the data generator module"
@@ -37,6 +40,7 @@ justification r25 {
     sc_frozen supports s
     s_paths   supports sc_read
     e_loader  supports s_paths
+    e_splits  supports s_paths
     s_scan    supports sc_gen
     e_src     supports s_scan
     e_entry   supports s_scan

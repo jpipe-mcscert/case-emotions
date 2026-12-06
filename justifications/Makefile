@@ -115,9 +115,9 @@ models/r20.json:  requirements/r22.jd
 
 # --- training --------------------------------------------------------------
 
-# What a run of each version leaves under ../model/<version>/: pipeline.joblib and
-# metrics.json (written by run_vN.py itself), report.txt (what it prints) and trace.log
-# (what it logs). The facts read all four. A version is retrained when its entry point,
+# What a run of each version leaves under ../model/<version>/: pipeline.joblib,
+# metrics.json and predictions.json (written by run_vN.py itself), report.txt (what it
+# prints) and trace.log (what it logs). The facts read all five. A version is retrained when its entry point,
 # the source, the tier's data, the lock or the tier changed; `.trained` marks a run that
 # finished, so a run that failed is attempted again next time. The run's own artifacts are
 # prerequisites too: a run of run_vN.py by hand rewrites them, and the next `make train`
@@ -125,7 +125,7 @@ models/r20.json:  requirements/r22.jd
 # is missing forces a run, since a wildcard would otherwise just drop it from the list.
 train: $(TRAINED)
 
-RUN_ARTIFACTS := pipeline.joblib metrics.json report.txt trace.log
+RUN_ARTIFACTS := pipeline.joblib metrics.json predictions.json report.txt trace.log
 # $(call run_artifacts,v2): the artifacts of v2's run that exist, plus FORCE if one is missing.
 present_artifacts = $(wildcard $(addprefix $(MODEL_DIR)/$(1)/,$(RUN_ARTIFACTS)))
 run_artifacts = $(call present_artifacts,$(1)) \

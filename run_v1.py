@@ -59,11 +59,12 @@ def main() -> None:
     flip = flip_rate(counterfactual.frame, classifier.predict(counterfactual).tolist())
     dist = emotion_distance(test.y.tolist(), test_pred)
 
-    # Step 5 - persist the trained model and its metrics under model/v1/ (section 10.1, R33/R34).
+    # Step 5 - persist the trained model, its metrics and its test predictions under model/v1/ (section 10.1, R33/R34).
     logger.info("Step 5 - persist model and metrics")
     ModelStore().save("v1", classifier.pipeline,
                       {**score.as_dict(), **flip.as_dict(), **dist.as_dict(),
-                       "version": "v1", "tier": args.tier})
+                       "version": "v1", "tier": args.tier},
+                      predictions=test_pred)
 
     print("[v1 - accurate]")
     print(score.format_report())

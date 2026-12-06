@@ -37,12 +37,12 @@
     },
     {
       "id": "r30:s_compare",
-      "label": "Compare the predictions of two trainings on the smoke tier",
+      "label": "Compare the predictions of two trainings on the smoke tier, per decision rule",
       "type": "strategy"
     },
     {
       "id": "r30:e_models",
-      "label": "Two smoke-tier models trained from the same seed",
+      "label": "Two smoke-tier models per decision rule, trained from the same seed",
       "type": "evidence"
     }
   ],

@@ -702,12 +702,23 @@
       "type": "strategy"
     },
     {
-      "origins": [{
-        "model": "r21",
-        "id": "r21:e",
-        "type": "evidence"
-      }],
-      "id": "pedagogy:r21:e",
+      "aliases": [
+        "pedagogy:r21:e",
+        "pedagogy:r25:e_splits"
+      ],
+      "origins": [
+        {
+          "model": "r21",
+          "id": "r21:e",
+          "type": "evidence"
+        },
+        {
+          "model": "r25",
+          "id": "r25:e_splits",
+          "type": "evidence"
+        }
+      ],
+      "id": "pedagogy:unified_3",
       "label": "The committed splits under data/",
       "type": "evidence"
     },
@@ -1141,7 +1152,7 @@
       "target": "pedagogy:r28:s_pair"
     },
     {
-      "source": "pedagogy:r21:e",
+      "source": "pedagogy:unified_3",
       "target": "pedagogy:r21:s"
     },
     {
@@ -1158,6 +1169,10 @@
     },
     {
       "source": "pedagogy:r25:e_loader",
+      "target": "pedagogy:r25:s_paths"
+    },
+    {
+      "source": "pedagogy:unified_3",
       "target": "pedagogy:r25:s_paths"
     },
     {

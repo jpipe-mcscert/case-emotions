@@ -26,6 +26,11 @@
       "type": "evidence"
     },
     {
+      "id": "r25:e_splits",
+      "label": "The committed splits under data/",
+      "type": "evidence"
+    },
+    {
       "id": "r25:sc_gen",
       "label": "No pipeline source invokes the generator",
       "type": "sub-conclusion"
@@ -94,6 +99,10 @@
     },
     {
       "source": "r25:e_loader",
+      "target": "r25:s_paths"
+    },
+    {
+      "source": "r25:e_splits",
       "target": "r25:s_paths"
     },
     {

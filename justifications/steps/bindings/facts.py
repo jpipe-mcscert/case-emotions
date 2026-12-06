@@ -196,7 +196,7 @@ def fact_cost_matrix(wheel_module: Path) -> Outcome:
 
 
 @evidence(
-    "r3:e", "r4:e_splits", "r5:e_splits", "r21:e",
+    "r3:e", "r4:e_splits", "r5:e_splits", "r21:e", "r25:e_splits",
     observes={"splits": f"{ROOT}/data/*/*.csv"},
     produces=["committed_splits"],
 )
@@ -290,16 +290,19 @@ def fact_generator_bias(generator: Path) -> Outcome:
     "r25:e_digests",
     observes={
         "splits": f"{ROOT}/data/*/*.csv",
-        "entry_point": f"{ROOT}/run_{repo.MODEL}.py",
+        "entry_points": f"{ROOT}/run_v*.py",
     },
     produces=["csv_digests"],
 )
-def fact_csv_digests(splits: list[Path], entry_point: Path) -> Outcome:
-    """[fact] The committed CSV digests before and after a run."""
+def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
+    """[fact] The committed CSV digests before and after a run of each entry point."""
     before = repo.digests(splits)
-    run = repo.run_into_scratch(entry_point, repo.TIER)
-    if run.returncode != 0:
-        return Fail(f"{entry_point.name} exited {run.returncode}: {run.stderr.strip()[-400:]}")
+    # Every entry point, whichever version is argued: they all read the same splits. At the smoke
+    # tier, because a write route does not depend on the tier and the rich one takes minutes.
+    for entry_point in entry_points:
+        run = repo.run_into_scratch(entry_point, "smoke")
+        if run.returncode != 0:
+            return Fail(f"{entry_point.name} exited {run.returncode}: {run.stderr.strip()[-400:]}")
     # Every CSV under data/ afterwards, at any depth, not only those observed: a run that wrote
     # a new one has changed the dataset too.
     after = repo.digests(sorted(repo.REPO_ROOT.glob("data/**/*.csv")))
@@ -354,12 +357,16 @@ def fact_distance_fixture(source: Path) -> Outcome:
     produces=["seeded_models"],
 )
 def fact_seeded_models(train: Path, test: Path) -> Outcome:
-    """[fact] Two smoke-tier models trained from the same seed."""
+    """[fact] Two smoke-tier models per decision rule, trained from the same seed."""
     # Smoke rather than rich: determinism is a property of the seeded code path, not of the
-    # data volume, and the same stochastic components are exercised either way. In memory:
-    # nothing is persisted, so no other fact's artifact is touched.
-    first, second = (repo.train_in_memory(train, test) for _ in range(2))
-    return Pass(seeded_models=(first, second))
+    # data volume, and the same stochastic components are exercised either way. Both decision
+    # rules: the cost-sensitive one adds the calibration folds, a stochastic component of its
+    # own. In memory: nothing is persisted, so no other fact's artifact is touched.
+    pairs = {
+        rule: tuple(repo.train_in_memory(train, test, cost_sensitive=cost) for _ in range(2))
+        for rule, cost in (("argmax", False), ("cost-sensitive", True))
+    }
+    return Pass(seeded_models=pairs)
 
 
 # --- what a run produced (make train) ------------------------------------------------
@@ -561,31 +568,29 @@ def fact_probe_predictions(fitted: Path, record: Path, probe: Path) -> Outcome:
     observes={
         "fitted": FITTED,
         "record": RECORD,
+        "original": f"{ROOT}/model/{repo.MODEL}/predictions.json",
         "test": f"{ROOT}/data/{repo.TIER}/test.csv",
     },
     produces=["reloaded_pipeline"],
 )
-def fact_reloaded_pipeline(fitted: Path, record: Path, test: Path) -> Outcome:
-    """[fact] The pipeline a run persists under model/."""
-    document = repo.json_document(record)
-    if reason := repo.unargued(document, repo.MODEL):
+def fact_reloaded_pipeline(fitted: Path, record: Path, original: Path, test: Path) -> Outcome:
+    """[fact] The pipeline a run persists under model/, and what the run's own model predicted."""
+    if reason := _unargued(record):
         return Fail(reason)
+    saved = repo.json_document(original)
+    if saved.get("split") != "test":
+        return Fail(f"{original} holds predictions for {saved.get('split')!r}, not the test split")
     # Reloaded through ModelStore, the route classify.py takes: R33 is about what persistence
-    # preserved. The run scored its in-memory model and recorded the scores; the same scores
-    # from the reloaded one are what "reproduces the run's predictions" can be held to.
+    # preserved, held against the labels the run's in-memory model predicted before it was saved.
     repo.src_on_path()
-    from src.metrics import accuracy_f1, emotion_distance
     from src.persistence import ModelStore
 
     store = ModelStore()
     if (store.root / repo.MODEL / fitted.name).resolve() != fitted.resolve():
         return Fail(f"ModelStore reads {store.root / repo.MODEL}, not {fitted.parent}")
     dataset = repo.dataset(test, drop_protected=repo.MODEL in repo.FAIR_VERSIONS)
-    predicted = list(store.load(repo.MODEL).predict(dataset.X))
-    truth = dataset.y.tolist()
-    rescored = {**accuracy_f1(truth, predicted).as_dict(), **emotion_distance(truth, predicted).as_dict()}
-    recorded = {name: document.get(name) for name in rescored}
-    return Pass(reloaded_pipeline={"recorded": recorded, "rescored": rescored})
+    reloaded = list(store.load(repo.MODEL).predict(dataset.X))
+    return Pass(reloaded_pipeline={"original": saved["labels"], "reloaded": reloaded})
 
 
 # --- the surrounding artifacts -------------------------------------------------------

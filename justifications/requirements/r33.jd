@@ -9,15 +9,15 @@
  *   - written: each entry point calls the store on the pipeline it just fitted (SPECS section 10.1).
  *     Argued from committed source, so it holds in a clean checkout.
  *   - reusable: the persisted `pipeline.joblib` reloads in a fresh process and predicts identically
- *     on inputs the original saw, with no training step between (ADR-011). "Identically" is held to
- *     the scores the run recorded from its own in-memory predictions (`metrics.json`): the reloaded
- *     model's predictions over the same test split must score the same.
+ *     on inputs the original saw, with no training step between (ADR-011). "Identically" is held
+ *     label by label: the run saves the test-split labels its in-memory model predicted
+ *     (`predictions.json`), and the reloaded model's predictions over the same split must match each.
  * Neither leg subsumes the other: a faithful round-trip says nothing about whether a run saved, and a
  * save says nothing about whether what landed is the whole fitted pipeline.
  *
  * No model is committed - `model/` is git-ignored - so the reload leg has nothing to compare against
  * in a clean checkout. Its fact is the pipeline a run produces, and the comparison is against that
- * same run's recorded scores, so the leg is evaluated where a run has happened: `make train` runs
+ * same run's saved predictions, so the leg is evaluated where a run has happened: `make train` runs
  * each version before the argument is made. Absence of a persisted pipeline means "not yet run",
  * not a violation of R33.
  * That the run's numbers reproduce at all is R30; that its statistics are persisted beside the model

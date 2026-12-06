@@ -11,6 +11,8 @@
  *     (`EmotionClassifier()`), so a call site is a place the seeded default could be overridden.
  *   - reproducible, dynamically: two trainings from that seed predict identically. This exercises the
  *     fit path, which a save/reload cannot - reloading never refits, so it cannot see a missing seed.
+ *     It is run for both decision rules: the argmax classifier of v1/v2, and the calibrated,
+ *     cost-minimising one of v3, whose calibration folds are the other stochastic component.
  * Neither leg subsumes the other: an inspection cannot see a nondeterministic fit, and agreeing runs
  * cannot show *why* they agree.
  *
@@ -38,8 +40,8 @@ justification r30 {
     evidence       e_entry   is "The run_v*.py entry points"
 
     sub-conclusion sc_repeat is "Retraining from the same seed yields identical predictions"
-    strategy       s_compare is "Compare the predictions of two trainings on the smoke tier"
-    evidence       e_models  is "Two smoke-tier models trained from the same seed"
+    strategy       s_compare is "Compare the predictions of two trainings on the smoke tier, per decision rule"
+    evidence       e_models  is "Two smoke-tier models per decision rule, trained from the same seed"
 
     s supports c
     sc_seeded supports s

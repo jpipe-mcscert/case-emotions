@@ -1,15 +1,18 @@
 """R25 - the pipeline treats the committed CSVs as fixed inputs.
 
 Three legs, because there are three ways a "fixed input" stops being one. It could be read from
-somewhere else - so the loader's paths are confronted with the committed splits. The generator
+somewhere else - so the paths the loader hands its reader are confronted with the committed splits. The generator
 could be invoked from inside a run - so the pipeline source is scanned for it. Or a run could
-rewrite the files it read - so the CSV digests are compared across a run.
+rewrite the files it read - so the CSV digests are compared across a smoke run of each entry point.
 
 The third leg is the only one that must actually run the pipeline, and it is the only one that
 could catch a write.
 """
 
 from __future__ import annotations
+
+from pathlib import Path
+from unittest.mock import patch
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
@@ -19,19 +22,19 @@ from steps.lib import repo
 GENERATOR_MODULE: str = "generate"
 
 
-@strategy("r25:s_paths", consumes=["dataset_loader"])
-def r25_s_paths(dataset_loader) -> Outcome:
+@strategy("r25:s_paths", consumes=["dataset_loader", "committed_splits"])
+def r25_s_paths(dataset_loader, committed_splits: dict) -> Outcome:
     """[check] Confront the loader's read paths with the committed data/ splits."""
-    resolved = {
-        dataset_loader._REPO_ROOT / "data" / tier / f"{split}.csv"
-        for tier in repo.TIERS
-        for split in repo.SPLITS
-    }
-    committed = {repo.split_path(tier, split) for tier in repo.TIERS for split in repo.SPLITS}
-    if resolved != committed:
-        return Fail(f"the loader reads {sorted(map(str, resolved - committed))}")
-    if not all(path.exists() for path in resolved):
-        return Fail("the loader resolves a split that is not committed")
+    # Ask load_split for every split, with the reader replaced by one that records the path it is
+    # handed: what is confronted is the path a run reads, not one rebuilt from the loader's root.
+    handed: list[Path] = []
+    with patch.object(dataset_loader.Dataset, "from_csv", staticmethod(handed.append)):
+        for tier, split in sorted(committed_splits):
+            dataset_loader.load_split(tier, split)
+    expected = [repo.split_path(tier, split) for tier, split in sorted(committed_splits)]
+    stray = [str(path) for path, want in zip(handed, expected) if Path(path).resolve() != want.resolve()]
+    if len(handed) != len(expected) or stray:
+        return Fail(f"the loader reads outside the committed splits: {stray or handed}")
     return Pass()
 
 

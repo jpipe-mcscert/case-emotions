@@ -71,12 +71,14 @@ def r30_s_inspect(pipeline_source: dict, entry_points: dict) -> Outcome:
 
 
 @strategy("r30:s_compare", consumes=["seeded_models"])
-def r30_s_compare(seeded_models: tuple) -> Outcome:
-    """[check] Compare the predictions of two trainings on the smoke tier."""
-    first, second = seeded_models
-    if not first:
-        return Fail("the trainings predicted nothing")
-    if first != second:
-        differing = sum(a != b for a, b in zip(first, second))
-        return Fail(f"two trainings from one seed disagree on {differing} predictions")
+def r30_s_compare(seeded_models: dict) -> Outcome:
+    """[check] Compare the predictions of two trainings on the smoke tier, per decision rule."""
+    if not seeded_models:
+        return Fail("no training to compare")
+    for rule, (first, second) in sorted(seeded_models.items()):
+        if not first:
+            return Fail(f"the {rule} trainings predicted nothing")
+        if first != second:
+            differing = sum(a != b for a, b in zip(first, second))
+            return Fail(f"two {rule} trainings from one seed disagree on {differing} predictions")
     return Pass()

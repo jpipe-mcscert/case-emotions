@@ -389,12 +389,15 @@ def classify(version: str, message: str) -> str:
     return printed.getvalue().strip()
 
 
-def train_in_memory(train: Path, test: Path) -> list[str]:
-    """The predictions of one training on ``train``, over ``test``; nothing is persisted."""
+def train_in_memory(train: Path, test: Path, *, cost_sensitive: bool = False) -> list[str]:
+    """The predictions of one training on ``train``, over ``test``; nothing is persisted.
+
+    ``cost_sensitive`` selects v3's calibrated, cost-minimising decision rule instead of argmax.
+    """
     src_on_path()
     from src.model import EmotionClassifier
 
-    classifier = EmotionClassifier()
+    classifier = EmotionClassifier(cost_sensitive=cost_sensitive)
     classifier.train(dataset(train))
     return list(classifier.predict(dataset(test)))
 
