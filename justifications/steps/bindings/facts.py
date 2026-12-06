@@ -316,7 +316,6 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
 )
 def fact_metrics_module(source: Path) -> Outcome:
     """[fact] The metric implementations in src/metrics.py."""
-    repo.src_on_path()
     from src import metrics
 
     if reason := repo.imported_elsewhere(metrics, source):
@@ -539,7 +538,6 @@ def fact_feature_space(fitted: Path, record: Path) -> Outcome:
 
 def _misplaced_classifier(classifier: Path) -> str | None:
     """Why the classifier module that predicts is not the observed src/model.py, or None."""
-    repo.src_on_path()
     from src import model
 
     return repo.imported_elsewhere(model, classifier)
@@ -547,7 +545,7 @@ def _misplaced_classifier(classifier: Path) -> str | None:
 
 def _predictions(fitted: Path, split: Path) -> list[str]:
     """The labels the persisted pipeline returns for a committed split."""
-    return repo.predictions(repo.pipeline(fitted), split)
+    return repo.predictions(repo.pipeline(fitted), repo.dataset(split))
 
 
 @evidence(
@@ -564,9 +562,9 @@ def fact_batch_predictions(fitted: Path, record: Path, classifier: Path, test: P
     """[fact] The labels a fitted pipeline returns for a batch of records."""
     if reason := _unargued(record) or _misplaced_classifier(classifier):
         return Fail(reason)
-    labels = _predictions(fitted, test)
-    rows = len(repo.dataset(test))
-    return Pass(batch_predictions={"labels": labels, "rows": rows})
+    split = repo.dataset(test)
+    labels = repo.predictions(repo.pipeline(fitted), split)
+    return Pass(batch_predictions={"labels": labels, "rows": len(split)})
 
 
 @evidence(
@@ -629,12 +627,11 @@ def fact_reloaded_pipeline(fitted: Path, record: Path, classifier: Path, origina
         return Fail(f"{original} holds predictions for {saved.get('split')!r}, not the test split")
     # Reloaded through ModelStore, the route classify.py takes: R33 is about what persistence
     # preserved, held against the labels the run's in-memory model predicted before it was saved.
-    repo.src_on_path()
     from src.persistence import ModelStore
 
     if reason := repo.store_misreads(fitted):
         return Fail(reason)
-    reloaded = repo.predictions(ModelStore().load(repo.MODEL), test)
+    reloaded = repo.predictions(ModelStore().load(repo.MODEL), repo.dataset(test))
     return Pass(reloaded_pipeline={"original": saved["labels"], "reloaded": reloaded})
 
 

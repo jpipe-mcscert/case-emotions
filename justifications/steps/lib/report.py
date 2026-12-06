@@ -12,6 +12,7 @@ The format is SPECS section 7.3; the lines come from the three ``format_report``
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 
 #: Every metric line a version's report must carry (SPECS section 7.3). The key is the name the
 #: assurance case uses; the pattern finds the line and captures its number.
@@ -40,9 +41,9 @@ def values(report: str) -> dict[str, float]:
     return found
 
 
-def missing_lines(report: str) -> set[str]:
-    """The metric lines SPECS section 7.3 requires and this report does not carry."""
-    return set(LINES) - set(values(report))
+def missing_lines(report: str, lines: Iterable[str] = LINES) -> set[str]:
+    """Which of ``lines`` this report does not carry - by default, every line SPECS 7.3 requires."""
+    return set(lines) - set(values(report))
 
 
 def names_a_version(report: str) -> bool:

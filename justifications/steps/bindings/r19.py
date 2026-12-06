@@ -29,7 +29,7 @@ def r19_s_known(distance_fixture: tuple, metrics_module: ModuleType) -> Outcome:
 @strategy("r19_base:s_lines", consumes=["metrics_report"])
 def r19_s_lines(metrics_report: str) -> Outcome:
     """[check] Check the report for the mean distance and severe-error rate lines."""
-    missing = {"mean_distance", "severe_error_rate"} - set(report_lib.values(metrics_report))
+    missing = report_lib.missing_lines(metrics_report, ("mean_distance", "severe_error_rate"))
     if missing:
         return Fail(f"the report lacks {sorted(missing)}")
     return Pass()

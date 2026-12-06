@@ -12,6 +12,8 @@ import ast
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
+from steps.lib import repo
+
 #: The call that writes the fitted pipeline out.
 PERSIST_CALL: str = "save"
 
@@ -22,12 +24,7 @@ def r33_s_call(entry_points: dict) -> Outcome:
     if not entry_points:
         return Fail("no entry point to read")
     for name, source in sorted(entry_points.items()):
-        called = {
-            node.func.attr
-            for node in ast.walk(ast.parse(source))
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-        }
-        if PERSIST_CALL not in called:
+        if PERSIST_CALL not in repo.called_attributes(ast.parse(source)):
             return Fail(f"{name} never calls {PERSIST_CALL}()")
     return Pass()
 

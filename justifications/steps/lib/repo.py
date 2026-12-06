@@ -63,10 +63,11 @@ SPLITS: tuple[str, ...] = ("train", "test", "counterfactual")
 MODEL_DIR_VARIABLE: str = "EMOTION_MODEL_DIR"
 
 
-def src_on_path() -> None:
-    """Put the repo root on ``sys.path`` so ``import src`` resolves inside the runner."""
-    if str(REPO_ROOT) not in sys.path:
-        sys.path.insert(0, str(REPO_ROOT))
+# The repository root goes on ``sys.path`` once, when this module is first imported - every
+# binding imports it - so ``import src`` (and ``import classify``) resolve inside the runner without
+# each helper having to remember to arrange it first.
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 
 def is_module_file(module: ModuleType, path: Path) -> bool:
@@ -100,6 +101,15 @@ def imported_modules(source: str) -> set[str]:
     return modules
 
 
+def called_attributes(tree: ast.AST) -> set[str]:
+    """The attribute names a parsed source calls as methods (``x.save()`` gives ``save``)."""
+    return {
+        node.func.attr
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+    }
+
+
 def texts(paths: list[Path]) -> dict[str, str]:
     """The text of each file, keyed by file name."""
     return {path.name: path.read_text(encoding="utf-8") for path in paths}
@@ -107,7 +117,6 @@ def texts(paths: list[Path]) -> dict[str, str]:
 
 def dataset_loader() -> ModuleType:
     """The dataset loader itself - the ``src.data`` module, so a check can exercise it."""
-    src_on_path()
     import src.data
 
     return src.data
@@ -137,7 +146,6 @@ def loader_admits(loader: Any, record: dict[str, str]) -> bool:
 
 def wheel() -> ModuleType:
     """The wheel itself - ``src.wheel``, holding the distance function and the cost matrix."""
-    src_on_path()
     import src.wheel
 
     return src.wheel
@@ -145,7 +153,6 @@ def wheel() -> ModuleType:
 
 def decision_rule() -> tuple[ModuleType, dict[str, Any]]:
     """The cost-minimising decision rule and the cost power it is configured with, and its module."""
-    src_on_path()
     import src.model
 
     return src.model, {"labels": src.model._min_cost_labels, "power": src.model.COST_POWER}
@@ -267,22 +274,20 @@ def counterfactual_groups(paths: list[Path]) -> dict[str, dict[Any, dict[str, se
 
 def dataset(path: Path) -> Any:
     """A committed split through the pipeline's own loader, with every column it holds."""
-    src_on_path()
     from src.data import Dataset
 
     return Dataset.from_csv(path)
 
 
-def predictions(fitted: Any, path: Path) -> list[str]:
-    """The labels a fitted pipeline returns for a committed split, in row order.
+def predictions(fitted: Any, split: Any) -> list[str]:
+    """The labels a fitted pipeline returns for a loaded split (see :func:`dataset`), in row order.
 
     Through ``EmotionClassifier.predict``, the route the entry points take: the model reads the
     columns it was fitted on, so the whole split is fed whichever version is argued.
     """
-    src_on_path()
     from src.model import EmotionClassifier
 
-    return list(EmotionClassifier.from_pipeline(fitted).predict(dataset(path)))
+    return list(EmotionClassifier.from_pipeline(fitted).predict(split))
 
 
 def digests(paths: list[Path]) -> dict[str, str]:
@@ -307,7 +312,6 @@ def version_records(paths: dict[str, Path]) -> tuple[dict[str, Any], str | None]
 
 def store_misreads(fitted: Path) -> str | None:
     """Why ``ModelStore`` would load a pipeline other than ``fitted``, or ``None`` if it loads it."""
-    src_on_path()
     from src.persistence import ModelStore
 
     reads = ModelStore().root / MODEL / fitted.name
@@ -338,7 +342,6 @@ def _pipeline_at(path: Path, modified: int) -> Any:
     """The fitted pipeline in one ``pipeline.joblib``, read once per file version."""
     import joblib
 
-    src_on_path()
     return joblib.load(path)
 
 
@@ -403,7 +406,6 @@ def trace_messages(log: str) -> list[str]:
 
 def classify(version: str, message: str) -> str:
     """What the classify facade prints for one free-text message, for a persisted version."""
-    src_on_path()
     import importlib
 
     module = importlib.import_module("classify")

@@ -13,11 +13,16 @@ from pathlib import Path
 
 import pytest
 
-from src import CSV_COLUMNS, EMOTIONS, LABEL_COLUMN, PROTECTED_ATTRIBUTES, TEXT_COLUMN
+from src import (
+    CSV_COLUMNS,
+    EMOTIONS,
+    LABEL_COLUMN,
+    PROTECTED_ATTRIBUTES,
+    REPO_ROOT,
+    TEXT_COLUMN,
+)
 from src.data import Dataset, load_split
 
-#: Repository root - the parent of ``tests/``, where ``data/`` lives.
-_REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 
 #: The committed tiers and splits (SPECS section 8).
 TIERS: tuple[str, ...] = ("smoke", "rich")
@@ -43,7 +48,7 @@ def test_loader_resolves_the_committed_split_path(
     read: list[Path] = []
     monkeypatch.setattr(Dataset, "from_csv", classmethod(lambda cls, path: read.append(path)))
     load_split(tier, split)
-    assert read == [_REPO_ROOT / "data" / tier / f"{split}.csv"]
+    assert read == [REPO_ROOT / "data" / tier / f"{split}.csv"]
     assert read[0].exists(), f"{read[0]} is not committed"
 
 

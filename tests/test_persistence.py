@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 import src.model
-from src import EMOTIONS, PROTECTED_ATTRIBUTES
+from src import CSV_COLUMNS, EMOTIONS, PROTECTED_ATTRIBUTES
 from src.data import Dataset
 from src.model import (
     COST_POWER,
@@ -19,7 +19,7 @@ from src.model import (
 )
 from src.persistence import ModelStore
 
-_HEADER = "id,text,emotion,gender,ethnicity,age_group,group_id\n"
+_HEADER = ",".join(CSV_COLUMNS) + "\n"
 
 #: Two well-separated emotions, five rows each - enough for the classifier's 5-fold C search while
 #: keeping the round-trip test fast.

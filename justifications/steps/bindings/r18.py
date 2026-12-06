@@ -37,7 +37,7 @@ def r18_s_known(flip_rate_fixture: tuple, metrics_module: ModuleType) -> Outcome
 @strategy("r18:s_lines", consumes=["metrics_report"])
 def r18_s_lines(metrics_report: str) -> Outcome:
     """[check] Check the report for the overall line and its three per-axis lines."""
-    missing = set(FLIP_RATE_LINES) - set(report_lib.values(metrics_report))
+    missing = report_lib.missing_lines(metrics_report, FLIP_RATE_LINES)
     if missing:
         return Fail(f"the report lacks {sorted(missing)}")
     return Pass()

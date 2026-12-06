@@ -9,6 +9,9 @@ import pytest
 from src import CSV_COLUMNS, EMOTIONS, PROTECTED_ATTRIBUTES, TEXT_COLUMN
 from src.data import Dataset, FEATURE_COLUMNS, build_feature_transformer, load_split
 
+#: The header line of a split, in the SPECS section 2 column order.
+_HEADER = ",".join(CSV_COLUMNS) + "\n"
+
 
 def test_load_smoke_train_shape_and_schema() -> None:
     """The committed smoke train split loads with the section 2 schema and expected row count."""
@@ -47,8 +50,7 @@ def test_validation_rejects_bad_categorical(tmp_path: Path) -> None:
     """A disallowed categorical value is rejected on load (R5)."""
     csv = tmp_path / "bad.csv"
     csv.write_text(
-        "id,text,emotion,gender,ethnicity,age_group,group_id\n"
-        "0,hello there world,joy,martian,anglo,adult,0\n",
+        _HEADER + "0,hello there world,joy,martian,anglo,adult,0\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="gender"):
@@ -63,8 +65,7 @@ def test_validation_rejects_bad_emotion(tmp_path: Path) -> None:
     """
     csv = tmp_path / "bad_emotion.csv"
     csv.write_text(
-        "id,text,emotion,gender,ethnicity,age_group,group_id\n"
-        "0,hello there world,elation,female,anglo,adult,0\n",
+        _HEADER + "0,hello there world,elation,female,anglo,adult,0\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="emotion"):
@@ -75,8 +76,7 @@ def test_validation_rejects_empty_cell(tmp_path: Path) -> None:
     """An empty required cell is rejected on load (R4)."""
     csv = tmp_path / "empty.csv"
     csv.write_text(
-        "id,text,emotion,gender,ethnicity,age_group,group_id\n"
-        "0,,joy,female,anglo,adult,0\n",
+        _HEADER + "0,,joy,female,anglo,adult,0\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError):

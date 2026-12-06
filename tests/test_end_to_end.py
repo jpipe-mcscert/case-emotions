@@ -21,7 +21,7 @@ import pytest
 import run_v1
 import run_v2
 import run_v3
-from src import PROTECTED_ATTRIBUTES
+from src import PROTECTED_ATTRIBUTES, REPO_ROOT
 from src.data import load_split
 from src.metrics import flip_rate
 from src.model import EmotionClassifier
@@ -43,15 +43,12 @@ _REPORTED_METRIC_KEYS: dict[str, str] = {
     "severe-error rate": "severe_error_rate",
 }
 
-#: Repository root - the parent of ``tests/``, where the committed ``data/`` CSVs live.
-_REPO_ROOT: Path = Path(__file__).resolve().parent.parent
-
 
 def _committed_csv_digests() -> dict[Path, str]:
     """SHA-256 of every committed CSV under ``data/``, keyed by path (R25)."""
     return {
         path: hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted(_REPO_ROOT.glob("data/*/*.csv"))
+        for path in sorted(REPO_ROOT.glob("data/*/*.csv"))
     }
 
 
@@ -108,7 +105,7 @@ def test_entry_point_trains_and_prints_report(module, header, tmp_path, monkeypa
         int(n)
         for n in re.findall(
             r"^\s*# Step (\d+)",
-            (_REPO_ROOT / f"{module.__name__}.py").read_text(encoding="utf-8"),
+            (REPO_ROOT / f"{module.__name__}.py").read_text(encoding="utf-8"),
             flags=re.MULTILINE,
         )
     ]

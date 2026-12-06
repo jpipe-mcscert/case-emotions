@@ -15,7 +15,7 @@ import ast
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import schema
+from steps.lib import repo, schema
 
 #: The call that reloads a persisted model instead of fitting a new one.
 LOAD_CALL: str = "load"
@@ -28,11 +28,7 @@ TRAINING_CALLS: frozenset[str] = frozenset({"fit", "train"})
 def r35_s_load(classify_source: str) -> Outcome:
     """[check] Scan classify.py for the load call and the inputs it accepts."""
     tree = ast.parse(classify_source)
-    called = {
-        node.func.attr
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-    }
+    called = repo.called_attributes(tree)
     if LOAD_CALL not in called:
         return Fail(f"classify.py never calls {LOAD_CALL}()")
     if called & TRAINING_CALLS:
