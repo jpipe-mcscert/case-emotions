@@ -14,10 +14,10 @@ import itertools
 
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures
+from steps.lib import schema
 
 #: The eight emotions in wheel order - position is the whole content of the definition.
-WHEEL: tuple[str, ...] = fixtures.EMOTIONS
+WHEEL: tuple[str, ...] = schema.WHEEL
 
 
 def _closed_form(a: str, b: str) -> int:

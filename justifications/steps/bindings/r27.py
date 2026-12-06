@@ -17,9 +17,9 @@ import re
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo
+from steps.lib.stages import MARKER
 
-#: The stage marker in the source, and the step record in the log.
-MARKER = re.compile(r"^\s*#\s*Step\s+(\d+)\s*-", re.MULTILINE)
+#: The step record in the log.
 RECORD = re.compile(r"^Step\s+(\d+)\s")
 
 

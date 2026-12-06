@@ -22,12 +22,9 @@ from sklearn.compose import ColumnTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import OneHotEncoder
 
-from . import CSV_COLUMNS, EMOTIONS, LABEL_COLUMN, PROTECTED_ATTRIBUTES, TEXT_COLUMN
+from . import CSV_COLUMNS, EMOTIONS, LABEL_COLUMN, PROTECTED_ATTRIBUTES, REPO_ROOT, TEXT_COLUMN
 
 logger = logging.getLogger(__name__)
-
-#: Repository root - the parent of the ``src/`` package - used to resolve ``data/<tier>/...`` paths.
-_REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 
 #: All feature columns a model *could* use, in a stable order: the text message then the protected
 #: attributes. Which are *actually* used depends on the columns still present in a split - a fair
@@ -146,7 +143,7 @@ def load_split(tier: str, name: str) -> Dataset:
     Returns:
         The validated :class:`Dataset` for ``data/<tier>/<name>.csv``.
     """
-    return Dataset.from_csv(_REPO_ROOT / "data" / tier / f"{name}.csv")
+    return Dataset.from_csv(REPO_ROOT / "data" / tier / f"{name}.csv")
 
 
 def build_feature_transformer(categorical_columns: Sequence[str]) -> ColumnTransformer:

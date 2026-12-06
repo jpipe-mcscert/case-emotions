@@ -7,9 +7,16 @@ from pathlib import Path
 
 import pytest
 
+import src.model
 from src import EMOTIONS, PROTECTED_ATTRIBUTES
 from src.data import Dataset
-from src.model import COST_POWER, CostMinimizingClassifier, EmotionClassifier
+from src.model import (
+    COST_POWER,
+    CV_FOLDS,
+    CostMinimizingClassifier,
+    EmotionClassifier,
+    _fitted_searches,
+)
 from src.persistence import ModelStore
 
 _HEADER = "id,text,emotion,gender,ethnicity,age_group,group_id\n"
@@ -116,6 +123,27 @@ def test_cost_sensitive_model_persists_its_decision_rule(tmp_path: Path) -> None
     after = list(reloaded.predict(dataset.X))
     assert before == after
     assert all(label in EMOTIONS for label in after)
+
+
+@pytest.mark.parametrize("cost_sensitive", [False, True], ids=["argmax", "cost-sensitive"])
+def test_training_drops_the_cv_paths_without_changing_predictions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cost_sensitive: bool
+) -> None:
+    """A trained model keeps no per-fold coefficient paths, and predicts as if it had kept them.
+
+    The paths are what makes a persisted pipeline large (v3 holds one search per calibration fold);
+    prediction reads only the refit coefficients, so dropping them must not move a single label.
+    """
+    dataset = _tiny_dataset(tmp_path, per_class=8).drop(*PROTECTED_ATTRIBUTES)
+    trimmed = EmotionClassifier(cost_sensitive=cost_sensitive).train(dataset)
+    monkeypatch.setattr(src.model, "_fitted_searches", lambda _estimator: iter(()))
+    untrimmed = EmotionClassifier(cost_sensitive=cost_sensitive).train(dataset)
+    monkeypatch.undo()  # the walk recurses through the module name: restore it before walking
+
+    searches = list(_fitted_searches(untrimmed.pipeline.named_steps["classifier"]))
+    assert len(searches) == (CV_FOLDS if cost_sensitive else 1)  # one per calibration fold
+    assert not list(_fitted_searches(trimmed.pipeline.named_steps["classifier"]))
+    assert list(trimmed.predict(dataset)) == list(untrimmed.predict(dataset))
 
 
 def test_load_missing_model_raises(tmp_path: Path) -> None:

@@ -15,10 +15,11 @@ from __future__ import annotations
 #: The exact column sequence every split's header must carry (SPECS section 2.2).
 COLUMNS: tuple[str, ...] = ("id", "text", "emotion", "gender", "ethnicity", "age_group", "group_id")
 
-#: The eight Plutchik primaries (SPECS section 1.1).
-EMOTIONS: frozenset[str] = frozenset(
-    {"joy", "trust", "fear", "surprise", "sadness", "disgust", "anger", "anticipation"}
-)
+#: The eight Plutchik primaries in wheel order, positions 0-7 (SPECS section 1.1).
+WHEEL: tuple[str, ...] = ("joy", "trust", "fear", "surprise", "sadness", "disgust", "anger", "anticipation")
+
+#: The eight Plutchik primaries, as a set.
+EMOTIONS: frozenset[str] = frozenset(WHEEL)
 
 #: Every column with a closed value set, and the values SPECS section 2.2 allows it.
 CATEGORICAL_RANGES: dict[str, frozenset[str]] = {

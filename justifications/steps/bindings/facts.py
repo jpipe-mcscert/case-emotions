@@ -49,9 +49,9 @@ FITTED = f"{ROOT}/model/{repo.MODEL}/pipeline.joblib"
 RECORD = f"{ROOT}/model/{repo.MODEL}/metrics.json"
 
 
-def _unargued(record: Path, version: str = repo.MODEL) -> str | None:
+def _unargued(record: Path) -> str | None:
     """Why the run whose ``metrics.json`` this is is not the run under argument, if it is not."""
-    return repo.unargued(repo.json_document(record), version)
+    return repo.unargued(repo.json_document(record), repo.MODEL)
 
 
 # --- the environment -----------------------------------------------------------------
@@ -111,7 +111,7 @@ def fact_installed_environment(installed: dict[str, str], lock: Path) -> Outcome
 def fact_pipeline_imports(package: list[Path], entry_points: list[Path], facade: Path) -> Outcome:
     """[fact] The committed pipeline source - the modules src/ and the entry points import."""
     sources = [*package, *entry_points, facade]
-    return Pass(pipeline_imports={path.name: repo.imported_modules(path) for path in sources})
+    return Pass(pipeline_imports={path.name: repo.imported_modules(path.read_text(encoding="utf-8")) for path in sources})
 
 
 @evidence(
@@ -143,8 +143,8 @@ def fact_entry_points(entry_points: list[Path]) -> Outcome:
 def fact_dataset_loader(data_module: Path) -> Outcome:
     """[fact] The dataset loader in src/data.py."""
     loader = repo.dataset_loader()
-    if not repo.is_module_file(loader, data_module):
-        return Fail(f"src.data was imported from {loader.__file__}, not {data_module}")
+    if reason := repo.imported_elsewhere(loader, data_module):
+        return Fail(reason)
     return Pass(dataset_loader=loader)
 
 
@@ -156,8 +156,8 @@ def fact_dataset_loader(data_module: Path) -> Outcome:
 def fact_decision_rule(model_module: Path) -> Outcome:
     """[fact] The cost rule _min_cost_labels in src/model.py (COST_POWER 1.5)."""
     module, rule = repo.decision_rule()
-    if not repo.is_module_file(module, model_module):
-        return Fail(f"src.model was imported from {module.__file__}, not {model_module}")
+    if reason := repo.imported_elsewhere(module, model_module):
+        return Fail(reason)
     return Pass(decision_rule=rule)
 
 
@@ -172,8 +172,8 @@ def fact_decision_rule(model_module: Path) -> Outcome:
 def fact_distance_function(wheel_module: Path) -> Outcome:
     """[fact] The distance function over the eight emotions."""
     wheel = repo.wheel()
-    if not repo.is_module_file(wheel, wheel_module):
-        return Fail(f"src.wheel was imported from {wheel.__file__}, not {wheel_module}")
+    if reason := repo.imported_elsewhere(wheel, wheel_module):
+        return Fail(reason)
     return Pass(distance_function=wheel.distance)
 
 
@@ -185,8 +185,8 @@ def fact_distance_function(wheel_module: Path) -> Outcome:
 def fact_cost_matrix(wheel_module: Path) -> Outcome:
     """[fact] The 8x8 cost matrix derived from the distance function."""
     wheel = repo.wheel()
-    if not repo.is_module_file(wheel, wheel_module):
-        return Fail(f"src.wheel was imported from {wheel.__file__}, not {wheel_module}")
+    if reason := repo.imported_elsewhere(wheel, wheel_module):
+        return Fail(reason)
     if wheel.COST_MATRIX is None:
         return Fail("src.wheel defines no COST_MATRIX")
     return Pass(cost_matrix=wheel.COST_MATRIX)
@@ -211,11 +211,16 @@ def fact_committed_splits(splits: list[Path]) -> Outcome:
 
 @evidence(
     "r6:e", "r22:e",
-    observes={"probes": f"{ROOT}/data/*/counterfactual.csv"},
+    observes={"probes": f"{ROOT}/data/*/counterfactual.csv", "axes": "../lib/schema.py"},
     produces=["counterfactual_groups"],
 )
-def fact_counterfactual_groups(probes: list[Path]) -> Outcome:
-    """[fact] The committed counterfactual splits and their identity cells per group_id."""
+def fact_counterfactual_groups(probes: list[Path], axes: Path) -> Outcome:
+    """[fact] The committed counterfactual splits and their identity cells per group_id.
+
+    The cells are read in ``schema.IDENTITY_AXES`` order, so that file is observed too.
+    """
+    if reason := repo.imported_elsewhere(schema, axes):
+        return Fail(reason)
     groups = repo.counterfactual_groups(probes)
     if not any(groups.values()):
         return Fail("the counterfactual splits hold no group")
@@ -246,7 +251,7 @@ def fact_training_dataset(train: Path) -> Outcome:
     # v2 and v3 drop the protected attributes first; v1 deliberately does not (SPECS section 5).
     # So this reflects the version being argued rather than assuming the fair one - which is
     # what lets R13 and R20 *fail* under JPIPE_MODEL=v1, the tension the tutorial exists to show.
-    dataset = repo.dataset(train, drop_protected=repo.MODEL in repo.FAIR_VERSIONS)
+    dataset = repo.argued_view(train)
     return Pass(training_dataset=set(dataset.X.columns))
 
 
@@ -298,7 +303,7 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
     """[fact] The committed CSV digests before and after a run of each entry point."""
     before = repo.digests(splits)
     # Every entry point, whichever version is argued: they all read the same splits. At the smoke
-    # tier, because the rich one takes minutes: a write only the rich path takes is beyond this
+    # tier, because the rich one takes far longer: a write only the rich path takes is beyond this
     # leg, which r25.jd states as its limit.
     after: dict[str, dict[str, str]] = {}
     for entry_point in entry_points:
@@ -317,13 +322,13 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
 
 @evidence(
     "r17:e_fixture",
-    observes={"source": "../lib/fixtures.py"},
+    observes={"source": "../lib/fixtures.py", "wheel": "../lib/schema.py"},
     produces=["performance_fixture"],
 )
-def fact_performance_fixture(source: Path) -> Outcome:
-    """[fact] Hand-built prediction/truth pairs whose scores are known."""
-    if not repo.is_module_file(fixtures, source):
-        return Fail(f"the fixtures were imported from {fixtures.__file__}, not {source}")
+def fact_performance_fixture(source: Path, wheel: Path) -> Outcome:
+    """[fact] Hand-built prediction/truth pairs whose scores are known. Built over the wheel order ``schema.WHEEL``."""
+    if reason := repo.imported_elsewhere(fixtures, source) or repo.imported_elsewhere(schema, wheel):
+        return Fail(reason)
     return Pass(performance_fixture=fixtures.PERFORMANCE)
 
 
@@ -334,20 +339,20 @@ def fact_performance_fixture(source: Path) -> Outcome:
 )
 def fact_flip_rate_fixture(source: Path) -> Outcome:
     """[fact] Hand-built group predictions whose flip-rate is known."""
-    if not repo.is_module_file(fixtures, source):
-        return Fail(f"the fixtures were imported from {fixtures.__file__}, not {source}")
+    if reason := repo.imported_elsewhere(fixtures, source):
+        return Fail(reason)
     return Pass(flip_rate_fixture=fixtures.FLIP_RATE)
 
 
 @evidence(
     "r19_base:e_fixture",
-    observes={"source": "../lib/fixtures.py"},
+    observes={"source": "../lib/fixtures.py", "wheel": "../lib/schema.py"},
     produces=["distance_fixture"],
 )
-def fact_distance_fixture(source: Path) -> Outcome:
-    """[fact] Hand-built prediction/truth pairs whose distances are known."""
-    if not repo.is_module_file(fixtures, source):
-        return Fail(f"the fixtures were imported from {fixtures.__file__}, not {source}")
+def fact_distance_fixture(source: Path, wheel: Path) -> Outcome:
+    """[fact] Hand-built prediction/truth pairs whose distances are known. Built over the wheel order ``schema.WHEEL``."""
+    if reason := repo.imported_elsewhere(fixtures, source) or repo.imported_elsewhere(schema, wheel):
+        return Fail(reason)
     return Pass(distance_fixture=fixtures.DISTANCE)
 
 
@@ -432,11 +437,8 @@ def fact_run_trace(trace: Path, record: Path) -> Outcome:
 )
 def fact_severe_error_rates(fair: Path, graceful: Path) -> Outcome:
     """[fact] The statistics v2 and v3 record in metrics.json."""
-    records = {"v2": repo.json_document(fair), "v3": repo.json_document(graceful)}
-    for version, record in records.items():
-        if reason := repo.unargued(record, version):
-            return Fail(reason)
-    return Pass(per_version_metrics=records)
+    records, reason = repo.version_records({"v2": fair, "v3": graceful})
+    return Fail(reason) if reason else Pass(per_version_metrics=records)
 
 
 @evidence(
@@ -449,11 +451,8 @@ def fact_severe_error_rates(fair: Path, graceful: Path) -> Outcome:
 )
 def fact_accuracies(accurate: Path, fair: Path) -> Outcome:
     """[fact] The statistics v1 and v2 record in metrics.json."""
-    records = {"v1": repo.json_document(accurate), "v2": repo.json_document(fair)}
-    for version, record in records.items():
-        if reason := repo.unargued(record, version):
-            return Fail(reason)
-    return Pass(per_version_metrics=records)
+    records, reason = repo.version_records({"v1": accurate, "v2": fair})
+    return Fail(reason) if reason else Pass(per_version_metrics=records)
 
 
 # --- the trained model ---------------------------------------------------------------
@@ -512,7 +511,7 @@ def fact_feature_space(fitted: Path, record: Path) -> Outcome:
 
 def _predictions(fitted: Path, split: Path) -> list[str]:
     """The labels the persisted pipeline returns for a committed split, as its version feeds it."""
-    features = repo.dataset(split, drop_protected=repo.MODEL in repo.FAIR_VERSIONS)
+    features = repo.argued_view(split)
     return list(repo.pipeline(fitted).predict(features.X))
 
 
@@ -594,11 +593,9 @@ def fact_reloaded_pipeline(fitted: Path, record: Path, original: Path, test: Pat
     repo.src_on_path()
     from src.persistence import ModelStore
 
-    store = ModelStore()
-    if (store.root / repo.MODEL / fitted.name).resolve() != fitted.resolve():
-        return Fail(f"ModelStore reads {store.root / repo.MODEL}, not {fitted.parent}")
-    dataset = repo.dataset(test, drop_protected=repo.MODEL in repo.FAIR_VERSIONS)
-    reloaded = list(store.load(repo.MODEL).predict(dataset.X))
+    if reason := repo.store_misreads(fitted):
+        return Fail(reason)
+    reloaded = list(ModelStore().load(repo.MODEL).predict(repo.argued_view(test).X))
     return Pass(reloaded_pipeline={"original": saved["labels"], "reloaded": reloaded})
 
 
@@ -638,11 +635,8 @@ def fact_classify_output(facade: Path, fitted: Path, record: Path) -> Outcome:
     if reason := _unargued(record):
         return Fail(reason)
     label = repo.classify(repo.MODEL, "I am delighted by this news")
-    if not repo.is_module_file(sys.modules["classify"], facade):
-        return Fail(f"classify was imported from {sys.modules['classify'].__file__}, not {facade}")
-    repo.src_on_path()
-    from src.persistence import ModelStore
-
-    if (ModelStore().root / repo.MODEL / fitted.name).resolve() != fitted.resolve():
-        return Fail(f"classify reads a model other than {fitted}")
+    if reason := repo.imported_elsewhere(sys.modules["classify"], facade):
+        return Fail(reason)
+    if reason := repo.store_misreads(fitted):
+        return Fail(reason)
     return Pass(classify_output={repo.MODEL: label})

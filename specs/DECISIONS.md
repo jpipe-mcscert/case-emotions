@@ -239,7 +239,16 @@ identity columns and out-performs the text-only v2 (0.924 > 0.907) - the intende
 `C` is cross-validated. `CV_FOLDS = 5` also doubles as the fold count for v3's calibration (ADR-014).
 
 **Consequences.** Determinism is preserved: the folds are unshuffled `StratifiedKFold`, so selection is
-reproducible (R30, ADR-002). Every version pays one CV search at train time - negligible on CPU.
+reproducible (R30, ADR-002). Every version pays one CV search at train time - modest on CPU. The folds
+are fitted in parallel, one worker per core (`N_JOBS = -1`): they are independent and gathered in a
+fixed order, so the selected `C` and every prediction are the same whatever the core count, and only
+the wall-clock time changes (all three rich-tier versions train in well under a minute on a multi-core
+laptop). Only the outermost cross-validation is parallel - the `C` search for v1/v2, the calibration
+folds for v3, whose searches then run one after the other: nesting both would start a thread per core
+inside every fold's process and oversubscribe the CPU, for a gain of about 10% on an 18-core machine. Once trained, each search drops its per-fold
+coefficient paths (`coefs_paths_`): prediction reads only the refit `coef_`, and the paths were ~96% of
+a persisted pipeline - v3, which holds one search per calibration fold, shrinks from ~630 MB to ~19 MB
+(ADR-011).
 
 ---
 
@@ -350,7 +359,8 @@ on-disk layout* open.
 `data/smoke/` and `data/rich/` - a small `smoke` tier for CI and the canonical `rich` tier (R21, R26).
 Persist each run's fitted pipeline as **`pipeline.joblib`** and its statistics as **`metrics.json`**
 (self-describing: version + tier) under `model/<version>/`; `model/` is generated, not committed
-(R33, R34).
+(R33, R34). The pipeline is persisted without the cross-validation search's per-fold coefficient
+paths, which prediction never reads (ADR-005).
 
 **Consequences.** CSV keeps the data open and diffable (R3); joblib round-trips the whole scikit-learn
 pipeline so a model reloads without retraining and reproduces predictions exactly (R30); JSON metrics

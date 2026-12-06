@@ -11,8 +11,6 @@ linear in the features; whether that decision is sound is R14's claim, not this 
 
 from __future__ import annotations
 
-from sklearn.linear_model._base import LinearClassifierMixin
-
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
 from steps.lib import repo, schema
@@ -21,6 +19,10 @@ from steps.lib import repo, schema
 @strategy("r8:s_family", consumes=["classifier_step"])
 def r8_s_family(classifier_step) -> Outcome:
     """[check] Confront the innermost estimator of the classifier step with the linear family."""
+    # Imported here, not at module level: scikit-learn costs half a second to import, and every
+    # runner process loads this module, including the dry runs of `make validate`.
+    from sklearn.linear_model._base import LinearClassifierMixin
+
     scorers = repo.linear_scorers(classifier_step)
     if not scorers:
         return Fail("the classifier step holds no estimator")

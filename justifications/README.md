@@ -222,7 +222,7 @@ The evidence runs the real checks, but it never trains. `make train` runs each `
 `JPIPE_TIER` and keeps what the run left under `../model/<version>/`: `pipeline.joblib`,
 `metrics.json` and `predictions.json`, and beside them the report it printed (`report.txt`) and the trace it logged
 (`trace.log`). It retrains a version only when its entry point, `src/`, the tier's data or the tier
-itself changed (about two minutes for all three at the rich tier), and every `run-*` target depends
+itself changed (under a minute for all three at the rich tier on a multi-core machine), and every `run-*` target depends
 on it. The facts observe those files, and refuse a `metrics.json` that records another version or
 tier. Each version's artifacts come from one run, and no step writes a file another step reads: the
 only fact that runs a pipeline itself (R25, the CSV digests across a smoke run of each entry point) runs it in a child process

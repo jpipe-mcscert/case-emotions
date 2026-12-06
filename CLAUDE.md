@@ -201,7 +201,7 @@ runs.
   declaring file, so `../../../` is the repository root; the runner hashes them into the report and fails
   the evidence when one is missing) and produces the raw artifact (the parsed lock, the source text, the
   fitted step, the report a run printed). A fact that imports a module (the loader, the wheel, the
-  fixtures) checks with `repo.is_module_file` that it came from the file it observes. The **strategy** it
+  fixtures) checks with `repo.imported_elsewhere` that it came from the file it observes (`Fail` with the reason it returns). The **strategy** it
   feeds `consumes` that datum and renders the *check*; it reads no file of its own. The discriminating
   logic sits in the strategy, never the leaf. Checks are **owned by the argument** - parse the Pipfile,
   AST-scan `src/`, read the report a run printed; never shell out to `pytest`, so the case stands on

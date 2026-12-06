@@ -11,7 +11,6 @@ from __future__ import annotations
 import itertools
 from pathlib import Path
 
-import pandas as pd
 import pytest
 
 from src import CSV_COLUMNS, EMOTIONS, LABEL_COLUMN, PROTECTED_ATTRIBUTES, TEXT_COLUMN

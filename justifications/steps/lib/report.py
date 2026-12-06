@@ -49,8 +49,3 @@ def names_a_version(report: str) -> bool:
     """Whether the report opens with a header naming the version that produced it."""
     return VERSION_HEADER.search(report) is not None
 
-
-def version(report: str) -> str | None:
-    """The version the report says it came from, if it says."""
-    match = VERSION_HEADER.search(report)
-    return match.group(1) if match else None
