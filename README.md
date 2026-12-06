@@ -102,8 +102,9 @@ JPIPE_MODEL=v1 make run       # argue about v1 instead of v2: it fails Fairness
 make validate                 # check the step library against every model, without running it
 ```
 
-The first `make run` trains all three versions at the `rich` tier (about two minutes); later runs
-retrain only what changed. [`justifications/README.md`](./justifications/README.md) explains the
+The first `make run` trains all three versions at the `rich` tier; later runs retrain only what
+changed. Training spreads its cross-validation folds over every CPU core: under a minute on a
+multi-core laptop, a few minutes on a single core. [`justifications/README.md`](./justifications/README.md) explains the
 argument, its layout and every target.
 
 ## Metrics

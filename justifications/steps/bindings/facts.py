@@ -298,7 +298,7 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
     """[fact] The committed CSV digests before and after a run of each entry point."""
     before = repo.digests(splits)
     # Every entry point, whichever version is argued: they all read the same splits. At the smoke
-    # tier, because the rich one takes minutes: a write only the rich path takes is beyond this
+    # tier, because the rich one takes far longer: a write only the rich path takes is beyond this
     # leg, which r25.jd states as its limit.
     after: dict[str, dict[str, str]] = {}
     for entry_point in entry_points:

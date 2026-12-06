@@ -357,7 +357,10 @@ trained model be reused without retraining.
   performance statistics as JSON** into `model/<version>/` - `pipeline.joblib` and `metrics.json` -
   beside the labels it predicted for the test split, `predictions.json`.
 - The pipeline is the whole trained object (feature transformer + classifier), so loading it needs
-  no retraining and reproduces the run's predictions exactly (deterministic, §3).
+  no retraining and reproduces the run's predictions exactly (deterministic, §3). Only what the
+  cross-validated `C` search alone needed is left out: each fitted `LogisticRegressionCV` drops its
+  per-fold coefficient paths (`coefs_paths_`) once trained, since prediction reads the refit
+  coefficients alone.
 - `metrics.json` records the numeric metrics that version reports (§4) plus the `version` and the
   dataset `tier` that produced them, so an artifact is self-describing.
 - `predictions.json` records `{"split": "test", "labels": [...]}`, one label per test record in file
