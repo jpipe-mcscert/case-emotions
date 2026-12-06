@@ -84,6 +84,28 @@ Run the test suite with:
 pipenv run pytest
 ```
 
+## Assurance case
+
+[`justifications/`](./justifications/) holds an executable **assurance case**: an argument, written
+in the [jPipe](https://www.jpipe.org) language, that the classifier meets its goals, where every piece
+of evidence is checked against the repository when the argument runs. It needs the project's
+development dependencies (`pipenv sync --dev`, which installs `jpipe-runner`), and the `jpipe` compiler
+(`brew install mcscert/tap/jpipe`) only to recompile the arguments. Everything goes through the
+Makefile in that folder:
+
+```sh
+cd justifications
+make                          # list the targets
+make run                      # train v1-v3 if needed, then run the complete argument
+make run-r13                  # one requirement (run-g2_fates for one goal)
+JPIPE_MODEL=v1 make run       # argue about v1 instead of v2: it fails Fairness
+make validate                 # check the step library against every model, without running it
+```
+
+The first `make run` trains all three versions at the `rich` tier (about two minutes); later runs
+retrain only what changed. [`justifications/README.md`](./justifications/README.md) explains the
+argument, its layout and every target.
+
 ## Metrics
 
 Every version reports the same three lenses on its trained classifier - **performance**, **fairness**,
