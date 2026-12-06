@@ -211,11 +211,16 @@ def fact_committed_splits(splits: list[Path]) -> Outcome:
 
 @evidence(
     "r6:e", "r22:e",
-    observes={"probes": f"{ROOT}/data/*/counterfactual.csv"},
+    observes={"probes": f"{ROOT}/data/*/counterfactual.csv", "axes": "../lib/schema.py"},
     produces=["counterfactual_groups"],
 )
-def fact_counterfactual_groups(probes: list[Path]) -> Outcome:
-    """[fact] The committed counterfactual splits and their identity cells per group_id."""
+def fact_counterfactual_groups(probes: list[Path], axes: Path) -> Outcome:
+    """[fact] The committed counterfactual splits and their identity cells per group_id.
+
+    The cells are read in ``schema.IDENTITY_AXES`` order, so that file is observed too.
+    """
+    if reason := repo.imported_elsewhere(schema, axes):
+        return Fail(reason)
     groups = repo.counterfactual_groups(probes)
     if not any(groups.values()):
         return Fail("the counterfactual splits hold no group")
