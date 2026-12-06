@@ -166,7 +166,7 @@
         "deployable:reproducible_science:reproducibility:r25:e_src",
         "deployable:reproducible_science:reproducibility:r30:e_src",
         "deployable:reproducible_science:provenance:r25:e_src",
-        "deployable:pedagogy:unified_2",
+        "deployable:pedagogy:unified_3",
         "deployable:pedagogy:r29:e_src",
         "deployable:pedagogy:r25:e_src",
         "deployable:rigor:r30:e_src"
@@ -184,7 +184,7 @@
         },
         {
           "model": "pedagogy",
-          "id": "pedagogy:unified_2",
+          "id": "pedagogy:unified_3",
           "type": "evidence"
         },
         {
@@ -239,7 +239,7 @@
         "deployable:se_quality:maintainability:r29:e_entry",
         "deployable:se_quality:maintainability:r28:e",
         "deployable:se_quality:traceability:r27:e_entry",
-        "deployable:fates:unified_8",
+        "deployable:fates:unified_9",
         "deployable:fates:accountability:unified_0",
         "deployable:fates:accountability:r16:e_entry",
         "deployable:fates:accountability:r33:e_entry",
@@ -266,7 +266,7 @@
         },
         {
           "model": "fates",
-          "id": "fates:unified_8",
+          "id": "fates:unified_9",
           "type": "evidence"
         },
         {
@@ -1159,7 +1159,7 @@
         }
       ],
       "id": "deployable:fates:fairness:r13:sc_gone",
-      "label": "No protected column survives the drop step",
+      "label": "No protected column reaches training",
       "type": "sub-conclusion"
     },
     {
@@ -1181,7 +1181,7 @@
         }
       ],
       "id": "deployable:fates:fairness:r13:s_cols",
-      "label": "Confront the dropped dataset's columns with the protected-attribute set",
+      "label": "Confront the fitted columns with the protected-attribute set",
       "type": "strategy"
     },
     {
@@ -1203,7 +1203,7 @@
         }
       ],
       "id": "deployable:fates:fairness:r13:e_data",
-      "label": "The dataset a fair version trains on",
+      "label": "The columns the persisted pipeline was fitted on",
       "type": "evidence"
     },
     {
@@ -1269,7 +1269,7 @@
         }
       ],
       "id": "deployable:fates:fairness:r13:e_feats",
-      "label": "The feature space a fair version builds",
+      "label": "The feature space the persisted pipeline builds",
       "type": "evidence"
     },
     {
@@ -1377,7 +1377,7 @@
         }
       ],
       "id": "deployable:fates:fairness:r20:r20_base:s_flip",
-      "label": "Confront the probe's flip-rate, overall and per axis, with zero",
+      "label": "Check that every counterfactual group receives a single prediction",
       "type": "strategy"
     },
     {
@@ -1761,6 +1761,86 @@
     {
       "aliases": [
         "deployable:fates:unified_5",
+        "deployable:fates:fairness:r18:e_metrics",
+        "deployable:fates:transparency:unified_0",
+        "deployable:fates:transparency:r17:e_metrics",
+        "deployable:fates:transparency:r18:e_metrics",
+        "deployable:fates:transparency:r19:r19_base:e_metrics",
+        "deployable:fates:safety:r19:r19_base:e_metrics",
+        "deployable:utility:r17:e_metrics",
+        "deployable:pedagogy:unified_2",
+        "deployable:pedagogy:r17:e_metrics",
+        "deployable:pedagogy:r18:e_metrics",
+        "deployable:pedagogy:r19:r19_base:e_metrics",
+        "deployable:rigor:unified_0",
+        "deployable:rigor:r17:e_metrics",
+        "deployable:rigor:r18:e_metrics",
+        "deployable:rigor:r19:r19_base:e_metrics"
+      ],
+      "origins": [
+        {
+          "model": "fates",
+          "id": "fates:unified_5",
+          "type": "evidence"
+        },
+        {
+          "model": "utility",
+          "id": "utility:r17:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "pedagogy",
+          "id": "pedagogy:unified_2",
+          "type": "evidence"
+        },
+        {
+          "model": "rigor",
+          "id": "rigor:unified_0",
+          "type": "evidence"
+        },
+        {
+          "model": "fairness",
+          "id": "fairness:r18:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:unified_0",
+          "type": "evidence"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r17",
+          "id": "r17:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r18",
+          "id": "r18:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:e_metrics",
+          "type": "evidence"
+        }
+      ],
+      "id": "deployable:unified_25",
+      "label": "The metric implementations in src/metrics.py",
+      "type": "evidence"
+    },
+    {
+      "aliases": [
+        "deployable:fates:unified_6",
         "deployable:fates:fairness:r18:sc_printed",
         "deployable:fates:transparency:r18:sc_printed",
         "deployable:pedagogy:r18:sc_printed",
@@ -1769,7 +1849,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_5",
+          "id": "fates:unified_6",
           "type": "sub-conclusion"
         },
         {
@@ -1798,13 +1878,13 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_25",
+      "id": "deployable:unified_26",
       "label": "All four flip-rate numbers appear in the report",
       "type": "sub-conclusion"
     },
     {
       "aliases": [
-        "deployable:fates:unified_6",
+        "deployable:fates:unified_7",
         "deployable:fates:fairness:r18:s_lines",
         "deployable:fates:transparency:r18:s_lines",
         "deployable:pedagogy:r18:s_lines",
@@ -1813,7 +1893,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_6",
+          "id": "fates:unified_7",
           "type": "strategy"
         },
         {
@@ -1842,18 +1922,18 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_26",
+      "id": "deployable:unified_27",
       "label": "Check the report for the overall line and its three per-axis lines",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:fates:unified_7",
+        "deployable:fates:unified_8",
         "deployable:fates:fairness:r18:e_report",
         "deployable:fates:accountability:unified_1",
         "deployable:fates:accountability:r16:e_report",
         "deployable:fates:accountability:r34:e_report",
-        "deployable:fates:transparency:unified_0",
+        "deployable:fates:transparency:unified_1",
         "deployable:fates:transparency:r17:e_report",
         "deployable:fates:transparency:r18:e_report",
         "deployable:fates:transparency:r19:r19_base:e_report",
@@ -1867,7 +1947,7 @@
         "deployable:pedagogy:r17:e_report",
         "deployable:pedagogy:r18:e_report",
         "deployable:pedagogy:r19:r19_base:e_report",
-        "deployable:rigor:unified_0",
+        "deployable:rigor:unified_1",
         "deployable:rigor:r17:e_report",
         "deployable:rigor:r18:e_report",
         "deployable:rigor:r19:r19_base:e_report"
@@ -1875,7 +1955,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_7",
+          "id": "fates:unified_8",
           "type": "evidence"
         },
         {
@@ -1895,7 +1975,7 @@
         },
         {
           "model": "rigor",
-          "id": "rigor:unified_0",
+          "id": "rigor:unified_1",
           "type": "evidence"
         },
         {
@@ -1910,7 +1990,7 @@
         },
         {
           "model": "transparency",
-          "id": "transparency:unified_0",
+          "id": "transparency:unified_1",
           "type": "evidence"
         },
         {
@@ -1959,7 +2039,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_27",
+      "id": "deployable:unified_28",
       "label": "The metrics report a run prints",
       "type": "evidence"
     },
@@ -2024,7 +2104,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_28",
+      "id": "deployable:unified_29",
       "label": "A run trains and reports its metrics (R16)",
       "type": "sub-conclusion"
     },
@@ -2055,7 +2135,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_29",
+      "id": "deployable:unified_30",
       "label": "An execution is answerable only if it trains on train and prints the dashboard",
       "type": "strategy"
     },
@@ -2086,7 +2166,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_30",
+      "id": "deployable:unified_31",
       "label": "Training is fed the training split",
       "type": "sub-conclusion"
     },
@@ -2117,7 +2197,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_31",
+      "id": "deployable:unified_32",
       "label": "Confront the split each entry point hands to training with train.csv",
       "type": "strategy"
     },
@@ -2148,7 +2228,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_32",
+      "id": "deployable:unified_33",
       "label": "The report names the version and carries every metric line",
       "type": "sub-conclusion"
     },
@@ -2179,7 +2259,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_33",
+      "id": "deployable:unified_34",
       "label": "Check a run's report for the version header and each metric line",
       "type": "strategy"
     },
@@ -2215,7 +2295,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_34",
+      "id": "deployable:unified_35",
       "label": "A run persists its trained model for reuse (R33)",
       "type": "sub-conclusion"
     },
@@ -2251,7 +2331,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_35",
+      "id": "deployable:unified_36",
       "label": "A model is reusable when a run writes it and it reloads without retraining",
       "type": "strategy"
     },
@@ -2287,7 +2367,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_36",
+      "id": "deployable:unified_37",
       "label": "Each entry point persists the model it trained",
       "type": "sub-conclusion"
     },
@@ -2323,7 +2403,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_37",
+      "id": "deployable:unified_38",
       "label": "Scan each entry point for the call that writes the fitted pipeline",
       "type": "strategy"
     },
@@ -2359,7 +2439,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_38",
+      "id": "deployable:unified_39",
       "label": "A persisted model reproduces its predictions without retraining",
       "type": "sub-conclusion"
     },
@@ -2395,7 +2475,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_39",
+      "id": "deployable:unified_40",
       "label": "Compare a reloaded model's predictions with the original run's",
       "type": "strategy"
     },
@@ -2431,7 +2511,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_40",
+      "id": "deployable:unified_41",
       "label": "The pipeline a run persists under model/",
       "type": "evidence"
     },
@@ -2474,7 +2554,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_41",
+      "id": "deployable:unified_42",
       "label": "The performance statistics are persisted as a self-describing record (R34)",
       "type": "sub-conclusion"
     },
@@ -2517,7 +2597,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_42",
+      "id": "deployable:unified_43",
       "label": "A record is self-describing if it carries the run's statistics and names their origin",
       "type": "strategy"
     },
@@ -2560,7 +2640,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_43",
+      "id": "deployable:unified_44",
       "label": "A run persists the statistics it reported",
       "type": "sub-conclusion"
     },
@@ -2603,7 +2683,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_44",
+      "id": "deployable:unified_45",
       "label": "Confront the record's statistics with the reported ones",
       "type": "strategy"
     },
@@ -2646,7 +2726,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_45",
+      "id": "deployable:unified_46",
       "label": "The metrics.json a run writes",
       "type": "evidence"
     },
@@ -2689,7 +2769,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_46",
+      "id": "deployable:unified_47",
       "label": "The record names the version and tier that produced it",
       "type": "sub-conclusion"
     },
@@ -2732,7 +2812,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_47",
+      "id": "deployable:unified_48",
       "label": "Check the record for the version and tier keys",
       "type": "strategy"
     },
@@ -2803,7 +2883,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_48",
+      "id": "deployable:unified_49",
       "label": "Text features are deterministic and interpretable (R7)",
       "type": "sub-conclusion"
     },
@@ -2840,7 +2920,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_49",
+      "id": "deployable:unified_50",
       "label": "Determinism follows from no stochastic component, interpretability from named terms",
       "type": "strategy"
     },
@@ -2877,7 +2957,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_50",
+      "id": "deployable:unified_51",
       "label": "The fitted text-feature step of the pipeline under model/",
       "type": "evidence"
     },
@@ -2914,7 +2994,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_51",
+      "id": "deployable:unified_52",
       "label": "The text step draws on no stochastic component",
       "type": "sub-conclusion"
     },
@@ -2951,7 +3031,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_52",
+      "id": "deployable:unified_53",
       "label": "Inspect the text step's parameters for a random seed or sampling component",
       "type": "strategy"
     },
@@ -2988,7 +3068,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_53",
+      "id": "deployable:unified_54",
       "label": "Each text feature is one readable term",
       "type": "sub-conclusion"
     },
@@ -3025,7 +3105,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_54",
+      "id": "deployable:unified_55",
       "label": "Confront the feature names with the fitted vocabulary",
       "type": "strategy"
     },
@@ -3062,7 +3142,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_55",
+      "id": "deployable:unified_56",
       "label": "The classifier scores with an interpretable linear model, one score per emotion (R8)",
       "type": "sub-conclusion"
     },
@@ -3099,7 +3179,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_56",
+      "id": "deployable:unified_57",
       "label": "A linear model with one weight vector per emotion is readable term by term",
       "type": "strategy"
     },
@@ -3136,7 +3216,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_57",
+      "id": "deployable:unified_58",
       "label": "The pipeline persisted under model/ and its classifier step",
       "type": "evidence"
     },
@@ -3173,7 +3253,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_58",
+      "id": "deployable:unified_59",
       "label": "The classifier scores with a linear model",
       "type": "sub-conclusion"
     },
@@ -3210,7 +3290,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_59",
+      "id": "deployable:unified_60",
       "label": "Confront the innermost estimator of the classifier step with the linear family",
       "type": "strategy"
     },
@@ -3247,7 +3327,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_60",
+      "id": "deployable:unified_61",
       "label": "The classifier carries one weight vector per emotion",
       "type": "sub-conclusion"
     },
@@ -3284,7 +3364,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_61",
+      "id": "deployable:unified_62",
       "label": "Confront each coefficient matrix's rows with the eight Plutchik emotions",
       "type": "strategy"
     },
@@ -3327,7 +3407,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_62",
+      "id": "deployable:unified_63",
       "label": "Accuracy and macro-F1 meet the bar (R17)",
       "type": "sub-conclusion"
     },
@@ -3370,7 +3450,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_63",
+      "id": "deployable:unified_64",
       "label": "A threshold is only as trustworthy as the metric it is applied to",
       "type": "strategy"
     },
@@ -3413,7 +3493,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_64",
+      "id": "deployable:unified_65",
       "label": "Accuracy and macro-F1 follow their SPECS 4.1 definitions",
       "type": "sub-conclusion"
     },
@@ -3456,7 +3536,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_65",
+      "id": "deployable:unified_66",
       "label": "Confront both metrics on known-answer predictions with the expected scores",
       "type": "strategy"
     },
@@ -3499,7 +3579,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_66",
+      "id": "deployable:unified_67",
       "label": "Hand-built prediction/truth pairs whose scores are known",
       "type": "evidence"
     },
@@ -3542,7 +3622,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_67",
+      "id": "deployable:unified_68",
       "label": "Both reported numbers are at least 0.80 on the test split",
       "type": "sub-conclusion"
     },
@@ -3585,13 +3665,13 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_68",
+      "id": "deployable:unified_69",
       "label": "Confront the reported accuracy and macro-F1 with the 0.80 bar",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:fates:unified_9",
+        "deployable:fates:unified_10",
         "deployable:fates:transparency:r19:r19_base:c",
         "deployable:fates:safety:r19:r19_base:c",
         "deployable:pedagogy:r19:r19_base:c",
@@ -3600,7 +3680,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_9",
+          "id": "fates:unified_10",
           "type": "sub-conclusion"
         },
         {
@@ -3634,13 +3714,13 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_69",
+      "id": "deployable:unified_70",
       "label": "Mean distance and severe-error rate are reported on the test split (R19)",
       "type": "sub-conclusion"
     },
     {
       "aliases": [
-        "deployable:fates:unified_10",
+        "deployable:fates:unified_11",
         "deployable:fates:transparency:r19:r19_base:s",
         "deployable:fates:safety:r19:r19_base:s",
         "deployable:pedagogy:r19:r19_base:s",
@@ -3649,7 +3729,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_10",
+          "id": "fates:unified_11",
           "type": "strategy"
         },
         {
@@ -3683,13 +3763,13 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_70",
+      "id": "deployable:unified_71",
       "label": "Mean distance and severe-error rate are only informative if wheel distance is correct",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:fates:unified_11",
+        "deployable:fates:unified_12",
         "deployable:fates:transparency:r19:r19_base:sc_correct",
         "deployable:fates:safety:r19:r19_base:sc_correct",
         "deployable:pedagogy:r19:r19_base:sc_correct",
@@ -3698,7 +3778,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_11",
+          "id": "fates:unified_12",
           "type": "sub-conclusion"
         },
         {
@@ -3732,13 +3812,13 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_71",
+      "id": "deployable:unified_72",
       "label": "Mean distance and severe-error rate follow their SPECS 4.3 definitions",
       "type": "sub-conclusion"
     },
     {
       "aliases": [
-        "deployable:fates:unified_12",
+        "deployable:fates:unified_13",
         "deployable:fates:transparency:r19:r19_base:s_known",
         "deployable:fates:safety:r19:r19_base:s_known",
         "deployable:pedagogy:r19:r19_base:s_known",
@@ -3747,7 +3827,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_12",
+          "id": "fates:unified_13",
           "type": "strategy"
         },
         {
@@ -3781,13 +3861,13 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_72",
+      "id": "deployable:unified_73",
       "label": "Confront distance and severe-error rate on known-answer pairs with expected scores",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:fates:unified_13",
+        "deployable:fates:unified_14",
         "deployable:fates:transparency:r19:r19_base:e_fixture",
         "deployable:fates:safety:r19:r19_base:e_fixture",
         "deployable:pedagogy:r19:r19_base:e_fixture",
@@ -3796,7 +3876,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_13",
+          "id": "fates:unified_14",
           "type": "evidence"
         },
         {
@@ -3830,13 +3910,13 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_73",
+      "id": "deployable:unified_74",
       "label": "Hand-built prediction/truth pairs whose distances are known",
       "type": "evidence"
     },
     {
       "aliases": [
-        "deployable:fates:unified_14",
+        "deployable:fates:unified_15",
         "deployable:fates:transparency:r19:hook",
         "deployable:fates:transparency:r19:r19_base:e_wheel",
         "deployable:fates:transparency:r19:r15:c",
@@ -3853,7 +3933,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_14",
+          "id": "fates:unified_15",
           "type": "sub-conclusion"
         },
         {
@@ -3892,13 +3972,13 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_74",
+      "id": "deployable:unified_75",
       "label": "Error severity is the Plutchik wheel distance (R15)",
       "type": "sub-conclusion"
     },
     {
       "aliases": [
-        "deployable:fates:unified_15",
+        "deployable:fates:unified_16",
         "deployable:fates:transparency:r19:r19_base:sc_printed",
         "deployable:fates:safety:r19:r19_base:sc_printed",
         "deployable:pedagogy:r19:r19_base:sc_printed",
@@ -3907,7 +3987,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_15",
+          "id": "fates:unified_16",
           "type": "sub-conclusion"
         },
         {
@@ -3941,13 +4021,13 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_75",
+      "id": "deployable:unified_76",
       "label": "The mean distance and severe-error rate lines appear in the report",
       "type": "sub-conclusion"
     },
     {
       "aliases": [
-        "deployable:fates:unified_16",
+        "deployable:fates:unified_17",
         "deployable:fates:transparency:r19:r19_base:s_lines",
         "deployable:fates:safety:r19:r19_base:s_lines",
         "deployable:pedagogy:r19:r19_base:s_lines",
@@ -3956,7 +4036,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_16",
+          "id": "fates:unified_17",
           "type": "strategy"
         },
         {
@@ -3990,13 +4070,13 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_76",
+      "id": "deployable:unified_77",
       "label": "Check the report for the mean distance and severe-error rate lines",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:fates:unified_17",
+        "deployable:fates:unified_18",
         "deployable:fates:transparency:r19:r15:s",
         "deployable:fates:safety:r19:r15:s",
         "deployable:pedagogy:r19:r15:s",
@@ -4005,7 +4085,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_17",
+          "id": "fates:unified_18",
           "type": "strategy"
         },
         {
@@ -4039,13 +4119,13 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_77",
+      "id": "deployable:unified_78",
       "label": "Severity is read through both the function and the matrix, so both must agree",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:fates:unified_18",
+        "deployable:fates:unified_19",
         "deployable:fates:transparency:r19:r15:sc_fn",
         "deployable:fates:safety:r19:r15:sc_fn",
         "deployable:pedagogy:r19:r15:sc_fn",
@@ -4054,7 +4134,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_18",
+          "id": "fates:unified_19",
           "type": "sub-conclusion"
         },
         {
@@ -4088,13 +4168,13 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_78",
+      "id": "deployable:unified_79",
       "label": "distance() matches SPECS 4.3's closed form",
       "type": "sub-conclusion"
     },
     {
       "aliases": [
-        "deployable:fates:unified_19",
+        "deployable:fates:unified_20",
         "deployable:fates:transparency:r19:r15:s_cases",
         "deployable:fates:safety:r19:r15:s_cases",
         "deployable:pedagogy:r19:r15:s_cases",
@@ -4103,7 +4183,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_19",
+          "id": "fates:unified_20",
           "type": "strategy"
         },
         {
@@ -4137,13 +4217,13 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_79",
+      "id": "deployable:unified_80",
       "label": "Confront distance() with the closed form on self, adjacent and opposite pairs",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:fates:unified_20",
+        "deployable:fates:unified_21",
         "deployable:fates:transparency:r19:r15:e_fn",
         "deployable:fates:safety:r19:r15:e_fn",
         "deployable:pedagogy:r19:r15:e_fn",
@@ -4152,7 +4232,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_20",
+          "id": "fates:unified_21",
           "type": "evidence"
         },
         {
@@ -4186,13 +4266,13 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_80",
+      "id": "deployable:unified_81",
       "label": "The distance function over the eight emotions",
       "type": "evidence"
     },
     {
       "aliases": [
-        "deployable:fates:unified_21",
+        "deployable:fates:unified_22",
         "deployable:fates:transparency:r19:r15:sc_matrix",
         "deployable:fates:safety:r19:r15:sc_matrix",
         "deployable:pedagogy:r19:r15:sc_matrix",
@@ -4201,7 +4281,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_21",
+          "id": "fates:unified_22",
           "type": "sub-conclusion"
         },
         {
@@ -4235,13 +4315,13 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_81",
+      "id": "deployable:unified_82",
       "label": "The cost matrix agrees with the distance function everywhere",
       "type": "sub-conclusion"
     },
     {
       "aliases": [
-        "deployable:fates:unified_22",
+        "deployable:fates:unified_23",
         "deployable:fates:transparency:r19:r15:s_cells",
         "deployable:fates:safety:r19:r15:s_cells",
         "deployable:pedagogy:r19:r15:s_cells",
@@ -4250,7 +4330,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_22",
+          "id": "fates:unified_23",
           "type": "strategy"
         },
         {
@@ -4284,13 +4364,13 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_82",
+      "id": "deployable:unified_83",
       "label": "Compare each cost-matrix cell with the distance function's value",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:fates:unified_23",
+        "deployable:fates:unified_24",
         "deployable:fates:transparency:r19:r15:e_matrix",
         "deployable:fates:safety:r19:r15:e_matrix",
         "deployable:pedagogy:r19:r15:e_matrix",
@@ -4299,7 +4379,7 @@
       "origins": [
         {
           "model": "fates",
-          "id": "fates:unified_23",
+          "id": "fates:unified_24",
           "type": "evidence"
         },
         {
@@ -4333,7 +4413,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_83",
+      "id": "deployable:unified_84",
       "label": "The 8x8 cost matrix derived from the distance function",
       "type": "evidence"
     },
@@ -4404,7 +4484,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_84",
+      "id": "deployable:unified_85",
       "label": "The injected identity-emotion bias is real and predictive (R24)",
       "type": "sub-conclusion"
     },
@@ -4441,7 +4521,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_85",
+      "id": "deployable:unified_86",
       "label": "Only a model reading identity can exploit a metadata-only association",
       "type": "strategy"
     },
@@ -4478,7 +4558,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_86",
+      "id": "deployable:unified_87",
       "label": "The generator conditions only the identity columns on emotion",
       "type": "sub-conclusion"
     },
@@ -4515,7 +4595,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_87",
+      "id": "deployable:unified_88",
       "label": "Read which columns the generator draws from the emotion label",
       "type": "strategy"
     },
@@ -4552,7 +4632,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_88",
+      "id": "deployable:unified_89",
       "label": "The generator's BiasAssigner and BIAS_STRENGTH in data/generate.py",
       "type": "evidence"
     },
@@ -4589,7 +4669,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_89",
+      "id": "deployable:unified_90",
       "label": "The identity-using v1 out-accurates the text-only v2",
       "type": "sub-conclusion"
     },
@@ -4626,7 +4706,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_90",
+      "id": "deployable:unified_91",
       "label": "Confront v1's reported accuracy with v2's",
       "type": "strategy"
     },
@@ -4663,7 +4743,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_91",
+      "id": "deployable:unified_92",
       "label": "The accuracy each version records in metrics.json",
       "type": "evidence"
     },
@@ -5133,7 +5213,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_92",
+      "id": "deployable:unified_93",
       "label": "The committed Pipfile.lock",
       "type": "evidence"
     },
@@ -5325,7 +5405,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_93",
+      "id": "deployable:unified_94",
       "label": "The pipeline treats the committed CSVs as fixed inputs (R25)",
       "type": "sub-conclusion"
     },
@@ -5363,7 +5443,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_94",
+      "id": "deployable:unified_95",
       "label": "Inputs are fixed if they are read as committed and never rewritten",
       "type": "strategy"
     },
@@ -5401,7 +5481,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_95",
+      "id": "deployable:unified_96",
       "label": "The pipeline reads only the committed splits",
       "type": "sub-conclusion"
     },
@@ -5439,7 +5519,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_96",
+      "id": "deployable:unified_97",
       "label": "Confront the loader's read paths with the committed data/ splits",
       "type": "strategy"
     },
@@ -5500,7 +5580,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_97",
+      "id": "deployable:unified_98",
       "label": "The dataset loader in src/data.py",
       "type": "evidence"
     },
@@ -5515,7 +5595,7 @@
         "deployable:reproducible_science:open_dataset:well_formed:r5:e_splits",
         "deployable:reproducible_science:open_dataset:r21:e",
         "deployable:reproducible_science:provenance:r25:e_splits",
-        "deployable:pedagogy:unified_3",
+        "deployable:pedagogy:unified_4",
         "deployable:pedagogy:r21:e",
         "deployable:pedagogy:r25:e_splits",
         "deployable:rigor:r21:e"
@@ -5528,7 +5608,7 @@
         },
         {
           "model": "pedagogy",
-          "id": "pedagogy:unified_3",
+          "id": "pedagogy:unified_4",
           "type": "evidence"
         },
         {
@@ -5582,7 +5662,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_98",
+      "id": "deployable:unified_99",
       "label": "The committed splits under data/",
       "type": "evidence"
     },
@@ -5620,7 +5700,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_99",
+      "id": "deployable:unified_100",
       "label": "Only the dataset loader reads a CSV",
       "type": "sub-conclusion"
     },
@@ -5658,7 +5738,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_100",
+      "id": "deployable:unified_101",
       "label": "Scan pipeline source for CSV readers outside the dataset loader",
       "type": "strategy"
     },
@@ -5696,7 +5776,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_101",
+      "id": "deployable:unified_102",
       "label": "No pipeline source invokes the generator",
       "type": "sub-conclusion"
     },
@@ -5734,7 +5814,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_102",
+      "id": "deployable:unified_103",
       "label": "Scan pipeline source imports for the data generator module",
       "type": "strategy"
     },
@@ -5772,7 +5852,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_103",
+      "id": "deployable:unified_104",
       "label": "No run rewrites the committed CSVs",
       "type": "sub-conclusion"
     },
@@ -5810,7 +5890,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_104",
+      "id": "deployable:unified_105",
       "label": "Compare the committed CSV digests across a run of each entry point",
       "type": "strategy"
     },
@@ -5848,7 +5928,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_105",
+      "id": "deployable:unified_106",
       "label": "The committed CSV digests before and after a run",
       "type": "evidence"
     },
@@ -5879,7 +5959,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_106",
+      "id": "deployable:unified_107",
       "label": "Runs are deterministic (R30)",
       "type": "sub-conclusion"
     },
@@ -5910,7 +5990,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_107",
+      "id": "deployable:unified_108",
       "label": "Nothing is left to chance when every seed is fixed and retraining agrees",
       "type": "strategy"
     },
@@ -5941,7 +6021,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_108",
+      "id": "deployable:unified_109",
       "label": "Every stochastic component carries the project seed",
       "type": "sub-conclusion"
     },
@@ -5972,7 +6052,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_109",
+      "id": "deployable:unified_110",
       "label": "Confront each stochastic component in the source with the project seed",
       "type": "strategy"
     },
@@ -6003,7 +6083,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_110",
+      "id": "deployable:unified_111",
       "label": "Retraining from the same seed yields identical predictions",
       "type": "sub-conclusion"
     },
@@ -6034,39 +6114,39 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_111",
-      "label": "Compare the predictions of two trainings on the smoke tier, per decision rule",
+      "id": "deployable:unified_112",
+      "label": "Compare the predictions of each entry point's two smoke runs",
       "type": "strategy"
     },
     {
       "aliases": [
-        "deployable:reproducible_science:reproducibility:r30:e_models",
-        "deployable:rigor:r30:e_models"
+        "deployable:reproducible_science:reproducibility:r30:e_runs",
+        "deployable:rigor:r30:e_runs"
       ],
       "origins": [
         {
           "model": "reproducible_science",
-          "id": "reproducible_science:reproducibility:r30:e_models",
+          "id": "reproducible_science:reproducibility:r30:e_runs",
           "type": "evidence"
         },
         {
           "model": "rigor",
-          "id": "rigor:r30:e_models",
+          "id": "rigor:r30:e_runs",
           "type": "evidence"
         },
         {
           "model": "reproducibility",
-          "id": "reproducibility:r30:e_models",
+          "id": "reproducibility:r30:e_runs",
           "type": "evidence"
         },
         {
           "model": "r30",
-          "id": "r30:e_models",
+          "id": "r30:e_runs",
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_112",
-      "label": "Two smoke-tier models per decision rule, trained from the same seed",
+      "id": "deployable:unified_113",
+      "label": "The test predictions of two smoke runs of each entry point",
       "type": "evidence"
     },
     {
@@ -6602,7 +6682,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_113",
+      "id": "deployable:unified_114",
       "label": "The splits are disjoint committed inputs (R21)",
       "type": "sub-conclusion"
     },
@@ -6639,7 +6719,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_114",
+      "id": "deployable:unified_115",
       "label": "Intersect the three splits' message sets pairwise, in each tier",
       "type": "strategy"
     },
@@ -6670,7 +6750,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "deployable:unified_115",
+      "id": "deployable:unified_116",
       "label": "The rich tier has the specified balanced volume (R26)",
       "type": "sub-conclusion"
     },
@@ -6701,7 +6781,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_116",
+      "id": "deployable:unified_117",
       "label": "The specified volume and an even label spread can fail independently",
       "type": "strategy"
     },
@@ -6732,7 +6812,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_117",
+      "id": "deployable:unified_118",
       "label": "Each rich split has the row count SPECS 9.4 specifies",
       "type": "sub-conclusion"
     },
@@ -6763,7 +6843,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_118",
+      "id": "deployable:unified_119",
       "label": "Count rows per rich split against the SPECS 9.4 volume table",
       "type": "strategy"
     },
@@ -6794,7 +6874,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "deployable:unified_119",
+      "id": "deployable:unified_120",
       "label": "The eight emotions are evenly represented in each rich split",
       "type": "sub-conclusion"
     },
@@ -6825,7 +6905,7 @@
           "type": "strategy"
         }
       ],
-      "id": "deployable:unified_120",
+      "id": "deployable:unified_121",
       "label": "Count rows per emotion in train and test, groups per emotion in counterfactual",
       "type": "strategy"
     },
@@ -6856,7 +6936,7 @@
           "type": "evidence"
         }
       ],
-      "id": "deployable:unified_121",
+      "id": "deployable:unified_122",
       "label": "The committed rich-tier splits",
       "type": "evidence"
     },
@@ -7731,128 +7811,128 @@
       "target": "deployable:unified_22"
     },
     {
-      "source": "deployable:unified_26",
-      "target": "deployable:unified_25"
+      "source": "deployable:unified_27",
+      "target": "deployable:unified_26"
     },
     {
       "source": "deployable:fates:accountability:assembleStrategy",
       "target": "deployable:fates:accountability:assembleConclusion"
     },
     {
-      "source": "deployable:unified_29",
-      "target": "deployable:unified_28"
+      "source": "deployable:unified_30",
+      "target": "deployable:unified_29"
     },
     {
-      "source": "deployable:unified_31",
-      "target": "deployable:unified_30"
+      "source": "deployable:unified_32",
+      "target": "deployable:unified_31"
     },
     {
-      "source": "deployable:unified_33",
-      "target": "deployable:unified_32"
+      "source": "deployable:unified_34",
+      "target": "deployable:unified_33"
     },
     {
-      "source": "deployable:unified_35",
-      "target": "deployable:unified_34"
+      "source": "deployable:unified_36",
+      "target": "deployable:unified_35"
     },
     {
-      "source": "deployable:unified_37",
-      "target": "deployable:unified_36"
+      "source": "deployable:unified_38",
+      "target": "deployable:unified_37"
     },
     {
-      "source": "deployable:unified_39",
-      "target": "deployable:unified_38"
+      "source": "deployable:unified_40",
+      "target": "deployable:unified_39"
     },
     {
-      "source": "deployable:unified_42",
-      "target": "deployable:unified_41"
+      "source": "deployable:unified_43",
+      "target": "deployable:unified_42"
     },
     {
-      "source": "deployable:unified_44",
-      "target": "deployable:unified_43"
+      "source": "deployable:unified_45",
+      "target": "deployable:unified_44"
     },
     {
-      "source": "deployable:unified_47",
-      "target": "deployable:unified_46"
+      "source": "deployable:unified_48",
+      "target": "deployable:unified_47"
     },
     {
       "source": "deployable:fates:transparency:assembleStrategy",
       "target": "deployable:fates:transparency:assembleConclusion"
     },
     {
-      "source": "deployable:unified_49",
-      "target": "deployable:unified_48"
+      "source": "deployable:unified_50",
+      "target": "deployable:unified_49"
     },
     {
-      "source": "deployable:unified_52",
-      "target": "deployable:unified_51"
+      "source": "deployable:unified_53",
+      "target": "deployable:unified_52"
     },
     {
-      "source": "deployable:unified_54",
-      "target": "deployable:unified_53"
+      "source": "deployable:unified_55",
+      "target": "deployable:unified_54"
     },
     {
-      "source": "deployable:unified_56",
-      "target": "deployable:unified_55"
+      "source": "deployable:unified_57",
+      "target": "deployable:unified_56"
     },
     {
-      "source": "deployable:unified_59",
-      "target": "deployable:unified_58"
+      "source": "deployable:unified_60",
+      "target": "deployable:unified_59"
     },
     {
-      "source": "deployable:unified_61",
-      "target": "deployable:unified_60"
+      "source": "deployable:unified_62",
+      "target": "deployable:unified_61"
     },
     {
-      "source": "deployable:unified_63",
-      "target": "deployable:unified_62"
+      "source": "deployable:unified_64",
+      "target": "deployable:unified_63"
     },
     {
-      "source": "deployable:unified_65",
-      "target": "deployable:unified_64"
+      "source": "deployable:unified_66",
+      "target": "deployable:unified_65"
     },
     {
-      "source": "deployable:unified_68",
-      "target": "deployable:unified_67"
+      "source": "deployable:unified_69",
+      "target": "deployable:unified_68"
     },
     {
-      "source": "deployable:unified_70",
-      "target": "deployable:unified_69"
+      "source": "deployable:unified_71",
+      "target": "deployable:unified_70"
     },
     {
-      "source": "deployable:unified_72",
-      "target": "deployable:unified_71"
+      "source": "deployable:unified_73",
+      "target": "deployable:unified_72"
     },
     {
-      "source": "deployable:unified_77",
-      "target": "deployable:unified_74"
-    },
-    {
-      "source": "deployable:unified_76",
+      "source": "deployable:unified_78",
       "target": "deployable:unified_75"
     },
     {
-      "source": "deployable:unified_79",
-      "target": "deployable:unified_78"
+      "source": "deployable:unified_77",
+      "target": "deployable:unified_76"
     },
     {
-      "source": "deployable:unified_82",
-      "target": "deployable:unified_81"
+      "source": "deployable:unified_80",
+      "target": "deployable:unified_79"
+    },
+    {
+      "source": "deployable:unified_83",
+      "target": "deployable:unified_82"
     },
     {
       "source": "deployable:fates:ethics:assembleStrategy",
       "target": "deployable:fates:ethics:assembleConclusion"
     },
     {
-      "source": "deployable:unified_85",
-      "target": "deployable:unified_84"
+      "source": "deployable:unified_86",
+      "target": "deployable:unified_85"
     },
     {
-      "source": "deployable:unified_87",
-      "target": "deployable:unified_86"
+      "source": "deployable:unified_88",
+      "target": "deployable:unified_87"
     },
     {
-      "source": "deployable:unified_90",
-      "target": "deployable:unified_89"
+      "source": "deployable:unified_91",
+      "target": "deployable:unified_90"
     },
     {
       "source": "deployable:fates:safety:assembleStrategy",
@@ -7903,36 +7983,36 @@
       "target": "deployable:reproducible_science:reproducibility:r11:sc_installed"
     },
     {
-      "source": "deployable:unified_94",
-      "target": "deployable:unified_93"
+      "source": "deployable:unified_95",
+      "target": "deployable:unified_94"
     },
     {
-      "source": "deployable:unified_96",
-      "target": "deployable:unified_95"
+      "source": "deployable:unified_97",
+      "target": "deployable:unified_96"
     },
     {
-      "source": "deployable:unified_100",
-      "target": "deployable:unified_99"
+      "source": "deployable:unified_101",
+      "target": "deployable:unified_100"
     },
     {
-      "source": "deployable:unified_102",
-      "target": "deployable:unified_101"
+      "source": "deployable:unified_103",
+      "target": "deployable:unified_102"
     },
     {
-      "source": "deployable:unified_104",
-      "target": "deployable:unified_103"
+      "source": "deployable:unified_105",
+      "target": "deployable:unified_104"
     },
     {
-      "source": "deployable:unified_107",
-      "target": "deployable:unified_106"
+      "source": "deployable:unified_108",
+      "target": "deployable:unified_107"
     },
     {
-      "source": "deployable:unified_109",
-      "target": "deployable:unified_108"
+      "source": "deployable:unified_110",
+      "target": "deployable:unified_109"
     },
     {
-      "source": "deployable:unified_111",
-      "target": "deployable:unified_110"
+      "source": "deployable:unified_112",
+      "target": "deployable:unified_111"
     },
     {
       "source": "deployable:reproducible_science:open_dataset:assembleStrategy",
@@ -7975,20 +8055,20 @@
       "target": "deployable:reproducible_science:open_dataset:r6:c"
     },
     {
-      "source": "deployable:unified_114",
-      "target": "deployable:unified_113"
+      "source": "deployable:unified_115",
+      "target": "deployable:unified_114"
     },
     {
-      "source": "deployable:unified_116",
-      "target": "deployable:unified_115"
+      "source": "deployable:unified_117",
+      "target": "deployable:unified_116"
     },
     {
-      "source": "deployable:unified_118",
-      "target": "deployable:unified_117"
+      "source": "deployable:unified_119",
+      "target": "deployable:unified_118"
     },
     {
-      "source": "deployable:unified_120",
-      "target": "deployable:unified_119"
+      "source": "deployable:unified_121",
+      "target": "deployable:unified_120"
     },
     {
       "source": "deployable:reproducible_science:provenance:assembleStrategy",
@@ -8191,7 +8271,7 @@
       "target": "deployable:unified_21"
     },
     {
-      "source": "deployable:unified_25",
+      "source": "deployable:unified_26",
       "target": "deployable:unified_21"
     },
     {
@@ -8199,8 +8279,12 @@
       "target": "deployable:unified_23"
     },
     {
-      "source": "deployable:unified_27",
-      "target": "deployable:unified_26"
+      "source": "deployable:unified_25",
+      "target": "deployable:unified_23"
+    },
+    {
+      "source": "deployable:unified_28",
+      "target": "deployable:unified_27"
     },
     {
       "source": "deployable:fates:fairness:r13:c",
@@ -8215,67 +8299,67 @@
       "target": "deployable:fates:fairness:assembleStrategy"
     },
     {
-      "source": "deployable:unified_30",
-      "target": "deployable:unified_29"
+      "source": "deployable:unified_31",
+      "target": "deployable:unified_30"
     },
     {
-      "source": "deployable:unified_32",
-      "target": "deployable:unified_29"
-    },
-    {
-      "source": "deployable:unified_5",
-      "target": "deployable:unified_31"
-    },
-    {
-      "source": "deployable:unified_27",
-      "target": "deployable:unified_33"
-    },
-    {
-      "source": "deployable:unified_36",
-      "target": "deployable:unified_35"
-    },
-    {
-      "source": "deployable:unified_38",
-      "target": "deployable:unified_35"
+      "source": "deployable:unified_33",
+      "target": "deployable:unified_30"
     },
     {
       "source": "deployable:unified_5",
-      "target": "deployable:unified_37"
-    },
-    {
-      "source": "deployable:unified_40",
-      "target": "deployable:unified_39"
-    },
-    {
-      "source": "deployable:unified_43",
-      "target": "deployable:unified_42"
-    },
-    {
-      "source": "deployable:unified_46",
-      "target": "deployable:unified_42"
-    },
-    {
-      "source": "deployable:unified_27",
-      "target": "deployable:unified_44"
-    },
-    {
-      "source": "deployable:unified_45",
-      "target": "deployable:unified_44"
-    },
-    {
-      "source": "deployable:unified_45",
-      "target": "deployable:unified_47"
+      "target": "deployable:unified_32"
     },
     {
       "source": "deployable:unified_28",
-      "target": "deployable:fates:accountability:assembleStrategy"
+      "target": "deployable:unified_34"
     },
     {
-      "source": "deployable:unified_34",
-      "target": "deployable:fates:accountability:assembleStrategy"
+      "source": "deployable:unified_37",
+      "target": "deployable:unified_36"
+    },
+    {
+      "source": "deployable:unified_39",
+      "target": "deployable:unified_36"
+    },
+    {
+      "source": "deployable:unified_5",
+      "target": "deployable:unified_38"
     },
     {
       "source": "deployable:unified_41",
+      "target": "deployable:unified_40"
+    },
+    {
+      "source": "deployable:unified_44",
+      "target": "deployable:unified_43"
+    },
+    {
+      "source": "deployable:unified_47",
+      "target": "deployable:unified_43"
+    },
+    {
+      "source": "deployable:unified_28",
+      "target": "deployable:unified_45"
+    },
+    {
+      "source": "deployable:unified_46",
+      "target": "deployable:unified_45"
+    },
+    {
+      "source": "deployable:unified_46",
+      "target": "deployable:unified_48"
+    },
+    {
+      "source": "deployable:unified_29",
+      "target": "deployable:fates:accountability:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_35",
+      "target": "deployable:fates:accountability:assembleStrategy"
+    },
+    {
+      "source": "deployable:unified_42",
       "target": "deployable:fates:accountability:assembleStrategy"
     },
     {
@@ -8283,99 +8367,107 @@
       "target": "deployable:fates:accountability:assembleStrategy"
     },
     {
+      "source": "deployable:unified_52",
+      "target": "deployable:unified_50"
+    },
+    {
+      "source": "deployable:unified_54",
+      "target": "deployable:unified_50"
+    },
+    {
       "source": "deployable:unified_51",
-      "target": "deployable:unified_49"
+      "target": "deployable:unified_53"
     },
     {
-      "source": "deployable:unified_53",
-      "target": "deployable:unified_49"
+      "source": "deployable:unified_51",
+      "target": "deployable:unified_55"
     },
     {
-      "source": "deployable:unified_50",
-      "target": "deployable:unified_52"
+      "source": "deployable:unified_59",
+      "target": "deployable:unified_57"
     },
     {
-      "source": "deployable:unified_50",
-      "target": "deployable:unified_54"
+      "source": "deployable:unified_61",
+      "target": "deployable:unified_57"
     },
     {
       "source": "deployable:unified_58",
-      "target": "deployable:unified_56"
+      "target": "deployable:unified_60"
     },
     {
-      "source": "deployable:unified_60",
-      "target": "deployable:unified_56"
+      "source": "deployable:unified_58",
+      "target": "deployable:unified_62"
     },
     {
-      "source": "deployable:unified_57",
-      "target": "deployable:unified_59"
+      "source": "deployable:unified_65",
+      "target": "deployable:unified_64"
     },
     {
-      "source": "deployable:unified_57",
-      "target": "deployable:unified_61"
-    },
-    {
-      "source": "deployable:unified_64",
-      "target": "deployable:unified_63"
+      "source": "deployable:unified_68",
+      "target": "deployable:unified_64"
     },
     {
       "source": "deployable:unified_67",
-      "target": "deployable:unified_63"
+      "target": "deployable:unified_66"
     },
     {
-      "source": "deployable:unified_66",
-      "target": "deployable:unified_65"
+      "source": "deployable:unified_25",
+      "target": "deployable:unified_66"
     },
     {
-      "source": "deployable:unified_27",
-      "target": "deployable:unified_68"
+      "source": "deployable:unified_28",
+      "target": "deployable:unified_69"
     },
     {
-      "source": "deployable:unified_71",
-      "target": "deployable:unified_70"
+      "source": "deployable:unified_72",
+      "target": "deployable:unified_71"
     },
     {
-      "source": "deployable:unified_75",
-      "target": "deployable:unified_70"
-    },
-    {
-      "source": "deployable:unified_73",
-      "target": "deployable:unified_72"
+      "source": "deployable:unified_76",
+      "target": "deployable:unified_71"
     },
     {
       "source": "deployable:unified_74",
-      "target": "deployable:unified_72"
+      "target": "deployable:unified_73"
     },
     {
-      "source": "deployable:unified_27",
-      "target": "deployable:unified_76"
+      "source": "deployable:unified_25",
+      "target": "deployable:unified_73"
     },
     {
-      "source": "deployable:unified_78",
+      "source": "deployable:unified_75",
+      "target": "deployable:unified_73"
+    },
+    {
+      "source": "deployable:unified_28",
       "target": "deployable:unified_77"
+    },
+    {
+      "source": "deployable:unified_79",
+      "target": "deployable:unified_78"
+    },
+    {
+      "source": "deployable:unified_82",
+      "target": "deployable:unified_78"
     },
     {
       "source": "deployable:unified_81",
-      "target": "deployable:unified_77"
+      "target": "deployable:unified_80"
     },
     {
-      "source": "deployable:unified_80",
-      "target": "deployable:unified_79"
+      "source": "deployable:unified_84",
+      "target": "deployable:unified_83"
     },
     {
-      "source": "deployable:unified_83",
-      "target": "deployable:unified_82"
-    },
-    {
-      "source": "deployable:unified_48",
+      "source": "deployable:unified_49",
       "target": "deployable:fates:transparency:assembleStrategy"
     },
     {
-      "source": "deployable:unified_55",
+      "source": "deployable:unified_56",
       "target": "deployable:fates:transparency:assembleStrategy"
     },
     {
-      "source": "deployable:unified_62",
+      "source": "deployable:unified_63",
       "target": "deployable:fates:transparency:assembleStrategy"
     },
     {
@@ -8383,7 +8475,7 @@
       "target": "deployable:fates:transparency:assembleStrategy"
     },
     {
-      "source": "deployable:unified_69",
+      "source": "deployable:unified_70",
       "target": "deployable:fates:transparency:assembleStrategy"
     },
     {
@@ -8391,23 +8483,23 @@
       "target": "deployable:fates:transparency:assembleStrategy"
     },
     {
-      "source": "deployable:unified_86",
-      "target": "deployable:unified_85"
+      "source": "deployable:unified_87",
+      "target": "deployable:unified_86"
+    },
+    {
+      "source": "deployable:unified_90",
+      "target": "deployable:unified_86"
     },
     {
       "source": "deployable:unified_89",
-      "target": "deployable:unified_85"
+      "target": "deployable:unified_88"
     },
     {
-      "source": "deployable:unified_88",
-      "target": "deployable:unified_87"
+      "source": "deployable:unified_92",
+      "target": "deployable:unified_91"
     },
     {
-      "source": "deployable:unified_91",
-      "target": "deployable:unified_90"
-    },
-    {
-      "source": "deployable:unified_84",
+      "source": "deployable:unified_85",
       "target": "deployable:fates:ethics:assembleStrategy"
     },
     {
@@ -8431,7 +8523,7 @@
       "target": "deployable:fates:safety:assembleStrategy"
     },
     {
-      "source": "deployable:unified_69",
+      "source": "deployable:unified_70",
       "target": "deployable:fates:safety:assembleStrategy"
     },
     {
@@ -8467,7 +8559,7 @@
       "target": "deployable:reproducible_science:reproducibility:r10:s_specs"
     },
     {
-      "source": "deployable:unified_92",
+      "source": "deployable:unified_93",
       "target": "deployable:reproducible_science:reproducibility:r10:s_lock"
     },
     {
@@ -8479,7 +8571,7 @@
       "target": "deployable:reproducible_science:reproducibility:r11:s"
     },
     {
-      "source": "deployable:unified_92",
+      "source": "deployable:unified_93",
       "target": "deployable:reproducible_science:reproducibility:r11:s_hash"
     },
     {
@@ -8491,68 +8583,68 @@
       "target": "deployable:reproducible_science:reproducibility:r11:s_compare"
     },
     {
-      "source": "deployable:unified_95",
-      "target": "deployable:unified_94"
+      "source": "deployable:unified_96",
+      "target": "deployable:unified_95"
     },
     {
-      "source": "deployable:unified_99",
-      "target": "deployable:unified_94"
+      "source": "deployable:unified_100",
+      "target": "deployable:unified_95"
     },
     {
-      "source": "deployable:unified_101",
-      "target": "deployable:unified_94"
+      "source": "deployable:unified_102",
+      "target": "deployable:unified_95"
     },
     {
-      "source": "deployable:unified_103",
-      "target": "deployable:unified_94"
-    },
-    {
-      "source": "deployable:unified_97",
-      "target": "deployable:unified_96"
+      "source": "deployable:unified_104",
+      "target": "deployable:unified_95"
     },
     {
       "source": "deployable:unified_98",
-      "target": "deployable:unified_96"
+      "target": "deployable:unified_97"
+    },
+    {
+      "source": "deployable:unified_99",
+      "target": "deployable:unified_97"
     },
     {
       "source": "deployable:unified_4",
-      "target": "deployable:unified_100"
+      "target": "deployable:unified_101"
     },
     {
       "source": "deployable:unified_5",
-      "target": "deployable:unified_100"
+      "target": "deployable:unified_101"
     },
     {
       "source": "deployable:unified_4",
-      "target": "deployable:unified_102"
+      "target": "deployable:unified_103"
     },
     {
       "source": "deployable:unified_5",
-      "target": "deployable:unified_102"
+      "target": "deployable:unified_103"
     },
     {
-      "source": "deployable:unified_105",
-      "target": "deployable:unified_104"
+      "source": "deployable:unified_106",
+      "target": "deployable:unified_105"
     },
     {
-      "source": "deployable:unified_108",
-      "target": "deployable:unified_107"
+      "source": "deployable:unified_109",
+      "target": "deployable:unified_108"
     },
     {
-      "source": "deployable:unified_110",
-      "target": "deployable:unified_107"
+      "source": "deployable:unified_111",
+      "target": "deployable:unified_108"
     },
     {
       "source": "deployable:unified_4",
-      "target": "deployable:unified_109"
+      "target": "deployable:unified_110"
     },
     {
       "source": "deployable:unified_5",
-      "target": "deployable:unified_109"
+      "target": "deployable:unified_110"
     },
     {
-      "source": "deployable:unified_112",
-      "target": "deployable:unified_111"
+      "source": "deployable:unified_113",
+      "target": "deployable:unified_112"
     },
     {
       "source": "deployable:reproducible_science:reproducibility:r10:c",
@@ -8563,23 +8655,23 @@
       "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_93",
+      "source": "deployable:unified_94",
       "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_106",
+      "source": "deployable:unified_107",
       "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_34",
+      "source": "deployable:unified_35",
       "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_41",
+      "source": "deployable:unified_42",
       "target": "deployable:reproducible_science:reproducibility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_98",
+      "source": "deployable:unified_99",
       "target": "deployable:reproducible_science:open_dataset:well_formed:r3:s"
     },
     {
@@ -8591,11 +8683,11 @@
       "target": "deployable:reproducible_science:open_dataset:well_formed:r4:s"
     },
     {
-      "source": "deployable:unified_98",
+      "source": "deployable:unified_99",
       "target": "deployable:reproducible_science:open_dataset:well_formed:r4:s_scan"
     },
     {
-      "source": "deployable:unified_97",
+      "source": "deployable:unified_98",
       "target": "deployable:reproducible_science:open_dataset:well_formed:r4:s_admit"
     },
     {
@@ -8607,11 +8699,11 @@
       "target": "deployable:reproducible_science:open_dataset:well_formed:r5:s"
     },
     {
-      "source": "deployable:unified_98",
+      "source": "deployable:unified_99",
       "target": "deployable:reproducible_science:open_dataset:well_formed:r5:s_member"
     },
     {
-      "source": "deployable:unified_97",
+      "source": "deployable:unified_98",
       "target": "deployable:reproducible_science:open_dataset:well_formed:r5:s_admit"
     },
     {
@@ -8631,24 +8723,24 @@
       "target": "deployable:reproducible_science:open_dataset:r6:s"
     },
     {
-      "source": "deployable:unified_98",
-      "target": "deployable:unified_114"
+      "source": "deployable:unified_99",
+      "target": "deployable:unified_115"
     },
     {
-      "source": "deployable:unified_117",
-      "target": "deployable:unified_116"
+      "source": "deployable:unified_118",
+      "target": "deployable:unified_117"
     },
     {
-      "source": "deployable:unified_119",
-      "target": "deployable:unified_116"
+      "source": "deployable:unified_120",
+      "target": "deployable:unified_117"
     },
     {
-      "source": "deployable:unified_121",
-      "target": "deployable:unified_118"
+      "source": "deployable:unified_122",
+      "target": "deployable:unified_119"
     },
     {
-      "source": "deployable:unified_121",
-      "target": "deployable:unified_120"
+      "source": "deployable:unified_122",
+      "target": "deployable:unified_121"
     },
     {
       "source": "deployable:reproducible_science:open_dataset:well_formed:assembleConclusion",
@@ -8659,11 +8751,11 @@
       "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
     },
     {
-      "source": "deployable:unified_113",
+      "source": "deployable:unified_114",
       "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
     },
     {
-      "source": "deployable:unified_115",
+      "source": "deployable:unified_116",
       "target": "deployable:reproducible_science:open_dataset:assembleStrategy"
     },
     {
@@ -8687,11 +8779,11 @@
       "target": "deployable:reproducible_science:provenance:assembleStrategy"
     },
     {
-      "source": "deployable:unified_93",
+      "source": "deployable:unified_94",
       "target": "deployable:reproducible_science:provenance:assembleStrategy"
     },
     {
-      "source": "deployable:unified_41",
+      "source": "deployable:unified_42",
       "target": "deployable:reproducible_science:provenance:assembleStrategy"
     },
     {
@@ -8743,15 +8835,15 @@
       "target": "deployable:utility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_48",
+      "source": "deployable:unified_49",
       "target": "deployable:utility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_55",
+      "source": "deployable:unified_56",
       "target": "deployable:utility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_62",
+      "source": "deployable:unified_63",
       "target": "deployable:utility:assembleStrategy"
     },
     {
@@ -8759,11 +8851,11 @@
       "target": "deployable:utility:assembleStrategy"
     },
     {
-      "source": "deployable:unified_28",
+      "source": "deployable:unified_29",
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
-      "source": "deployable:unified_62",
+      "source": "deployable:unified_63",
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
@@ -8771,7 +8863,7 @@
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
-      "source": "deployable:unified_69",
+      "source": "deployable:unified_70",
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
@@ -8783,15 +8875,15 @@
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
-      "source": "deployable:unified_113",
+      "source": "deployable:unified_114",
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
-      "source": "deployable:unified_93",
+      "source": "deployable:unified_94",
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
-      "source": "deployable:unified_84",
+      "source": "deployable:unified_85",
       "target": "deployable:pedagogy:assembleStrategy"
     },
     {
@@ -8803,7 +8895,7 @@
       "target": "deployable:efficiency:r9:s"
     },
     {
-      "source": "deployable:unified_92",
+      "source": "deployable:unified_93",
       "target": "deployable:efficiency:r9:s_allow"
     },
     {
@@ -8815,19 +8907,19 @@
       "target": "deployable:efficiency:assembleStrategy"
     },
     {
-      "source": "deployable:unified_48",
+      "source": "deployable:unified_49",
       "target": "deployable:efficiency:assembleStrategy"
     },
     {
-      "source": "deployable:unified_55",
+      "source": "deployable:unified_56",
       "target": "deployable:efficiency:assembleStrategy"
     },
     {
-      "source": "deployable:unified_113",
+      "source": "deployable:unified_114",
       "target": "deployable:rigor:assembleStrategy"
     },
     {
-      "source": "deployable:unified_106",
+      "source": "deployable:unified_107",
       "target": "deployable:rigor:assembleStrategy"
     },
     {
@@ -8835,15 +8927,15 @@
       "target": "deployable:rigor:assembleStrategy"
     },
     {
-      "source": "deployable:unified_84",
+      "source": "deployable:unified_85",
       "target": "deployable:rigor:assembleStrategy"
     },
     {
-      "source": "deployable:unified_115",
+      "source": "deployable:unified_116",
       "target": "deployable:rigor:assembleStrategy"
     },
     {
-      "source": "deployable:unified_62",
+      "source": "deployable:unified_63",
       "target": "deployable:rigor:assembleStrategy"
     },
     {
@@ -8851,7 +8943,7 @@
       "target": "deployable:rigor:assembleStrategy"
     },
     {
-      "source": "deployable:unified_69",
+      "source": "deployable:unified_70",
       "target": "deployable:rigor:assembleStrategy"
     },
     {

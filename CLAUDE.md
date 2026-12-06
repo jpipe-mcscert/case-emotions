@@ -125,7 +125,7 @@ runs.
   The `.json`/`.svg` are committed; `model/` (what the run-produced facts read) stays git-ignored. Keep
   `lib/` outside the runner's glob: a module both imported and file-loaded becomes two module objects and
   declares its steps twice.
-- **Facts are shared, checks are not.** Eight artifacts are cited by several requirements; no strategy
+- **Facts are shared, checks are not.** Nine artifacts are cited by several requirements; no strategy
   label ever is. So `bindings/facts.py` holds *every* fact, one step per artifact, and `bindings/rNN.py`
   holds only that requirement's checks. A shared fact's step names **every citing requirement** among its
   ids (`@evidence("r16:e_entry", …, "r33:e_entry", …)`) - that is what keeps each model runnable alone,
@@ -215,9 +215,9 @@ runs.
   and keeps `pipeline.joblib`, `metrics.json`, `predictions.json`, `report.txt` (stdout) and `trace.log` (stderr) under
   `model/<version>/`, retraining when the source, the tier's data or the tier changed; every `run-*`
   depends on it. A fact observes those files and fails (`repo.unargued`) when `metrics.json` records
-  another version or tier. No step writes a file another step observes: the one fact that needs a run of
-  its own (R25's CSV digests) runs each entry point at the smoke tier in a child process with `EMOTION_MODEL_DIR` pointed at
-  a scratch folder (SPECS §10.1).
+  another version or tier. No step writes a file another step observes: the two facts that need runs of
+  their own (R25's CSV digests, R30's repeated runs) run the entry points at the smoke tier in child processes
+  with `EMOTION_MODEL_DIR` pointed at a scratch folder (SPECS §10.1).
 - **What the runner will reject.** Validation checks the library against the model before any step runs,
   and reports every problem at once: an evidence or strategy without a step (V04E), an id that names
   several nodes (V01E), a step whose ids name several nodes (V03E), an evidence that observes nothing

@@ -63,7 +63,7 @@
         }
       ],
       "id": "fates:fairness:r13:sc_gone",
-      "label": "No protected column survives the drop step",
+      "label": "No protected column reaches training",
       "type": "sub-conclusion"
     },
     {
@@ -80,7 +80,7 @@
         }
       ],
       "id": "fates:fairness:r13:s_cols",
-      "label": "Confront the dropped dataset's columns with the protected-attribute set",
+      "label": "Confront the fitted columns with the protected-attribute set",
       "type": "strategy"
     },
     {
@@ -97,7 +97,7 @@
         }
       ],
       "id": "fates:fairness:r13:e_data",
-      "label": "The dataset a fair version trains on",
+      "label": "The columns the persisted pipeline was fitted on",
       "type": "evidence"
     },
     {
@@ -148,7 +148,7 @@
         }
       ],
       "id": "fates:fairness:r13:e_feats",
-      "label": "The feature space a fair version builds",
+      "label": "The feature space the persisted pipeline builds",
       "type": "evidence"
     },
     {
@@ -236,7 +236,7 @@
         }
       ],
       "id": "fates:fairness:r20:r20_base:s_flip",
-      "label": "Confront the probe's flip-rate, overall and per axis, with zero",
+      "label": "Check that every counterfactual group receives a single prediction",
       "type": "strategy"
     },
     {
@@ -468,6 +468,56 @@
     },
     {
       "aliases": [
+        "fates:fairness:r18:e_metrics",
+        "fates:transparency:unified_0",
+        "fates:transparency:r17:e_metrics",
+        "fates:transparency:r18:e_metrics",
+        "fates:transparency:r19:r19_base:e_metrics",
+        "fates:safety:r19:r19_base:e_metrics"
+      ],
+      "origins": [
+        {
+          "model": "fairness",
+          "id": "fairness:r18:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "transparency",
+          "id": "transparency:unified_0",
+          "type": "evidence"
+        },
+        {
+          "model": "safety",
+          "id": "safety:r19:r19_base:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r18",
+          "id": "r18:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r17",
+          "id": "r17:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:e_metrics",
+          "type": "evidence"
+        }
+      ],
+      "id": "fates:unified_5",
+      "label": "The metric implementations in src/metrics.py",
+      "type": "evidence"
+    },
+    {
+      "aliases": [
         "fates:fairness:r18:sc_printed",
         "fates:transparency:r18:sc_printed"
       ],
@@ -488,7 +538,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "fates:unified_5",
+      "id": "fates:unified_6",
       "label": "All four flip-rate numbers appear in the report",
       "type": "sub-conclusion"
     },
@@ -514,7 +564,7 @@
           "type": "strategy"
         }
       ],
-      "id": "fates:unified_6",
+      "id": "fates:unified_7",
       "label": "Check the report for the overall line and its three per-axis lines",
       "type": "strategy"
     },
@@ -524,7 +574,7 @@
         "fates:accountability:unified_1",
         "fates:accountability:r16:e_report",
         "fates:accountability:r34:e_report",
-        "fates:transparency:unified_0",
+        "fates:transparency:unified_1",
         "fates:transparency:r17:e_report",
         "fates:transparency:r18:e_report",
         "fates:transparency:r19:r19_base:e_report",
@@ -543,7 +593,7 @@
         },
         {
           "model": "transparency",
-          "id": "transparency:unified_0",
+          "id": "transparency:unified_1",
           "type": "evidence"
         },
         {
@@ -582,7 +632,7 @@
           "type": "evidence"
         }
       ],
-      "id": "fates:unified_7",
+      "id": "fates:unified_8",
       "label": "The metrics report a run prints",
       "type": "evidence"
     },
@@ -714,7 +764,7 @@
           "type": "evidence"
         }
       ],
-      "id": "fates:unified_8",
+      "id": "fates:unified_9",
       "label": "The run_v*.py entry points",
       "type": "evidence"
     },
@@ -1445,7 +1495,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "fates:unified_9",
+      "id": "fates:unified_10",
       "label": "Mean distance and severe-error rate are reported on the test split (R19)",
       "type": "sub-conclusion"
     },
@@ -1476,7 +1526,7 @@
           "type": "strategy"
         }
       ],
-      "id": "fates:unified_10",
+      "id": "fates:unified_11",
       "label": "Mean distance and severe-error rate are only informative if wheel distance is correct",
       "type": "strategy"
     },
@@ -1507,7 +1557,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "fates:unified_11",
+      "id": "fates:unified_12",
       "label": "Mean distance and severe-error rate follow their SPECS 4.3 definitions",
       "type": "sub-conclusion"
     },
@@ -1538,7 +1588,7 @@
           "type": "strategy"
         }
       ],
-      "id": "fates:unified_12",
+      "id": "fates:unified_13",
       "label": "Confront distance and severe-error rate on known-answer pairs with expected scores",
       "type": "strategy"
     },
@@ -1569,7 +1619,7 @@
           "type": "evidence"
         }
       ],
-      "id": "fates:unified_13",
+      "id": "fates:unified_14",
       "label": "Hand-built prediction/truth pairs whose distances are known",
       "type": "evidence"
     },
@@ -1609,7 +1659,7 @@
           "type": "conclusion"
         }
       ],
-      "id": "fates:unified_14",
+      "id": "fates:unified_15",
       "label": "Error severity is the Plutchik wheel distance (R15)",
       "type": "sub-conclusion"
     },
@@ -1640,7 +1690,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "fates:unified_15",
+      "id": "fates:unified_16",
       "label": "The mean distance and severe-error rate lines appear in the report",
       "type": "sub-conclusion"
     },
@@ -1671,7 +1721,7 @@
           "type": "strategy"
         }
       ],
-      "id": "fates:unified_16",
+      "id": "fates:unified_17",
       "label": "Check the report for the mean distance and severe-error rate lines",
       "type": "strategy"
     },
@@ -1702,7 +1752,7 @@
           "type": "strategy"
         }
       ],
-      "id": "fates:unified_17",
+      "id": "fates:unified_18",
       "label": "Severity is read through both the function and the matrix, so both must agree",
       "type": "strategy"
     },
@@ -1733,7 +1783,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "fates:unified_18",
+      "id": "fates:unified_19",
       "label": "distance() matches SPECS 4.3's closed form",
       "type": "sub-conclusion"
     },
@@ -1764,7 +1814,7 @@
           "type": "strategy"
         }
       ],
-      "id": "fates:unified_19",
+      "id": "fates:unified_20",
       "label": "Confront distance() with the closed form on self, adjacent and opposite pairs",
       "type": "strategy"
     },
@@ -1795,7 +1845,7 @@
           "type": "evidence"
         }
       ],
-      "id": "fates:unified_20",
+      "id": "fates:unified_21",
       "label": "The distance function over the eight emotions",
       "type": "evidence"
     },
@@ -1826,7 +1876,7 @@
           "type": "sub-conclusion"
         }
       ],
-      "id": "fates:unified_21",
+      "id": "fates:unified_22",
       "label": "The cost matrix agrees with the distance function everywhere",
       "type": "sub-conclusion"
     },
@@ -1857,7 +1907,7 @@
           "type": "strategy"
         }
       ],
-      "id": "fates:unified_22",
+      "id": "fates:unified_23",
       "label": "Compare each cost-matrix cell with the distance function's value",
       "type": "strategy"
     },
@@ -1888,7 +1938,7 @@
           "type": "evidence"
         }
       ],
-      "id": "fates:unified_23",
+      "id": "fates:unified_24",
       "label": "The 8x8 cost matrix derived from the distance function",
       "type": "evidence"
     },
@@ -2366,8 +2416,8 @@
       "target": "fates:unified_2"
     },
     {
-      "source": "fates:unified_6",
-      "target": "fates:unified_5"
+      "source": "fates:unified_7",
+      "target": "fates:unified_6"
     },
     {
       "source": "fates:accountability:assembleStrategy",
@@ -2454,28 +2504,28 @@
       "target": "fates:transparency:r17:sc_bar"
     },
     {
-      "source": "fates:unified_10",
-      "target": "fates:unified_9"
+      "source": "fates:unified_11",
+      "target": "fates:unified_10"
     },
     {
-      "source": "fates:unified_12",
-      "target": "fates:unified_11"
+      "source": "fates:unified_13",
+      "target": "fates:unified_12"
     },
     {
-      "source": "fates:unified_17",
-      "target": "fates:unified_14"
-    },
-    {
-      "source": "fates:unified_16",
+      "source": "fates:unified_18",
       "target": "fates:unified_15"
     },
     {
-      "source": "fates:unified_19",
-      "target": "fates:unified_18"
+      "source": "fates:unified_17",
+      "target": "fates:unified_16"
     },
     {
-      "source": "fates:unified_22",
-      "target": "fates:unified_21"
+      "source": "fates:unified_20",
+      "target": "fates:unified_19"
+    },
+    {
+      "source": "fates:unified_23",
+      "target": "fates:unified_22"
     },
     {
       "source": "fates:transparency:r28:s",
@@ -2558,7 +2608,7 @@
       "target": "fates:unified_1"
     },
     {
-      "source": "fates:unified_5",
+      "source": "fates:unified_6",
       "target": "fates:unified_1"
     },
     {
@@ -2566,8 +2616,12 @@
       "target": "fates:unified_3"
     },
     {
-      "source": "fates:unified_7",
-      "target": "fates:unified_6"
+      "source": "fates:unified_5",
+      "target": "fates:unified_3"
+    },
+    {
+      "source": "fates:unified_8",
+      "target": "fates:unified_7"
     },
     {
       "source": "fates:fairness:r13:c",
@@ -2590,11 +2644,11 @@
       "target": "fates:accountability:r16:s"
     },
     {
-      "source": "fates:unified_8",
+      "source": "fates:unified_9",
       "target": "fates:accountability:r16:s_split"
     },
     {
-      "source": "fates:unified_7",
+      "source": "fates:unified_8",
       "target": "fates:accountability:r16:s_lines"
     },
     {
@@ -2606,7 +2660,7 @@
       "target": "fates:accountability:r33:s"
     },
     {
-      "source": "fates:unified_8",
+      "source": "fates:unified_9",
       "target": "fates:accountability:r33:s_call"
     },
     {
@@ -2622,7 +2676,7 @@
       "target": "fates:accountability:r34:s"
     },
     {
-      "source": "fates:unified_7",
+      "source": "fates:unified_8",
       "target": "fates:accountability:r34:s_match"
     },
     {
@@ -2638,7 +2692,7 @@
       "target": "fates:accountability:r27:s"
     },
     {
-      "source": "fates:unified_8",
+      "source": "fates:unified_9",
       "target": "fates:accountability:r27:s"
     },
     {
@@ -2702,44 +2756,52 @@
       "target": "fates:transparency:r17:s_known"
     },
     {
-      "source": "fates:unified_7",
+      "source": "fates:unified_5",
+      "target": "fates:transparency:r17:s_known"
+    },
+    {
+      "source": "fates:unified_8",
       "target": "fates:transparency:r17:s_bar"
     },
     {
-      "source": "fates:unified_11",
-      "target": "fates:unified_10"
+      "source": "fates:unified_12",
+      "target": "fates:unified_11"
     },
     {
-      "source": "fates:unified_15",
-      "target": "fates:unified_10"
-    },
-    {
-      "source": "fates:unified_13",
-      "target": "fates:unified_12"
+      "source": "fates:unified_16",
+      "target": "fates:unified_11"
     },
     {
       "source": "fates:unified_14",
-      "target": "fates:unified_12"
+      "target": "fates:unified_13"
     },
     {
-      "source": "fates:unified_7",
-      "target": "fates:unified_16"
+      "source": "fates:unified_5",
+      "target": "fates:unified_13"
     },
     {
-      "source": "fates:unified_18",
+      "source": "fates:unified_15",
+      "target": "fates:unified_13"
+    },
+    {
+      "source": "fates:unified_8",
       "target": "fates:unified_17"
+    },
+    {
+      "source": "fates:unified_19",
+      "target": "fates:unified_18"
+    },
+    {
+      "source": "fates:unified_22",
+      "target": "fates:unified_18"
     },
     {
       "source": "fates:unified_21",
-      "target": "fates:unified_17"
+      "target": "fates:unified_20"
     },
     {
-      "source": "fates:unified_20",
-      "target": "fates:unified_19"
-    },
-    {
-      "source": "fates:unified_23",
-      "target": "fates:unified_22"
+      "source": "fates:unified_24",
+      "target": "fates:unified_23"
     },
     {
       "source": "fates:transparency:r28:sc_order",
@@ -2750,11 +2812,11 @@
       "target": "fates:transparency:r28:s"
     },
     {
-      "source": "fates:unified_8",
+      "source": "fates:unified_9",
       "target": "fates:transparency:r28:s_seq"
     },
     {
-      "source": "fates:unified_8",
+      "source": "fates:unified_9",
       "target": "fates:transparency:r28:s_pair"
     },
     {
@@ -2774,7 +2836,7 @@
       "target": "fates:transparency:assembleStrategy"
     },
     {
-      "source": "fates:unified_9",
+      "source": "fates:unified_10",
       "target": "fates:transparency:assembleStrategy"
     },
     {
@@ -2822,7 +2884,7 @@
       "target": "fates:safety:assembleStrategy"
     },
     {
-      "source": "fates:unified_9",
+      "source": "fates:unified_10",
       "target": "fates:safety:assembleStrategy"
     },
     {

@@ -31,7 +31,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1866.14" y="-525.03" font-family="Times,serif" font-size="14.00">predicting one valid label accurately</text>
 </g>
 <!-- utility:r1:r1_base:c&#45;&gt;utility:assembleStrategy -->
-<g id="edge37" class="edge">
+<g id="edge38" class="edge">
 <title>utility:r1:r1_base:c&#45;&gt;utility:assembleStrategy</title>
 <path fill="none" stroke="black" d="M1101.01,-454.23C1262.15,-471.73 1547.06,-502.67 1720.05,-521.46"/>
 <polygon fill="black" stroke="black" points="1719.45,-524.92 1729.77,-522.52 1720.21,-517.96 1719.45,-524.92"/>
@@ -138,7 +138,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1477.14" y="-426.8" font-family="Times,serif" font-size="14.00">interpretable (R7)</text>
 </g>
 <!-- utility:r7:c&#45;&gt;utility:assembleStrategy -->
-<g id="edge38" class="edge">
+<g id="edge39" class="edge">
 <title>utility:r7:c&#45;&gt;utility:assembleStrategy</title>
 <path fill="none" stroke="black" d="M1557.74,-461.04C1613.27,-474.77 1687.92,-493.24 1749.87,-508.56"/>
 <polygon fill="black" stroke="black" points="1748.86,-511.92 1759.41,-510.92 1750.55,-505.13 1748.86,-511.92"/>
@@ -238,7 +238,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1866.14" y="-418.55" font-family="Times,serif" font-size="14.00">per emotion (R8)</text>
 </g>
 <!-- utility:r8:c&#45;&gt;utility:assembleStrategy -->
-<g id="edge39" class="edge">
+<g id="edge40" class="edge">
 <title>utility:r8:c&#45;&gt;utility:assembleStrategy</title>
 <path fill="none" stroke="black" d="M1866.14,-469.19C1866.14,-476.73 1866.14,-485.07 1866.14,-493.25"/>
 <polygon fill="black" stroke="black" points="1862.64,-493.1 1866.14,-503.1 1869.64,-493.1 1862.64,-493.1"/>
@@ -259,11 +259,11 @@
 <!-- utility:r8:e_pipeline -->
 <g id="utility:r8:e_pipeline" class="node">
 <title>utility:r8:e_pipeline</title>
-<polygon fill="#9ecae1" stroke="black" points="2012.02,-65.5 1782.27,-65.5 1782.27,-24.5 2018.02,-24.5 2018.02,-59.5 2012.02,-65.5"/>
-<polyline fill="none" stroke="black" points="2012.02,-65.5 2012.02,-59.5"/>
-<polyline fill="none" stroke="black" points="2018.02,-59.5 2012.02,-59.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1900.14" y="-48.2" font-family="Times,serif" font-size="14.00">The pipeline persisted under model/ and</text>
-<text xml:space="preserve" text-anchor="middle" x="1900.14" y="-31.7" font-family="Times,serif" font-size="14.00">its classifier step</text>
+<polygon fill="#9ecae1" stroke="black" points="1974.02,-65.5 1744.27,-65.5 1744.27,-24.5 1980.02,-24.5 1980.02,-59.5 1974.02,-65.5"/>
+<polyline fill="none" stroke="black" points="1974.02,-65.5 1974.02,-59.5"/>
+<polyline fill="none" stroke="black" points="1980.02,-59.5 1974.02,-59.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1862.14" y="-48.2" font-family="Times,serif" font-size="14.00">The pipeline persisted under model/ and</text>
+<text xml:space="preserve" text-anchor="middle" x="1862.14" y="-31.7" font-family="Times,serif" font-size="14.00">its classifier step</text>
 </g>
 <!-- utility:r8:s_family -->
 <g id="utility:r8:s_family" class="node">
@@ -275,8 +275,8 @@
 <!-- utility:r8:e_pipeline&#45;&gt;utility:r8:s_family -->
 <g id="edge27" class="edge">
 <title>utility:r8:e_pipeline&#45;&gt;utility:r8:s_family</title>
-<path fill="none" stroke="black" d="M1854.98,-65.96C1834.51,-75.02 1809.6,-86.03 1785.84,-96.53"/>
-<polygon fill="black" stroke="black" points="1784.5,-93.3 1776.77,-100.54 1787.33,-99.7 1784.5,-93.3"/>
+<path fill="none" stroke="black" d="M1825.61,-65.96C1809.49,-74.77 1789.97,-85.44 1771.22,-95.68"/>
+<polygon fill="black" stroke="black" points="1769.64,-92.56 1762.54,-100.43 1772.99,-98.7 1769.64,-92.56"/>
 </g>
 <!-- utility:r8:s_rows -->
 <g id="utility:r8:s_rows" class="node">
@@ -288,8 +288,8 @@
 <!-- utility:r8:e_pipeline&#45;&gt;utility:r8:s_rows -->
 <g id="edge28" class="edge">
 <title>utility:r8:e_pipeline&#45;&gt;utility:r8:s_rows</title>
-<path fill="none" stroke="black" d="M1945.3,-65.96C1965.77,-75.02 1990.68,-86.03 2014.44,-96.53"/>
-<polygon fill="black" stroke="black" points="2012.95,-99.7 2023.51,-100.54 2015.78,-93.3 2012.95,-99.7"/>
+<path fill="none" stroke="black" d="M1915.92,-65.96C1940.85,-75.22 1971.3,-86.52 2000.17,-97.24"/>
+<polygon fill="black" stroke="black" points="1998.7,-100.43 2009.3,-100.63 2001.14,-93.86 1998.7,-100.43"/>
 </g>
 <!-- utility:r8:sc_linear -->
 <g id="utility:r8:sc_linear" class="node">
@@ -336,7 +336,7 @@
 <text xml:space="preserve" text-anchor="middle" x="2310.14" y="-435.05" font-family="Times,serif" font-size="14.00">Accuracy and macro&#45;F1 meet the bar (R17)</text>
 </g>
 <!-- utility:r17:c&#45;&gt;utility:assembleStrategy -->
-<g id="edge40" class="edge">
+<g id="edge41" class="edge">
 <title>utility:r17:c&#45;&gt;utility:assembleStrategy</title>
 <path fill="none" stroke="black" d="M2229.48,-458.58C2162.04,-473.2 2064.82,-494.27 1987.91,-510.94"/>
 <polygon fill="black" stroke="black" points="1987.22,-507.5 1978.19,-513.04 1988.71,-514.34 1987.22,-507.5"/>
@@ -383,17 +383,32 @@
 <!-- utility:r17:e_fixture -->
 <g id="utility:r17:e_fixture" class="node">
 <title>utility:r17:e_fixture</title>
-<polygon fill="#9ecae1" stroke="black" points="2609.39,-65.5 2384.89,-65.5 2384.89,-24.5 2615.39,-24.5 2615.39,-59.5 2609.39,-65.5"/>
-<polyline fill="none" stroke="black" points="2609.39,-65.5 2609.39,-59.5"/>
-<polyline fill="none" stroke="black" points="2615.39,-59.5 2609.39,-59.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2500.14" y="-48.2" font-family="Times,serif" font-size="14.00">Hand&#45;built prediction/truth pairs whose</text>
-<text xml:space="preserve" text-anchor="middle" x="2500.14" y="-31.7" font-family="Times,serif" font-size="14.00">scores are known</text>
+<polygon fill="#9ecae1" stroke="black" points="2473.39,-65.5 2248.89,-65.5 2248.89,-24.5 2479.39,-24.5 2479.39,-59.5 2473.39,-65.5"/>
+<polyline fill="none" stroke="black" points="2473.39,-65.5 2473.39,-59.5"/>
+<polyline fill="none" stroke="black" points="2479.39,-59.5 2473.39,-59.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2364.14" y="-48.2" font-family="Times,serif" font-size="14.00">Hand&#45;built prediction/truth pairs whose</text>
+<text xml:space="preserve" text-anchor="middle" x="2364.14" y="-31.7" font-family="Times,serif" font-size="14.00">scores are known</text>
 </g>
 <!-- utility:r17:e_fixture&#45;&gt;utility:r17:s_known -->
 <g id="edge31" class="edge">
 <title>utility:r17:e_fixture&#45;&gt;utility:r17:s_known</title>
-<path fill="none" stroke="black" d="M2500.14,-65.96C2500.14,-73.14 2500.14,-81.55 2500.14,-89.97"/>
-<polygon fill="black" stroke="black" points="2496.64,-89.81 2500.14,-99.81 2503.64,-89.81 2496.64,-89.81"/>
+<path fill="none" stroke="black" d="M2395,-65.96C2408.31,-74.57 2424.35,-84.95 2439.85,-94.97"/>
+<polygon fill="black" stroke="black" points="2437.83,-97.84 2448.13,-100.33 2441.63,-91.96 2437.83,-97.84"/>
+</g>
+<!-- utility:r17:e_metrics -->
+<g id="utility:r17:e_metrics" class="node">
+<title>utility:r17:e_metrics</title>
+<polygon fill="#9ecae1" stroke="black" points="2676.89,-65.5 2497.39,-65.5 2497.39,-24.5 2682.89,-24.5 2682.89,-59.5 2676.89,-65.5"/>
+<polyline fill="none" stroke="black" points="2676.89,-65.5 2676.89,-59.5"/>
+<polyline fill="none" stroke="black" points="2682.89,-59.5 2676.89,-59.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2590.14" y="-48.2" font-family="Times,serif" font-size="14.00">The metric implementations in</text>
+<text xml:space="preserve" text-anchor="middle" x="2590.14" y="-31.7" font-family="Times,serif" font-size="14.00">src/metrics.py</text>
+</g>
+<!-- utility:r17:e_metrics&#45;&gt;utility:r17:s_known -->
+<g id="edge32" class="edge">
+<title>utility:r17:e_metrics&#45;&gt;utility:r17:s_known</title>
+<path fill="none" stroke="black" d="M2569.72,-65.96C2561.37,-74.12 2551.4,-83.87 2541.64,-93.41"/>
+<polygon fill="black" stroke="black" points="2539.33,-90.77 2534.63,-100.27 2544.22,-95.78 2539.33,-90.77"/>
 </g>
 <!-- utility:r17:sc_bar -->
 <g id="utility:r17:sc_bar" class="node">
@@ -430,7 +445,7 @@
 <text xml:space="preserve" text-anchor="middle" x="2882.14" y="-39.95" font-family="Times,serif" font-size="14.00">The metrics report a run prints</text>
 </g>
 <!-- utility:r17:e_report&#45;&gt;utility:r17:s_bar -->
-<g id="edge32" class="edge">
+<g id="edge33" class="edge">
 <title>utility:r17:e_report&#45;&gt;utility:r17:s_bar</title>
 <path fill="none" stroke="black" d="M2882.14,-63.38C2882.14,-71.07 2882.14,-80.5 2882.14,-89.93"/>
 <polygon fill="black" stroke="black" points="2878.64,-89.81 2882.14,-99.81 2885.64,-89.81 2878.64,-89.81"/>
@@ -443,7 +458,7 @@
 <text xml:space="preserve" text-anchor="middle" x="2911.14" y="-426.8" font-family="Times,serif" font-size="14.00">Plutchik label from a saved model (R35)</text>
 </g>
 <!-- utility:r35:c&#45;&gt;utility:assembleStrategy -->
-<g id="edge41" class="edge">
+<g id="edge42" class="edge">
 <title>utility:r35:c&#45;&gt;utility:assembleStrategy</title>
 <path fill="none" stroke="black" d="M2791.01,-452.16C2599.68,-469.78 2226.07,-504.18 2017.01,-523.43"/>
 <polygon fill="black" stroke="black" points="2016.78,-519.94 2007.14,-524.34 2017.42,-526.91 2016.78,-519.94"/>
@@ -469,7 +484,7 @@
 <text xml:space="preserve" text-anchor="middle" x="3248.14" y="-211.65" font-family="Times,serif" font-size="14.00">demands no protected attribute</text>
 </g>
 <!-- utility:r35:sc_load&#45;&gt;utility:r35:s -->
-<g id="edge33" class="edge">
+<g id="edge34" class="edge">
 <title>utility:r35:sc_load&#45;&gt;utility:r35:s</title>
 <path fill="none" stroke="black" d="M3248.14,-245.51C3248.14,-256.29 3248.14,-270.13 3248.14,-283.36"/>
 <polygon fill="black" stroke="black" points="3244.64,-283.21 3248.14,-293.21 3251.64,-283.21 3244.64,-283.21"/>
@@ -496,7 +511,7 @@
 <text xml:space="preserve" text-anchor="middle" x="3248.14" y="-39.95" font-family="Times,serif" font-size="14.00">The classify.py facade</text>
 </g>
 <!-- utility:r35:e_tool&#45;&gt;utility:r35:s_load -->
-<g id="edge35" class="edge">
+<g id="edge36" class="edge">
 <title>utility:r35:e_tool&#45;&gt;utility:r35:s_load</title>
 <path fill="none" stroke="black" d="M3248.14,-63.38C3248.14,-71.07 3248.14,-80.5 3248.14,-89.93"/>
 <polygon fill="black" stroke="black" points="3244.64,-89.81 3248.14,-99.81 3251.64,-89.81 3244.64,-89.81"/>
@@ -509,7 +524,7 @@
 <text xml:space="preserve" text-anchor="middle" x="3555.14" y="-211.65" font-family="Times,serif" font-size="14.00">free&#45;text message</text>
 </g>
 <!-- utility:r35:sc_label&#45;&gt;utility:r35:s -->
-<g id="edge34" class="edge">
+<g id="edge35" class="edge">
 <title>utility:r35:sc_label&#45;&gt;utility:r35:s</title>
 <path fill="none" stroke="black" d="M3494.85,-245.87C3453.13,-259.66 3396.62,-278.34 3348.21,-294.33"/>
 <polygon fill="black" stroke="black" points="3347.21,-290.98 3338.82,-297.44 3349.41,-297.62 3347.21,-290.98"/>
@@ -537,7 +552,7 @@
 <text xml:space="preserve" text-anchor="middle" x="3629.14" y="-31.7" font-family="Times,serif" font-size="14.00">persisted version</text>
 </g>
 <!-- utility:r35:e_out&#45;&gt;utility:r35:s_label -->
-<g id="edge36" class="edge">
+<g id="edge37" class="edge">
 <title>utility:r35:e_out&#45;&gt;utility:r35:s_label</title>
 <path fill="none" stroke="black" d="M3629.14,-65.96C3629.14,-73.14 3629.14,-81.55 3629.14,-89.97"/>
 <polygon fill="black" stroke="black" points="3625.64,-89.81 3629.14,-99.81 3632.64,-89.81 3625.64,-89.81"/>

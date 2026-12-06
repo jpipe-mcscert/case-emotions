@@ -12,7 +12,7 @@ real, so the rendered diagram isn't decoration: it's a live view of whether the 
 
 Each justification compiles to its **own runnable model**, so a single requirement or a whole goal
 can be executed on its own (`make run-r13`, `make run-g6_efficiency`); `deployable` is the complete
-one. 253 nodes, 42 models, and one step library shared across all of them.
+one. 254 nodes, 42 models, and one step library shared across all of them.
 
 ## The argument, goal by goal
 
@@ -73,7 +73,7 @@ rigor      (G7 - "methodologically rigorous")   =  assemble(r21, r30, r22, r24, 
     G5-G7 are leaf goals; they reuse arguments already made elsewhere, so they share heavily
 
 deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproducible_science, utility, pedagogy, efficiency, rigor)
-└── the top of the tree, and the complete argument. v2 and v3 come out green at 253/253;
+└── the top of the tree, and the complete argument. v2 and v3 come out green at 254/254;
     v1 fails, on three nodes inside Fairness. See "The three-way tension" below.
 ```
 
@@ -81,7 +81,7 @@ deployable (G0 - responsibly engineered) = assemble(se_quality, fates, reproduci
 
 **Every justification is runnable; `deployable` is the complete one.** Each `.jd` compiles to its
 own `models/*.json` — 34 requirements, 7 goals, and the root — so you can run exactly the argument
-you are working on. The composed `deployable.json` holds 253 nodes; a requirement's own model holds
+you are working on. The composed `deployable.json` holds 254 nodes; a requirement's own model holds
 two to sixteen.
 
 **Shared requirements are argued once.** A requirement that several branches lean on — R28, R27,
@@ -89,7 +89,7 @@ R33, R34, R17, the metrics evidence, R22 (the 27-cell grid, shared by fairness v
 rigor), and R15 (severity is the wheel distance, shared across the four goals that use R19) — collapses
 into a single node when the branches are assembled, rather than being restated in each. A couple of
 requirements are also shared within a branch (R19 across FATES, R25 across reproducible_science). This
-is why 253 nodes cover the whole hierarchy without duplicating any check.
+is why 254 nodes cover the whole hierarchy without duplicating any check.
 
 **Not every node in the tree is a goal or a requirement.** There is a third kind, and `well_formed` in
 `g3_reproducible_science.jd` is the one we have: an `assemble` over R3, R4 and R5 — the three ways a
@@ -102,7 +102,7 @@ lives *inside* the branch file because G3.2 is its only consumer; if a second go
 moves to its own top-level `.jd` — a goal file must never be loaded by another goal.
 
 **The Python bindings split where the corpus actually splits: facts are shared, checks are not.**
-Eight artifacts are cited by more than one requirement — the entry points by seven of them — while
+Nine artifacts are cited by more than one requirement — the entry points by seven of them — while
 *no* strategy label is ever shared. So `steps/bindings/facts.py` holds every fact, one function per
 artifact, and each `steps/bindings/rNN.py` holds only that requirement's checks.
 
@@ -225,8 +225,9 @@ The evidence runs the real checks, but it never trains. `make train` runs each `
 itself changed (under a minute for all three at the rich tier on a multi-core machine), and every `run-*` target depends
 on it. The facts observe those files, and refuse a `metrics.json` that records another version or
 tier. Each version's artifacts come from one run, and no step writes a file another step reads: the
-only fact that runs a pipeline itself (R25, the CSV digests across a smoke run of each entry point) runs it in a child process
-whose `model/` is a scratch folder, through `EMOTION_MODEL_DIR` (SPECS §10.1). Nothing here shells
+two facts that run the pipeline themselves (R25, the CSV digests across a smoke run of each entry point, and
+R30, two smoke runs of each entry point compared label by label) run it in child processes whose `model/`
+is a scratch folder, through `EMOTION_MODEL_DIR` (SPECS §10.1). Nothing here shells
 out to `pytest` — the assurance case reads the repository itself, so it stands on the artifacts
 rather than on the test suite's verdicts.
 
@@ -239,9 +240,9 @@ Measured on the rich tier:
 
 | model | accuracy / macro-F1 | flip-rate | mean distance | severe-error | **`make run`** |
 |---|---|---|---|---|---|
-| `v1` accurate | 0.924 / 0.925 | **0.613** | 0.187 | 0.042 | **FAIL** — 237p / 3f / 13s |
-| `v2` fair     | 0.907 / 0.908 | 0.000 | 0.232 | 0.051 | **PASS** — 253 / 253 |
-| `v3` graceful | 0.818 / 0.816 | 0.000 | 0.289 | **0.030** | **PASS** — 253 / 253 |
+| `v1` accurate | 0.924 / 0.925 | **0.613** | 0.187 | 0.042 | **FAIL** — 238p / 3f / 13s |
+| `v2` fair     | 0.907 / 0.908 | 0.000 | 0.232 | 0.051 | **PASS** — 254 / 254 |
+| `v3` graceful | 0.818 / 0.816 | 0.000 | 0.289 | **0.030** | **PASS** — 254 / 254 |
 
 Under `v1` exactly three nodes fail, and they are the right three:
 

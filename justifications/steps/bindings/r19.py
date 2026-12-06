@@ -8,19 +8,18 @@ restating it - which is why the node names here are `r19_base`, the argument bef
 
 from __future__ import annotations
 
+from types import ModuleType
+
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures, repo, report as report_lib
+from steps.lib import fixtures, report as report_lib
 
 
-@strategy("r19_base:s_known", consumes=["distance_fixture"])
-def r19_s_known(distance_fixture: tuple) -> Outcome:
+@strategy("r19_base:s_known", consumes=["distance_fixture", "metrics_module"])
+def r19_s_known(distance_fixture: tuple, metrics_module: ModuleType) -> Outcome:
     """[check] Confront distance and severe-error rate on known-answer pairs with expected scores."""
-    repo.src_on_path()
-    from src.metrics import emotion_distance
-
     for index, (truth, predicted, expected) in enumerate(distance_fixture):
-        scored = emotion_distance(truth, predicted).as_dict()
+        scored = metrics_module.emotion_distance(truth, predicted).as_dict()
         wrong = {n: scored[n] for n, v in expected.items() if not fixtures.agrees(scored[n], v)}
         if wrong:
             return Fail(f"case {index}: {wrong}, expected {expected}")

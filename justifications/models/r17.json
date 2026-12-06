@@ -26,6 +26,11 @@
       "type": "evidence"
     },
     {
+      "id": "r17:e_metrics",
+      "label": "The metric implementations in src/metrics.py",
+      "type": "evidence"
+    },
+    {
       "id": "r17:sc_bar",
       "label": "Both reported numbers are at least 0.80 on the test split",
       "type": "sub-conclusion"
@@ -66,6 +71,10 @@
     },
     {
       "source": "r17:e_fixture",
+      "target": "r17:s_known"
+    },
+    {
+      "source": "r17:e_metrics",
       "target": "r17:s_known"
     },
     {

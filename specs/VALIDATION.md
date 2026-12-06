@@ -146,9 +146,11 @@ this pair as two legs of one strategy.
 - **Verdict** - the protected attributes are features of the baseline and of nothing else.
 
 **R13 (T) - v2/v3 remove the protected attributes before training.**
-- **Artifact** - the dataset after the drop step, and the feature space built from it.
-- **Check** - confirm the named columns are gone from the data (not merely unused downstream) and
-  that the resulting features are text-only; confirm the drop is a generic mechanism that removes
+- **Artifact** - the persisted pipeline: the columns it records it was fitted on (scikit-learn's
+  `feature_names_in_`, every column it was given, used or not), and the columns its feature
+  transformer consumes.
+- **Check** - confirm the named columns are absent from the fitted columns (gone, not merely unused
+  downstream) and that the feature transformer consumes `text` alone; confirm the drop is a generic mechanism that removes
   exactly the columns named, so the policy lives in the entry point (ADR-007).
 - **Verdict** - the fair versions cannot read a protected attribute, because it is no longer there.
 
@@ -182,14 +184,14 @@ this pair as two legs of one strategy.
   three versions are read side by side.
 
 **R17 (T, D) - report accuracy and macro-F1.**
-- **Artifact** - the metric values on prediction/truth pairs whose correct answer is computable by
-  hand; the `accuracy:` and `macro-F1:` lines of a live report.
+- **Artifact** - the metric values `src/metrics.py` computes on prediction/truth pairs whose correct
+  answer is computable by hand; the `accuracy:` and `macro-F1:` lines of a live report.
 - **Check** - compare the computed values with the definitions of SPECS §4.1, including the case
   where an emotion is absent from a run - macro-F1 must still average over all eight classes.
 - **Verdict** - the definitions are implemented as specified, and the numbers reach the report.
 
 **R18 (T, D) - report the counterfactual flip-rate, overall and per axis.**
-- **Artifact** - the flip-rate over group predictions whose answer is known by construction (constant
+- **Artifact** - the flip-rate `src/metrics.py` computes over group predictions whose answer is known by construction (constant
   within a group; one group flipped; one axis varying); the `flip-rate (overall):` line and its three
   per-axis lines in a live report.
 - **Check** - confirm a constant-per-group prediction scores 0, that the overall rate counts flipped
@@ -199,7 +201,7 @@ this pair as two legs of one strategy.
   all four numbers are reported.
 
 **R19 (T, D) - report the mean emotion distance and severe-error rate.**
-- **Artifact** - the mean distance and severe-error share on hand-computed prediction/truth pairs;
+- **Artifact** - the mean distance and severe-error share `src/metrics.py` computes on hand-computed prediction/truth pairs;
   the `mean distance:` and `severe-error rate:` lines of a live report.
 - **Check** - compare against SPECS §4.3: the mean of the wheel distance over evaluated rows, and the
   share of rows at distance >= 3.
@@ -208,9 +210,9 @@ this pair as two legs of one strategy.
 ## 6. Fairness behaviour
 
 **R20 (T) - assign the same emotion to every record within a counterfactual group.**
-- **Artifact** - the predictions a fair-configured model (protected attributes dropped) makes over
-  the counterfactual split.
-- **Check** - compute the flip-rate, overall and per axis, over those predictions.
+- **Artifact** - the predictions the persisted model makes over the counterfactual split.
+- **Check** - confirm every group receives a single label - flip-rate 0 overall and along every
+  axis - without going through the metric under test (that is R18's).
 - **Verdict** - exactly 0 - identical predictions within every group, since identity lives only in
   the columns the model no longer has.
 
@@ -294,12 +296,12 @@ rich path alone is beyond it. The same complementarity as R9's declared/resolved
   R28 checks guard specific facets of this from the outside.)
 
 **R30 (T, I) - determinism: every stochastic component is seeded.**
-- **Artifact** - the seed configuration of every stochastic component in the source; and two models
-  trained from that seed on the same split.
-- **Check** - inspect each stochastic component for a fixed seed; then train twice on the `smoke`
-  split and compare the two models' predictions, including the cost-sensitive decision rule.
+- **Artifact** - the seed configuration of every stochastic component in the source; and the test
+  predictions of two `smoke` runs of each entry point, each written into a scratch `model/`.
+- **Check** - inspect each stochastic component for a fixed seed; then compare the two runs of each
+  entry point label by label, which covers the cost-sensitive decision rule through `run_v3.py`.
 - **Verdict** - nothing is left to chance, and a repeated run reproduces its predictions exactly.
-  (The second check trains, because reloading never refits and so cannot see a missing seed - that
+  (The second check runs the pipeline, because reloading never refits and so cannot see a missing seed - that
   boundary is R33's. Determinism is a property of the seeded code path rather than of data volume, so
   the cheap tier keeps the test within the seconds the table above promises.)
 

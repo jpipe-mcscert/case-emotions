@@ -187,6 +187,38 @@
       "type": "evidence"
     },
     {
+      "aliases": [
+        "pedagogy:r17:e_metrics",
+        "pedagogy:r18:e_metrics",
+        "pedagogy:r19:r19_base:e_metrics"
+      ],
+      "origins": [
+        {
+          "model": "r17",
+          "id": "r17:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r18",
+          "id": "r18:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r19",
+          "id": "r19:r19_base:e_metrics",
+          "type": "evidence"
+        },
+        {
+          "model": "r19_base",
+          "id": "r19_base:e_metrics",
+          "type": "evidence"
+        }
+      ],
+      "id": "pedagogy:unified_2",
+      "label": "The metric implementations in src/metrics.py",
+      "type": "evidence"
+    },
+    {
       "origins": [{
         "model": "r17",
         "id": "r17:sc_bar",
@@ -597,7 +629,7 @@
           "type": "evidence"
         }
       ],
-      "id": "pedagogy:unified_2",
+      "id": "pedagogy:unified_3",
       "label": "The pipeline source under src/",
       "type": "evidence"
     },
@@ -718,7 +750,7 @@
           "type": "evidence"
         }
       ],
-      "id": "pedagogy:unified_3",
+      "id": "pedagogy:unified_4",
       "label": "The committed splits under data/",
       "type": "evidence"
     },
@@ -1084,6 +1116,10 @@
       "target": "pedagogy:r17:s_known"
     },
     {
+      "source": "pedagogy:unified_2",
+      "target": "pedagogy:r17:s_known"
+    },
+    {
       "source": "pedagogy:unified_1",
       "target": "pedagogy:r17:s_bar"
     },
@@ -1100,6 +1136,10 @@
       "target": "pedagogy:r18:s_known"
     },
     {
+      "source": "pedagogy:unified_2",
+      "target": "pedagogy:r18:s_known"
+    },
+    {
       "source": "pedagogy:unified_1",
       "target": "pedagogy:r18:s_lines"
     },
@@ -1113,6 +1153,10 @@
     },
     {
       "source": "pedagogy:r19:r19_base:e_fixture",
+      "target": "pedagogy:r19:r19_base:s_known"
+    },
+    {
+      "source": "pedagogy:unified_2",
       "target": "pedagogy:r19:r19_base:s_known"
     },
     {
@@ -1148,7 +1192,7 @@
       "target": "pedagogy:r29:s"
     },
     {
-      "source": "pedagogy:unified_2",
+      "source": "pedagogy:unified_3",
       "target": "pedagogy:r29:s_read"
     },
     {
@@ -1176,7 +1220,7 @@
       "target": "pedagogy:r28:s_pair"
     },
     {
-      "source": "pedagogy:unified_3",
+      "source": "pedagogy:unified_4",
       "target": "pedagogy:r21:s"
     },
     {
@@ -1200,11 +1244,11 @@
       "target": "pedagogy:r25:s_paths"
     },
     {
-      "source": "pedagogy:unified_3",
+      "source": "pedagogy:unified_4",
       "target": "pedagogy:r25:s_paths"
     },
     {
-      "source": "pedagogy:unified_2",
+      "source": "pedagogy:unified_3",
       "target": "pedagogy:r25:s_readers"
     },
     {
@@ -1212,7 +1256,7 @@
       "target": "pedagogy:r25:s_readers"
     },
     {
-      "source": "pedagogy:unified_2",
+      "source": "pedagogy:unified_3",
       "target": "pedagogy:r25:s_scan"
     },
     {

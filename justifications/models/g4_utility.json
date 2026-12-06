@@ -343,6 +343,16 @@
     {
       "origins": [{
         "model": "r17",
+        "id": "r17:e_metrics",
+        "type": "evidence"
+      }],
+      "id": "utility:r17:e_metrics",
+      "label": "The metric implementations in src/metrics.py",
+      "type": "evidence"
+    },
+    {
+      "origins": [{
+        "model": "r17",
         "id": "r17:sc_bar",
         "type": "sub-conclusion"
       }],
@@ -581,6 +591,10 @@
     },
     {
       "source": "utility:r17:e_fixture",
+      "target": "utility:r17:s_known"
+    },
+    {
+      "source": "utility:r17:e_metrics",
       "target": "utility:r17:s_known"
     },
     {

@@ -12,17 +12,17 @@
     },
     {
       "id": "r13:sc_gone",
-      "label": "No protected column survives the drop step",
+      "label": "No protected column reaches training",
       "type": "sub-conclusion"
     },
     {
       "id": "r13:s_cols",
-      "label": "Confront the dropped dataset's columns with the protected-attribute set",
+      "label": "Confront the fitted columns with the protected-attribute set",
       "type": "strategy"
     },
     {
       "id": "r13:e_data",
-      "label": "The dataset a fair version trains on",
+      "label": "The columns the persisted pipeline was fitted on",
       "type": "evidence"
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "id": "r13:e_feats",
-      "label": "The feature space a fair version builds",
+      "label": "The feature space the persisted pipeline builds",
       "type": "evidence"
     }
   ],

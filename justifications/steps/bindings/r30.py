@@ -2,7 +2,8 @@
 
 Two legs, because neither subsumes the other: an inspection cannot see a nondeterministic fit,
 and two agreeing runs cannot show *why* they agree. So one leg reads every stochastic component
-in the source for the project seed, and the other trains twice and compares predictions.
+in the source for the project seed, and the other runs each entry point twice and compares
+the predictions the two runs wrote.
 
 The retraining leg runs on the smoke tier. Determinism is a property of the seeded code path, not
 of the data volume, and the same components are exercised either way.
@@ -70,15 +71,17 @@ def r30_s_inspect(pipeline_source: dict, entry_points: dict) -> Outcome:
     return Pass()
 
 
-@strategy("r30:s_compare", consumes=["seeded_models"])
-def r30_s_compare(seeded_models: dict) -> Outcome:
-    """[check] Compare the predictions of two trainings on the smoke tier, per decision rule."""
-    if not seeded_models:
-        return Fail("no training to compare")
-    for rule, (first, second) in sorted(seeded_models.items()):
+@strategy("r30:s_compare", consumes=["repeated_runs"])
+def r30_s_compare(repeated_runs: dict) -> Outcome:
+    """[check] Compare the predictions of each entry point's two smoke runs."""
+    if not repeated_runs:
+        return Fail("no run to compare")
+    for entry_point, (first, second) in sorted(repeated_runs.items()):
         if not first:
-            return Fail(f"the {rule} trainings predicted nothing")
+            return Fail(f"the runs of {entry_point} predicted nothing")
+        if len(first) != len(second):
+            return Fail(f"two runs of {entry_point} predicted {len(first)} and {len(second)} labels")
         if first != second:
             differing = sum(a != b for a, b in zip(first, second))
-            return Fail(f"two {rule} trainings from one seed disagree on {differing} predictions")
+            return Fail(f"two runs of {entry_point} disagree on {differing} predictions")
     return Pass()

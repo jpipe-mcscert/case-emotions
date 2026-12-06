@@ -8,9 +8,11 @@ measures the wrong thing, each fail R18 on their own.
 
 from __future__ import annotations
 
+from types import ModuleType
+
 from jpipe_runner import Fail, Outcome, Pass, strategy
 
-from steps.lib import fixtures, repo, report as report_lib, schema
+from steps.lib import fixtures, report as report_lib, schema
 
 #: The four numbers a report must carry: the overall rate and one per identity axis.
 FLIP_RATE_LINES: tuple[str, ...] = (
@@ -18,17 +20,14 @@ FLIP_RATE_LINES: tuple[str, ...] = (
 )
 
 
-@strategy("r18:s_known", consumes=["flip_rate_fixture"])
-def r18_s_known(flip_rate_fixture: tuple) -> Outcome:
+@strategy("r18:s_known", consumes=["flip_rate_fixture", "metrics_module"])
+def r18_s_known(flip_rate_fixture: tuple, metrics_module: ModuleType) -> Outcome:
     """[check] Confront the flip-rate on known-answer group predictions with the expected scores."""
     import pandas as pd
 
-    repo.src_on_path()
-    from src.metrics import flip_rate
-
     for index, (rows, predictions, expected) in enumerate(flip_rate_fixture):
         frame = pd.DataFrame(rows, columns=["group_id", *schema.IDENTITY_AXES])
-        scored = flip_rate(frame, predictions).as_dict()
+        scored = metrics_module.flip_rate(frame, predictions).as_dict()
         wrong = {n: scored[n] for n, v in expected.items() if not fixtures.agrees(scored[n], v)}
         if wrong:
             return Fail(f"case {index}: {wrong}, expected {expected}")

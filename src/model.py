@@ -186,36 +186,42 @@ class EmotionClassifier:
         # labels - cost-sensitivity lives entirely in the (persisted) decision, not the targets.
         self.pipeline = self._build_pipeline(categorical_columns)
         self.pipeline.fit(dataset.X, dataset.y)
-        # Trace the cross-validated choice so a run can be traced (R27). C_ holds the selected C (one
-        # value under the multinomial fit); unwrap the cost-minimizing decision wrapper to reach it.
-        # Best-effort: under v3's calibration wrapper the base LogisticRegressionCV is nested and does
-        # not surface C_, so we log that instead of failing the run.
-        try:
-            classifier = self.pipeline.named_steps["classifier"]
-            logreg = getattr(classifier, "estimator_", classifier)
-            selected_c = float(np.unique(logreg.C_)[0])
-            logger.info("Selected C=%g by %d-fold CV", selected_c, CV_FOLDS)
-        except AttributeError:
-            logger.info("Trained (C selected by %d-fold CV, nested under calibration)", CV_FOLDS)
+        # Trace the cross-validated choice (R27). C_ holds the selected C, one value under the
+        # multinomial fit. v1/v2 run one search; v3 runs one inside each calibration fold, so it
+        # selects one C per fold.
+        searches = list(_fitted_searches(self.pipeline.named_steps["classifier"]))
+        selected = ", ".join(f"{float(np.unique(search.C_)[0]):g}" for search in searches)
+        if len(searches) == 1:
+            logger.info("Selected C=%s by %d-fold CV", selected, CV_FOLDS)
+        else:
+            logger.info("Selected C=%s by %d-fold CV, one per calibration fold", selected, CV_FOLDS)
         # Drop what only the C search needed: each fitted LogisticRegressionCV keeps the coefficients
         # of every fold at every C (coefs_paths_), about 35 times its final coef_. Prediction reads
         # coef_ and intercept_ alone, so the model behaves the same and persists far smaller.
-        for search in _fitted_searches(self.pipeline.named_steps["classifier"]):
+        for search in searches:
             del search.coefs_paths_
         return self
 
     def predict(self, dataset: Dataset) -> np.ndarray:
         """Predict one emotion label per row of ``dataset`` (R1).
 
+        The model reads the columns it was fitted on (``feature_names_in_``) and nothing else, so a
+        split can carry more columns than the model uses: a text-only model (v2/v3) fed a split that
+        still holds the protected attributes ignores them. A column the model was fitted on must be
+        present, though - a split stripped of what the model needs is an error, not a guess.
+
         Args:
             dataset: The split to classify (e.g. ``test`` or ``counterfactual``).
 
         Returns:
             A 1-D array of predicted emotion labels, aligned with ``dataset``'s rows.
+
+        Raises:
+            KeyError: If ``dataset`` lacks a column the model was fitted on.
         """
         assert self.pipeline is not None, "call train() or from_pipeline() before predict()"
         logger.info("Predicting on %d rows", len(dataset))
-        return self.pipeline.predict(dataset.X)
+        return self.pipeline.predict(dataset.X[list(self.pipeline.feature_names_in_)])
 
     def classify(self, text: str) -> str:
         """Classify a single free-text message into one emotion label (SPECS section 10.2, R35).
@@ -247,18 +253,16 @@ def _fitted_searches(estimator: object) -> Iterator[LogisticRegressionCV]:
     """Yield every fitted :class:`~sklearn.linear_model.LogisticRegressionCV` inside ``estimator``.
 
     Follows the wrappers :meth:`EmotionClassifier._build_pipeline` may add: the cost-minimizing
-    decision's fitted ``estimator_``, and each fold model of the calibration wrapper. A search that
-    has already lost its ``coefs_paths_`` is skipped, so the walk is safe to repeat.
+    decision's fitted ``estimator_``, and each fold model of the calibration wrapper.
 
     Args:
         estimator: The pipeline's fitted classifier step.
 
     Yields:
-        Each fitted search that still holds its per-fold coefficient paths.
+        Each fitted search, in fold order.
     """
     if isinstance(estimator, LogisticRegressionCV):
-        if hasattr(estimator, "coefs_paths_"):
-            yield estimator
+        yield estimator
         return
     inner = getattr(estimator, "estimator_", None)
     if inner is not None:

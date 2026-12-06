@@ -34,6 +34,7 @@ model cannot be made where that model does not exist, and the runner sinks the w
 from __future__ import annotations
 
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from jpipe_runner import Fail, Outcome, Pass, evidence
@@ -241,20 +242,6 @@ def fact_rich_splits(splits: list[Path]) -> Outcome:
     return Pass(rich_splits=frames)
 
 
-@evidence(
-    "r13:e_data",
-    observes={"train": f"{ROOT}/data/{repo.TIER}/train.csv"},
-    produces=["training_dataset"],
-)
-def fact_training_dataset(train: Path) -> Outcome:
-    """[fact] The dataset a fair version trains on."""
-    # v2 and v3 drop the protected attributes first; v1 deliberately does not (SPECS section 5).
-    # So this reflects the version being argued rather than assuming the fair one - which is
-    # what lets R13 and R20 *fail* under JPIPE_MODEL=v1, the tension the tutorial exists to show.
-    dataset = repo.argued_view(train)
-    return Pass(training_dataset=set(dataset.X.columns))
-
-
 # --- provenance ----------------------------------------------------------------------
 
 
@@ -307,7 +294,7 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
     # leg, which r25.jd states as its limit.
     after: dict[str, dict[str, str]] = {}
     for entry_point in entry_points:
-        run = repo.run_into_scratch(entry_point, "smoke")
+        run = repo.run_into_scratch(entry_point, "smoke").process
         if run.returncode != 0:
             return Fail(f"{entry_point.name} exited {run.returncode}: {run.stderr.strip()[-400:]}")
         # After each run, not once at the end: a later run must not hide what an earlier one
@@ -315,6 +302,24 @@ def fact_csv_digests(splits: list[Path], entry_points: list[Path]) -> Outcome:
         # wrote a new one has changed the dataset too.
         after[entry_point.name] = repo.digests(sorted(repo.REPO_ROOT.glob("data/**/*.csv")))
     return Pass(csv_digests={"before": before, "after": after})
+
+
+# --- the metric implementations ----------------------------------------------------
+
+
+@evidence(
+    "r17:e_metrics", "r18:e_metrics", "r19_base:e_metrics",
+    observes={"source": f"{ROOT}/src/metrics.py"},
+    produces=["metrics_module"],
+)
+def fact_metrics_module(source: Path) -> Outcome:
+    """[fact] The metric implementations in src/metrics.py."""
+    repo.src_on_path()
+    from src import metrics
+
+    if reason := repo.imported_elsewhere(metrics, source):
+        return Fail(reason)
+    return Pass(metrics_module=metrics)
 
 
 # --- hand-built cases, whose answers are known without running the pipeline -----------
@@ -357,28 +362,32 @@ def fact_distance_fixture(source: Path, wheel: Path) -> Outcome:
 
 
 @evidence(
-    "r30:e_models",
-    observes={
-        "train": f"{ROOT}/data/smoke/train.csv",
-        "test": f"{ROOT}/data/smoke/test.csv",
-    },
-    produces=["seeded_models"],
+    "r30:e_runs",
+    # The entry points alone: the smoke splits the runs read are read by the child processes, and
+    # that they stay the committed ones is R25's claim.
+    observes={"entry_points": f"{ROOT}/run_v*.py"},
+    produces=["repeated_runs"],
 )
-def fact_seeded_models(train: Path, test: Path) -> Outcome:
-    """[fact] Two smoke-tier models per decision rule, trained from the same seed."""
-    # Smoke rather than rich: determinism is a property of the seeded code path, not of the
-    # data volume, and the same stochastic components are exercised either way. Both decision
-    # rules, each on the features of a version that uses it: argmax as v1 trains it, with the
-    # protected attributes, and the cost-sensitive rule as v3 does, on text alone, which adds the
-    # calibration R30 names. In memory: nothing is persisted, so no other fact's artifact is touched.
-    pairs = {
-        rule: tuple(
-            repo.train_in_memory(train, test, cost_sensitive=cost, drop_protected=cost)
-            for _ in range(2)
-        )
-        for rule, cost in (("argmax", False), ("cost-sensitive", True))
-    }
-    return Pass(seeded_models=pairs)
+def fact_repeated_runs(entry_points: list[Path]) -> Outcome:
+    """[fact] The test predictions of two smoke runs of each entry point."""
+    # Smoke rather than rich: determinism is a property of the seeded code path, not of the data
+    # volume, and the same stochastic components are exercised either way. Every entry point, so
+    # both decision rules are run as the versions run them: argmax with and without the protected
+    # attributes (v1, v2), and the calibrated cost-minimising rule (v3). Each run writes into a
+    # scratch model/, so no other fact's artifact is touched; the runs are independent, so they
+    # go side by side.
+    jobs = [entry_point for entry_point in entry_points for _ in range(2)]
+    with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+        runs = list(pool.map(lambda entry_point: repo.run_into_scratch(entry_point, "smoke"), jobs))
+    labels: dict[str, list[list[str]]] = {}
+    for entry_point, run in zip(jobs, runs):
+        if run.process.returncode != 0:
+            tail = run.process.stderr.strip()[-400:]
+            return Fail(f"{entry_point.name} exited {run.process.returncode}: {tail}")
+        if not isinstance(run.predictions, dict) or not isinstance(run.predictions.get("labels"), list):
+            return Fail(f"{entry_point.name} wrote no test predictions")
+        labels.setdefault(entry_point.name, []).append(run.predictions["labels"])
+    return Pass(repeated_runs={name: tuple(pair) for name, pair in labels.items()})
 
 
 # --- what a run produced (make train) ------------------------------------------------
@@ -491,12 +500,27 @@ def fact_classifier_step(fitted: Path, record: Path) -> Outcome:
 
 
 @evidence(
+    "r13:e_data",
+    observes={"fitted": FITTED, "record": RECORD},
+    produces=["training_columns"],
+)
+def fact_training_columns(fitted: Path, record: Path) -> Outcome:
+    """[fact] The columns the persisted pipeline was fitted on."""
+    if reason := _unargued(record):
+        return Fail(reason)
+    # scikit-learn records the training frame's columns at fit time (feature_names_in_): every
+    # column the model was given, used or not. That is what makes it the evidence for "gone",
+    # where the transformer's inputs (e_feats) only show what was used.
+    return Pass(training_columns=set(repo.pipeline(fitted).feature_names_in_))
+
+
+@evidence(
     "r13:e_feats",
     observes={"fitted": FITTED, "record": RECORD},
     produces=["feature_space"],
 )
 def fact_feature_space(fitted: Path, record: Path) -> Outcome:
-    """[fact] The feature space a fair version builds."""
+    """[fact] The feature space the persisted pipeline builds."""
     if reason := _unargued(record):
         return Fail(reason)
     try:
@@ -510,9 +534,8 @@ def fact_feature_space(fitted: Path, record: Path) -> Outcome:
 
 
 def _predictions(fitted: Path, split: Path) -> list[str]:
-    """The labels the persisted pipeline returns for a committed split, as its version feeds it."""
-    features = repo.argued_view(split)
-    return list(repo.pipeline(fitted).predict(features.X))
+    """The labels the persisted pipeline returns for a committed split."""
+    return repo.predictions(repo.pipeline(fitted), split)
 
 
 @evidence(
@@ -595,7 +618,7 @@ def fact_reloaded_pipeline(fitted: Path, record: Path, original: Path, test: Pat
 
     if reason := repo.store_misreads(fitted):
         return Fail(reason)
-    reloaded = list(ModelStore().load(repo.MODEL).predict(repo.argued_view(test).X))
+    reloaded = repo.predictions(ModelStore().load(repo.MODEL), test)
     return Pass(reloaded_pipeline={"original": saved["labels"], "reloaded": reloaded})
 
 
