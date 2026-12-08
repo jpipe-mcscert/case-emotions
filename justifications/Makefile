@@ -152,10 +152,10 @@ $(MODEL_DIR)/%/.trained: FORCE
 # --- running ---------------------------------------------------------------
 
 # Execute one model against the step library: `make run-r13`, `make run-g2_fates`,
-# `make run-deployable`. JPIPE_TARGET tells the library which model is under way, so
-# steps/bindings/structural.py can bind that model's own assemble strategies.
-run-%: models/%.json train
-	JPIPE_TARGET=$< $(RUNNER) -l '$(STEPS)' $<
+# `make run-deployable`. steps/bindings/structural.py binds the assemble strategies of every
+# compiled model, so every model is rebuilt first, not only the one being run.
+run-%: models/%.json $(ALL_JSON) train
+	$(RUNNER) -l '$(STEPS)' $<
 
 # The complete argument.
 run: run-deployable
@@ -167,10 +167,10 @@ run: run-deployable
 validate: $(ALL_JSON)
 	@fail=0; \
 	for m in $(ALL_JSON); do \
-	  if JPIPE_TARGET=$$m $(RUNNER) --dry-run --strict -l '$(STEPS)' $$m >/dev/null 2>&1; then \
+	  if $(RUNNER) --dry-run --strict -l '$(STEPS)' $$m >/dev/null 2>&1; then \
 	    echo "ok    $$m"; \
 	  else \
-	    echo "FAIL  $$m"; JPIPE_TARGET=$$m $(RUNNER) --dry-run --strict -l '$(STEPS)' $$m; fail=1; \
+	    echo "FAIL  $$m"; $(RUNNER) --dry-run --strict -l '$(STEPS)' $$m; fail=1; \
 	  fi; \
 	done; \
 	exit $$fail

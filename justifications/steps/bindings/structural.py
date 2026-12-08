@@ -8,16 +8,20 @@ strategy above SKIPs before its code is ever called. So any `all([...])` written
 unreachable on failure and trivially true otherwise.
 
 They still have to be *bound* - jpipe-runner refuses a strategy without a step (V04E) - so they
-are bound here, structurally, in one loop over the model being run. Reading the model rather
-than listing nodes means this file covers each goal's own `assemble` nodes with no per-model
-code: 47 nodes in `deployable`, one in `efficiency`, and the right ones in between.
+are bound here, structurally, in one loop over every compiled model in `models/`. Reading the
+models rather than listing nodes means this file covers each goal's own `assemble` nodes with no
+per-model code: 47 nodes in `deployable`, one in `efficiency`, and the right ones in between.
 
-`JPIPE_TARGET` names the model under way; `make run-<model>` sets it.
+Every model, not the one under way: jpipe-runner does not tell a library which model it runs,
+and a step whose id names no node of that model is left out. So `make run-<model>` and a run
+from the editor bind the same steps. Each node is bound once, under its most basic name:
+`r29:s` binds `deployable:unified_1` too, which has it among its origins
+(`graph.covering_strategies`). The models are the Makefile's compiled copies: after
+adding a combining strategy to a `.jd`, rebuild them (`make`) before running it from elsewhere.
 """
 
 from __future__ import annotations
 
-import os
 import re
 from pathlib import Path
 from typing import Callable
@@ -26,8 +30,8 @@ from jpipe_runner import Outcome, Pass, strategy
 
 from steps.lib import graph
 
-#: The model being executed. The Makefile sets this per `make run-<model>`.
-TARGET: Path = Path(os.environ.get("JPIPE_TARGET", "models/deployable.json"))
+#: The compiled models, found from this file rather than from the folder the run starts in.
+MODELS: Path = Path(__file__).resolve().parents[2] / "models"
 
 
 def _structural_pass(label: str, name: str) -> Callable[[], Outcome]:
@@ -43,8 +47,8 @@ def _structural_pass(label: str, name: str) -> Callable[[], Outcome]:
 
 
 def _bind_all() -> int:
-    """Bind every combining strategy of the target model into this module's namespace."""
-    elements = graph.combining_strategies(graph.load(TARGET))
+    """Bind every combining strategy of every compiled model into this module's namespace."""
+    elements = graph.covering_strategies([graph.load(model) for model in sorted(MODELS.glob("*.json"))])
     for element in elements:
         # A distinct function per node: one function is one step, and implements one element.
         name = "structural_" + re.sub(r"[^0-9a-z]+", "_", element["id"].lower())

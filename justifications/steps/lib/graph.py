@@ -1,8 +1,8 @@
 """Reading a compiled jPipe model as a graph.
 
-The one query the step library needs about a ``models/*.json``: which strategies stand over
-verdicts rather than facts. ``steps/bindings/structural.py`` binds those, one step each, for the
-model being run.
+The one query the step library needs about the ``models/*.json``: which strategies stand over
+verdicts rather than facts. ``steps/bindings/structural.py`` binds those, one step each, across
+every compiled model.
 
 A note on node ids. jPipe unifies a node reached by several paths into ``deployable:unified_N``,
 where ``N`` is positional - insert a node and everything after it renumbers. The hand-written
@@ -30,6 +30,30 @@ def supporting(model: dict[str, Any]) -> dict[str, set[str]]:
     for relation in model["relations"]:
         below[relation["target"]].add(relation["source"])
     return below
+
+
+def names(element: dict[str, Any]) -> set[str]:
+    """Every id a step may give to bind this node: its own, its aliases and its origins'."""
+    origins = {origin["id"] for origin in element.get("origins", [])}
+    return {element["id"], *element.get("aliases", []), *origins}
+
+
+def covering_strategies(models: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The combining strategies of all ``models``, each node bound once across them.
+
+    jpipe-runner binds a step to a node by its id, an alias or an origin's id, and refuses a node
+    two steps bind (V02E). So a composed model's node is skipped when a smaller model already
+    gives it a name: ``r29:s`` from ``r29`` binds ``deployable:unified_1``, whose origins
+    include it. Smaller models come first, so each node keeps the most basic name it has.
+    """
+    bound: set[str] = set()
+    chosen: list[dict[str, Any]] = []
+    for model in sorted(models, key=lambda model: len(model["elements"])):
+        for element in combining_strategies(model):
+            if names(element).isdisjoint(bound):
+                bound.add(element["id"])
+                chosen.append(element)
+    return chosen
 
 
 def combining_strategies(model: dict[str, Any]) -> list[dict[str, Any]]:

@@ -147,7 +147,8 @@ the fixtures) also checks that it came from the file it declares.
 **The strategies that combine verdicts are bound structurally.** A requirement's top strategy stands
 over sub-conclusions, not evidence, and so does every `assemble` — 47 of them in `deployable`. They
 carry no check of their own, and the runner already sinks a failed leg by SKIP before their code
-could run, so `steps/bindings/structural.py` binds them all in one loop over the model being run.
+could run, so `steps/bindings/structural.py` binds them all in one loop over every compiled model,
+each node once.
 Sub-conclusions are left unbound entirely: an unbound one passes when its legs do and is skipped
 when a leg below it fails, which is exactly the behaviour wanted.
 
