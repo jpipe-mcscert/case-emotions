@@ -32,28 +32,41 @@ def supporting(model: dict[str, Any]) -> dict[str, set[str]]:
     return below
 
 
-def names(element: dict[str, Any]) -> set[str]:
-    """Every id a step may give to bind this node: its own, its aliases and its origins'."""
-    origins = {origin["id"] for origin in element.get("origins", [])}
-    return {element["id"], *element.get("aliases", []), *origins}
+def original_id(element: dict[str, Any], composed: set[str]) -> str:
+    """The id this node had in the model that created it, else its own.
+
+    A composed model's node lists every id it had on the way up - ``se_quality:maintainability:
+    assembleStrategy`` has ``maintainability:assembleStrategy`` - and jpipe-runner binds a step
+    to a node by its id or an origin's, so a step given the original id binds the node in that
+    model and in every model composed from it. The original is the shortest origin that is not
+    itself a composed node (``composed``): ``deployable:unified_21`` has ``fates:unified_1``,
+    unified in ``fates`` from ``r18:s``, among its origins, and ``r18:s`` is the original.
+    """
+    origins = [origin["id"] for origin in element.get("origins", [])]
+    if not origins:
+        return element["id"]
+    created = [id_ for id_ in origins if id_ not in composed] or origins
+    return min(created, key=lambda id_: (id_.count(":"), id_))
 
 
 def covering_strategies(models: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The combining strategies of all ``models``, each node bound once across them.
+    """The combining strategies of all ``models``, one per node, under its original id.
 
-    jpipe-runner binds a step to a node by its id, an alias or an origin's id, and refuses a node
-    two steps bind (V02E). So a composed model's node is skipped when a smaller model already
-    gives it a name: ``r29:s`` from ``r29`` binds ``deployable:unified_1``, whose origins
-    include it. Smaller models come first, so each node keeps the most basic name it has.
+    One step per original id, not per id: jpipe-runner refuses a node two steps bind (V02E), and
+    binding each model's own ids would bind ``deployable:unified_1`` from ``deployable`` and
+    again as ``r29:s``, among its origins. The original ids also cover the models no copy was
+    compiled for - ``maintainability``, composed into ``se_quality`` - whose own ids are among
+    the origins of the models that were.
     """
-    bound: set[str] = set()
-    chosen: list[dict[str, Any]] = []
-    for model in sorted(models, key=lambda model: len(model["elements"])):
+    composed = {
+        element["id"] for model in models for element in model["elements"] if element.get("origins")
+    }
+    chosen: dict[str, dict[str, Any]] = {}
+    for model in models:
         for element in combining_strategies(model):
-            if names(element).isdisjoint(bound):
-                bound.add(element["id"])
-                chosen.append(element)
-    return chosen
+            original = original_id(element, composed)
+            chosen.setdefault(original, {"id": original, "label": element["label"]})
+    return list(chosen.values())
 
 
 def combining_strategies(model: dict[str, Any]) -> list[dict[str, Any]]:

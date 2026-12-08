@@ -232,8 +232,9 @@ runs.
   defaults to PASS and SKIPs when a leg below it fails, which is the wanted behaviour. A strategy standing
   over sub-conclusions rather than evidence (a requirement's top `s`, and every `assemble`) carries no
   check of its own and its code is unreachable on failure, so `bindings/structural.py` binds them all in
-  one loop over every compiled model in `models/`, each node once under its most basic name (a step
-  bound to `r29:s` also binds every composed node with `r29:s` among its origins). No variable names
+  one loop over every compiled model in `models/`, each node once under the id it had in the model
+  that created it (a step bound to `r29:s` also binds every composed node with `r29:s` among its
+  origins, and the models composed inside a file, such as `maintainability`, are covered too). No variable names
   the model under way, so a run from the editor binds what `make run-<model>` binds.
 - **Compile & run.** Everything goes through `justifications/Makefile` (the repo's only one, run from
   `justifications/`): `make models` / `make diagrams` compile, `make train` builds the run artifacts,

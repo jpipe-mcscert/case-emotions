@@ -14,9 +14,10 @@ per-model code: 47 nodes in `deployable`, one in `efficiency`, and the right one
 
 Every model, not the one under way: jpipe-runner does not tell a library which model it runs,
 and a step whose id names no node of that model is left out. So `make run-<model>` and a run
-from the editor bind the same steps. Each node is bound once, under its most basic name:
-`r29:s` binds `deployable:unified_1` too, which has it among its origins
-(`graph.covering_strategies`). The models are the Makefile's compiled copies: after
+from the editor bind the same steps. Each node is bound once, under the id it had in the model
+that created it: `r29:s` binds `deployable:unified_1` too, which has it among its origins, and
+`maintainability:assembleStrategy` binds the `maintainability` model, which no file compiles on
+its own (`graph.covering_strategies`). The models are the Makefile's compiled copies: after
 adding a combining strategy to a `.jd`, rebuild them (`make`) before running it from elsewhere.
 """
 
